@@ -1,0 +1,77 @@
+{
+  "scope": "17 sparse native prefix snapshots, NOT whole-level image acceptance",
+  "reference": "world32-original-route-final-002",
+  "actual": "world32-native-002",
+  "render_hooks": "local-parity/world32-native-002/stage-render-hooks.json",
+  "tolerance": 0,
+  "frames": [
+    {
+      "frame": 0,
+      "mismatched_pixels": 143
+    },
+    {
+      "frame": 120,
+      "mismatched_pixels": 0
+    },
+    {
+      "frame": 240,
+      "mismatched_pixels": 0
+    },
+    {
+      "frame": 360,
+      "mismatched_pixels": 0
+    },
+    {
+      "frame": 480,
+      "mismatched_pixels": 0
+    },
+    {
+      "frame": 600,
+      "mismatched_pixels": 0
+    },
+    {
+      "frame": 720,
+      "mismatched_pixels": 0
+    },
+    {
+      "frame": 840,
+      "mismatched_pixels": 0
+    },
+    {
+      "frame": 960,
+      "mismatched_pixels": 0
+    },
+    {
+      "frame": 1080,
+      "mismatched_pixels": 0
+    },
+    {
+      "frame": 1200,
+      "mismatched_pixels": 0
+    },
+    {
+      "frame": 1320,
+      "mismatched_pixels": 0
+    },
+    {
+      "frame": 1440,
+      "mismatched_pixels": 0
+    },
+    {
+      "frame": 1560,
+      "mismatched_pixels": 0
+    },
+    {
+      "frame": 1680,
+      "mismatched_pixels": 0
+    },
+    {
+      "frame": 1800,
+      "mismatched_pixels": 0
+    },
+    {
+      "frame": 1920,
+      "mismatched_pixels": 0
+    }
+  ]
+}
