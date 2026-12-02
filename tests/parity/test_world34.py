@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import sys
 import unittest
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools/parity'))
@@ -26,7 +27,7 @@ class World34DataTests(unittest.TestCase):
 
     def test_map_and_texture_coverage(self):
         path=ROOT/'scripts/generated/world34_map.nut'
-        columns=json.loads(path.read_text().split('<-',1)[1].strip().rstrip(';'))
+        columns=json.loads(path.read_text().split('<-',1)[1].split(';',1)[0])
         self.assertEqual(len(columns),160)
         self.assertTrue(all(len(c)==13 for c in columns))
         self.assertEqual([(x,y) for x,c in enumerate(columns) for y,t in enumerate(c) if t==0xc5],[(141,6)])
@@ -35,6 +36,23 @@ class World34DataTests(unittest.TestCase):
             self.assertTrue((ROOT/f'assets/world34/metatile-{tile}.png').is_file(),tile)
         manifest=json.loads((ROOT/'assets/world34/manifest.json').read_text())
         self.assertEqual(manifest['map']['sha256'],hashlib.sha256(path.read_bytes()).hexdigest())
+        guard=json.loads(path.read_text().split('ROM_WORLD_3_4_RIGHT_GUARD <-',1)[1].strip().rstrip(';'))
+        self.assertEqual(len(guard),16)
+        self.assertTrue(all(len(c)==13 for c in guard))
+        self.assertEqual(guard[0][0],0x62)
+
+    def test_oam_cells_reconstruct_sprite_pixels(self):
+        source=(ROOT/'scripts/generated/world34_oam.nut').read_text()
+        entries=json.loads(source.split('<-',1)[1].strip().rstrip(';'))
+        self.assertEqual(len({entry[0] for entry in entries}),len(entries))
+        for path,columns,rows,cells in entries:
+            canvas=Image.new('RGBA',(columns*8,rows*8))
+            self.assertEqual(len(cells),columns*rows)
+            for index,cell in enumerate(cells):
+                tile=Image.open(ROOT/cell).convert('RGBA')
+                self.assertEqual(tile.size,(8,8))
+                canvas.paste(tile,((index%columns)*8,(index//columns)*8))
+            self.assertEqual(canvas.tobytes(),Image.open(ROOT/path).convert('RGBA').tobytes())
 
     def test_movie_is_controller_only(self):
         movie=load_movie(ROOT/'tests/parity/movies/world-3-4-host-route.json')

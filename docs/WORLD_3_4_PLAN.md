@@ -10,6 +10,7 @@ Base: main `5568751`. Worker branch `codex/world34-development`. Shared runtime 
 - Early castle ending: `updateWorld34Transition(g)` returns whether it handled the frame. States: `world34Axe`, `world34VictoryWalk`, `world34Rescue`, `world34EndWorld`.
 - Death: `updateWorld34DeathReload(g)` consumes one life and restarts 3-4 at frame 166 with checkpoint 0. Shared reset must select the current world, not World1.
 - Parser: call `parseWorld34AreaColumn(g, completedTask)` where World24 is called. Camera scrolling must honor `g.world34.scrollLocked`. Apply the same VRAM packet 8 / pending palette handling and 18-frame bump lifetime as World24.
+- Renderer: `loadWorld34Assets()` registers generated `WORLD34_OAM_CELLS` into the shared OAM texture registry, avoiding any shared registry edit. `drawWorld34Background` also paints ROM-parsed guard columns beyond the playable width for victory-scroll overshoot; the map still has 160 playable columns.
 - Renderer: `drawWorld34Background`, `world34TileTexture`, `drawWorld34Actors(g, behind)`. Mirror World24 OAM collection, sprite-zero/HUD coin palette, bump redraw and player hiding (`g.world34.drawAllHidden`). The loading-scene renderer must use `scene.world34`, hide its retainer after frame 1, and restore `world34EndWorld`, not `world24EndWorld`.
 - Serializer: `world34RomMode(g)` supplies the live ROM task state, with no route frame lookup. Coin visual erase scheduling uses the same castle rule as World24.
 - Exit: `beginWorld41Load(g)` snapshots the 3-4 scene and retains powers/time, then sets world=4, level=1, state=`nextStageLoad`, stageLoadFrames=0. `world34NextLevelDescriptor()` describes pointer `$22`, internal area 0, entry 40/176, time=400. Parent must register an authentic 4-1 entry loader before advancing that request. This worker does not claim 4-1 is implemented or complete.
@@ -47,3 +48,11 @@ python -m unittest discover -s tests/parity
 ```
 
 Use a new output directory for each attempt. All Mesen captures use `world23_capture_lock.capture_lock`, resolving to the main repository lock.
+
+## Module-local native diagnostics (follow-up)
+
+`tools/parity/run_world34_actual.py` uses a generated integration snapshot and the unchanged shared producer, under the main GPU lock. It takes an explicit diagnostic prefix movie (the original movie with frames=1619) until the real 4-1 loader is integrated. It never writes shared checkout files. Native DLL may be copied read-only from the main checkout when absent locally.
+
+First native attempt (`world34-native-01`) failed to load the DLL, preserving logs and releasing the lock. `world34-native-02` exposed missing OAM cell registration for the new asset paths and a one-pixel right-edge gap when the victory camera stops at 2305. The module now registers its own extracted 8x8 cells and renders sixteen additional ROM parser columns as a visual guard, without changing collision width or camera bounds. `world34-native-03` rechecks those fixes. All 76 Python tests and the normal 1618-frame route/mechanics pass after these rendering changes.
+
+`world34-native-03`: 1619 common frames, only 16 mismatching images (917..932, 133 pixels each); the other 1603 images match exactly. All selected state fields match. Full comparison correctly fails with 202 missing tail frames. The remaining mismatch is the right-foot axe cell's queued erase preceding bridge collapse. A module-local presentation-age map now applies that VRAM erase after two presentation passes; explicit fixture and 1618-frame normal replay pass. Native recheck `world34-native-04` is pending the shared lock. Neither comparison is promoted to full strict acceptance.

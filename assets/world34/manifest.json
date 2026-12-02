@@ -43,10 +43,11 @@
     "flame": "assets/world34/bowser-flame.png"
   },
   "audio_manifest": "assets/world14/audio-manifest.json",
+  "oam_registry": "scripts/generated/world34_oam.nut",
   "map": {
     "columns": 160,
     "source": "ROM RenderAreaGraphics, single forward pass",
-    "sha256": "46349fc029f89df2ce2d8e053e82e2bb084d78e1d6733a08a8a79b1a518f7c25",
+    "sha256": "d1102226e99b986d231c1d4e2d9e9dbaf1f4409518802a1c5f39450721251ef2",
     "route_evidence": false
   }
 }

@@ -48,6 +48,15 @@ function runWorld34SelfTest() {
             clear.world34.primaryMsgCounter==4 && clear.world34.bowser.hidden,
             "axe and fire defeat branches finish rescue and request next world");
     }
+    local erase=createGame();startLevel(erase,3,4);
+    erase.player.x=2245;erase.player.y=112;erase.player.nesYSpeed=1;
+    requireSelfTest(world34CheckAxeContact(erase),"right foot contacts axe cell");
+    requireSelfTest(world34TileTexture(erase,141,8,TILE_EMPTY)!=null,"axe remains in queued contact frame");
+    world34PrepareActorGraphics(erase);
+    requireSelfTest(world34TileTexture(erase,141,8,TILE_EMPTY)!=null,"axe survives first presentation pass");
+    world34PrepareActorGraphics(erase);
+    requireSelfTest(world34TileTexture(erase,141,8,TILE_EMPTY)==null && erase.world34.bridgeOffset==0,
+        "right probe VRAM erase appears before bridge collapse");
     local lava=createGame();startLevel(lava,3,4);
     lava.player.x=129*16.0;lava.player.y=202;lava.player.grounded=false;
     updateWorld34Actors(lava);requireSelfTest(lava.player.dead,"lava remains fatal");

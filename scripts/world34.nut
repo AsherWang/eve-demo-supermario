@@ -2,6 +2,7 @@
 // verified ROM and Mesen remain offline extraction tools only.
 if(!("ROM_WORLD_3_4_AREA" in getroottable())) dofile("scripts/generated/world34_data.nut");
 if(!("ROM_WORLD_3_4_METATILES" in getroottable())) dofile("scripts/generated/world34_map.nut");
+if(!("WORLD34_OAM_CELLS" in getroottable())) dofile("scripts/generated/world34_oam.nut");
 world34Assets <- null;
 world34AudioAssets <- {
     theme = "assets/audio/castle_theme.wav",
@@ -35,6 +36,13 @@ WORLD34_FLAME_TIMERS <- [0xbf,0x40,0xbf,0xbf,0xbf,0x40,0x40,0xbf];
 WORLD34_FLAME_Y <- [0x90,0x80,0x70,0x90];
 
 function loadWorld34Assets() {
+    // Keep this level's cell registry local; the shared OAM extractor need not
+    // know about World34 to apply NES edge clipping and scanline priority.
+    foreach(entry in WORLD34_OAM_CELLS) {
+        local found=false;
+        foreach(existing in OAM_TEXTURE_CELLS) if(existing[0]==entry[0]) {found=true;break;}
+        if(!found) OAM_TEXTURE_CELLS.append(entry);
+    }
     local metatiles = {};
     foreach(column in ROM_WORLD_3_4_METATILES)
         foreach(meta in column)
@@ -205,7 +213,8 @@ function startWorld34(g) {
         drawBridgeRight=140,drawAxeGone=false,drawChainGone=false,
         primaryMsgCounter = 0, secondaryMsgCounter = 0, worldEndFrames = 0,
         victoryTask=0, destinationPage=0, scrollFraction=0, worldEndTimer=0,
-        scrollLocked=false, parserColumn=24, clearedFootCells={}, scrollLockColumns=[]
+        scrollLocked=false, parserColumn=24, clearedFootCells={}, scrollLockColumns=[],
+        footEraseAges={}, drawClearedFootCells={}
     };
     if("world34" in g) g.world34 = resetWorld; else g.world34 <- resetWorld;
     local areaPage=0;
@@ -250,6 +259,7 @@ function world34TileTexture(g, tx, ty, tile) {
     if(!("world34" in g) || tx < 0 || tx >= g.areaWidth || ty < 2 || ty >= LEVEL_HEIGHT)
         return null;
     local row = ty - 2, meta = g.world34.metatiles[tx][row];
+    if((tx*13+row) in g.world34.drawClearedFootCells) return null;
     if(meta == 0 || meta==0xC2) return null;
     if(g.bump.active && g.bump.frame>=16 && g.bump.tx==tx && g.bump.ty==ty) return null;
     if(meta==0x52 && tile==TILE_EMPTY) return null;
@@ -266,6 +276,13 @@ function world34TileTexture(g, tx, ty, tile) {
 function drawWorld34Background(g) {
     // CastlePaletteData makes ROM metatiles $86/$87 the animated lava surface
     // and body. The shared black backdrop is supplied by the parent renderer.
+    // Victory scrolling may end one pixel beyond page 9 (camera 2305).
+    // The NES parser has already rendered the following terrain columns.
+    // Draw that guard without extending playable geometry/camera bounds.
+    if(world34Assets==null) loadWorld34Assets();
+    foreach(index,column in ROM_WORLD_3_4_RIGHT_GUARD) foreach(row,meta in column)
+        if(meta!=0 && meta in world34Assets.metatiles)
+            worldTexture(g,world34Assets.metatiles[meta],(g.areaWidth+index)*16.0,(row+2)*16.0,16,16);
     return null;
 }
 
@@ -948,6 +965,7 @@ function world34CheckAxeContact(g) {
     // PlayerBGCollision saves the left metatile but the right probe owns $06/$07.
     // EraseCoinMetatile therefore clears the right cell, even on a left-foot axe.
     w.clearedFootCells[rightKey] <- true;
+    if(!(rightKey in w.footEraseAges)) w.footEraseAges[rightKey] <- 0;
     g.vramBufferAddrCtrl=6;
     local firstContact=g.state=="playing";
     g.state="world34Axe";w.victoryTask=0;w.stateFrames=0;
@@ -971,6 +989,13 @@ function parseWorld34AreaColumn(g,task) {
 
 function world34PrepareActorGraphics(g) {
     local w=g.world34,b=w.bowser;
+    // EraseCoinMetatile changes collision immediately, but the queued primary
+    // VRAM packet reaches the displayed nametable two presentation passes later.
+    // The right probe may erase the axe itself before bridge collapse begins.
+    foreach(key,age in w.footEraseAges) {
+        w.footEraseAges[key]=age+1;
+        if(age>=1) w.drawClearedFootCells[key] <- true;
+    }
     w.oamPhase=(w.oamPhase+1)%3;w.drawGameplay=g.state=="playing";
     w.drawAllHidden=g.state=="world34Axe" && w.stateFrames==0 && !w.clearStarted;
     w.drawBridgeRight=w.bridgeRight;w.drawAxeGone=w.axeGone;w.drawChainGone=w.chainGone;

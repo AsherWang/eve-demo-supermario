@@ -161,6 +161,22 @@ def main() -> None:
         "flame": "assets/world34/bowser-flame.png",
     }
     metadata["audio_manifest"] = "assets/world14/audio-manifest.json"
+    entries=[]
+    for pattern in ('podoboo*.png','bowser-flame*.png','firebar*.png','bowser-front-*.png','bowser-rear-*.png','platform.png'):
+        for path in sorted(out.glob(pattern)):
+            sprite=Image.open(path).convert('RGBA')
+            columns,rows=sprite.width//8,sprite.height//8
+            directory=out/'oam-cells'/path.stem
+            directory.mkdir(parents=True,exist_ok=True)
+            cells=[]
+            for row in range(rows):
+                for column in range(columns):
+                    target=directory/f'{row}-{column}.png'
+                    sprite.crop((column*8,row*8,column*8+8,row*8+8)).save(target)
+                    cells.append(target.relative_to(ROOT).as_posix())
+            entries.append([path.relative_to(ROOT).as_posix(),columns,rows,cells])
+    (generated/'world34_oam.nut').write_text('// Generated native 8x8 sprite cells.\nWORLD34_OAM_CELLS <- '+json.dumps(entries,indent=2)+';\n',encoding='utf-8',newline='\n')
+    metadata['oam_registry']='scripts/generated/world34_oam.nut'
     map_path = ROOT / "scripts/generated/world34_map.nut"
     if map_path.is_file():
         metadata["map"] = {"columns":160,"source":"ROM RenderAreaGraphics, single forward pass",

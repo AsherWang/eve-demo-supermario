@@ -112,7 +112,7 @@ end,emu.eventType.endFrame)
     if result.returncode:raise RuntimeError(result.stdout+result.stderr)
     columns={row['x']:row['tiles'] for row in map(json.loads,(output/'columns.jsonl').read_text().splitlines())}
 
-    missing = [x for x in range(args.columns) if x not in columns]
+    missing = [x for x in range(args.columns+16) if x not in columns]
     if missing:
         raise RuntimeError(f"ROM parser did not emit columns: {missing[:12]}")
 
@@ -125,6 +125,10 @@ end,emu.eventType.endFrame)
             "[" + ",".join(map(str, columns[x])) + "]"
             for x in range(args.columns)
         )
+        + "\n];\n"
+        + "// Following parser columns used by victory-scroll right-edge rendering.\n"
+        + "ROM_WORLD_3_4_RIGHT_GUARD <- [\n"
+        + ",\n".join("["+",".join(map(str,columns[x]))+"]" for x in range(args.columns,args.columns+16))
         + "\n];\n",
         encoding="utf-8", newline="\n",
     )
