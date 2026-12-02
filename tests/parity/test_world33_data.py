@@ -31,9 +31,9 @@ class World33DataTests(unittest.TestCase):
                 self.assertEqual(cols[151][0:2],[36,37])
                 for meta in {v for c in cols for v in c}:
                     self.assertTrue((ROOT/f'assets/world33/metatile-{meta}.png').is_file())
-    def test_night_snow_assets(self):
+    def test_night_ground_palette_assets(self):
         from PIL import Image
-        self.assertNotEqual(Image.open(ROOT/'assets/world33/metatile-22.png').tobytes(),
+        self.assertEqual(Image.open(ROOT/'assets/world33/metatile-22.png').tobytes(),
                             Image.open(ROOT/'assets/world13/metatile-22.png').tobytes())
         self.assertEqual(Image.open(ROOT/'assets/world33/platform.png').tobytes(),
                          Image.open(ROOT/'assets/world13/platform.png').tobytes())

@@ -172,11 +172,27 @@
       "id": "3-4",
       "world": 3,
       "stage": 4,
-      "required_cases": [],
+      "required_cases": [
+        "world-3-4-original-clear"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
+      "route_review": {
+        "case": "world-3-4-original-clear",
+        "movie_sha256": "4465a81d9a30f3ea4cc0658703dce9801377a5e8bf26a8a0e76a5d010cef4845",
+        "entrance_frame": 0,
+        "exit_frame": 1618,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-03",
+        "evidence": "Reviewed original entrance, firebar route, Bowser/axe bridge, retainer and daylight 4-1 control images; complete fixed controller movie1821 frames, no deaths, three lives. Axe915, retainer1239, next world1618, restored control1785. All six zero-tolerance gates pass; evidence is this fixed route, not every possible play path."
+      },
       "required_branches": [],
-      "branch_review": null
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-03",
+        "evidence": "Reviewed ROM CastleArea4 area/enemy streams and the extracted160-column course. No optional bonus area or warp branch; axe route and mandatory retainer/next-world transition are covered. Alternate combat outcomes have isolated mechanics regression, not additional full-route acceptance.",
+        "branches": []
+      }
     },
     {
       "id": "4-1",

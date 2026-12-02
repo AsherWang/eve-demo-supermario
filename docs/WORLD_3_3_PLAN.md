@@ -97,3 +97,14 @@ Latest implementation additions for cherry-pick after the previous worker commit
 ## Entrance timer phase follow-up
 
 Original first-control RAM has GameTimerControl=23 and IntervalTimerControl=1. The loader's pre-pass values must therefore be 24 and 2, because simulateFixed decrements both before the first captured gameplay state. Corrected these module-local initial values and added an isolated exact countdown regression: first second changes at frame 23, not frame 22. Same 1773-frame fixed movie still clears with three lives; gameplay player match is unchanged. The time counter is now exact until frame 1280, where shared post-flag settlement first differs (instead of the old frame-22 mismatch). Parent should preserve shared stage-loader ownership when integrating this initializer. No world34 or shared file changed.
+
+
+## Native full-route graphics verification (2026-12-03)
+
+Reused worktree world33-development; merged parent 13cc2bc and ce062a8 (native frame-zero simulation, shared timer/render fixes, grounded export). No shared source was edited by this worker.
+
+The earlier world33-reference-rider contains full state/audio but only six PNGs. New world33-native-01/reference contains all 1973 original frames. Its 1973 state rows and 15019 APU writes exactly equal the earlier successful original reference. The controller sequence is unchanged; capture_frames alone expands to every frame. Native-01 failed initialization due to a missing local audio DLL; output is retained. The local ignored native/bin dependencies were copied from main before native-02.
+
+Native-02 completes all 1973 frames, including the 3-4 tail. Strict zero-tolerance pixel comparison fails; this is not six-gate acceptance. The primary module defect is the extractor applying the snow palette to World 3-3. Original pixels show green treetops: $29/$1a/$0f, not the snow override $30/$00/$10. Removed the override and regenerated module assets. Frames 200, 300, 500, 600 and 700 have only these palette differences. Updated the former incorrect snow-asset assertion; all five World33 Python tests pass. Native-03 is the full-route recapture for this correction; pending at this checkpoint.
+
+Other baseline residuals include platform pixels (e.g. frame230, 16 pixels at y72) and a red Koopa image difference (frame400, 145 pixels around x176..192/y90..112). These remain under investigation. Parent owns postflag score/enemy-active state fixes; the worker does not duplicate that investigation.

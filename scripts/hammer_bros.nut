@@ -103,7 +103,8 @@ function collideHammerBro(g,e) {
     else hurtPlayer(g,e);
 }
 
-function stepHammerBro(g,e) {
+function stepHammerBro(g,e,cameraX=null) {
+    if(cameraX==null) cameraX=g.cameraX;
     local s=g.hammerBros,frame=g.nesFrameCounter;
     e.previousX=e.x;e.previousY=e.y;e.previousHeight=24.0;
     e.previousFacing=e.facing;e.previousGraphicsVisible=e.awake && e.alive;
@@ -163,7 +164,8 @@ function stepHammerBro(g,e) {
         g.world31.slotXFractions[e.slot]=e.xForce/256.0;
         rememberWorld21EnemyMotion(g,e);
     }
-    if(e.x+56<g.cameraX || e.y>=256) {
+    // Hammer Bro and Piranha share the carry-sensitive left bound.
+    if(e.x<world21PlantLeftBound(cameraX) || e.y>=256) {
         e.erasedSlot=e.slot;e.erasedDisplayFrames=2;
         e.alive=false;e.awake=false;releaseEnemySlot(e,s.integrated?g:null);
     }

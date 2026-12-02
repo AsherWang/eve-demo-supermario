@@ -25,6 +25,19 @@ updateCourseClear(fireworks,FIXED_DT);local duration=fireworks.clearDelayFrames;
 for(local n=0;n<10;n+=1) updateCourseClear(fireworks,FIXED_DT);
 requireSelfTest(fireworks.fireworks.len()==1 && fireworks.clearDelayFrames==duration-10,
     "last explosion lifetime overlaps star-flag interval delay");
+local score=fireworks.score;
+for(local n=0;n<22;n+=1) updateFireworks(fireworks,FIXED_DT);
+requireSelfTest(fireworks.score==score && fireworks.fireworks.len()==1,"explosion has not expired early");
+updateFireworks(fireworks,FIXED_DT);
+requireSelfTest(fireworks.score==score+500 && fireworks.fireworks.len()==0,
+    "integrated explosion awards points after 23 remaining passes");
+foreach(world in [1,3]) {
+    local clear=createGame();startLevel(clear,world,3);
+    local enemy=makeEnemy(8,8,"goomba");enemy.awake=true;enemy.slot=0;
+    enemy.state="defeated";enemy.intervalTimer=0x0e;clear.goombas=[enemy];
+    updateGoombas(clear,FIXED_DT);
+    requireSelfTest(enemy.alive==(world==1),"legacy World 1-3 erase delay stays scoped to its world");
+}
 local handoff=createGame();startLevel(handoff,3,3);handoff.state="levelComplete";
 local p=handoff.player;p.x=handoff.castleX+34;p.y=192;p.grounded=true;
 p.nesXSpeed=4;p.nesXForce=128;p.nesXMoveForce=240;p.nesXSpeedAbsolute=3;

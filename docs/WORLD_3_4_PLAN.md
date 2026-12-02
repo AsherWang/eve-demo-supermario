@@ -68,3 +68,7 @@ Code commits to apply after `45b98ea`: **`8bcdfd7`, `fbe0507`**. `world34-native
 The full, **untrimmed 1821-frame** reference remains the comparison input: image/state reports correctly **FAIL with 202 missing frames**; event report fails only for missing tail music at 1620/1783. No prefix is promoted to whole-level acceptance. APU/PCM host reconstruction was not rerun by this worker; parent owns shared full-tail integration and the six-gate run.
 
 Reports: `local-parity/world34-image-diagnostic-07/report.json`, `world34-native-state-07/state-report.json`, `world34-event-diagnostic-07/event-report.json`. `tests/fixtures/world34_evidence.json` records report hashes and source identity. No more graphical captures are queued by this worker. This remains the **3-4** worker; no 3-2/shared-transition ownership was taken.
+
+## Parent integrated acceptance (2026-12-03)
+
+Supersedes the earlier missing-tail diagnostics above: main runtime snapshot `13cc2bc`, `local-parity/world3-development-20261203/strict34-buffered-retry`, all1821 frames present and pixel-exact, all six gates PASS. Includes real4-1 loader and normal control1785. Canonical report `local-parity/reports/world-3-4-original-clear/index.html`; committed evidence `tests/parity/world3_strict_evidence.json`. The World4 entry dependency does not claim complete World4 gameplay.

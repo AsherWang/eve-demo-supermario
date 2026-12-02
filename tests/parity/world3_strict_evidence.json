@@ -1,0 +1,41 @@
+{
+  "schema": "world3-strict-evidence-v1",
+  "date": "2026-12-03",
+  "cases": [
+    {
+      "case": "world-3-4-original-clear",
+      "movie_sha256": "4465a81d9a30f3ea4cc0658703dce9801377a5e8bf26a8a0e76a5d010cef4845",
+      "frames": 1821,
+      "failed_frames": 0,
+      "checks": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "reports": "local-parity/reports/world-3-4-original-clear/index.html",
+      "capture_root": "local-parity/world3-development-20261203/strict34-buffered-retry",
+      "runtime_snapshot_commit": "13cc2bc"
+    }
+  ]
+}

@@ -303,7 +303,8 @@ function parityStateJson(g, frame) {
         ",\"status_raw\":" + (p.fire ? 2 : (p.big ? 1 : 0)) +
         ",\"big\":" + parityBool(p.big) +
         ",\"fire\":" + parityBool(p.fire) +
-        ",\"grounded\":" + parityBool(p.grounded && !p.dead) + "}" +
+        ",\"grounded\":" + parityBool(playerStateRaw == 0) +
+        ",\"foot_support\":" + parityBool(p.grounded && !p.dead) + "}" +
         ",\"player_animation\":{\"timer\":" + p.playerAnimTimer +
         ",\"timer_set\":" + p.playerAnimTimerSet +
         ",\"control\":" + p.playerAnimCtrl +
