@@ -471,9 +471,12 @@ function positiveModulo(value, divisor) {
 
 function drawBackground(g) {
     if(isWorld22Water(g) || (isWorld22(g) && g.stage=="intro")) return;
-    if(usesGroundObjectRuntime(g)) {if(isWorld31(g)) screenRect(0,0,256,240,0,0,0);else if(g.area=="main") drawWorld13Background(g);return;}
+    if(usesGroundObjectRuntime(g)) {if(isWorld31(g) || isWorld32(g)) screenRect(0,0,256,240,0,0,0);else if(g.area=="main") drawWorld13Background(g);return;}
     if(isWorld23(g)) {drawWorld23Background(g);return;}
     if(isWorld31(g)) {screenRect(0,0,256,240,0,0,0);return;}
+    if(isWorld33(g)) {drawWorld33Background(g);return;}
+    if(isWorld34(g)) {drawWorld34Background(g);return;}
+    if(isWorld41(g)) {screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;}
     if(isWorld24(g)) {drawWorld24Background(g);return;}
     if(g.level==3) {drawWorld13Background(g);return;}
     if(g.level==4) {drawWorld14Background(g);return;}
@@ -565,8 +568,8 @@ function drawTiles(g) {
                 }
                 continue;
             }
-            if(isWorld31(g) && !usesGroundObjectRuntime(g)) {
-                local texture=world31TileTexture(g,tx,ty,tile);
+            if(isWorld41(g)) {
+                local texture=world41TileTexture(g,tx,ty,tile);
                 if(texture!=null) worldTexture(g,texture,tx*16.0,ty*16.0,16,16);
                 continue;
             }
@@ -578,7 +581,7 @@ function drawTiles(g) {
             if(usesGroundObjectRuntime(g)) {
                 if(world21BlockRestorationPending(g,tx,ty) &&
                    !(g.bump.active && g.bump.tx==tx && g.bump.ty==ty)) continue;
-                local texture=isWorld31(g)?world31TileTexture(g,tx,ty,tile):world21TileTexture(g,tx,ty,tile);
+                local texture=isWorld31(g)?world31TileTexture(g,tx,ty,tile):(isWorld32(g)?world32TileTexture(g,tx,ty,tile):world21TileTexture(g,tx,ty,tile));
                 local vineBump=g.bump.active && g.bump.tile==TILE_BRICK_VINE &&
                     g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1;
                 local offsetY=0.0;
@@ -596,11 +599,11 @@ function drawTiles(g) {
                 continue;
             }
             if(g.level>=3) {
-                local texture=isWorld23(g)?world23TileTexture(g,tx,ty,tile):
+                local texture=isWorld33(g)?world33TileTexture(g,tx,ty,tile):isWorld34(g)?world34TileTexture(g,tx,ty,tile):isWorld23(g)?world23TileTexture(g,tx,ty,tile):
                     (isWorld24(g)?world24TileTexture(g,tx,ty,tile):
                     (g.level==3?world13TileTexture(g,tx,ty,tile):world14TileTexture(g,tx,ty,tile)));
                 local offsetY=0.0;
-                if(isWorld24(g) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1) {
+                if((isWorld24(g) || isWorld34(g)) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1) {
                     local offsets=[-1,-3,-5,-6,-6,-7,-7,-7,-6,-5,-4,-3,-1,1,0];
                     local index=g.bump.frame-2;if(index>=offsets.len()) index=offsets.len()-1;
                     offsetY=offsets[index].tofloat();
@@ -785,7 +788,7 @@ function drawLevelCoins(g) {
     foreach (coin in g.levelCoins) {
         if (!coin.active && !("visualErasePending" in coin && coin.visualErasePending)) continue;
         local phase = g.displayColorPhase;
-        local texture = isWorld22Water(g)?assets.world22.coins[phase]:isWorld24(g)?world24Assets.coins[phase]:isWorld23(g)?assets.world23.coins[phase]:
+        local texture = isWorld22Water(g)?assets.world22.coins[phase]:isWorld33(g)?assets.world33.coins[phase]:isWorld34(g)?world34Assets.coins[phase]:isWorld24(g)?world24Assets.coins[phase]:isWorld23(g)?assets.world23.coins[phase]:
             g.level == 3 || (usesGroundObjectRuntime(g) && g.area=="sky") ? assets.world13.coins[phase] :
             assets.items.undergroundCoins[phase];
         worldTexture(g, texture,
@@ -1121,7 +1124,8 @@ function drawHudNumber(value, digits, x, y, blankLeading = false) {
 
 function drawHud(g) {
     if("loadingHideHud" in g && g.loadingHideHud) {
-        if(isWorld24(g)) screenTexture(world24Assets.spriteZero,88,25,8,8);
+        if(isWorld34(g)) screenTexture(world34Assets.spriteZero,88,25,8,8);
+        else if(isWorld24(g)) screenTexture(world24Assets.spriteZero,88,25,8,8);
         return;
     }
     drawHudGlyphs([0x16, 0x0A, 0x1B, 0x12, 0x18], 24.0, 16.0); // MARIO
@@ -1129,7 +1133,7 @@ function drawHud(g) {
     local colorPhase = g.displayColorPhase;
     local hudCoinSet = isWorld22Water(g)?assets.world22.hudCoins:g.area == "underground" ?
         assets.items.hudCoinsUnderground :
-        (g.area == "castle" ? (isWorld24(g)?world24Assets.hudCoins:world14Assets.hudCoins) : assets.items.hudCoins);
+        (g.area == "castle" ? (isWorld34(g)?world34Assets.hudCoins:(isWorld24(g)?world24Assets.hudCoins:world14Assets.hudCoins)) : assets.items.hudCoins);
     screenTexture(g.state=="gameOverScreen"?
         assets.items.hudCoinLives:hudCoinSet[colorPhase],
         88.0, 24.0, 8.0, 8.0);
@@ -1209,7 +1213,7 @@ function areaTransitionOverlay(g) {
 }
 
 function renderGame(g) {
-    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g)) && g.area=="main" && g.state=="playing" || isWorld22Water(g) || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
+    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g)) && g.area=="main" && g.state=="playing" || isWorld22Water(g) || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
         try {
             oamEntries={};oamEntries[0] <- {y=25}; // fixed HUD sprite zero
             oamCollecting=true;
@@ -1258,7 +1262,9 @@ function renderGameScene(g) {
     }
     if(g.state=="nextStageLoad" && "loadingWorldTransition" in g && g.loadingWorldTransition && g.stageLoadFrames<=2) {
         local scene=g.loadingScene;
-        if(g.stageLoadFrames>=1) scene.world24.hideRetainer <- true;
+        if(g.stageLoadFrames>=1) {
+            if(isWorld34(scene)) scene.world34.hideRetainer <- true;else scene.world24.hideRetainer <- true;
+        }
         scene.loadingHideHud <- g.stageLoadFrames==2;
         renderGame(scene);return;
     }
@@ -1275,7 +1281,7 @@ function renderGameScene(g) {
         g.level = "loadingRenderLevel" in g?g.loadingRenderLevel:3;
         local worldTransition="loadingWorldTransition" in g && g.loadingWorldTransition;
         if(worldTransition) g.world=g.loadingRenderWorld;
-        g.state = worldTransition?"world24EndWorld":"postClearDelay";
+        g.state = worldTransition?(isWorld34(g)?"world34EndWorld":"world24EndWorld"):"postClearDelay";
         g.cameraX = g.loadingRenderCameraX;
         g.displayCameraX = g.loadingRenderCameraX;
         g.player.dead = true;
@@ -1341,7 +1347,7 @@ function renderGameScene(g) {
             screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;
         }
         if (g.stageLoadFrames <= 3) {
-            if(isWorld31(g)) screenRect(0,0,256,240,0,0,0);
+            if(isWorld31(g) || isWorld32(g)) screenRect(0,0,256,240,0,0,0);
             else screenRect(0.0, 0.0, LOGICAL_WIDTH, LOGICAL_HEIGHT,
                        146.0 / 255.0, 144.0 / 255.0, 1.0);
         } else if (g.stageLoadFrames <= (isWorld31(g)?7:8) || g.stageLoadFrames >= 149) {
@@ -1365,8 +1371,10 @@ function renderGameScene(g) {
     drawPowerUps(g, true);
     drawFireballs(g);
     if ((g.world==1 || isWorld22(g)) && g.level == 2) drawWorld12Actors(g, true);
-    if (g.world==1 && g.level == 3) drawWorld13Actors(g, true);
-    if (isWorld24(g)) drawWorld24Actors(g, true);
+    if(isWorld33(g)) drawWorld33Actors(g,true);
+    else if (g.world==1 && g.level == 3) drawWorld13Actors(g, true);
+    if (isWorld34(g)) drawWorld34Actors(g, true);
+    else if (isWorld24(g)) drawWorld24Actors(g, true);
     else if (g.level == 4) drawWorld14Actors(g, true);
     if(usesGroundObjectRuntime(g)) drawWorld21Actors(g,true);
     // Pipe/entrance movement sets OAM priority bit 5 for Mario.  Draw him
@@ -1379,7 +1387,7 @@ function renderGameScene(g) {
             (g.world22Transition.behindPipe || g.world22Transition.phase=="rise"));
     if((usesGroundObjectRuntime(g) || isWorld22(g)) && "displayBehindBackground" in g.player)
         playerBehindBackground=g.player.displayBehindBackground;
-    local playerHidden = g.state == "areaReload" || (usesGroundObjectRuntime(g) && g.state=="deathEntrance") || ("displayVisible" in g.player && !g.player.displayVisible) || (isWorld24(g) && g.world24.drawAllHidden);
+    local playerHidden = g.state == "areaReload" || (usesGroundObjectRuntime(g) && g.state=="deathEntrance") || ("displayVisible" in g.player && !g.player.displayVisible) || (isWorld34(g) && g.world34.drawAllHidden) || (isWorld24(g) && g.world24.drawAllHidden);
     if (playerBehindBackground && !playerHidden) drawPlayer(g);
     // DrawStarFlag uses OAM attribute $22: opaque castle metatiles
     // cover the rising flag, including the crenellations at its final height.
@@ -1422,8 +1430,10 @@ function renderGameScene(g) {
     drawEffects(g);
     if(isWorld31(g)) drawHammerBroProjectiles(g);
     if (g.world==1 && g.level == 2) drawWorld12Actors(g, false);
-    if (g.world==1 && g.level == 3) drawWorld13Actors(g, false);
-    if (isWorld24(g)) drawWorld24Actors(g, false);
+    if(isWorld33(g)) drawWorld33Actors(g,false);
+    else if (g.world==1 && g.level == 3) drawWorld13Actors(g, false);
+    if (isWorld34(g)) drawWorld34Actors(g, false);
+    else if (isWorld24(g)) drawWorld24Actors(g, false);
     else if (g.level == 4) drawWorld14Actors(g, false);
     if(usesGroundObjectRuntime(g)) drawWorld21Actors(g,false);
     if(isWorld22Water(g)) drawWorld22Enemies(g);

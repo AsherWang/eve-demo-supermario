@@ -1314,7 +1314,7 @@ function updateLevelCoins(g) {
             if (floor(coin.x / TILE_SIZE).tointeger() == tx &&
                 floor(coin.y / TILE_SIZE).tointeger() == ty) {
                 coin.active = false;
-                if(g.level==3 || usesGroundObjectRuntime(g) || isWorld24(g) || isWorld22Water(g)) coin.visualErasePending <- true;
+                if(g.level==3 || usesGroundObjectRuntime(g) || isWorld24(g) || isWorld34(g) || isWorld22Water(g)) coin.visualErasePending <- true;
                 // EraseCoinMetatile writes through the second VRAM buffer.
                 g.vramBufferAddrCtrl = 6;
                 awardCoin(g);
@@ -2494,7 +2494,7 @@ function updateEffects(g, dt) {
         // The first block pass queues the background erase in primary VRAM.
         if(usesGroundObjectRuntime(g) && g.bump.frame==1) g.bump.backgroundErasePending <- true;
         // Castle block OAM finishes before the primary VRAM restoration.
-        if (g.bump.frame > (isWorld24(g)?18:15)) g.bump.active = false;
+        if (g.bump.frame > ((isWorld24(g) || isWorld34(g))?18:15)) g.bump.active = false;
     }
     updateCoinEffect(g, g.coinEffect, dt);
     for (local effectIndex = g.archivedCoinEffects.len() - 1;
@@ -2532,7 +2532,7 @@ function updateCamera(g) {
          (g.state == "endLevel" && !g.endLevelScrollLocked)) &&
         (!p.dead || p.deadTimer == 0.0) &&
         p.nesXScroll > 0 && !p.scrollSideCollisionTimer &&
-        !(isWorld24(g) && g.world24.scrollLocked) &&
+        !((isWorld24(g) && g.world24.scrollLocked) || (isWorld34(g) && g.world34.scrollLocked)) &&
         !(usesGroundObjectRuntime(g) && g.area=="sky" && p.previousY-(p.big?0:16)>=256)) {
         // Player_Pos_ForScroll is prepared from the preceding frame's player
         // position. ScrollHandler starts at $50; below $70 it removes one
@@ -2594,7 +2594,8 @@ function updateVramAreaParserScheduler(g) {
     g.vramAreaParserTask -= 1;
     local completedTask = g.vramAreaParserTask;
     if(isWorld22Water(g)) parseWorld22AreaColumn(g,completedTask);
-    if(isWorld24(g)) parseWorld24AreaColumn(g,completedTask);
+    if(isWorld34(g)) parseWorld34AreaColumn(g,completedTask);
+    else if(isWorld24(g)) parseWorld24AreaColumn(g,completedTask);
     if(usesGroundObjectRuntime(g)) parseWorld21PlantColumn(g,completedTask);
     if (completedTask == 6 || completedTask == 5 ||
         completedTask == 2 || completedTask == 1 || completedTask == 0)
@@ -3004,6 +3005,8 @@ function updateDeathReload(g) {
     if(isWorld22(g)) {updateWorld22DeathReload(g);return;}
     if(usesGroundObjectRuntime(g)) {updateWorld21DeathReload(g);return;}
     if(isWorld23(g)) {updateWorld23DeathReload(g);return;}
+    if(isWorld34(g)) {updateWorld34DeathReload(g);return;}
+    if(isWorld33(g)) {updateWorld33DeathReload(g);return;}
     if(isWorld24(g)) {updateWorld24DeathReload(g);return;}
     if(g.world>=3 || g.level>=3) {updateWorld1StageDeath(g);return;}
     if (g.level == 2) {
@@ -3307,7 +3310,7 @@ function simulateFixed(g, dt) {
         }
         return;
     }
-    if (g.level == 4 && (isWorld24(g)?updateWorld24Transition(g):updateWorld14Transition(g))) {
+    if (g.level == 4 && (isWorld34(g)?updateWorld34Transition(g):(isWorld24(g)?updateWorld24Transition(g):updateWorld14Transition(g)))) {
         if(g.player.playerAnimTimer>0) g.player.playerAnimTimer-=1;
         updatePlayerAnimationState(g);
         preparePlayerPresentation(g);
@@ -3325,8 +3328,8 @@ function simulateFixed(g, dt) {
     }
     // NMI consumes exactly one selected VRAM buffer.  Preserve the selection
     // made by the preceding gameplay pass before preparing this pass's state.
-    if(isWorld24(g) && g.vramBufferAddrCtrl==8) g.colorPhasePending=false;
-    local secondaryBufferWasSelected = g.vramBufferAddrCtrl == 6 || (isWorld24(g) && g.vramBufferAddrCtrl==8);
+    if((isWorld24(g) || isWorld34(g)) && g.vramBufferAddrCtrl==8) g.colorPhasePending=false;
+    local secondaryBufferWasSelected = g.vramBufferAddrCtrl == 6 || ((isWorld24(g) || isWorld34(g)) && g.vramBufferAddrCtrl==8);
     if(usesGroundObjectRuntime(g)) consumeWorld21BlockRestorations(g,secondaryBufferWasSelected);
     if(usesGroundObjectRuntime(g) && !secondaryBufferWasSelected && "backgroundErasePending" in g.bump)
         g.bump.backgroundErasePending=false;
@@ -3442,9 +3445,11 @@ function simulateFixed(g, dt) {
             updateGoombas(g, dt);
             updateLevelCoins(g);
             if ((g.world==1 || (isWorld22(g) && g.area=="main")) && g.level == 2) updateWorld12Actors(g);
-            if (isWorld23(g)) updateWorld23Actors(g);
+            if (isWorld33(g)) updateWorld33Actors(g);
+            else if (isWorld23(g)) updateWorld23Actors(g);
             else if (g.level == 3) updateWorld13Actors(g);
-            if (isWorld24(g)) updateWorld24Actors(g);
+            if (isWorld34(g)) updateWorld34Actors(g);
+            else if (isWorld24(g)) updateWorld24Actors(g);
             else if (g.level == 4) updateWorld14Actors(g);
             if(usesGroundObjectRuntime(g)) updateWorld21Actors(g);
             if(isWorld22Water(g)) updateWorld22Enemies(g);

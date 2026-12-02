@@ -137,6 +137,7 @@ function world33LinkPlatforms(g) {
 }
 
 function startWorld33(g,page=0) {
+    loadWorld33Assets();
     g.world=3;
     local big=g.player.big,fire=g.player.fire;
     if (!("world13Metatiles" in g)) g.world13Metatiles <- [];

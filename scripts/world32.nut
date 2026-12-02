@@ -5,9 +5,10 @@ function isWorld32(g) {return g.world==3 && g.level==2;}
 function world32LevelDescriptor() {
     return {world=3,level=2,stage="world32",metatiles=ROM_WORLD_3_2_METATILES,
         blocks=ROM_WORLD_3_2_BLOCKS,enemies=ROM_WORLD_3_2_ENEMIES,
-        entry={x=40,y=176},goal={flagColumn=209,castleColumn=213},time=300,areaPointer=0x35,checkpoint={cameraThreshold=1536,page=6},areaLinks=[],branchesPlayable=true,palette="night",music="overworld"};
+        entry={x=40,y=176},goal={flagColumn=209,castleColumn=213},time=300,groundObjectRuntime=true,areaPointer=0x35,checkpoint={cameraThreshold=1536,page=6},areaLinks=[],branchesPlayable=true,palette="night",music="overworld"};
 }
 function loadWorld32Assets() {
+    loadWorld21Assets();
     if("world32" in assets) return;
     local metatiles={};
     foreach(column in ROM_WORLD_3_2_METATILES) foreach(meta in column)
@@ -25,8 +26,6 @@ function startWorld32(g) {
     local state={descriptor=descriptor,baseTiles=[],vines=[],springs=[],
         slotXFractions=[0.0,0.0,0.0,0.0,0.0]};
     if("world32" in g) g.world32=state; else g.world32 <- state;
-    // Shared ground actor/slot/item helpers currently use the world21 key.
-    if("world21" in g) g.world21=state; else g.world21 <- state;
     local mapping={};
     foreach(pair in [[0x24,TILE_EMPTY],[0x25,TILE_EMPTY],
         [0x51,TILE_BRICK],[0x52,TILE_BRICK],[0x54,TILE_GROUND],

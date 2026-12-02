@@ -14,6 +14,9 @@ foreach(camera in [1535.0,1536.0,2000.0]) {
 local g=createGame();startLevel(g,3,1);g.state="levelComplete";
 simulateFixed(g,FIXED_DT);
 requireSelfTest(g.world==3 && (g.state=="levelComplete" || g.state=="nextStageLoad"),"unimplemented stage cannot fall back to World 1");
+local savedDefinitions=clone LEVEL_DATA;
+for(local i=LEVEL_DATA.len()-1;i>=0;i-=1)
+ if(LEVEL_DATA[i].world==3 && LEVEL_DATA[i].stage==2) LEVEL_DATA.remove(i);
 local originalCount=LEVEL_DATA.len();
 foreach(limit in [300,400]) {
  LEVEL_DATA.append({world=3,stage=2,load=function(game){startWorld31(game);game.world=3;game.level=2;game.time=limit;}});
@@ -23,4 +26,5 @@ foreach(limit in [300,400]) {
   "next-stage loading uses stage time and preserves powers/progress");
  LEVEL_DATA.resize(originalCount);
 }
+LEVEL_DATA=savedDefinitions;
 print("WORLD3_FLOW_OK\n");

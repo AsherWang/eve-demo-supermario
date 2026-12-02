@@ -247,8 +247,8 @@ function parityStateJson(g, frame) {
     } else if (g.state == "flagSlide") {
         engineSubroutine = 4;
     }
-    if(isWorld24(g)) {
-        local mode=world24RomMode(g);
+    if(isWorld24(g) || isWorld34(g)) {
+        local mode=isWorld34(g)?world34RomMode(g):world24RomMode(g);
         if(mode!=null) {operMode=mode.oper_mode;operModeTask=mode.oper_mode_task;engineSubroutine=mode.game_engine_subroutine;}
     }
     local world22Tasks=isWorld22(g) && "world22Transition" in g;

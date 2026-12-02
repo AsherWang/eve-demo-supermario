@@ -181,6 +181,7 @@ function world34ParseCastleObjects(g) {
 }
 
 function startWorld34(g) {
+    if(world34Assets==null) loadWorld34Assets();
     g.world=3;
     g.level = 4;
     g.stage = "world34";
