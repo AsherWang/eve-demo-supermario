@@ -1,66 +1,67 @@
 # World 3-1 Hammer Bros integration
 
-Base: `5568751a63e89a9e87a2616151cf48d9ebed8e79`. This change intentionally
-does not edit shared simulation, rendering, level decoding, main, or tool registration.
-It is a component ready for the parent's World 3 scheduler, not a standalone level.
+Integration base: `ab901cf` (shared ground runtime) plus `706c576` (Hammer Bros).
+This commit wires World31 into shared simulation/rendering and ground-area lifecycle.
+World21 retains its original scheduler and behavior; its full regression passes.
 
-## Required hooks
+## Parent's remaining include
 
-1. Load `scripts/hammer_bros.nut` after the shared definitions. Call
-   `loadHammerBrosAssets()` after `loadAssets()` (once per asset lifetime).
-2. After constructing World 3-1 terrain and ordinary `g.goombas`, call
-   `initializeHammerBros(g, enemyStream)` with the **complete raw enemy byte stream**.
-   It decodes ID5 at column 113,row7 and column116,row11 to origins (1808,120)
-   and (1856,184). It adds `kind="hammerBro"` actors to `g.goombas` for shared
-   five-slot allocation. Reinitialization removes only this module's old actors.
-   Do not also create generic enemies for ID5.
-3. Ordinary enemy updates, ordinary enemy pair collisions, generic fireball hit
-   resolution and generic enemy rendering must **skip `kind=="hammerBro"`**.
-   Otherwise generic code treats it as a Koopa, moves it twice or awards 200.
-   Keep it in the shared occupancy scan and interval-timer decrement loop.
-4. Call `updateHammerBros(g)` once per unfrozen 60 Hz gameplay pass, after shared
-   fireball movement/terrain collision and before committing the displayed frame.
-   It handles bro/player/fireball collisions before actor movement, then hammers.
-   It does not increment `g.nesFrameCounter` or decrement `intervalTimer`.
-   The existing shared 21-frame interval timer must own the latter exactly once.
-   State/death/size-transform guards are included; do not call it during other
-   master-timer pauses. Never run the test harness in the game.
-5. In shared shell/block hit resolution, branch to
-   `defeatHammerBro(g,e,"shell")` or `defeatHammerBro(g,e,"block")` and skip the
-   generic `launchDefeatedEnemy`/score path. The function returns false for an
-   already defeated actor. For shell-chain scoring, replace the newly appended
-   floating score's `control` with the parent's shell-chain control (do not add
-   a second award). Other defeats award control6 = 1000 through `awardStomp`.
-6. Call `drawHammerBros(g,behind)` in both normal and OAM collection render passes.
-   Only the foreground pass draws. Set `g.hammerBros.oamOffset=function(offset)`
-   to the parent's current **display** SpriteShuffler mapping for an unshuffled
-   byte offset. Defaults are enemies `$30+24*slot`, misc `$90+8*slot`.
-   Textures register their own 8x8 cells, without modifying generated registries.
-   Bros use six OAM sprites; each hammer uses exactly two at the ROM offsets.
+Add this one line in `main.nut` before the `scripts/world31.nut` include:
 
-## Shared state coordination
+```squirrel
+dofile("scripts/hammer_bros.nut");
+```
 
-`g.hammerBros.random` is a seven-byte NES LFSR. To share World3 randomness, assign
-the parent's array and set `externalRandom=true`; advance it once in the parent
-at the original frame phase. The fallback advances a local LFSR seeded `$a5`.
-That fallback is playable but does not reproduce an arbitrary whole-level RNG
-history. `hard=false` matches first-quest 3-1; setting true changes walking,
-throw and jump delays. Hard-only stream entries are excluded on initialization.
+No separate simulation/render/asset call is needed. `loadWorld31Assets` loads
+Hammer assets; `startWorld31` initializes actors and the scheduler. Do **not**
+call the standalone `updateHammerBros` or `drawHammerBros` in addition to the
+integrated hooks. Test wrappers explicitly include the module without editing main.
 
-`miscAvailable(miscSlot, enemyAlias)` is an optional callback for jumping coins,
-powerups and other misc users outside `g.goombas`. Return false if the candidate
-misc slot or its OAM alias is busy. The built-in check reserves nine hammer slots
-and rejects their aliases against awake/live `g.goombas`; aliases are 4,5,6 for
-groups of three. The parent must include other actor families in its shared
-`allocateEnemySlot` policy (as planned for World3). Failed allocation defers the
-spawn; it never creates a sixth normal enemy slot.
+## Integrated scheduling and collisions
 
-Actors retain their slot while falling defeated and release it below Y256 or
-when more than 56 pixels behind the camera. Hammer retirement uses screen bounds.
-Module state is explicitly gated to world3/level1, and other levels cannot spawn
-or update it. Reinitialize on level restart/checkpoint and entry to another area;
-if a 3-1 bonus area uses the same world/level, set `enabled=false` there and restore
-or reinitialize the surface state on exit.
+`initializeWorld31EnemySchedule` merges actors by their original enemy-stream
+byte offsets, including group membership. `world31EnemyPass` is a lazy slot0..4
+generator consumed inside `updateGoombas`: each yielded actor finishes its update
+before the next slot is inspected. Empty slots consume the next stream command;
+plants/springs reserve their existing shared slots. The parser honors task7,
+ScreenRight through `(ScreenRight+$30)&~15`, and skips stale commands.
+A newly initialized single enemy does not move on its allocation frame. Group
+commands allocate from slot0 upward, consume omitted members when full, and allow
+later slots to run on the same pass. Already visited slots never run twice.
+
+`allocateEnemySlot` now accepts an optional requested slot; its default two-argument
+behavior is unchanged. Hammer Bros remain in `g.goombas` for shared occupancy and
+21-frame interval timers. Generic movement, body-pair collision, fireball hits
+and drawing skip/delegate this kind. Blocks call `defeatHammerBro(...,"block")`;
+shells pass their chain score as the fourth argument. No generic points/sound are
+also awarded. Fireball and stomp defeats use the original 1000-point control.
+Hammer movement is dispatched by `updateGoombas`; projectiles run once after the
+enemy pass. Shared rendering delegates each bro within the shuffled slot draw
+order and draws projectiles separately. Bro snapshots use the existing presentation
+queue; hammer packets have their own prepared/display snapshots and two OAM cells.
+
+## RNG, misc objects and lifecycle
+
+`g.world31Random` starts at `[200,173,60,102,30,210,239]`, the seven bytes at
+`$07a7..$07ad` in frame0 of the parent's verified 3-1 entrance RAM trace. It advances
+once at `simulateFixed` entry, including loading/frozen frames. The 120-row RNG
+fixture is extracted from that trace and includes its SHA256; the native regression
+compares every subsequent idle frame. No runtime fixture or trace reads exist.
+`initializeWorld31Parity` resets the origin seed; ordinary bonus/death loads retain
+the root LFSR history. Campaign RNG before entering World31 is still an origin-seed
+model, not a reconstruction of preceding worlds' NMI history.
+
+`miscAvailable` checks coins' exact misc slot and the aliased enemy slot, including
+plants/springs and slot5 powerup/vine ownership. `startJumpingCoin` assigns slots
+8,7,6 on World31; when full, it replaces slot8 as the ROM does, including an old
+hammer there. Other worlds keep their existing coin path. Existing coin rendering
+is retained; only the new bro/hammer sprites gain cell-level OAM here.
+
+Underground/cloud entry disables and clears hammers; returning reparses the main
+stream at the destination page while retaining the LFSR. Death reload disables
+old projectiles and the level loader rebuilds actors before checkpoint setup.
+`isHammerBrosArea` requires world3/level1/main/enabled. Non-main areas and other
+worlds cannot run or draw retained Hammer Bros state.
 
 ## Original rules and reproducible evidence
 
@@ -110,15 +111,19 @@ injury immunity, actual shrink/death, stomp/fireball/star/block/shell defeat,
 one-time scoring, five-slot exhaustion/reuse, misc alias conflict, offscreen
 recycling, other-world isolation and 14 OAM entries for two bros plus a hammer.
 Asset extraction is byte-for-byte reproducible including all sprite cells.
+Integrated checks additionally cover actual byte-stream ordering, allocation-frame
+immobility, next-frame motion, block/shell single scoring, misc arbitration, 120
+reference RNG states, bonus/sky return and death reinitialization. Required suites
+`world1` (including World21), `world31_branches`, and `world3_flow` all pass.
 
 ## Remaining integration validation
 
 No full-level playthrough or GPU/frame capture was performed. The CPU fixture
-proves vertical integrator parity, not entire enemy AI/gameplay timing. Full-area
-RNG phase, parser activation timing, shared misc ownership, player hitbox clipping,
-display-buffer latency and shuffled OAM priority still require the parent's
-integrated ROM trace comparison. Current bro contact uses the shared player's
-body rectangle and the ROM `$0b` enemy box; exact PPU-edge clipping is not claimed.
-Any GPU capture must acquire the parent's shared
+proves vertical integrator parity, and the RAM fixture proves idle RNG evolution;
+neither proves whole-course enemy/OAM parity. Pixel-edge hitbox clipping and exact
+presentation latency still require integrated capture. Terrain-generated plants
+and springs retain the shared ground runtime's existing update phase. Stream
+commands are scheduled in original order for the enemy families decoded by this
+course. Any GPU capture must acquire the parent's shared
 `tools/parity/world23_capture_lock.py` lock. No whole-level invincibility,
-teleport route, fixture-driven runtime or changes to shared files are included.
+teleport route or fixture-driven runtime is included.

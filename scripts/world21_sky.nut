@@ -12,6 +12,7 @@ function saveWorld21MainForSky(g) {
 }
 
 function loadWorld21Sky(g) {
+    if(isWorld31(g)) deactivateWorld31HammerBros(g);
     saveWorld21MainForSky(g);
     local descriptor=g[groundObjectStateKey(g)].descriptor;
     clearAreaObjects(g);g.plants=[];g.platforms=[];g.sidePipeX=-1;

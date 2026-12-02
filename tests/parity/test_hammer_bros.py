@@ -1,5 +1,4 @@
 """ROM extraction reproducibility and isolated native Squirrel execution."""
-import importlib.util
 import json
 import os
 from pathlib import Path
@@ -44,6 +43,7 @@ class HammerBrosTests(unittest.TestCase):
                               cwd=ROOT,capture_output=True,text=True,timeout=60)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
         self.assertIn("HAMMER_BROS_REGRESSION_OK cpu_frames=384",result.stdout)
+        self.assertIn("HAMMER_BROS_INTEGRATION_OK",result.stdout)
 
 
 if __name__=="__main__": unittest.main()

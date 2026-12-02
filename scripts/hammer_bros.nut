@@ -1,6 +1,6 @@
 // NTSC SMB ID $05. Explicit opt-in; no fixture or ROM dependency at runtime.
 function isHammerBrosArea(g) {
-    return g.world==3 && g.level==1 && "hammerBros" in g && g.hammerBros.enabled;
+    return g.world==3 && g.level==1 && g.area=="main" && "hammerBros" in g && g.hammerBros.enabled;
 }
 
 function initializeHammerBros(g, enemyStream) {
@@ -9,7 +9,8 @@ function initializeHammerBros(g, enemyStream) {
         if(g.goombas[i].kind=="hammerBro") g.goombas.remove(i);
     g.hammerBros <- {enabled=g.world==3 && g.level==1, enemies=[],
         hammers=array(9,null), random=[0xa5,0,0,0,0,0,0],
-        externalRandom=false, hard=false, miscAvailable=null, oamOffset=null};
+        externalRandom=false, hard=false, miscAvailable=null, oamOffset=null,
+        integrated=false, preparedHammers=[], displayHammers=[]};
     if(!g.hammerBros.enabled) return;
     local page=0;
     for(local i=0;i<enemyStream.len() && enemyStream[i]!=255;) {
@@ -61,7 +62,7 @@ function spawnHammerBroHammer(g,e) {
     e.hbState=e.hbState|8;return true;
 }
 
-function defeatHammerBro(g,e,cause="fireball") {
+function defeatHammerBro(g,e,cause="fireball",scoreControl=6) {
     if(!e.alive || (e.hbState&32)) return false;
     e.hbState=32;e.state="flipped";e.grounded=false;
     e.nesYMoveForce=0;e.nesYSpeed=0;e.xSpeed=0;
@@ -70,7 +71,7 @@ function defeatHammerBro(g,e,cause="fireball") {
         e.xSpeed=e.x>=g.player.x?16:-16;
     }
     e.vx=e.xSpeed/16.0*NES_FRAME_RATE;e.vy=e.nesYSpeed*NES_FRAME_RATE;
-    awardStomp(g,e,6);emitSound(g,cause=="stomp"?"stomp":"kick");
+    awardStomp(g,e,scoreControl);emitSound(g,cause=="stomp"?"stomp":"kick");
     if(cause=="stomp") {
         g.player.nesYSpeed=-3;g.player.vy=-3.0*NES_FRAME_RATE;
         g.player.grounded=false;
@@ -84,7 +85,7 @@ function hammerBrosPlayerOverlap(g,x,y,w,h) {
 }
 
 function collideHammerBro(g,e) {
-    if((e.hbState&32) || !e.alive) return;
+    if((e.hbState&32) || !e.alive || g.state!="playing" || g.player.dead) return;
     // Fireballs are moved by the shared integrator; ordinary fireball enemy
     // collision must skip hammerBro and delegate here after movement.
     foreach(f in g.fireballs) {
@@ -104,6 +105,11 @@ function collideHammerBro(g,e) {
 
 function stepHammerBro(g,e) {
     local s=g.hammerBros,frame=g.nesFrameCounter;
+    e.previousX=e.x;e.previousY=e.y;e.previousHeight=24.0;
+    e.previousFacing=e.facing;e.previousGraphicsVisible=e.awake && e.alive;
+    e.previousGfxFrame=((e.hbState&8)!=0?2:0)+
+        ((e.hbState==0 || (e.hbState&8)!=0) && (frame&8)==0?1:0);
+    e.queuedState=e.state;
     if(e.frameTimer>0) e.frameTimer-=1;
     if(!(e.hbState&32)) {
         // HammerBroBGColl: ignore platforms until EnemyFrameTimer expires.
@@ -150,14 +156,22 @@ function stepHammerBro(g,e) {
     local sum=e.xForce+e.xSpeed*16;
     local dx=floor(sum/256.0).tointeger();e.xForce=sum-dx*256;e.x+=dx;
     e.vx=e.xSpeed/16.0*NES_FRAME_RATE;e.vy=e.nesYSpeed*NES_FRAME_RATE;
-    e.displayX=e.x;e.displayY=e.y;e.displayFacing=e.facing;
-    e.displayGfxFrame=((e.hbState&8)!=0?2:0)+
-        ((e.hbState==0 || (e.hbState&8)!=0) && (frame&8)==0?1:0);
-    if(e.x+56<g.cameraX || e.y>=256) {e.alive=false;e.awake=false;e.slot=-1;}
+    if(!s.integrated) {
+        e.displayX=e.x;e.displayY=e.y;e.displayFacing=e.facing;
+        e.displayGfxFrame=e.previousGfxFrame;
+    } else if(e.slot>=0) {
+        g.world31.slotXFractions[e.slot]=e.xForce/256.0;
+        rememberWorld21EnemyMotion(g,e);
+    }
+    if(e.x+56<g.cameraX || e.y>=256) {
+        e.erasedSlot=e.slot;e.erasedDisplayFrames=2;
+        e.alive=false;e.awake=false;releaseEnemySlot(e,s.integrated?g:null);
+    }
 }
 
 function updateHammerBroProjectiles(g) {
     local s=g.hammerBros;
+    if(s.integrated) {s.displayHammers=s.preparedHammers;s.preparedHammers=[];}
     for(local i=0;i<9;i+=1) {
         local h=s.hammers[i];if(h==null) continue;
         local phase=h.state&127;
@@ -169,7 +183,7 @@ function updateHammerBroProjectiles(g) {
             h.state-=1;h.x=h.owner.x+2;h.y=h.owner.y-10;
         } else {
             hammerBrosGravity(h,0x10,4);h.x+=h.xSpeed;
-            if((g.nesFrameCounter&1)!=0 && h.x>=g.cameraX && h.x+8<=g.cameraX+256 && h.y>=0) {
+            if(g.state=="playing" && !g.player.dead && (g.nesFrameCounter&1)!=0 && h.x>=g.cameraX && h.x+8<=g.cameraX+256 && h.y>=0) {
                 local contact=hammerBrosPlayerOverlap(g,h.x,h.y,8,8);
                 if(contact && !h.contact) {
                     h.xSpeed=-h.xSpeed;
@@ -179,6 +193,8 @@ function updateHammerBroProjectiles(g) {
             }
         }
         if(h.x+16<g.cameraX || h.x>g.cameraX+256 || h.y>=248) s.hammers[i]=null;
+        else if(s.integrated) s.preparedHammers.append({slot=i,x=h.x,y=h.y,
+            frame=(h.state&127)==1?(g.nesFrameCounter>>2)&3:0});
     }
 }
 
@@ -207,6 +223,7 @@ function loadHammerBrosTexture(name,rows) {
 }
 
 function loadHammerBrosAssets() {
+    if("hammerBros" in assets) return;
     local a={bros=[],hammers=[]};
     for(local direction=0;direction<2;direction+=1) {
         local frames=[];
@@ -228,17 +245,26 @@ function loadHammerBrosAssets() {
     assets.hammerBros <- a;
 }
 
-function drawHammerBros(g,behind) {
-    if(behind || !isHammerBrosArea(g)) return;
-    foreach(e in g.hammerBros.enemies) if(e.alive && e.awake) {
-        oamBase=g.hammerBros.oamOffset!=null?g.hammerBros.oamOffset(0x30+e.slot*24):0x30+e.slot*24;
+function drawHammerBro(g,e) {
+    if(!isHammerBrosArea(g)) return;
+    if(g.hammerBros.integrated) {
+        if(!e.displayGraphicsVisible || (!e.alive && e.erasedDisplayFrames<=0)) return;
+    } else if(!e.alive || !e.awake) return;
+        local slot=e.slot>=0?e.slot:e.erasedSlot;
+        oamBase=g.hammerBros.oamOffset!=null?g.hammerBros.oamOffset(0x30+slot*24):0x30+slot*24;
         local direction=e.displayFacing<0?0:1;
-        local texture=(e.hbState&32)?assets.hammerBros.dead[direction]:
+        local dead=g.hammerBros.integrated?e.displayState=="flipped":(e.hbState&32)!=0;
+        local texture=dead?assets.hammerBros.dead[direction]:
             assets.hammerBros.bros[direction][e.displayGfxFrame];
         screenOamTexture(texture,e.displayX-visualCameraX(g),e.displayY+1,16,24);
-    }
-    foreach(slot,h in g.hammerBros.hammers) if(h!=null) {
-        local frame=(h.state&127)==1?(g.nesFrameCounter>>2)&3:0;
+}
+
+function drawHammerBroProjectiles(g) {
+    if(!isHammerBrosArea(g)) return;
+    local s=g.hammerBros,objects=s.integrated?s.displayHammers:s.hammers;
+    foreach(index,h in objects) if(h!=null) {
+        local slot=s.integrated?h.slot:index;
+        local frame=s.integrated?h.frame:((h.state&127)==1?(g.nesFrameCounter>>2)&3:0);
         local offset=0x90+slot*8;
         offset=g.hammerBros.oamOffset!=null?g.hammerBros.oamOffset(offset):offset;
         local xs=[[4,0],[0,8],[4,0],[0,8]],ys=[[0,8],[4,0],[0,8],[4,0]];
@@ -248,4 +274,10 @@ function drawHammerBros(g,behind) {
                 h.x-visualCameraX(g)+xs[frame][cell],h.y+ys[frame][cell]+1,8,8);
         }
     }
+}
+
+function drawHammerBros(g,behind) {
+    if(behind || !isHammerBrosArea(g)) return;
+    foreach(e in g.hammerBros.enemies) drawHammerBro(g,e);
+    drawHammerBroProjectiles(g);
 }

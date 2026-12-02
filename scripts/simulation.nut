@@ -410,6 +410,8 @@ function spawnPowerUp(g, tx, ty, kind) {
 }
 
 function startJumpingCoin(g, tx, ty) {
+    local hammerCoinSlot=-1;
+    if(isWorld31(g) && "hammerBros" in g) hammerCoinSlot=world31AllocateCoinSlot(g);
     // SMB has three misc-object slots ($2a-$32).  A later block hit must not
     // overwrite an older jumping coin/floatey-number object that is still
     // active in another slot.
@@ -424,6 +426,7 @@ function startJumpingCoin(g, tx, ty) {
     }
     if (g.coinEffect.active) {
         g.archivedCoinEffects.append({
+            miscSlot = "miscSlot" in g.coinEffect?g.coinEffect.miscSlot:-1,
             active = g.coinEffect.active,
             displayActive = g.coinEffect.displayActive,
             x = g.coinEffect.x,
@@ -438,6 +441,7 @@ function startJumpingCoin(g, tx, ty) {
         });
     }
     g.coinEffect.active = true;
+    if(hammerCoinSlot>=0) g.coinEffect.miscSlot <- hammerCoinSlot;
     g.coinEffect.displayActive = false;
     // CoinBlock uses block X + 5 and block Y - 16 for the 8x16 OAM object.
     g.coinEffect.x = tx * TILE_SIZE + 5.0;
@@ -531,6 +535,10 @@ function bumpEnemiesAbove(g, tx, ty) {
         if (enemy.x + enemy.width <= blockX || enemy.x >= blockX + TILE_SIZE)
             continue;
         if (feet < blockTop - 5.0 || feet > blockTop + 4.0) continue;
+        if(enemy.kind=="hammerBro") {
+            if(enemy.awake) defeatHammerBro(g,enemy,"block");
+            continue;
+        }
         enemy.state = "flipped";
         enemy.vy = -190.0;
         enemy.vx = (enemy.x + enemy.width * 0.5 < blockX + 8.0) ? -46.0 : 46.0;
@@ -1672,6 +1680,7 @@ function updateFireballs(g, dt) {
         fireball.y = nextY;
 
         foreach (enemy in g.goombas) {
+            if(enemy.kind=="hammerBro") continue;
             if (!enemy.alive || enemy.state == "defeated" || enemy.state == "flipped") continue;
             if (!overlaps(fireball.x, fireball.y, fireball.width, fireball.height,
                           enemy.x, enemy.y, enemy.width, enemy.height)) continue;
@@ -2020,16 +2029,20 @@ function updateShellEnemyCollisions(g) {
             // ShellOrBlockDefeat stuns the complete enemy object before adding
             // defeated state d5. Do not erase the victim: shell kills retain
             // its type and follow the same airborne animation as other flips.
-            launchDefeatedEnemy(g, other);
-            awardScoreControl(g, 4 + shell.shellChain);
-            emitSound(g, "kick");
+            if(other.kind=="hammerBro") {
+                if(!other.awake || !defeatHammerBro(g,other,"shell",4+shell.shellChain)) continue;
+            } else {
+                launchDefeatedEnemy(g, other);
+                awardScoreControl(g, 4 + shell.shellChain);
+                emitSound(g, "kick");
+            }
             shell.shellChain += 1;
         }
     }
 }
 
-function allocateEnemySlot(g, enemy) {
-    for (local slot = 0; slot < 5; slot += 1) {
+function allocateEnemySlot(g, enemy, requestedSlot=-1) {
+    for (local slot = requestedSlot<0?0:requestedSlot; slot < (requestedSlot<0?5:requestedSlot+1); slot += 1) {
         local occupied = false;
         foreach (other in g.goombas) {
             if (other != enemy && other.awake && other.alive &&
@@ -2110,6 +2123,7 @@ function updateNormalEnemyCollisions(g, actor = null) {
     for (local firstIndex = 0; firstIndex < g.goombas.len(); firstIndex += 1) {
         local first = g.goombas[firstIndex];
         if (actor != null && first != actor) continue;
+        if(first.kind=="hammerBro") continue;
         if (!first.awake || !first.alive || first.slot < 0 ||
             first.state == "flipped") continue;
         // GetEnemyBoundBox moves a fully offscreen actor's box to $ff, and
@@ -2118,6 +2132,7 @@ function updateNormalEnemyCollisions(g, actor = null) {
             first.x >= g.cameraX + LOGICAL_WIDTH) continue;
         for (local secondIndex = 0; secondIndex < (actor == null ? firstIndex : g.goombas.len()); secondIndex += 1) {
             local second = g.goombas[secondIndex];
+            if(second.kind=="hammerBro") continue;
             if (actor != null && second.slot >= first.slot) continue;
             if (!second.awake || !second.alive || second.slot < 0 ||
                 second.state == "flipped") continue;
@@ -2188,8 +2203,14 @@ function updateGoombas(g, dt) {
     }
     if(usesGroundObjectRuntime(g)) groundObjectState(g).gfxDeathSlot <- p.dead?-1:5;
     if(!usesGroundObjectRuntime(g)) updateNormalEnemyCollisions(g);
-    foreach (e in g.goombas) {
+    local scheduledWorld31=isWorld31(g) && g.area=="main" && "enemyCommands" in g.world31;
+    local enemyPass=scheduledWorld31?world31EnemyPass(g,projectedCameraX):g.goombas;
+    foreach (e in enemyPass) {
         if (!e.alive) continue;
+        if(e.kind=="hammerBro") {
+            if(e.awake && !p.dead && p.transformFrames<=0) stepHammerBro(g,e);
+            continue;
+        }
         if(usesGroundObjectRuntime(g)) {
             e.previousGraphicsVisible=e.awake && e.slot>=0;
             local counterBit=(g.nesFrameCounter&8)!=0;
@@ -2430,6 +2451,7 @@ function updateGoombas(g, dt) {
         }
     }
     updateShellEnemyCollisions(g);
+    if(scheduledWorld31 && !p.dead && p.transformFrames<=0) updateHammerBroProjectiles(g);
 }
 
 function updateCoinEffect(g, effect, dt) {
@@ -3244,6 +3266,7 @@ function preparePlayerPresentation(g) {
 }
 
 function simulateFixed(g, dt) {
+    if(isWorld31(g) && "world31Random" in g) hammerBrosAdvanceRandom(g.world31Random);
     if(isWorld22(g)) {
         g.displayFireworks <- [];foreach(burst in g.fireworks) g.displayFireworks.append(clone burst);
     }

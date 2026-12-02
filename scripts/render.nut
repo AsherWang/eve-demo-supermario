@@ -811,6 +811,7 @@ function drawFireballs(g) {
 }
 
 function drawEnemy(g, e) {
+    if(e.kind=="hammerBro") {drawHammerBro(g,e);return;}
     if(usesGroundObjectRuntime(g)) oamBase=world21OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
     if (!e.alive && e.erasedDisplayFrames <= 0) return;
     if(usesGroundObjectRuntime(g) && !e.displayGraphicsVisible) return;
@@ -1419,6 +1420,7 @@ function renderGameScene(g) {
                 e.erasedDisplayFrames > 0 && e.erasedSlot == slot))
                 drawEnemy(g, e);
     drawEffects(g);
+    if(isWorld31(g)) drawHammerBroProjectiles(g);
     if (g.world==1 && g.level == 2) drawWorld12Actors(g, false);
     if (g.world==1 && g.level == 3) drawWorld13Actors(g, false);
     if (isWorld24(g)) drawWorld24Actors(g, false);

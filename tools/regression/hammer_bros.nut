@@ -4,7 +4,9 @@ dofile("main.nut");
 loadTexture=function(path) {return path;};loadAssets();
 dofile("scripts/hammer_bros.nut");loadHammerBrosAssets();
 dofile("tests/fixtures/hammer_bros_gravity.nut");
+dofile("tests/fixtures/hammer_bros_rng.nut");
 local checks=0;
+local realSolidAt=isSolidAt;
 foreach(c in HAMMER_BROS_GRAVITY) {
     local e={y=120,nesYSpeed=c.speed,nesYMoveForce=0,nesYDummy=0};
     foreach(row in c.rows) {
@@ -107,4 +109,113 @@ updateHammerBros(visual);visual.hammerBros.random[1]=3;
 spawnHammerBroHammer(visual,visual.hammerBros.enemies[0]);
 oamCollecting=true;oamEntries={};drawHammerBros(visual,false);oamCollecting=false;
 requireSelfTest(oamEntries.len()==14,"two bros and one hammer collect 14 OAM sprites");
+isSolidAt=realSolidAt;
+// Full runtime hooks, with normal game state and the actual World31 stream.
+local integrated=createGame();startLevel(integrated,3,1);
+requireSelfTest(integrated.hammerBros.integrated && integrated.hammerBros.enemies.len()==2,
+    "surface loader registers both ID5 actors");
+local last=-1;
+foreach(b in integrated.goombas) {
+    requireSelfTest(b.streamOffset>=last,"merged actors retain original byte-stream order");last=b.streamOffset;
+}
+// Strip earlier commands in this fixture, then leave only one normal slot free.
+local bro=integrated.hammerBros.enemies[0],next=integrated.hammerBros.enemies[1];
+foreach(b in integrated.goombas) if(b.streamOffset<bro.streamOffset) b.alive=false;
+integrated.cameraX=1520;integrated.player.x=1530;integrated.player.y=32;
+integrated.player.previousX=1530;integrated.player.nesXScroll=0;integrated.vramAreaParserTask=0;
+for(local n=0;n<4;n+=1) {
+    local block=makeEnemyAt(1630+n*24,12,"goomba");block.awake=true;block.slot=n;
+    integrated.goombas.append(block);
+}
+updateGoombas(integrated,FIXED_DT);
+requireSelfTest(bro.awake && bro.slot==4 && bro.y==120 && bro.jumpTimer==0 && !next.awake,
+    "source-order allocation at +48 margin; newborn does not move");
+updateGoombas(integrated,FIXED_DT);
+requireSelfTest(bro.y!=120 || bro.jumpTimer>0,"newborn begins movement on next pass");
+// Releasing slot0 during its update must not make a later command reuse it
+// before the next frame. The current empty slot1 owns that admission instead.
+local reuse=createGame();startLevel(reuse,3,1);reuse.cameraX=1520;
+reuse.player.x=1530;reuse.player.previousX=1530;reuse.player.y=32;
+reuse.player.nesXScroll=0;reuse.vramAreaParserTask=0;
+local pending=reuse.hammerBros.enemies[0],retiring=makeEnemyAt(1400,12,"goomba");
+retiring.awake=true;retiring.slot=0;
+reuse.goombas=[retiring,pending];
+reuse.world31.enemyCommands=[{offset=19,x=1808,group=false,entries=[pending]}];
+reuse.world31.enemyCursor=0;
+updateGoombas(reuse,FIXED_DT);
+requireSelfTest(!retiring.alive && pending.slot==1 && pending.y==120,
+    "visited slot cannot be filled again in the same frame");
+// Even if host array order is reversed, one free slot admits the first raw
+// stream command (a bro) rather than the following ordinary walker.
+local order=createGame();startLevel(order,3,1);order.cameraX=1520;
+order.player.x=1530;order.player.previousX=1530;order.player.y=32;
+order.player.nesXScroll=0;order.vramAreaParserTask=0;
+local firstBro=order.hammerBros.enemies[0],later=makeEnemyAt(1808,12,"goomba");
+order.goombas=[later,firstBro];
+order.world31.enemyCommands=[{offset=19,x=1808,group=false,entries=[firstBro]},
+    {offset=21,x=1808,group=false,entries=[later]}];order.world31.enemyCursor=0;
+for(local n=0;n<4;n+=1) {
+    local blocker=makeEnemyAt(1630+n*24,12,"goomba");blocker.awake=true;blocker.slot=n;
+    order.goombas.append(blocker);
+}
+updateGoombas(order,FIXED_DT);
+requireSelfTest(firstBro.slot==4 && !later.awake,"raw command order beats host array order");
+// Generic fireball collision must leave the bro for its own 1000-point handler.
+bro.x=1650;bro.y=120;bro.hbState=0;bro.state="walking";bro.playerContact=false;
+integrated.fireballs=[{active=true,exploding=false,x=1654.0,y=124.0,vx=0.0,vy=0.0,
+    width=8.0,height=8.0,nesYSpeed=0,nesYMoveForce=0,nesYDummy=0,bouncing=false,explosionFrames=0}];
+local score=integrated.score;updateFireballs(integrated,FIXED_DT);
+requireSelfTest(bro.state=="walking" && integrated.score==score,"generic fireball path skips ID5");
+collideHammerBro(integrated,bro);
+requireSelfTest(bro.state=="flipped" && integrated.floatingScores.len()==1 &&
+    integrated.floatingScores[0].control==6,"integrated fireball single award");
+for(local n=0;n<5;n+=1) updateFloatingScores(integrated);
+requireSelfTest(integrated.score==score+1000,"fireball gives exactly 1000");
+local blockGame=createGame();startLevel(blockGame,3,1);
+local victim=blockGame.hammerBros.enemies[0];victim.awake=true;victim.slot=0;
+victim.x=1808;victim.y=120;
+bumpEnemiesAbove(blockGame,113,9);bumpEnemiesAbove(blockGame,113,9);
+requireSelfTest(victim.nesYSpeed==-4 && blockGame.floatingScores.len()==1 && blockGame.score==0,
+    "block routes once through hammer defeat without generic 100 points");
+local shellGame=createGame();startLevel(shellGame,3,1);
+local target=shellGame.hammerBros.enemies[0];target.awake=true;target.slot=0;
+local shell=makeEnemyAt(target.x,8,"koopa");shell.y=target.y;shell.state="shellMoving";
+shell.awake=true;shell.slot=1;shellGame.goombas=[target,shell];
+updateShellEnemyCollisions(shellGame);updateShellEnemyCollisions(shellGame);
+requireSelfTest(shellGame.floatingScores.len()==1 && shellGame.floatingScores[0].control==4 &&
+    shell.shellChain==1 && shellGame.score==0,"shell keeps single chain award");
+// Misc-slot arbitration includes coins, powerups, plants and springs.
+local misc=createGame();startLevel(misc,3,1);local owner=misc.hammerBros.enemies[0];
+owner.awake=true;owner.slot=0;misc.hammerBros.random[1]=8;
+startJumpingCoin(misc,100,8);
+requireSelfTest(misc.coinEffect.miscSlot==8 && !spawnHammerBroHammer(misc,owner),"coin owns misc8");
+misc.hammerBros.random[1]=3;misc.powerups=[{active=true}];
+requireSelfTest(!spawnHammerBroHammer(misc,owner),"powerup owns alias5");misc.powerups=[];
+requireSelfTest(spawnHammerBroHammer(misc,owner),"freed alias5 accepts hammer");
+// The reference LFSR advances once per simulateFixed, even without any bro awake.
+local rng=createGame();startLevel(rng,3,1);initializeWorld31Parity(rng);
+simulateFixed(rng,FIXED_DT);
+local expected=[100,86,158,51,15,105,119];
+foreach(i,value in expected) requireSelfTest(rng.world31Random[i]==value,"reference RNG frame1");
+for(local frame=2;frame<HAMMER_BROS_RNG.len();frame+=1) {
+    simulateFixed(rng,FIXED_DT);
+    foreach(i,value in HAMMER_BROS_RNG[frame])
+        requireSelfTest(rng.world31Random[i]==value,"reference RNG frame "+frame);
+}
+local retained=rng.world31Random;loadWorld21Underground(rng);
+requireSelfTest(!rng.hammerBros.enabled && rng.hammerBros.hammers[3]==null,"bonus clears hammers");
+restoreWorld21Main(rng,4);
+requireSelfTest(rng.hammerBros.enabled && rng.hammerBros.random==retained &&
+    rng.hammerBros.enemies.len()==2,"bonus return reparses actors but retains RNG");
+loadWorld21Sky(rng);requireSelfTest(!rng.hammerBros.enabled,"sky deactivates hammers");
+restoreWorld21Main(rng,10);
+foreach(b in rng.hammerBros.enemies) requireSelfTest(!b.alive,"sky return skips past ID5 commands");
+local death=createGame();startLevel(death,3,1);death.cameraX=1700;finishPlayerDeath(death);
+for(local n=0;n<166;n+=1) updateDeathReload(death);
+requireSelfTest(death.hammerBros.enabled && death.hammerBros.enemies.len()==2 &&
+    death.hammerBros.hammers[3]==null,"death reload reinitializes surface actors");
+firstBro.displayGraphicsVisible=true;firstBro.displayX=1808;firstBro.displayY=120;
+order.displayCameraX=1700;oamCollecting=true;oamEntries={};drawEnemy(order,firstBro);oamCollecting=false;
+requireSelfTest(oamEntries.len()==6,"shared drawEnemy delegates six bro cells without generic draw");
+print("HAMMER_BROS_INTEGRATION_OK\n");
 print("HAMMER_BROS_REGRESSION_OK cpu_frames="+checks+"\n");

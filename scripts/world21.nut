@@ -199,6 +199,7 @@ function tryWorld21BonusPipe(g) {
 }
 
 function loadWorld21Underground(g) {
+    if(isWorld31(g)) deactivateWorld31HammerBros(g);
     saveMainArea(g);
     g[groundObjectStateKey(g)].savedActors <- {plants=g.plants,checkpoint=g.checkpointPage};
     // Snapshot mutable objects without sharing the new branch's actor arrays.
@@ -238,6 +239,7 @@ function restoreWorld21Main(g,page=7) {
     // main terrain. A plant frozen at its old raised Y must not greet Mario
     // inside the return pipe.
     g.goombas=[];decodeWorld11Enemies(g,g[groundObjectStateKey(g)].descriptor.enemies);
+    if(isWorld31(g)) initializeWorld31EnemySchedule(g);
     foreach(plant in g.plants) {
         plant.y=plant.baseY;plant.direction=1;plant.moving=false;plant.timer=0;
         plant.active=false;plant.awake=false;plant.retired=false;plant.slot=-1;
@@ -548,6 +550,7 @@ function drawWorld21Actors(g,behind) {
 }
 
 function updateWorld21DeathReload(g) {
+    if(isWorld31(g) && g.deathReloadFrames==0) deactivateWorld31HammerBros(g);
     g.deathReloadFrames+=1;
     local frame=g.deathReloadFrames;
     if(frame==1) {
