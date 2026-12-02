@@ -22,7 +22,7 @@ def main():
     actual=[json.loads(line) for line in args.actual.read_text().splitlines()]
     end=next((i for i,r in enumerate(reference) if (r['world'],r['level'])!=(3,2)),len(reference))
     if len(actual)<end:raise ValueError('missing host frames')
-    fields={};enemy=[]
+    fields={};enemy=[];walkers=[]
     for key in CORE+['player.'+key for key in PLAYER]:
         def value(row):
             return row['player'][key[7:]] if key.startswith('player.') else row[key]
@@ -33,10 +33,20 @@ def main():
             return sorted((e['slot'],e['x'],e['y'],e['x_speed_raw']) for e in row['enemies'])
         if slots(reference[i])!=slots(actual[i]):
             enemy.append(dict(frame=i,reference=slots(reference[i]),actual=slots(actual[i])))
+        # Compare like representations: the original diagnostic above is
+        # intentionally retained, including its body-Y and non-walker mismatch.
+        expected=sorted((e['slot'],e['x'],e['y'],e['x_speed_raw'])
+            for e in reference[i]['enemies'] if e['id'] in (0,6,14))
+        measured=sorted((e['slot'],e['x'],e['y'],e['x_speed_raw'])
+            for e in actual[i].get('world32_walkers',[]))
+        if expected!=measured:walkers.append(dict(frame=i,reference=expected,actual=measured))
     report=dict(scope='diagnostic course prefix only; NOT whole-movie strict acceptance',
         reference_frames=len(reference),examined_frames=end,excluded_next_course_frames=len(reference)-end,
         reference_sha256=sha256_file(args.reference),actual_sha256=sha256_file(args.actual),
         core_fields_match=all(not v['mismatch_frames'] for v in fields.values()),fields=fields,
+        normalized_walker_fields=['slot','x','y','x_speed_raw'],normalized_walker_ids=[0,6,14],
+        normalized_walkers_match=not walkers,normalized_walker_mismatch_frames=len(walkers),
+        first_normalized_walker_mismatch=walkers[0] if walkers else None,
         enemy_slots_match=not enemy,enemy_mismatch_frames=len(enemy),first_enemy_mismatch=enemy[0] if enemy else None)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')

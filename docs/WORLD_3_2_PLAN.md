@@ -173,3 +173,46 @@ python tools/parity/compare_world32_route.py --reference local-parity/world32-or
 
 All 74 Python tests passed before this final follow-up; the final run and
 isolated units also verify the palette and phase-dependent settlement change.
+
+## Follow-up: original walker state parity
+
+The prior 1652-frame enemy tuple warning combined three distinct issues. It
+must not be interpreted as 1652 frames of wrong enemy motion:
+
+1. The first ROM koopa was already admitted and moved twice before the
+   first-control snapshot. `initializeWorld32Parity` now executes the real
+   `updateGoombas` admission plus two movement passes at counters $18..$1a,
+   before the movie. This yields slot 0 at (271,184). It never assigns actor
+   coordinates or changes any movie frame. Normal start does not invoke it.
+2. The generic `enemies` diagnostic exports host collision-body Y, whereas
+   ROM Enemy_Y is sprite origin. Goombas and short shells differ by 10 pixels;
+   the existing generic `enemy0` serializer already uses that conversion.
+   The original tuple diagnostic also included plants and flag actors against
+   a host list containing only walkers. That raw diagnostic is retained.
+3. Stationary shells stop movement but retain ROM Enemy_X_Speed. The host
+   physical velocity is correctly zero, so it cannot double as that register.
+   `rememberWorld32ShellSpeed(e)` saves the pre-stop raw speed. Parent should
+   call it immediately before `enterKoopaShell` and `stopKoopaShell`, or use an
+   equivalent shared retained-register field. The independent harness wraps
+   those calls without altering their movement behavior.
+
+`world32WalkerStateJson(g)` exposes comparable slot/X/Y/raw-speed values.
+The diagnostic explicitly selects original IDs 0/6/14 (walking koopa, goomba,
+jumping koopa); it does not pretend to compare plants, goal actors or OAM.
+This changes the coordinate/field representation, **not tolerances**. Old raw
+mismatch output is retained alongside the new explicit normalized report.
+
+Current evidence: `local-parity/world32-parity-origin-host-004/` and
+`local-parity/world32-comparison-002.json` (committed summary in
+`tests/fixtures/world32_reference_diagnostic.json`). Across all **1998 3-2
+frames**, all 16 core fields and all walker slot/X/Y/raw-speed tuples have
+**zero differences**. The unchanged original 2218-frame movie still has its
+clean-ROM completion evidence from `world32-original-route-final-002`.
+The 220-frame next-stage suffix remains outside this isolated host comparison.
+
+Regression: `world32-units-004` passes origin admission and both directions
+of walking-shell/moving-shell register retention, as well as previous units;
+`world32-route-final-003` replays the unchanged normal 2019-frame movie with
+three lives and no death; all 74 Python tests pass. No 3-3 code or assets were
+changed. Strict full-image/event/APU/PCM gates and plant/goal/OAM state are
+still pending parent integration; this is not a six-gate completion claim.

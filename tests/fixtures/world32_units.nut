@@ -7,6 +7,17 @@ requireSelfTest(getTile(g,60,6)==TILE_POWERUP_BLOCK,"original powerup block");
 requireSelfTest(getTile(g,77,5)==TILE_BRICK_STAR,"original star block");
 requireSelfTest(getTile(g,77,9)==TILE_BRICK_COIN,"original multi coin block");
 requireSelfTest(g.goombas.len()>20,"original enemy groups must expand");
+local origin=createGame();startLevel(origin,3,2);initializeWorld32Parity(origin);
+requireSelfTest(origin.goombas[0].awake && origin.goombas[0].slot==0 &&
+    origin.goombas[0].x==271 && origin.goombas[0].y==184,
+    "reference first-control slot 0 must match ROM (271,184)");
+foreach(speed in [-KOOPA_WALK_SPEED,KOOPA_WALK_SPEED,-3.0*NES_FRAME_RATE,3.0*NES_FRAME_RATE]) {
+ local shell=makeEnemyAt(100,12,"koopa");shell.vx=speed;
+ if(abs(speed)>KOOPA_WALK_SPEED) {shell.state="shellMoving";stopKoopaShell(shell);}
+ else enterKoopaShell(shell);
+ requireSelfTest(shell.vx==0 && shell.world32ShellXSpeed==floor(speed/NES_FRAME_RATE*16),
+    "stopped shell retains ROM speed register independently of zero movement");
+}
 requireSelfTest(g.levelCoins.len()==7 && getTile(g,55,9)==TILE_EMPTY && getTile(g,169,6)==TILE_EMPTY,"seven original coins must not become solid terrain");
 foreach(phase in [0,1,7,20]) {
  g.intervalTimerControl=phase;

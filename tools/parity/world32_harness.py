@@ -17,6 +17,11 @@ local originalPipe=tryWorld21BonusPipe;
 tryWorld21BonusPipe=function(g){return isWorld32(g)?false:originalPipe(g);};
 local originalDeath=updateDeathReload;
 updateDeathReload=function(g){if(isWorld32(g)) updateWorld32DeathReload(g);else originalDeath(g);};
+// Diagnostic register retention only; original gameplay movement is untouched.
+local originalEnterShell=enterKoopaShell;
+enterKoopaShell=function(e){rememberWorld32ShellSpeed(e);originalEnterShell(e);};
+local originalStopShell=stopKoopaShell;
+stopKoopaShell=function(e){rememberWorld32ShellSpeed(e);originalStopShell(e);};
 local originalCourseClear=updateCourseClear;
 updateCourseClear=function(g,dt){
     local previous=g.state;
