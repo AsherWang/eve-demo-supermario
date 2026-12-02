@@ -7,34 +7,34 @@ function emitWorld21VineSound(g) {
 // World 2-1 vine and sky-area runtime. Static maps remain offline ROM data.
 function saveWorld21MainForSky(g) {
     saveMainArea(g);
-    g.world21.savedActors <- {plants=g.plants,checkpoint=g.checkpointPage};
-    g.world21Main <- g.world21;
+    g[groundObjectStateKey(g)].savedActors <- {plants=g.plants,checkpoint=g.checkpointPage};
+    g[groundObjectStateKey(g)+"Main"] <- g[groundObjectStateKey(g)];
 }
 
 function loadWorld21Sky(g) {
     saveWorld21MainForSky(g);
-    local descriptor=g.world21.descriptor;
+    local descriptor=g[groundObjectStateKey(g)].descriptor;
     clearAreaObjects(g);g.plants=[];g.platforms=[];g.sidePipeX=-1;
-    g.area="sky";g.areaWidth=ROM_WORLD_2_1_SKY_METATILES.len();
+    g.area="sky";g.areaWidth=descriptor.skyMetatiles.len();
     g.cameraX=0;g.displayCameraX=0;
-    g.world21={descriptor=descriptor,baseTiles=[],springs=[],
+    g[groundObjectStateKey(g)]={descriptor=descriptor,baseTiles=[],springs=[],
         vines=[{x=64.0,y=240.0,height=0.0,maximum=96}],
         slotXFractions=[0.0,0.0,0.0,0.0,0.0],
         cloudPlatform={x=256.0,y=160.0,previousX=256.0,displayX=256.0,
             width=48.0,speed=0.0,active=true,slot=0}};
     for(local x=0;x<g.areaWidth;x+=1) for(local r=0;r<13;r+=1) {
-        local meta=ROM_WORLD_2_1_SKY_METATILES[x][r];
+        local meta=descriptor.skyMetatiles[x][r];
         if(meta==0xc2) g.levelCoins.append({x=x*16.0,y=(r+2)*16.0,
             width=16.0,height=16.0,active=true});
-        else setTile(g,x,r+2,ROM_WORLD_2_1_SKY_BLOCKS[x][r]!=0?TILE_SOLID:TILE_EMPTY);
+        else setTile(g,x,r+2,descriptor.skyBlocks[x][r]!=0?TILE_SOLID:TILE_EMPTY);
     }
-    g.world21.baseTiles=clone g.tiles;
+    g[groundObjectStateKey(g)].baseTiles=clone g.tiles;
 }
 
 function beginWorld21SkyReturn(g) {
     g.player.vineClimbing <- false;g.player.vineAuto <- false;
     g.areaReloadTarget="main";g.areaReloadFrames=0;g.state="areaReload";
-    g.world21.skyReturn <- true;
+    groundObjectState(g).skyReturn <- true;
 }
 
 function world21ClimbStep(g,up,down) {
@@ -79,7 +79,7 @@ function updateWorld21Climbing(g) {
     if(!g.input.left && !g.input.right) p.climbSideFrames=0;
     if(!p.vineAuto) {
         local touching=false, low=floor(p.x).tointeger()&15;
-        foreach(vine in g.world21.vines) {
+        foreach(vine in groundObjectState(g).vines) {
             local rowY=p.y-(p.big?0:16)+24;
             if(low>=6 && low<10 && abs(p.x-vine.x)<=9 &&
                 rowY>=vine.y-vine.height+16 && rowY<vine.y) touching=true;
@@ -98,7 +98,7 @@ function attachWorld21Vine(g) {
     local canonicalY=p.y-(p.big && !p.crouching?0:16);
     local xLow=floor(p.x).tointeger()&15;
     if(xLow<6 || xLow>=10) return;
-    foreach(vine in g.world21.vines) if(vine.height>=8) {
+    foreach(vine in groundObjectState(g).vines) if(vine.height>=8) {
         local rowY=canonicalY+24;
         local column=floor(vine.x/16);
         if(rowY<vine.y-vine.height+16 || rowY>=vine.y) continue;
@@ -111,7 +111,7 @@ function attachWorld21Vine(g) {
 }
 
 function updateWorld21SkyEntrance(g) {
-    local p=g.player, vine=g.world21.vines[0];
+    local p=g.player, vine=groundObjectState(g).vines[0];
     p.previousX=p.x;p.previousY=p.y;g.areaEntranceFrames+=1;
     if(vine.height<96) return;
     local canonicalY=p.y-(p.big?0:16);
@@ -120,10 +120,10 @@ function updateWorld21SkyEntrance(g) {
         p.vineClimbing <- true;world21ClimbStep(g,true,false);
     } else {
         p.vineClimbing <- true;p.nesYSpeed=0;p.nesYMoveForce=0;p.vy=0;p.playerAnimTimerSet=4;
-        if(!("skyStepTimer" in g.world21)) g.world21.skyStepTimer <- 0;
-        if(g.world21.skyStepTimer>0) g.world21.skyStepTimer-=1;
-        if(g.world21.skyStepTimer==0) {
-            p.x+=p.facing>0?14:4;p.facing=-1;g.world21.skyStepTimer=24;
+        if(!("skyStepTimer" in groundObjectState(g))) groundObjectState(g).skyStepTimer <- 0;
+        if(groundObjectState(g).skyStepTimer>0) groundObjectState(g).skyStepTimer-=1;
+        if(groundObjectState(g).skyStepTimer==0) {
+            p.x+=p.facing>0?14:4;p.facing=-1;groundObjectState(g).skyStepTimer=24;
             // The background vine contact aligns the first side switch;
             // the second step clears the climbing column and releases control.
             local low=floor(p.x).tointeger()&15;
@@ -138,7 +138,7 @@ function updateWorld21SkyEntrance(g) {
 
 function updateWorld21CloudPlatform(g) {
     if(g.area!="sky") return;
-    local cloud=g.world21.cloudPlatform,p=g.player;
+    local cloud=groundObjectState(g).cloudPlatform,p=g.player;
     if(!cloud.active) return;
     cloud.displayX=cloud.x;cloud.previousX=cloud.x;
     local oldX=cloud.x;cloud.x+=cloud.speed;

@@ -1,17 +1,23 @@
-// Authentic World 3-1 entrance dependency for the World 2-4 ending.
-// Full World 3-1 enemies/bonus branches remain outside whole-level acceptance.
+// World 3-1 main course and ROM-derived underground/cloud bonus areas.
+// Whole-course parity acceptance is tracked independently of feature availability.
 dofile("scripts/generated/world31_data.nut");
 dofile("scripts/generated/world31_map.nut");
+dofile("scripts/generated/world31_branch_maps.nut");
 function isWorld31(g) {return g.world==3 && g.level==1;}
 function world31LevelDescriptor() {
     return {world=3,level=1,stage="world31",metatiles=ROM_WORLD_3_1_METATILES,
         blocks=ROM_WORLD_3_1_BLOCKS,enemies=ROM_WORLD_3_1_ENEMIES,
-        entry={x=40,y=176},goal={flagColumn=200,castleColumn=204},time=400};
+        entry={x=40,y=176},goal={flagColumn=200,castleColumn=204},time=400,
+        groundObjectRuntime=true,checkpoint={cameraThreshold=1536,page=6},
+        undergroundMetatiles=ROM_WORLD_3_1_UNDERGROUND_METATILES,undergroundBlocks=ROM_WORLD_3_1_UNDERGROUND_BLOCKS,
+        skyMetatiles=ROM_WORLD_3_1_SKY_METATILES,skyBlocks=ROM_WORLD_3_1_SKY_BLOCKS,
+        bonusPipeColumn=32,bonusPipeRow=10,bonusReturnPage=4,skyReturnPage=10,skyScrollColumns=70};
 }
 function loadWorld31Assets() {
+    loadWorld21Assets();
     if("world31" in assets) return;
     local metatiles={};
-    foreach(column in ROM_WORLD_3_1_METATILES) foreach(meta in column)
+    foreach(map in [ROM_WORLD_3_1_METATILES,ROM_WORLD_3_1_SKY_METATILES]) foreach(column in map) foreach(meta in column)
         if(meta!=0 && !(meta in metatiles)) metatiles[meta] <- loadTexture("assets/world31/metatile-"+meta+".png");
     assets.world31 <- {metatiles=metatiles};
 }
@@ -59,8 +65,18 @@ function startWorld31(g) {
 
 function world31TileTexture(g,tx,ty,tile) {
     if(ty<2 || ty>=15 || tx<0 || tx>=g.areaWidth) return null;
+    if(g.area=="underground") {
+        local meta=ROM_WORLD_3_1_UNDERGROUND_METATILES[tx][ty-2];
+        if(meta==0 || meta==0xc2) return null;
+        return meta in assets.world12.metatiles?assets.world12.metatiles[meta]:tileTexture(g,tile);
+    }
+    if(g.area=="sky") {
+        local meta=ROM_WORLD_3_1_SKY_METATILES[tx][ty-2];
+        if(meta==0 || meta==0xc2) return null;
+        return meta in assets.world31.metatiles?assets.world31.metatiles[meta]:null;
+    }
     local meta=ROM_WORLD_3_1_METATILES[tx][ty-2];
-    if(meta==0 || meta==0x24 || meta==0x25 || meta==0x5f || meta==0x60) return null;
+    if(meta==0 || meta==0x24 || meta==0x25 || meta==0x5f || meta==0x60) return tile==TILE_USED?assets.tiles.used:null;
     if(tile!=g.world31.baseTiles[tileIndex(tx,ty)]) return tileTexture(g,tile);
     if(meta==0xc0 || meta==0xc1) return assets.tiles.questions[g.displayColorPhase];
     return meta in assets.world31.metatiles?assets.world31.metatiles[meta]:null;
@@ -79,4 +95,12 @@ function beginWorld31Load(g) {
     g.loadingPlayerFire <- g.player.fire;
     g.loadingRemainingTime <- g.time;
     g.world=3;g.level=1;g.state="nextStageLoad";g.stageLoadFrames=0;
+}
+
+// Offline fixture origin observed in the World 3-1 ROM entrance RAM trace.
+// This is only called by the parity adapter, never during campaign loading.
+function initializeWorld31Parity(g) {
+    g.nesFrameCounter=0x1a;g.intervalTimerControl=1;g.gameTimerControl=23;
+    g.colorRotateOffset=1;g.displayColorPhase=0;g.pendingColorPhase=0;
+    g.colorPhasePending=false;g.player.movingDir=0;
 }

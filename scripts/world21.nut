@@ -34,10 +34,27 @@ function world21LevelDescriptor() {
         checkpoint={cameraThreshold=1536,page=6},
         music="overworld",palette="ground",time=400,
         areaLinks=decodeWorld21AreaLinks(ROM_WORLD_2_1_ENEMIES,2),
-        branchesPlayable=true};
+        branchesPlayable=true,
+        undergroundMetatiles=ROM_WORLD_2_1_UNDERGROUND_METATILES,undergroundBlocks=ROM_WORLD_2_1_UNDERGROUND_BLOCKS,
+        skyMetatiles=ROM_WORLD_2_1_SKY_METATILES,skyBlocks=ROM_WORLD_2_1_SKY_BLOCKS,
+        bonusPipeColumn=103,bonusPipeRow=9,bonusReturnPage=7,skyReturnPage=10,skyScrollColumns=62};
 }
 
 function isWorld21(g) {return g.world==2 && g.level==1;}
+
+// A runtime capability, independent of world identity and area destinations.
+function groundObjectStateKey(g) {return "world"+g.world+g.level;}
+function groundObjectState(g) {
+    local key=groundObjectStateKey(g);
+    return key in g?g[key]:null;
+}
+function usesGroundObjectRuntime(g) {
+    if(isWorld21(g)) return true;
+    local state=groundObjectState(g);
+    return state!=null && "descriptor" in state &&
+        "groundObjectRuntime" in state.descriptor && state.descriptor.groundObjectRuntime;
+}
+
 
 function initializeWorld21Parity(g) {
     // First controllable frame of the offline World 2-1 fixture, read from
@@ -166,10 +183,11 @@ function world21TileTexture(g,tx,ty,tile) {
 }
 
 function tryWorld21BonusPipe(g) {
+    if(!("bonusPipeColumn" in groundObjectState(g).descriptor)) return false;
     local p=g.player;
     local entering=g.area=="main" && g.input.down && p.grounded &&
-        floor((p.x+3)/16)==103 && floor((p.x+12)/16)==104 &&
-        abs(p.y+p.height-9*16)<1;
+        floor((p.x+3)/16)==groundObjectState(g).descriptor.bonusPipeColumn && floor((p.x+12)/16)==groundObjectState(g).descriptor.bonusPipeColumn+1 &&
+        abs(p.y+p.height-groundObjectState(g).descriptor.bonusPipeRow*16)<1;
     local leaving=g.area=="underground" && p.grounded && g.input.right &&
         // ROM block probes use integer X and the inclusive X+13 edge.
         p.facing>0 && floor(p.x)+13>=13*16;
@@ -182,14 +200,14 @@ function tryWorld21BonusPipe(g) {
 
 function loadWorld21Underground(g) {
     saveMainArea(g);
-    g.world21.savedActors <- {plants=g.plants,checkpoint=g.checkpointPage};
+    g[groundObjectStateKey(g)].savedActors <- {plants=g.plants,checkpoint=g.checkpointPage};
     // Snapshot mutable objects without sharing the new branch's actor arrays.
-    g.world21Main <- g.world21;
+    g[groundObjectStateKey(g)+"Main"] <- g[groundObjectStateKey(g)];
     clearAreaObjects(g);g.plants=[];g.platforms=[];
     g.area="underground";g.areaWidth=16;g.sidePipeX=13;
     g.world12SidePipeBottomRow <- 12;
-    local main=g.world21;
-    g.world21={descriptor=main.descriptor,baseTiles=[],vines=[],springs=[],
+    local main=g[groundObjectStateKey(g)];
+    g[groundObjectStateKey(g)]={descriptor=main.descriptor,baseTiles=[],vines=[],springs=[],
         slotXFractions=[0.0,0.0,0.0,0.0,0.0]};
     local roles={};
     foreach(pair in [[0x52,TILE_BRICK],[0x54,TILE_GROUND],[0x14,TILE_PIPE_SHAFT_LEFT],
@@ -197,29 +215,29 @@ function loadWorld21Underground(g) {
         [0x1e,TILE_SIDE_PIPE_TOP_JOINT],[0x1f,TILE_SIDE_PIPE_BOTTOM_END],
         [0x20,TILE_SIDE_PIPE_BOTTOM_SHAFT],[0x21,TILE_SIDE_PIPE_BOTTOM_JOINT]]) roles[pair[0]]<-pair[1];
     for(local x=0;x<16;x+=1) for(local r=0;r<13;r+=1) {
-        local meta=ROM_WORLD_2_1_UNDERGROUND_METATILES[x][r];
+        local meta=groundObjectState(g).descriptor.undergroundMetatiles[x][r];
         if(meta==0xc2) g.levelCoins.append({x=x*16.0,y=(r+2)*16.0,
             width=16.0,height=16.0,active=true});
         else setTile(g,x,r+2,meta in roles?roles[meta]:
-            (ROM_WORLD_2_1_UNDERGROUND_BLOCKS[x][r]!=0?TILE_SOLID:TILE_EMPTY));
+            (groundObjectState(g).descriptor.undergroundBlocks[x][r]!=0?TILE_SOLID:TILE_EMPTY));
     }
-    g.world21.baseTiles=clone g.tiles;
+    g[groundObjectStateKey(g)].baseTiles=clone g.tiles;
     g.cameraX=0;g.displayCameraX=0;
 }
 
 function restoreWorld21Main(g,page=7) {
-    local main=g.world21Main,actors=main.savedActors;
-    loadSavedMainArea(g);g.areaWidth=ROM_WORLD_2_1_METATILES.len();
-    g.world21=main;g.plants=actors.plants;g.checkpointPage=actors.checkpoint;
-    delete main.savedActors;delete g.world21Main;
+    local main=g[groundObjectStateKey(g)+"Main"],actors=main.savedActors;
+    loadSavedMainArea(g);g.areaWidth=main.descriptor.metatiles.len();
+    g[groundObjectStateKey(g)]=main;g.plants=actors.plants;g.checkpointPage=actors.checkpoint;
+    delete main.savedActors;delete g[groundObjectStateKey(g)+"Main"];
     // InitializeArea clears enemy objects/OAM; only modified terrain survives
     // the bonus round trip. A grown vine is not persistent map geometry.
-    g.world21.vines=[];
+    g[groundObjectStateKey(g)].vines=[];
     g.cameraX=page*256.0;g.displayCameraX=g.cameraX;
     // Area initialization reparses enemy slots, even when retaining changed
     // main terrain. A plant frozen at its old raised Y must not greet Mario
     // inside the return pipe.
-    g.goombas=[];decodeWorld11Enemies(g,g.world21.descriptor.enemies);
+    g.goombas=[];decodeWorld11Enemies(g,g[groundObjectStateKey(g)].descriptor.enemies);
     foreach(plant in g.plants) {
         plant.y=plant.baseY;plant.direction=1;plant.moving=false;plant.timer=0;
         plant.active=false;plant.awake=false;plant.retired=false;plant.slot=-1;
@@ -228,15 +246,15 @@ function restoreWorld21Main(g,page=7) {
         if("preparedGfxFrame" in plant) delete plant.preparedGfxFrame;
         if("displayGfxFrame" in plant) delete plant.displayGfxFrame;
     }
-    g.world21.slotXFractions=[0.0,0.0,0.0,0.0,0.0];
+    g[groundObjectStateKey(g)].slotXFractions=[0.0,0.0,0.0,0.0,0.0];
     local checkpoint=g.checkpointPage;initializeWorld21Checkpoint(g,page,0);
     g.checkpointPage=checkpoint;
 }
 
 function resetWorld21SpriteShuffle(g) {
-    g.world21.oamPhase <- 0;
-    g.world21.preparedOamPhase <- 0;
-    g.world21.displayOamPhase <- 0;
+    groundObjectState(g).oamPhase <- 0;
+    groundObjectState(g).preparedOamPhase <- 0;
+    groundObjectState(g).displayOamPhase <- 0;
 }
 
 function updateWorld21BonusReload(g) {
@@ -253,11 +271,11 @@ function updateWorld21BonusReload(g) {
         if(g.areaReloadTarget=="underground") loadWorld21Underground(g);
         else if(g.areaReloadTarget=="sky") loadWorld21Sky(g);
         else {
-            local page=g.area=="sky"?10:7;
+            local page=g.area=="sky"?groundObjectState(g).descriptor.skyReturnPage:groundObjectState(g).descriptor.bonusReturnPage;
             restoreWorld21Main(g,page);
-            g.world21.returnPage <- page;
+            g[groundObjectStateKey(g)].returnPage <- page;
         }
-        g.world21.hudTimeHidden <- true;
+        g[groundObjectStateKey(g)].hudTimeHidden <- true;
         resetWorld21SpriteShuffle(g);
         resetPlayerForArea(g,0,0);g.nesFrameCounter=0;
         parityRecordEvent(g,"music","silence");g.soundEvents.append("silence_music");
@@ -265,7 +283,7 @@ function updateWorld21BonusReload(g) {
         parityRecordEvent(g,"music",g.area=="underground"?"underground":(g.area=="sky"?"cloud":"overworld"));
         g.soundEvents.append("resume_music");
     } else if(frame==26) {
-        local returnPage="returnPage" in g.world21?g.world21.returnPage:7;
+        local returnPage="returnPage" in g[groundObjectStateKey(g)]?g[groundObjectStateKey(g)].returnPage:7;
         resetPlayerForArea(g,g.area=="underground"?24:(g.area=="sky"?56:returnPage*256+56),
             g.area=="underground"?32:240);
         g.player.parityOriginFriction=true;g.player.fallForce=0x28;
@@ -274,7 +292,7 @@ function updateWorld21BonusReload(g) {
             g.player.vineClimbing <- true;g.player.vineAuto <- false;
             g.player.vineX <- 64.0;g.player.grounded=false;g.state="skyEntrance";
             emitWorld21VineSound(g);
-        } else if("returnPage" in g.world21 && g.world21.returnPage==10) {
+        } else if("returnPage" in g[groundObjectStateKey(g)] && g[groundObjectStateKey(g)].returnPage==10) {
             resetPlayerForArea(g,10*256+40,0);g.player.entranceFalling=true;
             g.player.fallForce=0x28;g.player.parityOriginFriction=true;
             g.state="areaEntrance";
@@ -286,8 +304,8 @@ function updateWorld21BonusReload(g) {
 }
 
 function beginWorld21Block(g) {
-    if(!isWorld21(g)) return;
-    local slot="nextBlockSlot" in g.world21?g.world21.nextBlockSlot:0;
+    if(!usesGroundObjectRuntime(g)) return;
+    local slot="nextBlockSlot" in groundObjectState(g)?groundObjectState(g).nextBlockSlot:0;
     g.bump.slot <- slot;
     g.bump.backgroundErasePending <- false;
     if(!("restorations" in g.bump)) g.bump.restorations <- [];
@@ -295,7 +313,7 @@ function beginWorld21Block(g) {
     g.bump.yDummy <- g.bump.slotYDummies[slot];
     g.bump.yForce <- 0;g.bump.ySpeed <- -2;g.bump.yOffset <- 0;
     g.bump.preparedOffset <- 0;g.bump.displayOffset <- 0;
-    g.world21.nextBlockSlot <- slot^1;
+    groundObjectState(g).nextBlockSlot <- slot^1;
 }
 
 function advanceWorld21Block(g) {
@@ -348,31 +366,31 @@ function growWorld21Vine(g,tx,ty) {
         if(item.active) item.visualErasePending <- true;
         item.active=false;
     }
-    g.world21.vines.append({x=tx*16.0,y=ty*16.0,height=0.0,maximum=96});
+    groundObjectState(g).vines.append({x=tx*16.0,y=ty*16.0,height=0.0,maximum=96});
     emitSound(g,"bump");parityRecordEvent(g,"gameplay","block_hit");
     emitWorld21VineSound(g);
 }
 
 function world21SpringControl(g) {
-    if(!isWorld21(g)) return 0;
-    foreach(spring in g.world21.springs) if(spring.control>0) return spring.control;
+    if(!usesGroundObjectRuntime(g)) return 0;
+    foreach(spring in groundObjectState(g).springs) if(spring.control>0) return spring.control;
     return 0;
 }
 
 function world21SpringAnimating(g) {return world21SpringControl(g)>0;}
 
 function world21AnimatedSpringTile(g,tx,ty) {
-    if(!isWorld21(g)) return false;
-    foreach(spring in g.world21.springs)
+    if(!usesGroundObjectRuntime(g)) return false;
+    foreach(spring in groundObjectState(g).springs)
         if(spring.control>0 && tx==floor(spring.x/16).tointeger() &&
            (ty==floor(spring.y/16).tointeger() || ty==floor(spring.y/16).tointeger()+1)) return true;
     return false;
 }
 
 function rememberWorld21EnemyMotion(g,enemy) {
-    if(!isWorld21(g) || enemy.slot<0) return;
-    if(!("slotYRegisters" in g.world21)) g.world21.slotYRegisters <- array(5,null);
-    g.world21.slotYRegisters[enemy.slot]={speed=enemy.nesYSpeed,
+    if(!usesGroundObjectRuntime(g) || enemy.slot<0) return;
+    if(!("slotYRegisters" in groundObjectState(g))) groundObjectState(g).slotYRegisters <- array(5,null);
+    groundObjectState(g).slotYRegisters[enemy.slot]={speed=enemy.nesYSpeed,
         force=enemy.nesYMoveForce,dummy=enemy.nesYDummy};
 }
 
@@ -389,9 +407,9 @@ function retireWorld21Plants(g) {
     foreach(plant in g.plants) if(plant.awake &&
         (!plant.active || floor(plant.x)<leftBound)) {
         if(plant.slot>=0) {
-            if(!("slotYRegisters" in g.world21)) g.world21.slotYRegisters <- array(5,null);
+            if(!("slotYRegisters" in groundObjectState(g))) groundObjectState(g).slotYRegisters <- array(5,null);
             // These plant fields alias the enemy's speed, force and YMF bytes.
-            g.world21.slotYRegisters[plant.slot]={speed=plant.moving?1:0,
+            groundObjectState(g).slotYRegisters[plant.slot]={speed=plant.moving?1:0,
                 force=plant.baseY.tointeger()&255,dummy=(plant.baseY.tointeger()-24)&255};
         }
         plant.active=false;plant.slot=-1;plant.retired=true;
@@ -399,7 +417,7 @@ function retireWorld21Plants(g) {
 }
 
 function retireWorld21Springs(g) {
-    foreach(spring in g.world21.springs) if(spring.active &&
+    foreach(spring in groundObjectState(g).springs) if(spring.active &&
         spring.x<g.cameraX-72) {
         spring.active=false;spring.slot=-1;spring.retired=true;
     }
@@ -411,13 +429,13 @@ function updateWorld21Actors(g) {
     // Shared piranha behavior; this course has no World 1-2 lift objects.
     updateWorld12Actors(g);
     foreach(plant in g.plants) if(plant.active) {
-        local stopped=g.player.dead && (!("gfxDeathSlot" in g.world21) ||
-            plant.slot>g.world21.gfxDeathSlot);
+        local stopped=g.player.dead && (!("gfxDeathSlot" in groundObjectState(g)) ||
+            plant.slot>groundObjectState(g).gfxDeathSlot);
         plant.displayGfxFrame <- "preparedGfxFrame" in plant?plant.preparedGfxFrame:
             ((((g.nesFrameCounter+255)&8)==0)?1:0);
         plant.preparedGfxFrame <- stopped?0:(((g.nesFrameCounter&8)==0)?1:0);
     }
-    foreach(vine in g.world21.vines) {
+    foreach(vine in groundObjectState(g).vines) {
         vine.displayHeight <- vine.height;
         vine.displayActive <- !("oamRetired" in vine && vine.oamRetired);
         local maximum="maximum" in vine?vine.maximum:96;
@@ -429,7 +447,7 @@ function updateWorld21Actors(g) {
     if(g.state=="playing") attachWorld21Vine(g);
     updateWorld21CloudPlatform(g);
     local p=g.player;
-    foreach(spring in g.world21.springs) {
+    foreach(spring in groundObjectState(g).springs) {
         spring.displayFrame <- "preparedFrame" in spring?spring.preparedFrame:0;
         spring.displayOffset <- "preparedOffset" in spring?spring.preparedOffset:0;
         if(p.dead) continue; // TimerControl freezes spring mechanics during death.
@@ -464,10 +482,10 @@ function parseWorld21PlantColumn(g,task) {
     // AreaParser tasks 7 and 3 process the next two columns, 22 metatiles
     // ahead of the camera's 32-pixel boundary. Pipe objects allocate from
     // the same five enemy slots as walkers; a full buffer skips the plant.
-    if(task==7) g.world21.parserColumn <- floor(g.cameraX/32).tointeger()*2+22;
+    if(task==7) groundObjectState(g).parserColumn <- floor(g.cameraX/32).tointeger()*2+22;
     if(task!=7 && task!=3) return;
-    if(!("parserColumn" in g.world21)) return;
-    local column=g.world21.parserColumn+(task==3?1:0);
+    if(!("parserColumn" in groundObjectState(g))) return;
+    local column=groundObjectState(g).parserColumn+(task==3?1:0);
     foreach(plant in g.plants) if(!plant.awake && !plant.retired &&
         floor((plant.x-8)/16).tointeger()==column) {
         plant.retired=true;
@@ -475,7 +493,7 @@ function parseWorld21PlantColumn(g,task) {
             plant.awake=true;plant.active=true;plant.retired=false;
         }
     }
-    foreach(spring in g.world21.springs) if(!spring.awake && !spring.retired &&
+    foreach(spring in groundObjectState(g).springs) if(!spring.awake && !spring.retired &&
         floor(spring.x/16).tointeger()==column) {
         spring.retired=true;
         local fixedX=spring.x;
@@ -502,7 +520,7 @@ function drawWorld21Actors(g,behind) {
             local y="displayY" in plant?plant.displayY:plant.y;
             screenOamTexture(assets.world21.plants[frame],plant.x-visualCameraX(g),y+1,16,24);
         }
-        foreach(vine in g.world21.vines) if(("displayHeight" in vine?vine.displayHeight:vine.height)>=8 &&
+        foreach(vine in groundObjectState(g).vines) if(("displayHeight" in vine?vine.displayHeight:vine.height)>=8 &&
             (!("displayActive" in vine) || vine.displayActive))
             for(local i=0;i<12;i+=1) {
                 local height="displayHeight" in vine?vine.displayHeight:vine.height;
@@ -515,11 +533,11 @@ function drawWorld21Actors(g,behind) {
                 screenTexture(texture,x,y+1,8,8);
             }
     } else {
-        if(g.area=="sky" && g.world21.cloudPlatform.active) {
-            local cloud=g.world21.cloudPlatform;
+        if(g.area=="sky" && groundObjectState(g).cloudPlatform.active) {
+            local cloud=groundObjectState(g).cloudPlatform;
             screenOamTexture(assets.world21.cloud,cloud.displayX-visualCameraX(g),cloud.y+1,48,8);
         }
-        foreach(spring in g.world21.springs) if(spring.active) {
+        foreach(spring in groundObjectState(g).springs) if(spring.active) {
             oamBase=world21OamOffset(g,spring.slot);
             local frame="displayFrame" in spring?spring.displayFrame:0;
             local offset="displayOffset" in spring?spring.displayOffset:0;
@@ -533,15 +551,15 @@ function updateWorld21DeathReload(g) {
     g.deathReloadFrames+=1;
     local frame=g.deathReloadFrames;
     if(frame==1) {
-        g.checkpointPage=g.cameraX>=g.world21.descriptor.checkpoint.cameraThreshold?
-            g.world21.descriptor.checkpoint.page:0;g.lives-=1;
+        g.checkpointPage=g.cameraX>=g[groundObjectStateKey(g)].descriptor.checkpoint.cameraThreshold?
+            g[groundObjectStateKey(g)].descriptor.checkpoint.page:0;g.lives-=1;
         parityRecordEvent(g,"music","silence");
         if(g.lives<=0) {
             g.lives=0;g.state="gameOver";
-            g.world21.gameOverFrames <- 0;
+            g[groundObjectStateKey(g)].gameOverFrames <- 0;
             return;
         }
-        g.world21.masterTimer <- 0;
+        g[groundObjectStateKey(g)].masterTimer <- 0;
     } else if(frame==2) {
         g.cameraX=0;g.displayCameraX=0;
         g.player.nesXForce=0;g.player.nesXMoveForce=0;
@@ -551,13 +569,13 @@ function updateWorld21DeathReload(g) {
         g.vramScrollThirtyTwo=0;g.vramAreaParserTask=0;g.vramBufferAddrCtrl=0;
     } else if(frame==3) {
         local page=g.checkpointPage,time=g.time,control=g.gameTimerControl;
-        g.player=createPlayer();startWorld21(g);
+        g.player=createPlayer();getLevelData(g.world,g.level).load(g);
         g.player.playerAnimTimerSet=0;
         g.checkpointPage=page;g.time=time;g.displayTime=time;g.gameTimerControl=control;
         // InitializeArea restores ScreenLeft from the halfway page before
         // the lives screen finishes, even though rendering stays disabled.
         g.cameraX=page*256.0;g.displayCameraX=g.cameraX;
-        g.world21.hudTimeHidden <- true;
+        g[groundObjectStateKey(g)].hudTimeHidden <- true;
         g.soundEvents.clear();g.soundEvents.append("silence_music");
         parityRecordEvent(g,"music","silence");g.state="deathReload";
         g.player.x=0;g.player.previousX=0;g.player.y=16;g.player.previousY=16;
@@ -566,10 +584,10 @@ function updateWorld21DeathReload(g) {
     }
     // DisplayIntermediate sets ScreenTimer=7 on pass 9. It expires on
     // the next interval-divider edge plus six more 21-frame intervals.
-    if(frame==9) g.world21.lifeScreenEnd <- frame+g.intervalTimerControl+1+6*21;
+    if(frame==9) g[groundObjectStateKey(g)].lifeScreenEnd <- frame+g.intervalTimerControl+1+6*21;
     if(frame==4) g.vramBufferAddrCtrl=3;
-    if(!("lifeScreenEnd" in g.world21)) return;
-    local end=g.world21.lifeScreenEnd;
+    if(!("lifeScreenEnd" in g[groundObjectStateKey(g)])) return;
+    local end=g[groundObjectStateKey(g)].lifeScreenEnd;
     if(frame>end && frame<=end+12) g.vramBufferAddrCtrl=6;
     if(frame==end+13) g.vramBufferAddrCtrl=2;
     if(frame==end+17) {
@@ -581,7 +599,7 @@ function updateWorld21DeathReload(g) {
         // InitializeMemory clears PlayerAnimTimerSet; airborne entry does
         // not run GetPlayerAnimSpeed until Mario lands.
         g.player.playerAnimTimerSet=0;
-        g.time=401;g.hurryActive=false;g.gameTimerControl=0;g.state="deathEntrance";
+        g.time=groundObjectState(g).descriptor.time+1;g.hurryActive=false;g.gameTimerControl=0;g.state="deathEntrance";
     } else if(frame==end+19) {
         g.state="playing";g.stateTimer=0;
         g.respawnPrimeDirection=0;g.respawnPrimeRun=false;
@@ -593,12 +611,12 @@ function updateWorld21DeathReload(g) {
 }
 
 function updateWorld21GameOver(g) {
-    g.world21.gameOverFrames+=1;
-    if(g.world21.gameOverFrames==1) emitSound(g,"game_over");
-    if(g.world21.gameOverFrames==2) g.vramBufferAddrCtrl=3;
-    if(g.world21.gameOverFrames==7) g.world21.gameOverTimer <- 0x12;
-    if("gameOverTimer" in g.world21 && g.world21.gameOverTimer==0 &&
-        g.world21.gameOverFrames>=7) beginTitleReturn(g);
+    g[groundObjectStateKey(g)].gameOverFrames+=1;
+    if(g[groundObjectStateKey(g)].gameOverFrames==1) emitSound(g,"game_over");
+    if(g[groundObjectStateKey(g)].gameOverFrames==2) g.vramBufferAddrCtrl=3;
+    if(g[groundObjectStateKey(g)].gameOverFrames==7) g[groundObjectStateKey(g)].gameOverTimer <- 0x12;
+    if("gameOverTimer" in g[groundObjectStateKey(g)] && g[groundObjectStateKey(g)].gameOverTimer==0 &&
+        g[groundObjectStateKey(g)].gameOverFrames>=7) beginTitleReturn(g);
 }
 
 function runWorld21SelfTest() {

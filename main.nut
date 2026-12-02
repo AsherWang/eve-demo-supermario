@@ -72,7 +72,7 @@ eve_init = function() {
         startWorld12(game, ("startArea" in config) ? config.startArea : "intro");
     if ("startLevel" in config && config.startLevel == 3) startWorld1Stage(game,3);
     if ("startLevel" in config && config.startLevel == 4) startWorld1Stage(game,4);
-    if("startWorld" in config && config.startWorld==2) startLevel(game,2,config.startLevel);
+    if("startWorld" in config && config.startWorld>=2) startLevel(game,config.startWorld,config.startLevel);
     if (parityIsEnabled() && (!("PARITY_START_WORLD" in getroottable()) || PARITY_START_WORLD==1) && "PARITY_START_LEVEL" in getroottable() && PARITY_START_LEVEL == 2)
         initializeWorld12Parity(game);
     if (parityIsEnabled() && (!("PARITY_START_WORLD" in getroottable()) || PARITY_START_WORLD==1) && "PARITY_START_LEVEL" in getroottable() && PARITY_START_LEVEL == 3) {
@@ -93,6 +93,14 @@ eve_init = function() {
             !("PARITY_NORMAL_ENTRY" in getroottable() && PARITY_NORMAL_ENTRY)) initializeWorld22Parity(game);
         if(stage==3 && !("PARITY_NORMAL_ENTRY" in getroottable() && PARITY_NORMAL_ENTRY))
             initializeWorld23Parity(game);
+    }
+    if(parityIsEnabled() && "PARITY_START_WORLD" in getroottable() && PARITY_START_WORLD==3) {
+        startLevel(game,3,PARITY_START_LEVEL);
+        if(PARITY_START_LEVEL==1) {
+            initializeWorld31Parity(game);
+            if("PARITY_CHECKPOINT_PAGE" in getroottable() && PARITY_CHECKPOINT_PAGE>0)
+                initializeWorld21Checkpoint(game,PARITY_CHECKPOINT_PAGE,(game.nesFrameCounter+255)&255);
+        }
     }
     if(config.previewScenario=="world23-route") startLevel(game,2,3);
     if(config.previewScenario=="world24-route") startLevel(game,2,4);

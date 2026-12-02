@@ -9,7 +9,7 @@ emu.addEventCallback(function()
   local ram=emu.memType.nesInternalRam
   if not selected and emu.read(0x0770,ram)==1 and emu.read(0x000e,ram)==8 then
     selected=true
-    emu.write(0x075f,2,ram) -- WorldNumber: world 2
+    emu.write(0x075f,2,ram) -- WorldNumber: world 3
     emu.write(0x075c,0,ram) -- LevelNumber: stage 1
     emu.write(0x0760,0,ram) -- AreaNumber: first area
     emu.write(0x0750,0x24,ram) -- World3Areas[0]

@@ -471,7 +471,7 @@ function positiveModulo(value, divisor) {
 
 function drawBackground(g) {
     if(isWorld22Water(g) || (isWorld22(g) && g.stage=="intro")) return;
-    if(isWorld21(g)) {if(g.area=="main") drawWorld13Background(g);return;}
+    if(usesGroundObjectRuntime(g)) {if(isWorld31(g)) screenRect(0,0,256,240,0,0,0);else if(g.area=="main") drawWorld13Background(g);return;}
     if(isWorld23(g)) {drawWorld23Background(g);return;}
     if(isWorld31(g)) {screenRect(0,0,256,240,0,0,0);return;}
     if(isWorld24(g)) {drawWorld24Background(g);return;}
@@ -565,7 +565,7 @@ function drawTiles(g) {
                 }
                 continue;
             }
-            if(isWorld31(g)) {
+            if(isWorld31(g) && !usesGroundObjectRuntime(g)) {
                 local texture=world31TileTexture(g,tx,ty,tile);
                 if(texture!=null) worldTexture(g,texture,tx*16.0,ty*16.0,16,16);
                 continue;
@@ -575,10 +575,10 @@ function drawTiles(g) {
                 if(texture!=null) worldTexture(g,texture,tx*16.0,ty*16.0,16,16);
                 continue;
             }
-            if(isWorld21(g)) {
+            if(usesGroundObjectRuntime(g)) {
                 if(world21BlockRestorationPending(g,tx,ty) &&
                    !(g.bump.active && g.bump.tx==tx && g.bump.ty==ty)) continue;
-                local texture=world21TileTexture(g,tx,ty,tile);
+                local texture=isWorld31(g)?world31TileTexture(g,tx,ty,tile):world21TileTexture(g,tx,ty,tile);
                 local vineBump=g.bump.active && g.bump.tile==TILE_BRICK_VINE &&
                     g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1;
                 local offsetY=0.0;
@@ -707,7 +707,7 @@ function marioTexture(g) {
     local p = g.player;
     if(isWorld22Water(g) && !p.dead && p.displayAnimationFrame<=-10)
         return (((g.nesFrameCounter+255)&4)==0?assets.world22.swimKick:assets.world22.swim)[p.big?"big":"small"][p.displayAnimationFrame<=-10?(-10-p.displayAnimationFrame)%3:0][p.displayFacing>0?0:1];
-    if (isWorld21(g)?p.displayAnimationFrame==-7:p.dead)
+    if (usesGroundObjectRuntime(g)?p.displayAnimationFrame==-7:p.dead)
         return p.facing > 0 ? assets.mario.deadRight : assets.mario.deadLeft;
     local palettePhase = playerPalettePhase(g);
     if (palettePhase > 0) {
@@ -725,7 +725,7 @@ function drawPlayer(g) {
     oamBase=4;
     local p = g.player;
     if (g.state == "nextStageLoad" && g.stageLoadFrames == 165) return;
-    if(isWorld21(g) && g.state=="areaEntrance" && g.areaEntranceFrames==0) return;
+    if(usesGroundObjectRuntime(g) && g.state=="areaEntrance" && g.areaEntranceFrames==0) return;
     if (parityIsEnabled() && g.parity.originPending && ((g.world==1 && g.level==1) || (isWorld22(g) && g.stage=="intro"))) return;
     if ((g.state == "timeBonus" && p.courseClearHidden) || g.state == "raiseFlag" ||
         g.state == "fireworks" || g.state == "postClearDelay" ||
@@ -751,7 +751,7 @@ function drawPlayer(g) {
     // Player_Rel_XPos is prepared alongside Player_Rel_YPos before movement
     // and scrolling.  previousX combined with the buffered display camera is
     // the same relative coordinate, without frame-dependent inset guesses.
-    if (p.dead && !isWorld21(g)) {
+    if (p.dead && !usesGroundObjectRuntime(g)) {
         worldTexture(g, texture, floor(p.previousX), floor(drawY) + 1.0,
                      16.0, 32.0);
     } else {
@@ -765,14 +765,14 @@ function drawPowerUps(g, behindTiles, afterHud=false) {
     foreach (item in g.powerups) {
         if (!item.displayActive || !item.displayVisible) continue;
         if (item.displayEmerging != behindTiles) continue;
-        local foregroundStar=isWorld21(g) && item.kind=="star" && !item.displayEmerging;
+        local foregroundStar=usesGroundObjectRuntime(g) && item.kind=="star" && !item.displayEmerging;
         if(foregroundStar!=afterHud) continue;
         local texture = assets.items.mushroom;
         if (item.kind == "flower") texture = assets.items.flower;
         if (item.kind == "oneup") texture = assets.items.oneUp;
-        if (item.kind == "star") texture = isWorld21(g)?
+        if (item.kind == "star") texture = usesGroundObjectRuntime(g)?
             assets.world21.starPalettes[item.displayPalette]:assets.items.star;
-        if(isWorld21(g)) {
+        if(usesGroundObjectRuntime(g)) {
             oamBase=world21OamOffset(g,5);
             screenOamTexture(texture,floor(item.displayX-visualCameraX(g)),
                 floor(item.displayRomY+POWERUP_DRAW_Y_OFFSET),16,16);
@@ -786,7 +786,7 @@ function drawLevelCoins(g) {
         if (!coin.active && !("visualErasePending" in coin && coin.visualErasePending)) continue;
         local phase = g.displayColorPhase;
         local texture = isWorld22Water(g)?assets.world22.coins[phase]:isWorld24(g)?world24Assets.coins[phase]:isWorld23(g)?assets.world23.coins[phase]:
-            g.level == 3 || (isWorld21(g) && g.area=="sky") ? assets.world13.coins[phase] :
+            g.level == 3 || (usesGroundObjectRuntime(g) && g.area=="sky") ? assets.world13.coins[phase] :
             assets.items.undergroundCoins[phase];
         worldTexture(g, texture,
                      floor(coin.x), floor(coin.y), 16.0, 16.0);
@@ -811,14 +811,14 @@ function drawFireballs(g) {
 }
 
 function drawEnemy(g, e) {
-    if(isWorld21(g)) oamBase=world21OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
+    if(usesGroundObjectRuntime(g)) oamBase=world21OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
     if (!e.alive && e.erasedDisplayFrames <= 0) return;
-    if(isWorld21(g) && !e.displayGraphicsVisible) return;
+    if(usesGroundObjectRuntime(g) && !e.displayGraphicsVisible) return;
     // EnemyGfxHandler suppresses the object once its origin is in the left
     // offscreen region (EnemyOffscrBitsMasked bit 2).  Letting the host clip
     // the corrected 16px texture would leak a one-pixel sliver that the NES
     // OAM writer has already hidden.
-    if (e.x < g.cameraX && g.level!=3 && !isWorld21(g)) return;
+    if (e.x < g.cameraX && g.level!=3 && !usesGroundObjectRuntime(g)) return;
     local visualState = e.displayState;
     local levelTexture=g.level==3?world13EnemyTexture(g,e,visualState):null;
     local texture = null;
@@ -826,7 +826,7 @@ function drawEnemy(g, e) {
     // Recover the invariant sprite origin instead of mixing a delayed pose
     // with the live collision top (which moves down ten pixels on a stomp).
     local y = e.kind=="koopa"?e.y+e.height-24.0:e.y;
-    if((g.level==3 || isWorld21(g)) && e.kind=="goomba") y=e.displayY;
+    if((g.level==3 || usesGroundObjectRuntime(g)) && e.kind=="goomba") y=e.displayY;
     local height = 24.0;
     if (visualState == "flipped") {
         texture = e.kind == "koopa" ? assets.enemies.greenShell[0] : assets.enemies.goomba;
@@ -848,12 +848,12 @@ function drawEnemy(g, e) {
     } else if (e.kind == "koopa") {
         local frame = floor(g.simTime * 7.0).tointeger() % 2;
         // TimerControl suppresses EnemyGfxHandler's alternate CHR frame.
-        if(isWorld21(g)) frame=e.displayGfxFrame;
-        local facing=isWorld21(g)?e.displayFacing:(e.vx<0?-1:1);
+        if(usesGroundObjectRuntime(g)) frame=e.displayGfxFrame;
+        local facing=usesGroundObjectRuntime(g)?e.displayFacing:(e.vx<0?-1:1);
         texture = facing < 0 ? assets.enemies.koopaLeft[frame] :
                                assets.enemies.koopaRight[frame];
         if(levelTexture!=null) texture=levelTexture;
-        if(isWorld21(g) && "greenJump" in e && e.greenJump)
+        if(usesGroundObjectRuntime(g) && "greenJump" in e && e.greenJump)
             texture=facing<0?assets.world21.wingsLeft[frame]:assets.world21.wingsRight[frame];
     } else {
         // EnemyGfxHandler sees the counter from the gameplay pass that built
@@ -863,8 +863,8 @@ function drawEnemy(g, e) {
         // Goombas animate by XOR-flipping their base left-facing attributes
         // when FrameCounter bit 3 is clear; the CHR image itself is unchanged.
         // The two extracted textures are those two horizontal orientations.
-        local frame = isWorld21(g)?e.displayGfxFrame:g.goombaVisualFrame;
-        if (!g.player.dead && !isWorld21(g)) {
+        local frame = usesGroundObjectRuntime(g)?e.displayGfxFrame:g.goombaVisualFrame;
+        if (!g.player.dead && !usesGroundObjectRuntime(g)) {
             local counterBitSet = (gfxCounter & 0x08) != 0;
             local movingLeft = e.vx < 0.0;
             frame = counterBitSet == movingLeft ? 1 : 0;
@@ -892,7 +892,7 @@ function drawEnemy(g, e) {
         (e.kind == "goomba" ? e.x + goombaMotionLead : e.x - 1.0);
     local drawY = defeatedGoomba ? y - 8.0 :
         (e.kind == "goomba" ? y - 9.0 : y);
-    if(isWorld21(g) && e.kind=="koopa" &&
+    if(usesGroundObjectRuntime(g) && e.kind=="koopa" &&
         (visualState=="walking" || visualState=="falling")) {
         // OAM owns the buffered pre-movement origin; visible scanlines start
         // one pixel below the stored NES sprite Y coordinate.
@@ -900,10 +900,10 @@ function drawEnemy(g, e) {
         // subsequent frozen passes; the live origin then replaces old X.
         drawX=e.displayX;drawY=e.displayY+e.displayHeight-24.0+1.0;
     }
-    if(isWorld21(g) && e.kind=="goomba" &&
+    if(usesGroundObjectRuntime(g) && e.kind=="goomba" &&
         (visualState=="walking" || visualState=="falling" ||
          (visualState=="defeated" && "defeatedMotionRaw" in e && e.defeatedMotionRaw!=4))) drawX=e.displayX;
-    if(isWorld21(g) && e.kind=="koopa" && (visualState=="shell" || visualState=="shellMoving")) {
+    if(usesGroundObjectRuntime(g) && e.kind=="koopa" && (visualState=="shell" || visualState=="shellMoving")) {
         drawX=e.displayX;drawY=e.displayY+e.displayHeight-24.0+3.0;
     }
     if (g.level == 3) {
@@ -919,14 +919,14 @@ function drawEnemy(g, e) {
         if(visualState=="walking" || visualState=="falling") drawX=e.displayX;
     }
     local overwrittenHead=false;
-    if(isWorld21(g))
+    if(usesGroundObjectRuntime(g))
         foreach(score in g.floatingScores) if(score.owner==e && score.age>=1)
             overwrittenHead=true;
-    if(g.level==3 || isWorld21(g))
+    if(g.level==3 || usesGroundObjectRuntime(g))
         screenOamTexture(texture,floor(drawX)-visualCameraX(g),floor(drawY),16.0,height,
             // World 2-1 edge bits belong to the same prepared OAM image.
             // Other paths retain their integer pre-movement reconstruction.
-            (isWorld21(g)?floor(drawX):floor(e.previousX+(e.vx<0.0?0.5:0.0)))-
+            (usesGroundObjectRuntime(g)?floor(drawX):floor(e.previousX+(e.vx<0.0?0.5:0.0)))-
                 visualCameraX(g),0,overwrittenHead?1:0);
     else worldTexture(g, texture, floor(drawX), floor(drawY), 16.0, height);
 }
@@ -942,13 +942,13 @@ function drawFlag(g) {
     renderOffsetY=0.0;
     // OAM Y is the scanline immediately above a sprite.  EnemyGfxHandler
     // writes the flag at g.flagY, and the PPU exposes its first pixel at +1.
-    if((g.level==3 || isWorld21(g) || isWorld22(g)) && g.flagX-8.0-visualCameraX(g)<240.0)
+    if((g.level==3 || usesGroundObjectRuntime(g) || isWorld22(g)) && g.flagX-8.0-visualCameraX(g)<240.0)
         screenOamTexture(assets.scenery.flagpoleFlag,g.flagX-8.0-visualCameraX(g),
             g.displayFlagY+1.0,16.0,16.0,g.flagX-g.cameraX,
             // FlagpoleGfxHandler adds 8 then 12 to relative X for the score
             // baseline. ADC #8 for the third sprite retains that carry.
             g.flagX-8.0-visualCameraX(g)>=236.0?1:0);
-    else if(g.level!=3 && !isWorld21(g) && !isWorld22(g)) worldTexture(g, assets.scenery.flagpoleFlag,
+    else if(g.level!=3 && !usesGroundObjectRuntime(g) && !isWorld22(g)) worldTexture(g, assets.scenery.flagpoleFlag,
                  g.flagX - 8.0, g.displayFlagY + 1.0, 16.0, 16.0);
 }
 
@@ -964,7 +964,7 @@ function drawFireworks(g) {
 
 function drawCastle(g) {
     if(isWorld31(g) || (isWorld22(g) && g.stage=="intro")) return;
-    if(isWorld21(g)) {
+    if(usesGroundObjectRuntime(g)) {
         if(g.castleFlagVisible) worldTexture(g,assets.scenery.castleFlag,
             g.castleX+32,g.displayCastleFlagY+1,16,16);
         return;
@@ -1030,11 +1030,11 @@ function coinEffectDrawY(effect) {
 }
 
 function drawCoinEffect(g, effect) {
-    if (effect.active || (isWorld21(g) && effect.displayActive)) {
+    if (effect.active || (usesGroundObjectRuntime(g) && effect.displayActive)) {
         if (effect.displayPhase == "coin") {
             // The misc object is initialized in RAM before its two OAM sprites
             // reach the visible DMA page.
-            if (effect.frame <= (isWorld21(g)?1:2)) return;
+            if (effect.frame <= (usesGroundObjectRuntime(g)?1:2)) return;
             // JCoinGfxHandler selects $60-$63 directly from
             // (FrameCounter >> 1) & 3.  The visible DMA page is three counter
             // values behind the render-side counter at this capture point.
@@ -1067,7 +1067,7 @@ function drawEffects(g) {
         if (texture != null) {
             // The first enemy OAM row is replaced, not an additional pair.
             local y=score.displayY-(score.displayY<24.0?8.0:7.0);
-            if(isWorld21(g)) {
+            if(usesGroundObjectRuntime(g)) {
                 local slot=score.owner.slot>=0?score.owner.slot:score.owner.erasedSlot;
                 if(slot>=0) {
                     local offset=world21OamOffset(g,slot);
@@ -1140,8 +1140,8 @@ function drawHud(g) {
     if (!(parityIsEnabled() && g.parity.originPending) &&
         g.state != "nextStageLoad" && g.stageLoadFrames != 166 &&
         !(isWorld22(g) && "world22Transition" in g && !g.world22Transition.hudTimeReady) &&
-        g.state != "areaExitEntrance" && !(isWorld21(g) &&
-            (g.state=="areaEntrance" || ("hudTimeHidden" in g.world21 && g.world21.hudTimeHidden))) && g.state != "gameOverScreen" && g.state != "titleScreen")
+        g.state != "areaExitEntrance" && !(usesGroundObjectRuntime(g) &&
+            (g.state=="areaEntrance" || ("hudTimeHidden" in groundObjectState(g) && groundObjectState(g).hudTimeHidden))) && g.state != "gameOverScreen" && g.state != "titleScreen")
         drawHudNumber(g.displayTime, 3, 208.0, 24.0,
             !(g.state == "timeBonus" || g.state == "raiseFlag" ||
               g.state == "fireworks" || g.state == "postClearDelay" ||
@@ -1174,8 +1174,8 @@ function drawIntermediateLives(g) {
     drawHudGlyphs([0x20, 0x18, 0x1B, 0x15, 0x0D, 0x24,
                   g.world, 0x28, g.level], 88.0, 80.0);
     local spritesCleared=g.state == "nextStageLoad" && g.stageLoadFrames >= 148;
-    if(isWorld21(g) && g.state=="deathReload" && "lifeScreenEnd" in g.world21)
-        spritesCleared=g.deathReloadFrames>=g.world21.lifeScreenEnd+1;
+    if(usesGroundObjectRuntime(g) && g.state=="deathReload" && "lifeScreenEnd" in groundObjectState(g))
+        spritesCleared=g.deathReloadFrames>=groundObjectState(g).lifeScreenEnd+1;
     if (!spritesCleared)
         screenTexture(assets.mario.standRight, 96.0, 89.0, 16.0, 32.0);
     screenTexture(assets.hudFont[0x29], 120.0, 112.0, 8.0, 8.0);
@@ -1187,10 +1187,10 @@ function drawIntermediateLives(g) {
 // staged area spawn leaks onto the screen as a one-frame teleport.
 function areaTransitionOverlay(g) {
     if (g.state == "areaReload") {
-        if(isWorld21(g) && g.areaReloadTarget=="main" &&
-            (g.area=="sky" || ("returnPage" in g.world21 && g.world21.returnPage==10)) &&
+        if(usesGroundObjectRuntime(g) && g.areaReloadTarget=="main" &&
+            (g.area=="sky" || ("returnPage" in groundObjectState(g) && groundObjectState(g).returnPage==10)) &&
             g.areaReloadFrames<=3) return "sky";
-        if(isWorld21(g) && g.areaReloadTarget=="sky" && g.areaReloadFrames<=3) return "sky";
+        if(usesGroundObjectRuntime(g) && g.areaReloadTarget=="sky" && g.areaReloadFrames<=3) return "sky";
         if (g.areaReloadTarget == "underground") {
             if (g.areaReloadFrames <= 3)
                 return "sky";
@@ -1208,7 +1208,7 @@ function areaTransitionOverlay(g) {
 }
 
 function renderGame(g) {
-    if(!oamCollecting && ((isWorld21(g) || isWorld23(g)) && g.area=="main" && g.state=="playing" || isWorld22Water(g) || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
+    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g)) && g.area=="main" && g.state=="playing" || isWorld22Water(g) || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
         try {
             oamEntries={};oamEntries[0] <- {y=25}; // fixed HUD sprite zero
             oamCollecting=true;
@@ -1236,19 +1236,19 @@ function renderGameScene(g) {
             screenRect(0,0,256,240,sky?146.0/255:0,sky?144.0/255:0,sky?1.0:0);return;
         }
     }
-    if(isWorld21(g) && g.state=="areaReload" && g.areaReloadFrames==0) {
+    if(usesGroundObjectRuntime(g) && g.state=="areaReload" && g.areaReloadFrames==0) {
         g.state=g.areaReloadTarget=="underground"?"pipeDown":"pipeSide";
         renderGame(g);g.state="areaReload";
         return;
     }
-    if(isWorld21(g) && g.state=="gameOver") {
-        if(g.world21.gameOverFrames==0) {
+    if(usesGroundObjectRuntime(g) && g.state=="gameOver") {
+        if(groundObjectState(g).gameOverFrames==0) {
             g.state="playing";renderGame(g);g.state="gameOver";
-        } else if(g.world21.gameOverFrames<=2) {
+        } else if(groundObjectState(g).gameOverFrames<=2) {
             screenRect(0.0,0.0,LOGICAL_WIDTH,LOGICAL_HEIGHT,146.0/255.0,144.0/255.0,1.0);
         } else {
             screenRect(0.0,0.0,LOGICAL_WIDTH,LOGICAL_HEIGHT,0.0,0.0,0.0);
-            if(g.world21.gameOverFrames>=9) {
+            if(groundObjectState(g).gameOverFrames>=9) {
                 g.state="gameOverScreen";drawHud(g);g.state="gameOver";
                 drawHudGlyphs([0x10,0x0a,0x16,0x0e,0x24,0x18,0x1f,0x0e,0x1b],88,128);
             }
@@ -1303,30 +1303,30 @@ function renderGameScene(g) {
         return;
     }
     if (g.state == "deathReload") {
-        if(isWorld21(g) && g.deathReloadFrames<=1) {
+        if(usesGroundObjectRuntime(g) && g.deathReloadFrames<=1) {
             g.state="playing";renderGame(g);g.state="deathReload";return;
         }
-        if(isWorld21(g)) {
+        if(usesGroundObjectRuntime(g)) {
             // ScreenRoutines and the NMI display/OAM handoff have separate
             // latency: retain the old scene, blank to its palette, show the
             // lives nametable, then restore the area's palette before sprites.
             local frame=g.deathReloadFrames;
-            local end=("lifeScreenEnd" in g.world21)?g.world21.lifeScreenEnd:149;
+            local end=("lifeScreenEnd" in groundObjectState(g))?groundObjectState(g).lifeScreenEnd:149;
             if(frame>=10 && frame<=end+1) drawIntermediateLives(g);
             else if(frame<=4 || frame>=end+15)
                 screenRect(0.0,0.0,LOGICAL_WIDTH,LOGICAL_HEIGHT,146.0/255.0,144.0/255.0,1.0);
             else screenRect(0.0,0.0,LOGICAL_WIDTH,LOGICAL_HEIGHT,0.0,0.0,0.0);
             return;
         }
-        local areaRenderStart=isWorld21(g) && "lifeScreenEnd" in g.world21?
-            g.world21.lifeScreenEnd+1:149;
+        local areaRenderStart=usesGroundObjectRuntime(g) && "lifeScreenEnd" in groundObjectState(g)?
+            groundObjectState(g).lifeScreenEnd+1:149;
         // Screen disable first exposes the previous sky backdrop, then the
         // intermediate lives nametable.  The final twelve-count disable wait
         // exposes its black universal background before area rendering resumes.
         if (g.deathReloadFrames <= 8) {
             screenRect(0.0, 0.0, LOGICAL_WIDTH, LOGICAL_HEIGHT,
                        146.0 / 255.0, 144.0 / 255.0, 1.0);
-        } else if ((isWorld21(g) && g.deathReloadFrames==9) ||
+        } else if ((usesGroundObjectRuntime(g) && g.deathReloadFrames==9) ||
                    g.deathReloadFrames >= areaRenderStart) {
             screenRect(0.0, 0.0, LOGICAL_WIDTH, LOGICAL_HEIGHT,
                        0.0, 0.0, 0.0);
@@ -1367,7 +1367,7 @@ function renderGameScene(g) {
     if (g.world==1 && g.level == 3) drawWorld13Actors(g, true);
     if (isWorld24(g)) drawWorld24Actors(g, true);
     else if (g.level == 4) drawWorld14Actors(g, true);
-    if(isWorld21(g)) drawWorld21Actors(g,true);
+    if(usesGroundObjectRuntime(g)) drawWorld21Actors(g,true);
     // Pipe/entrance movement sets OAM priority bit 5 for Mario.  Draw him
     // before the background metatiles so non-transparent pipe/ground pixels
     // occlude the sprite exactly as the PPU does.
@@ -1376,20 +1376,20 @@ function renderGameScene(g) {
         (g.level == 2 && g.state == "world12Pipe") ||
         (isWorld22(g) && "world22Transition" in g &&
             (g.world22Transition.behindPipe || g.world22Transition.phase=="rise"));
-    if((isWorld21(g) || isWorld22(g)) && "displayBehindBackground" in g.player)
+    if((usesGroundObjectRuntime(g) || isWorld22(g)) && "displayBehindBackground" in g.player)
         playerBehindBackground=g.player.displayBehindBackground;
-    local playerHidden = g.state == "areaReload" || (isWorld21(g) && g.state=="deathEntrance") || ("displayVisible" in g.player && !g.player.displayVisible) || (isWorld24(g) && g.world24.drawAllHidden);
+    local playerHidden = g.state == "areaReload" || (usesGroundObjectRuntime(g) && g.state=="deathEntrance") || ("displayVisible" in g.player && !g.player.displayVisible) || (isWorld24(g) && g.world24.drawAllHidden);
     if (playerBehindBackground && !playerHidden) drawPlayer(g);
     // DrawStarFlag uses OAM attribute $22: opaque castle metatiles
     // cover the rising flag, including the crenellations at its final height.
-    if(isWorld21(g) && g.area=="main") drawCastle(g);
+    if(usesGroundObjectRuntime(g) && g.area=="main") drawCastle(g);
     renderOffsetY=g.displayBackgroundYOffset;
     drawTiles(g);
     renderOffsetY=0.0;
     drawPowerUps(g, false);
     if (g.area == "main") {
         if (!(g.level == 2 && g.stage == "intro")) drawFlag(g);
-        if(!isWorld21(g)) drawCastle(g);
+        if(!usesGroundObjectRuntime(g)) drawCastle(g);
     }
     drawFireworks(g);
     local hudBeforeSprites=g.state!="gameOver" && g.state!="warpComplete" &&
@@ -1400,11 +1400,11 @@ function renderGameScene(g) {
         renderOffsetY=0.0;
     }
     // Foreground star sprites cover the HUD background, like other OAM actors.
-    if(isWorld21(g)) drawPowerUps(g,false,true);
+    if(usesGroundObjectRuntime(g)) drawPowerUps(g,false,true);
     // Lower OAM indexes win sprite-over-sprite priority on the PPU.  Draw
     // higher enemy slots first so slot 0 is composited last by the host.
     local enemyDrawOrder=[5,4,3,2,1,0];
-    if(isWorld21(g)) {
+    if(usesGroundObjectRuntime(g)) {
         // SpriteShuffler rotates the enemy OAM allocation every three passes.
         // Lower OAM addresses win overlap, independently of the enemy slot.
         // ROM adds $58/$48/$38 with carry rebased to $28; the cumulative
@@ -1423,11 +1423,11 @@ function renderGameScene(g) {
     if (g.world==1 && g.level == 3) drawWorld13Actors(g, false);
     if (isWorld24(g)) drawWorld24Actors(g, false);
     else if (g.level == 4) drawWorld14Actors(g, false);
-    if(isWorld21(g)) drawWorld21Actors(g,false);
+    if(usesGroundObjectRuntime(g)) drawWorld21Actors(g,false);
     if(isWorld22Water(g)) drawWorld22Enemies(g);
     if(isWorld23(g)) drawWorld23Actors(g);
     if (!playerBehindBackground && !playerHidden) drawPlayer(g);
-    if(isWorld21(g) && g.area!="underground")
+    if(usesGroundObjectRuntime(g) && g.area!="underground")
         screenTexture(assets.world21.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld22Water(g)) screenTexture(assets.world22.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(!hudBeforeSprites) drawHud(g);
