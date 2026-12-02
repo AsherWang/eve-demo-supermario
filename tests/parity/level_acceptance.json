@@ -152,11 +152,27 @@
       "id": "3-2",
       "world": 3,
       "stage": 2,
-      "required_cases": [],
+      "required_cases": [
+        "world-3-2-original-clear"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
+      "route_review": {
+        "case": "world-3-2-original-clear",
+        "movie_sha256": "09d3eefb12dc159002efea1b9032a76a243f0ac07b8db5b2cecb3f2909c4ac0c",
+        "entrance_frame": 0,
+        "exit_frame": 1998,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-03",
+        "evidence": "Reviewed night-snow entrance, enemy route, flag1459, loading1998 and restored3-3 control2164. Complete fixed2218-frame controller movie, no deaths, three lives; six zero-tolerance gates pass. This covers the recorded route, not every possible play path."
+      },
       "required_branches": [],
-      "branch_review": null
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-03",
+        "evidence": "Reviewed original area pointer0x35 and enemy stream, full parsed course. No optional bonus area, warp or alternate exit. Checkpoint/death and shell interactions have separate mechanism regressions.",
+        "branches": []
+      }
     },
     {
       "id": "3-3",

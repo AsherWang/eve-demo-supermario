@@ -36,6 +36,41 @@
       "reports": "local-parity/reports/world-3-4-original-clear/index.html",
       "capture_root": "local-parity/world3-development-20261203/strict34-buffered-retry",
       "runtime_snapshot_commit": "13cc2bc"
+    },
+    {
+      "case": "world-3-2-original-clear",
+      "movie_sha256": "09d3eefb12dc159002efea1b9032a76a243f0ac07b8db5b2cecb3f2909c4ac0c",
+      "frames": 2218,
+      "failed_frames": 0,
+      "checks": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "reports": "local-parity/reports/world-3-2-original-clear/index.html",
+      "capture_root": "local-parity/world3-development-20261203/strict32-final-retry",
+      "runtime_snapshot_commit": "e6e7b24"
     }
   ]
 }
