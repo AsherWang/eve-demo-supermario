@@ -1,0 +1,89 @@
+{
+  "scope": "diagnostic course prefix only; NOT whole-movie strict acceptance",
+  "reference_frames": 2218,
+  "examined_frames": 1998,
+  "excluded_next_course_frames": 220,
+  "reference_sha256": "9057d502b86ba5b7896b651c121fe03277cee16eaf30a78cd5e2cc490440c666",
+  "actual_sha256": "1423b378c8b48075a75e30eebf2b77dde22b2c4565efce0d97b143d040b7fa00",
+  "core_fields_match": true,
+  "fields": {
+    "camera_x": {
+      "mismatch_frames": 0,
+      "first_frame": null
+    },
+    "time": {
+      "mismatch_frames": 0,
+      "first_frame": null
+    },
+    "score": {
+      "mismatch_frames": 0,
+      "first_frame": null
+    },
+    "coins": {
+      "mismatch_frames": 0,
+      "first_frame": null
+    },
+    "lives": {
+      "mismatch_frames": 0,
+      "first_frame": null
+    },
+    "frame_counter": {
+      "mismatch_frames": 0,
+      "first_frame": null
+    },
+    "player.x": {
+      "mismatch_frames": 0,
+      "first_frame": null
+    },
+    "player.y": {
+      "mismatch_frames": 0,
+      "first_frame": null
+    },
+    "player.x_speed_raw": {
+      "mismatch_frames": 0,
+      "first_frame": null
+    },
+    "player.y_speed_raw": {
+      "mismatch_frames": 0,
+      "first_frame": null
+    },
+    "player.size_raw": {
+      "mismatch_frames": 0,
+      "first_frame": null
+    },
+    "player.status_raw": {
+      "mismatch_frames": 0,
+      "first_frame": null
+    },
+    "player.x_position_fraction": {
+      "mismatch_frames": 0,
+      "first_frame": null
+    },
+    "player.x_acceleration_fraction": {
+      "mismatch_frames": 0,
+      "first_frame": null
+    },
+    "player.y_move_force": {
+      "mismatch_frames": 0,
+      "first_frame": null
+    },
+    "player.y_move_dummy": {
+      "mismatch_frames": 0,
+      "first_frame": null
+    }
+  },
+  "enemy_slots_match": false,
+  "enemy_mismatch_frames": 1652,
+  "first_enemy_mismatch": {
+    "frame": 0,
+    "reference": [
+      [
+        0,
+        271,
+        184,
+        -8
+      ]
+    ],
+    "actual": []
+  }
+}

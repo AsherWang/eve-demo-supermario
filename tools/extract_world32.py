@@ -7,10 +7,14 @@ def main():
  import argparse
  parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--rom',type=Path,required=True);args=parser.parse_args()
  raw=args.rom.read_bytes()
- assert hashlib.sha256(raw).hexdigest()=='f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de'
+ if hashlib.sha256(raw).hexdigest()!='f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de':
+  parser.error('unverified ROM')
  prg,chr_data=raw[16:32784],raw[32784:40976]
  ground=find_once(prg,bytes.fromhex('3f00200f291a0f0f36170f0f30210f0f27170f'),'ground palette')
- palette=list(prg[ground+3:ground+35]);palette[0]=0x0f
+ # Header $96 selects BackgroundColorCtrl=6, VRAM palette control $0a:
+ # NightSnowPaletteData, not the ordinary daytime green foliage palette.
+ snow=find_once(prg,bytes.fromhex('3f00040f30001000'),'night snow palette')
+ palette=list(prg[ground+3:ground+35]);palette[:4]=prg[snow+3:snow+7]
  graphics=find_once(prg,bytes.fromhex('242424242727272724242435'),'MetatileGraphics')
  out=ROOT/'assets/world32';out.mkdir(parents=True,exist_ok=True)
  cursor=graphics
