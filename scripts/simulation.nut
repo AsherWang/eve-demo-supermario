@@ -1864,6 +1864,7 @@ function stompGoomba(e) {
 }
 
 function enterKoopaShell(e) {
+    rememberWorld32ShellSpeed(e);
     local bottom = e.y + e.height;
     e.shellDirection = e.vx >= 0.0 ? 1 : -1;
     e.state = "shell";
@@ -1879,6 +1880,7 @@ function enterKoopaShell(e) {
 }
 
 function stopKoopaShell(e) {
+    rememberWorld32ShellSpeed(e);
     e.state = "shell";
     e.stateTimer = KOOPA_REVIVE_FRAMES * FIXED_DT;
     e.shellFrames = KOOPA_REVIVE_FRAMES;
@@ -2843,7 +2845,7 @@ function updateCourseClear(g, dt) {
                 // following pass at 1808.
                 // The end-level timer is six ticks of the shared 21-frame bank.
                 // World 2-3 can reach the castle at any divider phase.
-                g.clearDelayFrames = (isWorld22(g) || isWorld23(g)) ? 5*21+g.intervalTimerControl+1 :
+                g.clearDelayFrames = (isWorld22(g) || isWorld23(g) || isWorld32(g)) ? 5*21+g.intervalTimerControl+1 :
                     (g.level == 3 ? 118 : 6 * 21);
                 g.state = "postClearDelay";
             }

@@ -101,6 +101,7 @@ eve_init = function() {
     }
     if(parityIsEnabled() && "PARITY_START_WORLD" in getroottable() && PARITY_START_WORLD==3) {
         startLevel(game,3,PARITY_START_LEVEL);
+        if(PARITY_START_LEVEL==2) initializeWorld32Parity(game);
         if(PARITY_START_LEVEL==1) {
             initializeWorld31Parity(game);
             if("PARITY_CHECKPOINT_PAGE" in getroottable() && PARITY_CHECKPOINT_PAGE>0)

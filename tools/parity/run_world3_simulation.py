@@ -15,6 +15,7 @@ def main():
  stage=movie['level'];setup=f'local g=createGame();startLevel(g,3,{stage});\n'
  if not args.normal_start:
   if stage==1:setup+='initializeWorld31Parity(g);\n'
+  if stage==2:setup+='initializeWorld32Parity(g);\n'
   setup+='g.player.parityOriginFriction=true;\n'
  source="""eve_init <- function() {};eve_update <- function(dt) {};eve_render <- function() {};eve_quit <- function() {};
 dofile("main.nut");loadTexture=function(path){return path;};loadAssets();PARITY_MOVIE_ENABLED=false;

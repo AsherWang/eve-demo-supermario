@@ -1343,6 +1343,15 @@ function renderGameScene(g) {
         return;
     }
     if (g.state == "nextStageLoad" && g.stageLoadFrames < 165) {
+        // Castle-to-daylight loading first blanks with the old black palette;
+        // the destination universal color transfers before entrance sprites.
+        if(isWorld41(g) && "loadingWorldTransition" in g && g.loadingWorldTransition) {
+            if(g.stageLoadFrames>=162) screenRect(0,0,256,240,146.0/255,144.0/255,1.0);
+            else if(g.stageLoadFrames<=7 || g.stageLoadFrames>=149) screenRect(0,0,256,240,0,0,0);
+            else drawIntermediateLives(g);
+            return;
+        }
+
         if(isWorld23(g) && "loadingRenderLevel" in g && g.loadingRenderLevel==2 && g.stageLoadFrames>=162) {
             screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;
         }
