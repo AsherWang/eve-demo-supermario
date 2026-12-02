@@ -305,3 +305,21 @@ after the hook is formally integrated.
 Old native full-003's semantic events (158) and modeled APU writes (13823)
 already pass exact comparison, under `world32-audio-diagnostic-003`.
 PCM rendering and all gates against the corrected native remain pending.
+
+
+## Remaining transition-only pixels after contact fix
+
+`world32-native-animation-006` is a complete 2218-frame capture based on
+main 13cc2bc plus the now-integrated contact-animation hook. Exact image
+comparison `world32-native-comparison-006` has only four failures:
+1998 = 216 pixels (unwanted central WORLD 3-2 completion overlay),
+2000/2001/2002 = 61440 pixels each (daytime blue instead of black blanking).
+All eight contact-animation mismatches are resolved. No missing frames.
+
+Shared render integration required: exclude `isWorld32(g)` from the
+`drawHud` levelComplete central-label branch; include destination
+`isWorld33(g)` in the night-black `nextStageLoad && stageLoadFrames<=3`
+branch. `run_world32_actual.py --stage-transition-render-hooks` applies
+exactly these two changes only in its diagnostic snapshot and records them.
+The ordinary runtime checkout is untouched. Parent is producing standard
+reference artifacts; worker does not repeat that reference capture.
