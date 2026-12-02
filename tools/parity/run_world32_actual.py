@@ -47,6 +47,20 @@ if __name__=='__main__':
         if source.count(before)!=1:raise RuntimeError('flag animation hook no longer unique')
         simulation.write_text(source.replace(before,after),encoding='utf-8',newline='\n')
         (output/'stage-animation-hook.json').write_text(json.dumps({before:after})+'\n')
+    if '--stage-transition-render-hooks' in sys.argv:
+        sys.argv.remove('--stage-transition-render-hooks')
+        render=project/'scripts/render.nut';source=render.read_text(encoding='utf-8')
+        replacements={
+            'g.state == "levelComplete" && g.level != 3 && !isWorld22(g)':
+                'g.state == "levelComplete" && g.level != 3 && !isWorld22(g) && !isWorld32(g)',
+            '            if(isWorld31(g) || isWorld32(g)) screenRect(0,0,256,240,0,0,0);':
+                '            if(isWorld31(g) || isWorld32(g) || isWorld33(g)) screenRect(0,0,256,240,0,0,0);',
+        }
+        for before,after in replacements.items():
+            if source.count(before)!=1:raise RuntimeError('transition render hook no longer unique: '+before)
+            source=source.replace(before,after)
+        render.write_text(source,encoding='utf-8',newline='\n')
+        (output/'stage-transition-render-hooks.json').write_text(json.dumps(replacements,indent=2)+'\n')
     common=Path(subprocess.check_output(['git','rev-parse','--git-common-dir'],cwd=ROOT,text=True).strip())
     if not common.is_absolute():common=ROOT/common
     native=common.resolve().parent/'native/bin'
