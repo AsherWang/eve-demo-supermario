@@ -405,6 +405,17 @@ function spawnPowerUp(g, tx, ty, kind) {
         displayPalette = 2, preparedPalette = 2,
         active = true
     });
+    if(usesGroundObjectRuntime(g)) {
+        // SetupPowerUp changes ID/position/state, not slot 5 motion registers.
+        local item=g.powerups[g.powerups.len()-1],state=groundObjectState(g);
+        item.nesXSpeed <- 0;
+        if("slot5Motion" in state) {
+            item.nesYSpeed=state.slot5Motion.speed;
+            item.nesYMoveForce=state.slot5Motion.force;
+            item.nesYDummy=state.slot5Motion.dummy;
+            item.nesXSpeed=state.slot5Motion.xSpeed;
+        }
+    }
     parityRecordEvent(g, "gameplay", "powerup_spawn",
         ",\"kind\":\"" + kind + "\",\"tile_x\":" + tx + ",\"tile_y\":" + ty);
 }
@@ -1462,6 +1473,7 @@ function movePowerUp(g, item, dt) {
             item.romY = item.targetY;
             item.emerging = false;
             item.settleFrame = 0;
+            if(usesGroundObjectRuntime(g)) {item.nesXSpeed=16;item.vx=NES_FRAME_RATE;}
         }
         return;
     }
@@ -1544,8 +1556,13 @@ function updatePowerUps(g, dt) {
         }
         if (!item.active) continue;
         movePowerUp(g, item, dt);
-        if(usesGroundObjectRuntime(g)) groundObjectState(g).slot5YDummy <- item.nesYDummy;
-        if(usesGroundObjectRuntime(g) && item.visible && item.x<g.cameraX-72) {
+        if(usesGroundObjectRuntime(g)) {
+            if(!item.emerging) item.nesXSpeed <- floor(item.vx/NES_FRAME_RATE*16).tointeger();
+            groundObjectState(g).slot5YDummy <- item.nesYDummy;
+            groundObjectState(g).slot5Motion <- {speed=item.nesYSpeed,force=item.nesYMoveForce,
+                dummy=item.nesYDummy,xSpeed=item.nesXSpeed};
+        }
+        if(usesGroundObjectRuntime(g) && item.visible && item.x<projectedEnemyCameraX(g)-72) {
             item.active=false;
             continue;
         }
@@ -2180,11 +2197,10 @@ function updateNormalEnemyCollisions(g, actor = null) {
     }
 }
 
-function updateGoombas(g, dt) {
-    if(usesGroundObjectRuntime(g)) groundObjectState(g).releasedSlots <- [false,false,false,false,false];
-    local p = g.player;
-    // Enemy stream parsing follows ScrollHandler in the original frame.  Use
-    // the screen edge that this frame's pending scroll will expose.
+function projectedEnemyCameraX(g) {
+    // Original ScrollHandler precedes both slot-5 powerups and normal enemies.
+    // Host camera commit is later; all offscreen checks need this same edge.
+    local p=g.player;
     local projectedCameraX = g.cameraX;
     if (p.nesXScroll > 0 && !p.scrollSideCollisionTimer &&
         !(usesGroundObjectRuntime(g) && g.area=="sky" && p.previousY-(p.big?0:16)>=256)) {
@@ -2195,6 +2211,15 @@ function updateGoombas(g, dt) {
             projectedCameraX += scroll;
         }
     }
+    return projectedCameraX;
+}
+
+function updateGoombas(g, dt) {
+    if(usesGroundObjectRuntime(g)) groundObjectState(g).releasedSlots <- [false,false,false,false,false];
+    local p = g.player;
+    // Enemy stream parsing follows ScrollHandler in the original frame.  Use
+    // the screen edge that this frame's pending scroll will expose.
+    local projectedCameraX = projectedEnemyCameraX(g);
     // Enemy graphics and boxes sample the origins before movement. Higher
     // slots can turn a lower slot after that lower slot has already moved.
     if(usesGroundObjectRuntime(g)) foreach(e in g.goombas) if(e.alive) {
@@ -3191,7 +3216,7 @@ function updateNextStageLoad(g) {
         g.vramBufferAddrCtrl = 6;
     else if (g.stageLoadFrames == 160)
         g.vramBufferAddrCtrl = g.level==4?4:2;
-    if (g.stageLoadFrames == 161 && isWorld31(g)) g.vramBufferAddrCtrl=10; // Snow palette packet.
+    if (g.stageLoadFrames == 161 && (isWorld31(g) || isWorld32(g))) g.vramBufferAddrCtrl=10; // Snow palette packet.
     if (g.stageLoadFrames == 164) {
         parityRecordEvent(g, "music", g.level==4?"castle":"overworld");
         g.soundEvents.append("resume_music");
