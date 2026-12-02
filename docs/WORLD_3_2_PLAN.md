@@ -323,3 +323,24 @@ branch. `run_world32_actual.py --stage-transition-render-hooks` applies
 exactly these two changes only in its diagnostic snapshot and records them.
 The ordinary runtime checkout is untouched. Parent is producing standard
 reference artifacts; worker does not repeat that reference capture.
+
+
+## Final worker handoff to parent
+
+Committed `tests/fixtures/world32_native_handoff.json` records exact paths,
+hashes, the four remaining full-movie image differences, and gate scope.
+Parent's standard full reference under
+`D:/workspace/eve-demos/super-mario/local-parity/world3-development-20261203/strict32-main/reference/world-3-2-original-clear`
+has a passing 2218-state/APU continuous proof. Its movie hash is
+`09d3eefb12dc159002efea1b9032a76a243f0ac07b8db5b2cecb3f2909c4ac0c`.
+JSON content equals the worker bf2... movie, but the file bytes/hash differ;
+never relabel old native manifests as the new hash.
+
+Parent 4d0d6ca covers the night-black loading condition. At handoff its
+`drawHud` central levelComplete-label branch still needs `&& !isWorld32(g)`
+to remove frame 1998's extra 216 pixels. This was reported before parent
+final capture. Parent owns final native and six-gate acceptance. Worker
+queued native 010 was canceled before acquiring the GPU lock; the lock was
+not touched. Failed Vulkan startup directories 004 and 008 are retained.
+No claim of a passing whole-movie image gate or all-six-gate completion is
+made by this handoff. No ROM or shared-runtime edits are part of worker commits.
