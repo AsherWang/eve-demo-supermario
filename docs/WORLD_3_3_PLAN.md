@@ -1,0 +1,28 @@
+# World 3-3 worker integration
+
+Base: main 5568751. Isolated branch codex/world33-development. No shared runtime edits.
+
+## Parent integration hooks
+
+- Load `scripts/world33.nut` after world13 helpers; module loads its generated data/map.
+- Asset startup: `loadWorld33Assets()` (after shared assets).
+- Registry: `{world=3,stage=3,checkpointPage=4,load=function(g){startWorld33(g);}}`.
+- `startWorld33(g,page=0)`: retains big/fire, creates fresh enemies/platforms, normal entry x=page*256+40,y=176. Sets world=3,level=3,stage="world33",area="main",time=300.
+- Gameplay dispatch: `updateWorld33Actors(g)` instead of `updateWorld13Actors(g)` for `isWorld33(g)`. Shared player, coin, shell, red Koopa and red Paratroopa demotion remain active. Module deliberately uses existing world13 collision arrays/actor field names.
+- Render background: `drawWorld33Background(g)` (black); tiles: `world33TileTexture(g,tx,ty,tile)`; actors: `drawWorld33Actors(g,behind)`. Coins use assets.world33.coins; red Koopa/Paratroopa textures may reuse identical world13 sprite palette. Snow palette applies only to terrain group 0.
+- Death dispatch: `updateWorld33DeathReload(g)` provides functional 166-frame reload; parent may use generic definition checkpointPage=4 handling. Exact death-loading timing is not parity validated.
+- `world33LevelDescriptor()` provides pointer 0x20, entry, flag column 151, castle column 154, checkpoint 4, 300 seconds, no bonus/warp branches.
+- Normal exit uses shared flag/settlement. Parent registers 3-4 loader; isolated harness stops at levelComplete and does not fabricate next-stage completion.
+- Strict reference registration: movie world=3,level=3 uses `build_world33_origin_lua` from tools/parity/world33_reference.py. This only selects stage before initialization; full route thereafter is controller-only. Do not register as accepted yet.
+
+## Original data and scope
+
+Verified ROM SHA256 f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de. Streams: area $a46b (99 bytes), enemies $9e59 (37 bytes). ROM is not committed.
+
+164x13 metatiles/collision columns extracted by the original parser in a single forward pass. `assets/world33/map-manifest.json` records source/output hashes. The extraction-only player-above-map fixture is NOT a gameplay movie. First failed capture (64 columns) is retained locally in local-parity/world33-map-01; successful capture world33-map-02. Capture uses the common-repository world23_capture_lock and releases it on success or exception.
+
+Actual objects: horizontal moving platforms, one drop platform, two balance pairs, Goomba, red Koopas and one vertical red Paratroopa. Balance motion conserves paired height, decelerates after stepping off, snaps at top stop and breaks under continued rider load; broken platforms fall independently. Exact enemy-slot allocator/fraction inheritance and rope VRAM/OAM rendering still require reference comparison.
+
+## Validation (in progress)
+
+Controller-only CPU search found a normal-entry to shared levelComplete route in 1760 frames, trial 229, no deaths, no player patches. Fixed movie: tests/parity/movies/world-3-3-gameplay-clear.json. Independent replay and ROM reference still pending at this commit. Not strict acceptance: all six gates remain unrun/unregistered. Dynamic balance rope rendering and exact score popup timing remain unfinished.
