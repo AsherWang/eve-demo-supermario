@@ -174,9 +174,9 @@ function updateWorld33Platforms(g) {
     local projectedCameraX=g.cameraX+(p.nesXScroll>0?p.nesXScroll:0);
     foreach(platform in g.platforms) {
         if(platform.retired) continue;
-        local retireAfterMove=platform.awake && platform.x<projectedCameraX-73.0;
+        local retireAfterMove=platform.awake && platform.x<=projectedCameraX-73.0;
         if(platform.motion=="balance" && platform.partner!=null)
-            retireAfterMove=retireAfterMove && platform.partner.x<projectedCameraX-73.0;
+            retireAfterMove=retireAfterMove && platform.partner.x<=projectedCameraX-73.0;
         local newlyAwake=false;
         if(!platform.awake) {
             local boundary=floor((g.cameraX+LOGICAL_WIDTH-1.0+48.0)/16.0)*16.0;
@@ -285,8 +285,12 @@ function world33RememberEnemyFractions(g) {
         local flying=("paratroopa" in e) && e.paratroopa;
         if(e.slot>=0 && e.world33LastSlot<0 && !flying)
             e.x=floor(e.x)+g.world33SlotFractions[slot]/256.0;
-        g.world33SlotFractions[slot]=flying?(e.originalY&255):
-            floor((e.x-floor(e.x))*256.0).tointeger();
+        // Shared stomp geometry rounds the stopped Goomba origin, but the
+        // ROM retains Enemy_X_MoveForce. Preserve the last moving fraction
+        // until another actor inherits this slot; the corpse does not move.
+        if(e.state!="defeated")
+            g.world33SlotFractions[slot]=flying?(e.originalY&255):
+                floor((e.x-floor(e.x))*256.0).tointeger();
         e.world33LastSlot=e.slot;
     }
 }
