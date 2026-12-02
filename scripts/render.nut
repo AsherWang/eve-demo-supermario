@@ -788,7 +788,7 @@ function drawLevelCoins(g) {
     foreach (coin in g.levelCoins) {
         if (!coin.active && !("visualErasePending" in coin && coin.visualErasePending)) continue;
         local phase = g.displayColorPhase;
-        local texture = isWorld22Water(g)?assets.world22.coins[phase]:isWorld33(g)?assets.world33.coins[phase]:isWorld34(g)?world34Assets.coins[phase]:isWorld24(g)?world24Assets.coins[phase]:isWorld23(g)?assets.world23.coins[phase]:
+        local texture = isWorld32(g)?world32CoinTexture(g):isWorld22Water(g)?assets.world22.coins[phase]:isWorld33(g)?assets.world33.coins[phase]:isWorld34(g)?world34Assets.coins[phase]:isWorld24(g)?world24Assets.coins[phase]:isWorld23(g)?assets.world23.coins[phase]:
             g.level == 3 || (usesGroundObjectRuntime(g) && g.area=="sky") ? assets.world13.coins[phase] :
             assets.items.undergroundCoins[phase];
         worldTexture(g, texture,
@@ -938,11 +938,11 @@ function drawEnemy(g, e) {
 function drawFlag(g) {
     renderOffsetY=g.displayBackgroundYOffset;
     for (local y = 48.0; y <= 176.0; y += 16.0)
-        worldTexture(g, assets.scenery.flagShaft, g.flagX, y, 16.0, 16.0);
+        worldTexture(g, (isWorld32(g)?world32FlagpoleTexture(false):assets.scenery.flagShaft), g.flagX, y, 16.0, 16.0);
     // The flagpole-ball metatile stores its eight visible scanlines in the
     // lower half of a 16px canvas.  FlagpoleObject places that metatile at
     // row 2, so its visible outline starts at y=40.
-    worldTexture(g, assets.scenery.flagBall, g.flagX, 32.0, 16.0, 16.0);
+    worldTexture(g, (isWorld32(g)?world32FlagpoleTexture(true):assets.scenery.flagBall), g.flagX, 32.0, 16.0, 16.0);
     renderOffsetY=0.0;
     // OAM Y is the scanline immediately above a sprite.  EnemyGfxHandler
     // writes the flag at g.flagY, and the PPU exposes its first pixel at +1.
