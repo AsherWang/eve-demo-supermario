@@ -64,4 +64,10 @@ requireSelfTest(g.player.x==438 && g.player.nesXSpeed==0 && (g.player.collisionB
 g.player.x=470;g.player.y=72;g.player.nesYSpeed=-4;
 world33PlatformContact(g,platform);
 requireSelfTest(g.player.nesYSpeed==1,"platform underside kills ascending jump");
+// First platform edge: x+13 is inclusive, even when width=12 would miss.
+g.player.x=419;g.player.y=50;g.player.nesYSpeed=4;g.player.grounded=false;
+platform.x=432;platform.y=64;
+world33PlatformRider(g,platform,432,64,432,64);
+requireSelfTest(g.player.y==48 && g.player.grounded && g.player.nesYSpeed==0,
+    "ROM inclusive right edge lands on first platform without one-frame delay");
 print("WORLD33_REGRESSION_OK\n");

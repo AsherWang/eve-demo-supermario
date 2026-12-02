@@ -4,16 +4,16 @@ eve_init <- function() {};eve_update <- function(dt) {};eve_render <- function()
 dofile("main.nut");loadTexture=function(path) {return path;};loadAssets();PARITY_MOVIE_ENABLED=false;
 dofile("tools/regression/world33_hooks.nut");loadWorld33Assets();
 local best=0.0;
-for(local trial=0;trial<2500;trial+=1) {
+for(local trial=0;trial<5000;trial+=1) {
     local g=createGame();initializeWorld33Diagnostic(g);
     
     local random=trial+1,hold=0,wait=trial%31,masks=[],lastJump=-100;
-    for(local f=0;f<32500;f+=1) {
+    for(local f=0;f<3600;f+=1) {
         random=(random*1103515245+12345)&0x7fffffff;
         local mask=130,p=g.player;
         if(f<=wait) mask=0;
         else if(g.state=="playing") {
-            if(p.grounded && f-lastJump>8) {
+            if(p.grounded && f-lastJump>8 && !g.input.jumpDown) {
                 local ahead=12+(trial%7)*5;
                 local foot=floor((p.y+p.height+2)/16).tointeger();
                 local tx=floor((p.x+ahead)/16).tointeger();

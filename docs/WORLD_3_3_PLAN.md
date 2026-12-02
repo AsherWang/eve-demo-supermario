@@ -72,3 +72,10 @@ The earlier Goomba attribution was premature. Exact register comparison finds th
 On the retained 1763-frame failed movie, this correction makes player X/Y exactly equal through frame 404; the first speed disagreement is frame 404 after both players have fallen below the screen. The host starts pit-death motion earlier than the original. This is a shared death/physics issue for parent integration, not a module-local platform-contact defect. The first two horizontal platforms also match at the investigated frames 230¨C240.
 
 The corrected normal-entry gameplay movie is now **1790 frames** (trial 1553), independently replayed without deaths: flag frame 1148, settlement frame 1789. `world-3-3-original-candidate.json` adds 200 neutral controller frames for original next-stage loading; it is a candidate, not an accepted reference. Exact-field diagnostics are reproducible using tools/parity/compare_world33_states.py; this tool does not relax tolerances or grant strict acceptance.
+
+
+## Continued strict-state diagnosis: inclusive platform landing
+
+The 1990-frame candidate in world33-reference-entry failed (minimum lives 1, furthest X=883). Its first live-route mismatch is frame 231: ROM player x=419 reaches a platform at x=432 with bounding-box right edge x+13; the old width=12 rider helper misses it until the following frame. World33 now uses its own rider helper with original small/big bounding-box edges and a 0..5px top-contact window, including contact while the platform moves. Isolated fixture reproduces the exact x=419, y=50, platform=(432,64) contact.
+
+Replaying the retained candidate after this fix gives exact player X/Y through frame 371; the next mismatch is again shared pit-death timing after the failed input path falls below screen. The current gameplay movie is now **1773 frames** (trial 1885): flag frame 1128, settlement frame 1772, minimum lives 3. Search now releases a held jump before requesting another, so landing during a held jump no longer perpetually refreshes the same press; every trial still starts normally and exports controller input only. Candidate original movie is 1973 frames including 200 neutral tail frames.

@@ -264,7 +264,7 @@ function updateWorld33Platforms(g) {
             if(newY>=256.0) newY-=256.0;
         }
         platform.x=newX;platform.y=newY;
-        world13PlatformRider(g,platform,oldX,oldY,newX,newY);
+        world33PlatformRider(g,platform,oldX,oldY,newX,newY);
         // Erase only after the final movement pass so both horizontal and
         // vertical fractional bytes survive for the next object in this slot.
         if(retireAfterMove) {
@@ -319,14 +319,24 @@ function world33TileTexture(g,tx,ty,tile) {
     return meta in assets.world33.metatiles?assets.world33.metatiles[meta]:null;
 }
 function world33Riding(g,p) {
-    local a=g.player;
-    return !a.dead && a.nesYSpeed>=0 && a.x+a.width>=p.x && a.x<=p.x+p.width &&
-        a.previousY+a.height<=p.previousY+2.5 && a.y+a.height>=p.y-0.01;
+    local a=g.player,small=!a.big || a.crouching;
+    local feet=floor(a.y)+a.height-p.y;
+    return !a.dead && a.nesYSpeed>=0 && floor(a.x)+(small?13:14)>=p.x &&
+        floor(a.x)+(small?3:2)<=p.x+p.width && feet>=0 && feet<6;
+}
+function world33PlatformRider(g,platform,oldX,oldY,newX,newY) {
+    local p=g.player,small=!p.big || p.crouching;
+    local feet=floor(p.y)+p.height-oldY;
+    if(p.dead || p.nesYSpeed<0 || feet<0 || feet>=6 ||
+       floor(p.x)+(small?13:14)<oldX || floor(p.x)+(small?3:2)>oldX+platform.width) return;
+    p.x+=newX-oldX;p.pendingPlatformXScroll+=(newX-oldX).tointeger();
+    p.y=newY-p.height;p.grounded=true;p.entranceFalling=false;
+    p.vy=0.0;p.nesYSpeed=0;p.nesYMoveForce=0;
 }
 function world33StopPlatform(p) {p.verticalSpeed=0;p.verticalForce=0;}
 function world33Carry(g,p,oldY) {
     p.y=p.verticalY.tofloat();
-    world13PlatformRider(g,p,p.x,oldY,p.x,p.y);
+    world33PlatformRider(g,p,p.x,oldY,p.x,p.y);
 }
 function updateWorld33Scales(g) {
     foreach(p in g.platforms) {

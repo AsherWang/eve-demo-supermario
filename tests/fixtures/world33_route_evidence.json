@@ -1,14 +1,14 @@
 {
-  "movie_sha256": "4317947e950424b45d25553fe226e3f85065a1782e570e2431a7b2a7091ad6a6",
-  "frames": 1790,
+  "movie_sha256": "cfbcbed90a9964ad31981b3abd40732508473b4e8ac125b43c6e4bf2be0990d1",
+  "frames": 1773,
   "entrance_x": 40.0,
-  "flag_frame": 1148,
-  "settlement_frame": 1789,
+  "flag_frame": 1128,
+  "settlement_frame": 1772,
   "minimum_lives": 3,
   "successful_normal_route": true,
   "strict_parity_accepted": false,
   "limitation": "CPU gameplay diagnostic. Shared next-stage loader and all six strict parity gates require separate evidence.",
   "baseline": "5568751",
   "route": "tests/parity/movies/world-3-3-gameplay-clear.json",
-  "supersedes": "1763-frame movie from before the normal-entry acceleration correction"
+  "supersedes": "1790-frame pre-inclusive-platform-edge movie"
 }

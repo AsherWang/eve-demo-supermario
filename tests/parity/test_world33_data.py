@@ -45,7 +45,7 @@ class World33DataTests(unittest.TestCase):
         with self.assertRaises(ValueError):build_world33_origin_lua(10)
     def test_movie_controller_only(self):
         m=json.loads((ROOT/'tests/parity/movies/world-3-3-gameplay-clear.json').read_text())
-        self.assertEqual((m['world'],m['level'],m['frames']),(3,3,1790))
+        self.assertEqual((m['world'],m['level'],m['frames']),(3,3,1773))
         for event in m['inputs']:
             self.assertEqual(set(event),{'port','start','end','buttons'})
             self.assertTrue(set(event['buttons'])<={'a','b','right'})
