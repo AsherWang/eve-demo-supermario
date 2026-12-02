@@ -2,10 +2,22 @@
 dofile("scripts/generated/world32_data.nut");
 dofile("scripts/generated/world32_map.nut");
 function isWorld32(g) {return g.world==3 && g.level==2;}
+function initializeWorld32Parity(g) {
+    // Offline reference origin only; never called by startWorld32 gameplay.
+    // Verified 3-2 first-control RAM: $09=1a,$077f=01,$0787=17,$06d4=01.
+    g.nesFrameCounter=0x1a;g.intervalTimerControl=1;
+    g.gameTimerControl=23;g.colorRotateOffset=1;g.displayColorPhase=0;
+    g.pendingColorPhase=0;g.colorPhasePending=false;g.player.movingDir=0;
+}
+function world32CourseClearDelay(g) {
+    // DelayToAreaEnd uses six interval-bank ticks, not a fresh 126 frames.
+    // Same ROM divider rule already used by the accepted 2-2/2-3 routes.
+    return 5*21+g.intervalTimerControl+1;
+}
 function world32LevelDescriptor() {
     return {world=3,level=2,stage="world32",metatiles=ROM_WORLD_3_2_METATILES,
         blocks=ROM_WORLD_3_2_BLOCKS,enemies=ROM_WORLD_3_2_ENEMIES,
-        entry={x=40,y=176},goal={flagColumn=209,castleColumn=213},time=300,groundObjectRuntime=true,areaPointer=0x35,checkpoint={cameraThreshold=1536,page=6},areaLinks=[],branchesPlayable=true,palette="night",music="overworld"};
+        entry={x=40,y=176},goal={flagColumn=209,castleColumn=213},time=300,groundObjectRuntime=true,areaPointer=0x35,checkpoint={cameraThreshold=1536,page=6},areaLinks=[],branchesPlayable=true,palette="night-snow",music="overworld"};
 }
 function loadWorld32Assets() {
     loadWorld21Assets();

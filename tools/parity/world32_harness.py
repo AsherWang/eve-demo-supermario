@@ -17,6 +17,13 @@ local originalPipe=tryWorld21BonusPipe;
 tryWorld21BonusPipe=function(g){return isWorld32(g)?false:originalPipe(g);};
 local originalDeath=updateDeathReload;
 updateDeathReload=function(g){if(isWorld32(g)) updateWorld32DeathReload(g);else originalDeath(g);};
+local originalCourseClear=updateCourseClear;
+updateCourseClear=function(g,dt){
+    local previous=g.state;
+    originalCourseClear(g,dt);
+    if(isWorld32(g) && previous!="postClearDelay" && g.state=="postClearDelay")
+        g.clearDelayFrames=world32CourseClearDelay(g);
+};
 local originalSimulation=simulateFixed;
 simulateFixed=function(g,dt){
     // Keep the accepted endpoint at 3-2 settlement, without fabricating 3-3.

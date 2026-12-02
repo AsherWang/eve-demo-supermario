@@ -16,6 +16,8 @@ Load `scripts/world32.nut` after World 2-1 helpers. Register
 | `startWorld32(g)` | Set up actual map, collision, original enemy stream, pipe plant, items and goal; called through `startLevel` to preserve score/lives/power |
 | `loadWorld32Assets()` | Load night ground metatiles; shared item/enemy sprites still come from normal ground assets |
 | `world32TileTexture(g,tx,ty,tile)` | Map texture dispatch; changed blocks fall back to `tileTexture`; hidden/blank cells expose a used block after activation |
+| `initializeWorld32Parity(g)` | Offline fixture origin only: counters from captured first control, never called in normal gameplay |
+| `world32CourseClearDelay(g)` | `5*21+intervalTimerControl+1`; call when entering postClearDelay, replacing fixed 126-frame wait |
 | `initializeWorld32Checkpoint(g,page,entryCounter=null)` | Reset entrance at page*256+40 and restore parser/actor admission; normally page 0 or 6 |
 | `updateWorld32DeathReload(g)` | ROM-style lives screen and page-6 respawn; timer resets to 301 then first normal tick to 300 |
 | Actor and item hooks | Reuse `updateWorld21Actors`, `parseWorld21PlantColumn`, `drawWorld21Actors`, ground slot allocation, block motion/restoration, star and shell handling |
@@ -28,7 +30,7 @@ state. Shared `isWorld21` mechanics need a ground-family predicate admitting
 3-2, while actual 2-1 pipe/vine/branch entry must remain exact-world gated.
 `tryStartAreaTransition` must return false for 3-2: no optional area branch.
 The standalone harness demonstrates these hooks without modifying shared files.
-Render the 3-2 sky black and use its own metatile table, not 3-1 snow tiles.
+Render the 3-2 sky black and use its own metatile table. Header BackgroundColorCtrl=6 selects the same night-snow foliage palette as 3-1 (white trees).
 Draw shared plants using the ground actor path. World-aware reset, death and
 next-stage dispatch must precede legacy `g.level==2` routes to 1-2.
 Next-stage loading must use descriptor time 300 rather than world-wide 400.
@@ -39,7 +41,7 @@ Verified ROM SHA256:
 `f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de`.
 World3Areas = `$24,$35,$20,$63`; 3-2 uses GroundArea22.
 Area stream `$ac02`, length 51; enemy stream `$a0b3`, length 37.
-Header `$96,$31` selects nighttime ground with 300 seconds.
+Header `$96,$31` selects nighttime ground with 300 seconds and NightSnowPaletteData ($0f,$30,$00,$10) for background palette zero.
 HalfwayPageNybbles World3 `$66,$40`: 3-2 checkpoint page 6.
 
 Items: powerup question block (60,6), star brick (77,5), multi-coin brick
@@ -59,8 +61,8 @@ inventory are in `assets/world32/manifest.json`.
   `levelComplete` without inventing a next-level implementation.
 - Strict six-gate whole-level acceptance is **NOT PASSED**. Shared reference
   registry and actual capture adapter remain parent integration work.
-- Full normal route, regression results and retained evidence will be added
-  after execution; partial maps and local probes are not whole-level passes.
+- Full normal route and original-ROM route are now complete; see results below.
+  Partial diagnostics still do not constitute six-gate whole-level acceptance.
 
 ## First implementation validation
 
@@ -83,7 +85,9 @@ inventory are in `assets/world32/manifest.json`.
 `tests/parity/movies/world-3-2-host-route.json`: **2019 frames**, normal small
 Mario entrance, three lives throughout, no death, reaches settled
 `levelComplete` at frame 2018. Flag slide begins 1458, time bonus 1619,
-castle flag 1860. Evidence `local-parity/world32-route-final-001/` includes
+castle flag 1860. After the divider hook, settlement finishes at frame 2016
+(the movie still records all 2019 frames). Current evidence
+`local-parity/world32-route-final-002/` includes
 all 2019 state rows and the exact harness. Expected summary is committed as
 `tests/fixtures/world32_gameplay_expected.json`.
 
@@ -107,4 +111,65 @@ It holds the shared capture lock, creates a new output directory, bootstraps
 only before the first controllable course frame, then records controller-only
 RAM/APU traces, audio and sparse screenshot evidence. Sparse restored-state
 screenshots are explicitly **not continuous pixel-parity proof**. Failed output
-is retained. Original-ROM route result is pending at this checkpoint.
+is retained. Original-ROM route results are recorded below.
+
+## Original-ROM completion and final integration hooks
+
+`tests/parity/movies/world-3-2-original-clear.json` is **2218 frames**, from
+normal 3-2 control through 3-3 control, no death and three lives throughout.
+A clean ROM bootstrap and full replay passed in
+`local-parity/world32-original-route-final-002/`; `verification.json` is also
+committed as `tests/fixtures/world32_original_expected.json`.
+Next-stage selection is frame **1998**, final frame 2217 is 3-3 playing.
+The movie contains only controller input. Course selection occurs before
+first-control origin; the capture script does not write RAM during replay.
+Evidence includes all 2218 RAM frames, APU writes, PPU writes, audio queues,
+frame timing, audio.wav and sparse screenshots. It is not a continuous-image
+six-gate artifact. Earlier failed reference outputs remain available locally.
+
+Two final parent hooks are required in addition to the initial interface:
+
+1. `initializeWorld32Parity(g)` in the **offline strict origin adapter only**,
+   with parityOriginFriction and existing first-frame origin semantics. The
+   normal start function never invokes it. Raw origin RAM: `$09=1a`,
+   `$077f=01`, `$0787=17`, `$06d4=01`, moving direction zero.
+2. In `updateCourseClear`, on entry to `postClearDelay`, use
+   `world32CourseClearDelay(g)` (or equivalent common ground-family logic).
+   This replaces the legacy fixed `6*21` delay with the current divider phase.
+   The independent harness demonstrates exact placement. The original route
+   now reaches host `levelComplete` at 1997, ready for parent's world-preserving
+   `beginNextStageLoad` at 1998. This route has no fireworks; general fireworks
+   timing remains covered only by existing shared behavior, not a new strict
+   3-2 fireworks movie.
+
+Palette correction: BackgroundColorCtrl=6 dispatches VRAM control $0a,
+NightSnowPaletteData, so the foliage is white, not daytime green. Updated
+`assets/world32` and the extractor use `$0f,$30,$00,$10`; the regression locks
+this palette. The shared next-stage palette scheduler must send control $0a
+for 3-2 as well as 3-1 at the corresponding loading palette pass.
+
+`tools/parity/probe_world32_host.py` is the isolated matched-origin state
+harness. `tools/parity/compare_world32_route.py` compares the 3-2 prefix before
+3-3 selection and explicitly excludes the 220-frame next-course suffix.
+Current diagnostic `tests/fixtures/world32_reference_diagnostic.json`:
+
+- 1998 frames, 16 core fields, **zero differences**: player X/Y, X/Y speed,
+  size/status, X/Y fractions, camera, time, score, coins, lives, frame counter.
+- Enemy slot tuples **do differ in 1652 frames**. First reference frame has
+  slot 0 koopa at (271,184), while the fixture host has not primed that initial
+  enemy yet. Subsequent slot/OAM/retirement differences need the shared ground
+  adapter/initialization audit; this is not a passed state gate.
+- Native rendering, every-frame pixel comparison, semantic events, APU/PCM
+  comparisons and the 3-3 host loading suffix are **not passed** by this worker.
+  Parent must register the shared strict tooling and run the complete movie.
+
+Reproduce original evidence (new directory required):
+
+```powershell
+python tools/parity/capture_world32_route.py --rom "D:/workspace/eve-demos/super-mario/roms/Super Mario Bros. (World).nes" --movie tests/parity/movies/world-3-2-original-clear.json --output local-parity/world32-original-fresh --require-clear
+python tools/parity/probe_world32_host.py --movie tests/parity/movies/world-3-2-original-clear.json --output local-parity/world32-origin-host-fresh
+python tools/parity/compare_world32_route.py --reference local-parity/world32-original-fresh/ram-trace.jsonl --actual local-parity/world32-origin-host-fresh/state.jsonl --output local-parity/world32-comparison-fresh.json
+```
+
+All 74 Python tests passed before this final follow-up; the final run and
+isolated units also verify the palette and phase-dependent settlement change.

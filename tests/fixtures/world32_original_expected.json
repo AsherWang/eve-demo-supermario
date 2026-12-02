@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "scope": "original controller-only route, full RAM/APU trace and sparse screenshots; NOT strict six-gate acceptance",
+  "frames": 2218,
+  "origin_frame": 67,
+  "movie_sha256": "bf2b0b867a31ae98cbac9efd538173f1bb06b135cec84868bed84b38df4f1155",
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "capture_script_sha256": "7017d2b9c9de159e92590e4e28b072be03d658b25ed17aa8dc83a36b49b6ee0b",
+  "movie_ram_writes": false,
+  "next_stage_frame": 1998,
+  "first_death_frame": null,
+  "furthest_main_x": 3442,
+  "final": {
+    "frame": 2217,
+    "world": 3,
+    "level": 3,
+    "lives": 3,
+    "engine": 8,
+    "x": 117,
+    "y": 432,
+    "task": 3,
+    "mode": 1
+  }
+}

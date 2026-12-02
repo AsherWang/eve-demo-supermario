@@ -18,6 +18,8 @@ class World32DataTests(unittest.TestCase):
             self.assertEqual(len(data),manifest['streams'][key]['length'])
             self.assertEqual(hashlib.sha256(data).hexdigest(),manifest['streams'][key]['sha256'])
         self.assertEqual(stream('ROM_WORLD_3_2_AREA')[:2],b'\x96\x31')
+        self.assertEqual(manifest['palette'][:4],[0x0f,0x30,0x00,0x10],
+            'BackgroundColorCtrl=6 must select NightSnowPaletteData')
 
     def test_no_optional_area_links(self):
         enemies=stream('ROM_WORLD_3_2_ENEMIES')

@@ -8,6 +8,10 @@ requireSelfTest(getTile(g,77,5)==TILE_BRICK_STAR,"original star block");
 requireSelfTest(getTile(g,77,9)==TILE_BRICK_COIN,"original multi coin block");
 requireSelfTest(g.goombas.len()>20,"original enemy groups must expand");
 requireSelfTest(g.levelCoins.len()==7 && getTile(g,55,9)==TILE_EMPTY && getTile(g,169,6)==TILE_EMPTY,"seven original coins must not become solid terrain");
+foreach(phase in [0,1,7,20]) {
+ g.intervalTimerControl=phase;
+ requireSelfTest(world32CourseClearDelay(g)==106+phase,"settlement waits on shared interval phase");
+}
 hitBlock(g,60,6);
 requireSelfTest(getTile(g,60,6)==TILE_USED && g.powerups.len()==1 && g.powerups[0].kind=="mushroom","small powerup reveal");
 local star=createGame();startLevel(star,3,2);hitBlock(star,77,5);
