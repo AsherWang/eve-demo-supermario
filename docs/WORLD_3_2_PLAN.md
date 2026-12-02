@@ -278,3 +278,30 @@ on disk. The successful 005 proof is summarized in
 Main `13cc2bc` has the three render hooks and shared clear/transition fixes.
 Subsequent native runs omit `--stage-render-hooks`; no shared files are patched
 in the worker. Complete native comparisons and modeled audio are pending.
+
+
+## Flag-contact animation hook (awaiting full native verification)
+
+Full 2218-frame old native comparison against continuous reference 005 has
+12 mismatches: frames 1464/1465/1468/1469/1472/1473/1476/1477 each have
+89 Mario pixels; 1998 and 2000..2002 concern the old shared transition.
+At contact frame 1459 ROM animation timer/reload/control is 2/2/1, while
+old host is 4/4/1. At 1460 ROM changes reload to 4, retaining timer 1.
+The collision frame still uses the animation-speed reload selected during
+normal player movement; forced-down climbing starts on the following pass.
+Source: `game/player/physics.asm` climbing-speed selection and
+`rendering/actors/player.asm` animation reload (local reconstructed source).
+
+Module helper `world32FlagAnimationTimer(g)` preserves the existing reload
+while `stateTimer==0`, and selects 4 after the first course-clear movement.
+Parent hook: in `updatePlayerAnimationState`'s `flagSlide` branch replace
+`p.playerAnimTimerSet = 4` with
+`p.playerAnimTimerSet = isWorld32(g)?world32FlagAnimationTimer(g):4`.
+No shared checkout file is changed here. The optional
+`run_world32_actual.py --stage-animation-hook` applies only this replacement
+in a fresh diagnostic snapshot and records it for review. Do not pass it
+after the hook is formally integrated.
+
+Old native full-003's semantic events (158) and modeled APU writes (13823)
+already pass exact comparison, under `world32-audio-diagnostic-003`.
+PCM rendering and all gates against the corrected native remain pending.

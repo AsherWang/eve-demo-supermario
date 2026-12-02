@@ -38,6 +38,15 @@ if __name__=='__main__':
             source=source.replace(before,after)
         render.write_text(source,encoding='utf-8',newline='\n')
         (output/'stage-render-hooks.json').write_text(json.dumps(replacements,indent=2)+'\n',encoding='utf-8')
+    if '--stage-animation-hook' in sys.argv:
+        sys.argv.remove('--stage-animation-hook')
+        simulation=project/'scripts/simulation.nut'
+        source=simulation.read_text(encoding='utf-8')
+        before='        p.playerAnimTimerSet = 4;'
+        after='        p.playerAnimTimerSet = isWorld32(g)?world32FlagAnimationTimer(g):4;'
+        if source.count(before)!=1:raise RuntimeError('flag animation hook no longer unique')
+        simulation.write_text(source.replace(before,after),encoding='utf-8',newline='\n')
+        (output/'stage-animation-hook.json').write_text(json.dumps({before:after})+'\n')
     common=Path(subprocess.check_output(['git','rev-parse','--git-common-dir'],cwd=ROOT,text=True).strip())
     if not common.is_absolute():common=ROOT/common
     native=common.resolve().parent/'native/bin'
