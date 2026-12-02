@@ -147,6 +147,7 @@ function startWorld33(g,page=0) {
     g.cameraX=page*256.0;g.displayCameraX=g.cameraX;
     world13ResetObjects(g);
     if("world33SlotFractions" in g) g.world33SlotFractions=array(5,0);else g.world33SlotFractions<-array(5,0);
+    g.world33OamPhase <- 0;
     applyWorld33Map(g);
     decodeWorld33Enemies(g);world33LinkPlatforms(g);
     foreach(e in g.goombas) if(e.x<g.cameraX) e.alive=false;
@@ -295,6 +296,8 @@ function world33RememberEnemyFractions(g) {
     }
 }
 function updateWorld33Actors(g) {
+    // Visible OAM is two gameplay passes behind the RAM shuffler.
+    g.world33OamPhase=(g.world33OamPhase+1)%3;
     world33RememberEnemyFractions(g);
     foreach(e in g.goombas) {
         if(!e.alive || !("paratroopa" in e) || !e.paratroopa) continue;
@@ -401,10 +404,17 @@ function updateWorld33Scales(g) {
         }
     }
 }
+function world33OamOffset(g,slot) {
+    local amounts=[0,0x58,0xa0];
+    local offset=0x30+slot*24+amounts[g.world33OamPhase];
+    return offset>=256?(offset+0x28)&255:offset;
+}
 function drawWorld33Actors(g,behind) {
     if(behind) return;
-    foreach(p in g.platforms) if(p.awake && !p.retired)
+    foreach(p in g.platforms) if(p.awake && !p.retired && p.slot>=0) {
+        oamBase=world33OamOffset(g,p.slot);
         screenOamTexture(assets.world33.platform,p.previousX-visualCameraX(g),p.previousY+1,48,8,p.previousX-visualCameraX(g));
+    }
 }
 function world33LevelDescriptor() {
     return {world=3,level=3,stage="world33",areaPointer=0x20,
