@@ -60,3 +60,9 @@ python -m unittest discover -s tests/parity -p 'test_*.py'
 原始证据：`local-parity/world3-development-20261203/strict34-buffered-retry`，冻结运行时为`13cc2bc`。标准证据已复制至`local-parity/{reference,actual,reports}/world-3-4-original-clear`，提交摘要见`tests/parity/world3_strict_evidence.json`。正式清单新增3-4，第三大关其他三关仍待验收。
 
 修正共享抓旗计时与观测语义后，第二大关三条原版路线共8732帧的状态和事件再次全部通过：`local-parity/world3-development-20261203/world2-shared-timers-cpu`。
+
+## 共享修正后的连续游玩复验
+
+3-3 原版1973帧选定状态现全部一致，抓旗1128、3-4恢复控制1912，证据`world33-complete-state-cpu`；画面及音频验收继续。
+
+旧World2宿主连续路线在修正烟花与六次间隔倒计时重叠后不再适用：2-3到2-4恢复控制提前21帧，旧固定按键因此晚启动并死亡。保留旧电影和失败记录，用提前21帧的2-4输入重新从2-2正常入口回放，7701帧无死亡进入3-1（三命）。新控制器电影`world-2-campaign-shared-timers.json`，证据`local-parity/world3-development-20261203/world2-campaign-retimed`。未修改原版参考、三条严格电影或比较容差；此连续电影仅作宿主游玩回归。
