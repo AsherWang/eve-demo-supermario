@@ -1,0 +1,24 @@
+{
+  "frames": 2019,
+  "passed": true,
+  "scope": "standalone host CPU entrance-to-settlement; NOT six-gate strict acceptance",
+  "movie_sha256": "df76d550d8446b007bb09e597200d7f985981c993085341169aeb8a67f69c607",
+  "death_or_life_loss_frames": [],
+  "final": [
+    "2018",
+    "3",
+    "2",
+    "levelComplete",
+    "3",
+    "3442",
+    "192"
+  ],
+  "first_states": {
+    "flagSlide": 1458,
+    "flagWalk": null,
+    "timeBonus": 1619,
+    "raiseFlag": 1860,
+    "fireworks": null,
+    "levelComplete": 2018
+  }
+}
