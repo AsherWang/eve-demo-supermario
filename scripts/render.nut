@@ -471,7 +471,7 @@ function positiveModulo(value, divisor) {
 
 function drawBackground(g) {
     if(isWorld22Water(g) || (isWorld22(g) && g.stage=="intro")) return;
-    if(usesGroundObjectRuntime(g)) {if(isWorld31(g) || isWorld32(g)) screenRect(0,0,256,240,0,0,0);else if(g.area=="main") drawWorld13Background(g);return;}
+    if(usesGroundObjectRuntime(g)) {if(g.world==3) screenRect(0,0,256,240,0,0,0);else if(g.area=="main") drawWorld13Background(g);return;}
     if(isWorld23(g)) {drawWorld23Background(g);return;}
     if(isWorld31(g)) {screenRect(0,0,256,240,0,0,0);return;}
     if(isWorld33(g)) {drawWorld33Background(g);return;}
@@ -957,12 +957,12 @@ function drawFlag(g) {
 }
 
 function drawFireworks(g) {
-    foreach (burst in (isWorld22(g) && "displayFireworks" in g?g.displayFireworks:g.fireworks)) {
+    foreach (burst in ((isWorld22(g) || g.world==3) && "displayFireworks" in g?g.displayFireworks:g.fireworks)) {
         local frame = floor((24 - burst.frames) / 8).tointeger();
         if (frame < 0) frame = 0;
         if (frame > 2) frame = 2;
         worldTexture(g, assets.items.fireballExplosions[frame],
-                     burst.x-(isWorld22(g)?4:0), burst.y-(isWorld22(g)?3:0), 16.0, 16.0);
+                     burst.x-((isWorld22(g) || g.world==3)?4:0), burst.y-((isWorld22(g) || g.world==3)?3:0), 16.0, 16.0);
     }
 }
 
@@ -1356,7 +1356,7 @@ function renderGameScene(g) {
             screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;
         }
         if (g.stageLoadFrames <= 3) {
-            if(isWorld31(g) || isWorld32(g)) screenRect(0,0,256,240,0,0,0);
+            if(g.world==3) screenRect(0,0,256,240,0,0,0);
             else screenRect(0.0, 0.0, LOGICAL_WIDTH, LOGICAL_HEIGHT,
                        146.0 / 255.0, 144.0 / 255.0, 1.0);
         } else if (g.stageLoadFrames <= (isWorld31(g)?7:8) || g.stageLoadFrames >= 149) {

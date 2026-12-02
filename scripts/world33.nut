@@ -408,7 +408,7 @@ function drawWorld33Actors(g,behind) {
 }
 function world33LevelDescriptor() {
     return {world=3,level=3,stage="world33",areaPointer=0x20,
-        entry={x=40,y=176},goal={flagColumn=151,castleColumn=154},
+        entry={x=40,y=176},goal={flagColumn=151,castleColumn=154,starFlagColumn=158},
         checkpoint={page=4,cameraThreshold=1024},time=300,branches=[]};
 }
 function updateWorld33DeathReload(g) {

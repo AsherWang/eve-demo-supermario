@@ -2854,7 +2854,7 @@ function updateCourseClear(g, dt) {
             g.fireworksRemaining -= 1;
             local index = g.fireworksRemaining + g.fireworksOffsetState;
             g.fireworks.append({
-                x = g.castleX + 32.0 - 48.0 + xOffsets[index],
+                x = (isWorld33(g)?world33LevelDescriptor().goal.starFlagColumn*16.0:g.castleX+32.0) - 48.0 + xOffsets[index],
                 y = yPositions[index].tofloat(),
                 // The integrated clear dispatcher has already consumed the first
                 // explosion pass (ROM counter 8 -> 7) when this is queued.
@@ -2956,7 +2956,7 @@ function updatePlayerAnimationState(g, allowInput=true) {
         p.playerAnimCtrl = 0;
         return;
     }
-    if (p.skidding || (usesGroundObjectRuntime(g) && p.grounded && p.nesXSpeedAbsolute>=0x0b &&
+    if (p.skidding || ((usesGroundObjectRuntime(g) || isWorld33(g)) && p.grounded && p.nesXSpeedAbsolute>=0x0b &&
         p.facing!=(p.movingDir==1?1:-1))) {
         p.animationFrame = -4;
         p.playerAnimCtrl = 0;
@@ -2992,7 +2992,7 @@ function updateFireworks(g, dt) {
         if (g.fireworks[i].frames <= 0) {
             g.fireworks.remove(i);
             g.score += 500;
-            if(isWorld22(g)) g.queuedScore=g.score;
+            if(isWorld22(g) || g.world==3) g.queuedScore=g.score;
             emitSound(g, "blast");
         }
     }
@@ -3267,7 +3267,7 @@ function preparePlayerPresentation(g) {
 
 function simulateFixed(g, dt) {
     if(isWorld31(g) && "world31Random" in g) hammerBrosAdvanceRandom(g.world31Random);
-    if(isWorld22(g)) {
+    if(isWorld22(g) || g.world==3) {
         g.displayFireworks <- [];foreach(burst in g.fireworks) g.displayFireworks.append(clone burst);
     }
     g.simTime += dt;

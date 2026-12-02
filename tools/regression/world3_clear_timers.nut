@@ -46,3 +46,19 @@ local origin=p.x;beginNextStageLoad(handoff,FIXED_DT);
 requireSelfTest(p.x==origin && p.nesXSpeed==0 && (p.collisionBits&1)==0,
     "last PlayerEndLevel pass still runs castle-side collision");
 print("WORLD3_CLEAR_TIMERS_OK\n");
+
+// Original tall-castle star-flag origin is2528, first three-firework X2512.
+local tallCastle=createGame();startLevel(tallCastle,3,3);
+tallCastle.state="fireworks";tallCastle.fireworksRemaining=3;
+tallCastle.fireworksOffsetState=3;tallCastle.fireworkSpawnFrames=0;
+updateCourseClear(tallCastle,FIXED_DT);
+requireSelfTest(tallCastle.fireworks[0].x==2512 && tallCastle.fireworks[0].y==48,
+    "large castle launches fireworks relative to its parser star-flag column");
+local departing=createGame();startLevel(departing,3,3);
+departing.state="endLevel";departing.player.endLevelClimbing=false;
+departing.player.grounded=true;departing.player.nesXSpeed=0;
+departing.player.nesXSpeedAbsolute=40;departing.player.facing=-1;departing.player.movingDir=1;
+updatePlayerAnimationState(departing);
+requireSelfTest(departing.player.animationFrame==-4,
+    "pole departure retains skid graphics while facing opposes latched speed");
+print("WORLD3_CLEAR_PRESENTATION_OK\n");
