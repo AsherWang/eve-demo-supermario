@@ -43,11 +43,15 @@ def extract(rom_path: Path, output: Path, fixture: bool = False):
     for frame in range(4):
         image=Image.new("RGBA",(16,16))
         attr=tables[6][frame]
+        x=y=0
         for index in range(2):
             tile=tile_image(chr_data,tables[4+index][frame],palettes[4+(attr&3)],0,True,
                             bool(attr&64),bool(attr&128))
             tile.save(output/f"hammer-{frame}-sprite-{index}.png")
-            image.alpha_composite(tile,(tables[index*2][frame],tables[index*2+1][frame]))
+            # DrawHammer's second ADC starts from the first sprite coordinate.
+            x+=tables[index*2][frame]
+            y+=tables[index*2+1][frame]
+            image.alpha_composite(tile,(x,y))
         image.save(output/f"hammer-{frame}.png")
     for path in output.glob("bro-*.png"):
         if "-cell-" in path.stem: continue

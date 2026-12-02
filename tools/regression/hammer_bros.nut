@@ -219,3 +219,32 @@ order.displayCameraX=1700;oamCollecting=true;oamEntries={};drawEnemy(order,first
 requireSelfTest(oamEntries.len()==6,"shared drawEnemy delegates six bro cells without generic draw");
 print("HAMMER_BROS_INTEGRATION_OK\n");
 print("HAMMER_BROS_REGRESSION_OK cpu_frames="+checks+"\n");
+// ROM GetEnemyOffscreenBits boundaries, including byte/page carries.
+foreach(camera in [512,767,768,1007]) for(local relative=-256;relative<=512;relative+=1)
+    requireSelfTest(hammerBroCanThrow(camera+relative,camera)==(relative>0 && relative<=247),
+        "ROM throw mask boundary");
+// Pending scroll, not the preceding screen edge, controls admission.
+local edge=hbScenario(),edgeBro=edge.hammerBros.enemies[0];
+edgeBro.awake=true;edgeBro.slot=0;edgeBro.x=1948;edgeBro.y=120;
+edgeBro.jumpTimer=100;edgeBro.throwTimer=0;edge.player.x=1600;
+isSolidAt=function(g,x,y) {return false;};
+stepHammerBro(edge,edgeBro,1701);
+requireSelfTest(edge.hammerBros.hammers[3]!=null,"projected camera admits relative247");
+isSolidAt=realSolidAt;
+// Original DrawHammer OAM pairs at reference 745/746, including NES Y+1.
+local cells=hbScenario();
+cells.hammerBros.integrated=true;
+foreach(pose in [0,1,2,3]) {
+    cells.cameraX=pose%2==0?1723:1726;cells.displayCameraX=cells.cameraX;
+    cells.hammerBros.displayHammers=[{slot=2,x=pose%2==0?1761:1760,
+        y=pose%2==0?124:125,frame=pose}];
+    oamCollecting=true;oamEntries={};drawHammerBroProjectiles(cells);oamCollecting=false;
+    local a=oamEntries[0xa0],b=oamEntries[0xa4];
+    requireSelfTest(pose%2==0?(a.x==42 && b.x==42 && a.y==125 && b.y==133):
+        (a.x==34 && b.x==42 && a.y==130 && b.y==130),"cumulative hammer OAM pose "+pose);
+}
+local removal=hbScenario();local ownerRemoval=removal.hammerBros.enemies[0];
+ownerRemoval.x=removal.cameraX-2;ownerRemoval.y=120;spawnHammerBroHammer(removal,ownerRemoval);
+updateHammerBroProjectiles(removal);
+requireSelfTest(removal.hammerBros.hammers[3]==null,"DrawHammer retires at relative zero");
+print("HAMMER_BROS_OAM_EDGE_OK\n");

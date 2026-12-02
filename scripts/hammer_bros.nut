@@ -103,6 +103,28 @@ function collideHammerBro(g,e) {
     else hurtPlayer(g,e);
 }
 
+function hammerBroCanThrow(x,cameraX) {
+    // GetEnemyOffscreenBits: (horizontalBits >> 4) & $0c must be zero.
+    // ScreenRight_X_Pos is camera+255. The left edge itself is masked;
+    // the rightmost eight pixels are masked, not the full 16-pixel actor.
+    local relative=x.tointeger()-cameraX.tointeger();
+    return relative>0 && relative<=247;
+}
+
+function hammerBrosProjectedCamera(g) {
+    local camera=g.cameraX,p=g.player;
+    // This module runs inside updateGoombas, before updateCamera commits scroll.
+    if(g.hammerBros.integrated && p.nesXScroll>0 && !p.scrollSideCollisionTimer) {
+        local position=p.previousX-camera;
+        if(position>=80) {
+            local scroll=p.nesXScroll;
+            if(position<112 && scroll>=2) scroll-=1;
+            camera+=scroll;
+        }
+    }
+    return camera;
+}
+
 function stepHammerBro(g,e,cameraX=null) {
     if(cameraX==null) cameraX=g.cameraX;
     local s=g.hammerBros,frame=g.nesFrameCounter;
@@ -142,7 +164,8 @@ function stepHammerBro(g,e,cameraX=null) {
             }
         } else {
             e.jumpTimer-=1;
-            if(e.x>=g.cameraX && e.x+16<=g.cameraX+256) {
+            // Enemy processing follows this frame's scroll in the ROM.
+            if(hammerBroCanThrow(e.x,cameraX)) {
                 if(e.throwTimer==0) {
                     e.throwTimer=s.hard?0x1c:0x30;
                     if(!spawnHammerBroHammer(g,e)) e.throwTimer-=1;
@@ -172,7 +195,7 @@ function stepHammerBro(g,e,cameraX=null) {
 }
 
 function updateHammerBroProjectiles(g) {
-    local s=g.hammerBros;
+    local s=g.hammerBros,cameraX=hammerBrosProjectedCamera(g);
     if(s.integrated) {s.displayHammers=s.preparedHammers;s.preparedHammers=[];}
     for(local i=0;i<9;i+=1) {
         local h=s.hammers[i];if(h==null) continue;
@@ -194,7 +217,9 @@ function updateHammerBroProjectiles(g) {
                 h.contact=contact;
             }
         }
-        if(h.x+16<g.cameraX || h.x>g.cameraX+256 || h.y>=248) s.hammers[i]=null;
+        // DrawHammer nullifies Misc_State when Misc_OffscreenBits & $fc is
+        // nonzero, hiding BOTH cells even if one still overlaps the viewport.
+        if(!hammerBroCanThrow(h.x,cameraX) || h.y<0 || h.y>=224) s.hammers[i]=null;
         else if(s.integrated) s.preparedHammers.append({slot=i,x=h.x,y=h.y,
             frame=(h.state&127)==1?(g.nesFrameCounter>>2)&3:0});
     }
@@ -269,7 +294,8 @@ function drawHammerBroProjectiles(g) {
         local frame=s.integrated?h.frame:((h.state&127)==1?(g.nesFrameCounter>>2)&3:0);
         local offset=0x90+slot*8;
         offset=g.hammerBros.oamOffset!=null?g.hammerBros.oamOffset(offset):offset;
-        local xs=[[4,0],[0,8],[4,0],[0,8]],ys=[[0,8],[4,0],[0,8],[4,0]];
+        // DrawHammer adds the second table offset to the FIRST cell coordinate.
+        local xs=[[4,4],[0,8],[4,4],[0,8]],ys=[[0,8],[4,4],[0,8],[4,4]];
         for(local cell=0;cell<2;cell+=1) {
             oamBase=(offset+cell*4)&255;
             screenOamTexture(assets.hammerBros.hammers[frame][cell],
