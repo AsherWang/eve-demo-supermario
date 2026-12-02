@@ -52,6 +52,16 @@ foreach(camera in [1279.0,1280.0,2200.0]) {
         g.cameraX==page*256 && g.lives==2 &&
         !g.player.big && !g.player.fire && g.score==12300 && g.coins==27,
         "water death must retain progress, restore small Mario and choose its own checkpoint");
+    if(page==5) {
+        requireSelfTest(g.world22.frenzy,"checkpoint backload must restore the active fish generator");
+        local fishSeen=false;
+        for(local frame=0;frame<100;frame+=1) {
+            updateWorld22Enemies(g);
+            foreach(enemy in g.world22.enemies)
+                if(enemy!=null && enemy.kind=="cheep") fishSeen=true;
+        }
+        requireSelfTest(fishSeen,"fish must spawn after a real checkpoint death/reload");
+    }
 }
 local first=createGame(),second=createGame();startWorld22Water(first);startWorld22Water(second);
 requireSelfTest(!isSolidAt(first,0,5) && isSolidAt(first,0,13),

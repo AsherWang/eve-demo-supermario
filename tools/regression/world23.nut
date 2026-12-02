@@ -72,6 +72,20 @@ foreach(power in [0,1,2]) {
     if(power==1) requireSelfTest(!t.player.big && t.player.invulnerable>0,"big Mario must shrink");
     if(power==2) requireSelfTest(fish.dead && !t.player.dead,"star must defeat fish");
 }
+// US ROM $d8f9: descending velocity, then Player_Y+$0c vs Enemy_Y.
+// A fish rising into stationary Mario's body is damage, not a guaranteed stomp.
+foreach(contact in [{speed=2,fishY=180,stomp=true},
+                    {speed=0,fishY=190,stomp=true},
+                    {speed=0,fishY=185,stomp=false},
+                    {speed=-2,fishY=185,stomp=false}]) {
+    local t=createGame();startWorld23(t);spawnWorld23Fish(t,0);
+    local fish=t.world23.enemies[0];
+    fish.x=t.player.x;fish.y=contact.fishY;fish.nesYSpeed=-4;
+    t.player.nesYSpeed=contact.speed;t.nesFrameCounter=2;
+    updateWorld23Actors(t);
+    requireSelfTest(contact.stomp ? (fish.dead && !t.player.dead && t.player.nesYSpeed==-3) :
+        (t.player.dead && !fish.dead),"flying fish top/underfoot contacts follow original injury/stomp rule");
+}
 local stompGame=createGame();startWorld23(stompGame);spawnWorld23Fish(stompGame,0);
 local stompFish=stompGame.world23.enemies[0];stompFish.y=120;stompFish.nesYDummy=91;
 defeatWorld23Fish(stompGame,stompFish,true);

@@ -57,6 +57,18 @@ function initializeWorld22Enemies(g) {
     g.world22.random <- [165,0,0,0,0,0,0];
     g.world22.frenzy <- false;g.world22.frenzyTimer <- 0;g.world22.heightMask <- 0;
     g.world22.frenzyColumn <- -1;g.world22.frenzyCommands <- world22FrenzyData();
+    // Backloading parses the checkpoint screen without revisiting earlier
+    // area columns. Restore the last fish-generator command already consumed
+    // by that initial screen, while retaining the normal entrance timing.
+    if(g.cameraX>0) {
+        local columns=[];
+        foreach(column,enabled in g.world22.frenzyCommands) columns.append(column);
+        columns.sort();
+        foreach(column in columns) if(column<g.cameraX/16+24) {
+            g.world22.frenzy=g.world22.frenzyCommands[column];
+            g.world22.frenzyColumn=column;
+        }
+    }
     // Checkpoint parsing skips source commands left of the loaded screen.
     while(g.world22.spawnCursor<g.world22.spawns.len() &&
         g.world22.spawns[g.world22.spawnCursor].x<g.cameraX+255)
