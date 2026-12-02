@@ -815,7 +815,8 @@ function drawFireballs(g) {
 
 function drawEnemy(g, e) {
     if(e.kind=="hammerBro") {drawHammerBro(g,e);return;}
-    if(usesGroundObjectRuntime(g)) oamBase=world21OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
+    if(isWorld33(g)) oamBase=world33OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
+    else if(usesGroundObjectRuntime(g)) oamBase=world21OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
     if (!e.alive && e.erasedDisplayFrames <= 0) return;
     if(usesGroundObjectRuntime(g) && !e.displayGraphicsVisible) return;
     // EnemyGfxHandler suppresses the object once its origin is in the left
@@ -923,7 +924,7 @@ function drawEnemy(g, e) {
         if(visualState=="walking" || visualState=="falling") drawX=e.displayX;
     }
     local overwrittenHead=false;
-    if(usesGroundObjectRuntime(g))
+    if(usesGroundObjectRuntime(g) || isWorld33(g))
         foreach(score in g.floatingScores) if(score.owner==e && score.age>=1)
             overwrittenHead=true;
     if(g.level==3 || usesGroundObjectRuntime(g))
@@ -1071,10 +1072,10 @@ function drawEffects(g) {
         if (texture != null) {
             // The first enemy OAM row is replaced, not an additional pair.
             local y=score.displayY-(score.displayY<24.0?8.0:7.0);
-            if(usesGroundObjectRuntime(g)) {
+            if(usesGroundObjectRuntime(g) || isWorld33(g)) {
                 local slot=score.owner.slot>=0?score.owner.slot:score.owner.erasedSlot;
                 if(slot>=0) {
-                    local offset=world21OamOffset(g,slot);
+                    local offset=isWorld33(g)?world33OamOffset(g,slot):world21OamOffset(g,slot);
                     if(oamCollecting) {
                         oamEntries[offset] <- {y=floor(y).tointeger()};
                         oamEntries[offset+4] <- {y=floor(y).tointeger()};
@@ -1083,7 +1084,7 @@ function drawEffects(g) {
                     local leftMask=oamMasking && offset in oamLineMasks?oamLineMasks[offset]:255;
                     local rightMask=oamMasking && (offset+4) in oamLineMasks?oamLineMasks[offset+4]:255;
                     local cover=null,dx=0,dy=0;
-                    if(g.bump.active && g.bump.frame>1 && "slot" in g.bump &&
+                    if(usesGroundObjectRuntime(g) && g.bump.active && g.bump.frame>1 && "slot" in g.bump &&
                        world21ShuffledOamOffset(g,0xd8+g.bump.slot*16)<offset) {
                         dx=floor(g.bump.tx*16.0-visualCameraX(g)-score.x).tointeger();
                         dy=floor(g.bump.ty*16.0+world21BlockBumpOffset(g)-y).tointeger();
@@ -1213,7 +1214,7 @@ function areaTransitionOverlay(g) {
 }
 
 function renderGame(g) {
-    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g)) && g.area=="main" && g.state=="playing" || isWorld22Water(g) || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
+    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld33(g)) && g.area=="main" && g.state=="playing" || isWorld22Water(g) || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
         try {
             oamEntries={};oamEntries[0] <- {y=25}; // fixed HUD sprite zero
             oamCollecting=true;
