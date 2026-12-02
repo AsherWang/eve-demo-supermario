@@ -11,6 +11,12 @@ from extract_reference_state import decode_line
 from run_reference import build_capture_lua, build_movie_origin_lua, run_command
 
 
+def post_origin_inputs(sections: list[dict]) -> list[dict]:
+    """Frame zero observes origin.mss; inputs begin with comparison frame one."""
+    return [dict(section, start=max(1, section["start"]))
+            for section in sections if section["end"] >= 1]
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--rom', type=Path, required=True)
@@ -32,7 +38,7 @@ def main() -> int:
                '--home', str(output / 'mesen-home'), '--frames', str(warmup + movie['frames']),
                '--timeout', '120', '--lua', str(script), '--lua-allow-io']
     command += mesen_section_input_arguments(movie.get('reference_bootstrap', {}).get('inputs', []))
-    command += mesen_section_input_arguments(movie.get('inputs', []), offset=warmup)
+    command += mesen_section_input_arguments(post_origin_inputs(movie.get('inputs', [])), offset=warmup)
     result, summaries = run_command(command, output / 'events.jsonl', output / 'stderr.log')
     if result.returncode or not summaries or not summaries[-1].get('ok'):
         return 1
