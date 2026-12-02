@@ -41,9 +41,9 @@ def load_movie(path: Path) -> dict[str, Any]:
         _validate_inputs(data.get(section_name, []), frames, section_name)
     checkpoint = data.get("checkpoint_page", 0)
     if type(checkpoint) is not int or not 0 <= checkpoint <= 12 or (
-        checkpoint != 0 and (data.get("world",1),data.get("level",1)) != (2,1)
+        checkpoint != 0 and (data.get("world",1),data.get("level",1)) not in ((2,1),(3,1))
     ):
-        raise ValueError("checkpoint_page is only supported for World 2-1 pages 0..12")
+        raise ValueError("checkpoint_page is only supported for World 2-1/3-1 pages 0..12")
     bootstrap = data.get("reference_bootstrap", {})
     bootstrap_frames = bootstrap.get("frames", 0)
     if not isinstance(bootstrap_frames, int) or bootstrap_frames < 0:
@@ -62,9 +62,9 @@ def load_movie(path: Path) -> dict[str, Any]:
 def require_supported_stage(movie: dict[str, Any]) -> tuple[int, int]:
     world,stage=movie.get('world',1),movie.get('level',1)
     if type(world) is not int or type(stage) is not int or not (
-        world==1 and stage in (1,2,3,4) or world==2 and (stage in (1,3,4) or stage==2 and movie.get("origin")=="normal-entrance")
+        world==3 and stage in (1,2,3,4) or world==1 and stage in (1,2,3,4) or world==2 and (stage in (1,3,4) or stage==2 and movie.get("origin")=="normal-entrance")
     ):
-        raise ValueError(f'Unsupported replay stage {world}-{stage}; supported: World 1 and 2-1/2-3/2-4')
+        raise ValueError(f'Unsupported replay stage {world}-{stage}; supported: World 1, World 2 and World 3')
     return world,stage
 
 

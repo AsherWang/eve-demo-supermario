@@ -15,14 +15,18 @@ function startLevel(g, world, stage, newLife=false) {
     g.coins=coins;g.queuedCoins=coins;g.displayCoins=coins;
     g.lives=lives;g.input=input;
     g.player.big=big;g.player.fire=fire;g.player.height=big?32.0:16.0;
-    if(world==2) g.nesFrameCounter=frameCounter;
+    if(world>=2) g.nesFrameCounter=frameCounter;
     definition.load(g);
 }
 
 function updateWorld1StageDeath(g) {
     g.deathReloadFrames+=1;
     if(g.deathReloadFrames==1) {
-        g.checkpointPage=g.world==2 ? (g.cameraX>=1536.0?6:0) :
+        if(g.world>=3) {
+            local definition=getLevelData(g.world,g.level);
+            local page="checkpointPage" in definition?definition.checkpointPage:0;
+            g.checkpointPage=g.area=="main" && page>0 && g.cameraX>=page*256?page:0;
+        } else g.checkpointPage=g.world==2 ? (g.cameraX>=1536.0?6:0) :
             (g.level==3 && g.cameraX>=1024.0?4:0);
         g.lives-=1;
         if(g.lives<=0) {

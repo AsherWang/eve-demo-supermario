@@ -215,6 +215,18 @@ def build_movie_origin_lua(movie: dict) -> str:
             return build_world22_entrance_origin_lua()
         return build_world22_origin_lua(movie.get("checkpoint_page", 0))
     require_supported_stage(movie)
+    if movie.get("world",1)==3 and movie["level"]==1:
+        from world31_reference import build_world31_origin_lua
+        return build_world31_origin_lua(movie.get("checkpoint_page",0))
+    if movie.get("world",1)==3 and movie["level"]==2:
+        from world32_reference import build_world32_origin_lua
+        return build_world32_origin_lua(movie.get("checkpoint_page",0))
+    if movie.get("world",1)==3 and movie["level"]==3:
+        from world33_reference import build_world33_origin_lua
+        return build_world33_origin_lua(movie.get("checkpoint_page",0))
+    if movie.get("world",1)==3 and movie["level"]==4:
+        from world34_reference import build_world34_origin_lua
+        return build_world34_origin_lua(movie.get("checkpoint_page",0))
     if movie.get("world", 1) == 2:
         if movie['level'] == 3:
             from world23_reference import build_world23_origin_lua

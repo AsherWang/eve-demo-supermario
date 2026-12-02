@@ -1,0 +1,37 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "parser_cpu_address": "0x88ae",
+  "captures": [
+    {
+      "name": "sky",
+      "area_pointer": 52,
+      "area_data_address": "0xabd9",
+      "width": 86,
+      "height": 13,
+      "entrance_page": 0,
+      "observed_columns": 102,
+      "cloud_override": 1,
+      "columns_sha256": "e42f5aca3d9df74d4bf2ca21944d92e818758ee52b9f936ed4266e117c0cbbcd",
+      "stdout_sha256": "361059266031d9f52e1a29349a8d256ab7d503d9337046ef1003440166630d8e",
+      "script_sha256": "f3b821754e6bdf4d34b6479e98f8f52d04029ca472c7a74182b6128866ecf144",
+      "scope": "full sky parser window through scroll-lock tail"
+    },
+    {
+      "name": "underground",
+      "area_pointer": 66,
+      "area_data_address": "0xad7b",
+      "width": 16,
+      "height": 13,
+      "entrance_page": 4,
+      "observed_columns": 24,
+      "cloud_override": 0,
+      "columns_sha256": "bed07f149a1029be91f3ba2671f5c8508ae4108ce0729b8e9719a685824f9a40",
+      "stdout_sha256": "08f60e87da67024d7aedf4262683d2f0defa7eb6c0239c7db39ee1d15bcf4ed1",
+      "script_sha256": "9282e07fd5dad6f7e4c93bbed4d88a229cc10afafb96a8c1d82a6bdea52725eb",
+      "scope": "bonus-entry window; not whole shared area"
+    }
+  ],
+  "fixture_player_above_terrain": true,
+  "runtime_connected": false,
+  "output_sha256": "f954afe48b58a8ee1aa1808361e64f1098a08bee075c528162ebb8d10c388e12"
+}

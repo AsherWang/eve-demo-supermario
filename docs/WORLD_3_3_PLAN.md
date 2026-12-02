@@ -1,0 +1,99 @@
+# World 3-3 worker integration
+
+Base: main 5568751. Isolated branch codex/world33-development. No shared runtime edits.
+
+## Parent integration hooks
+
+- Load `scripts/world33.nut` after world13 helpers; module loads its generated data/map.
+- Asset startup: `loadWorld33Assets()` (after shared assets).
+- Registry: `{world=3,stage=3,checkpointPage=4,load=function(g){startWorld33(g);}}`.
+- `startWorld33(g,page=0)`: retains big/fire, creates fresh enemies/platforms, normal entry x=page*256+40,y=176. Sets world=3,level=3,stage="world33",area="main",time=300.
+- Gameplay dispatch: `updateWorld33Actors(g)` instead of `updateWorld13Actors(g)` for `isWorld33(g)`. Shared player, coin, shell, red Koopa and red Paratroopa demotion remain active. Module deliberately uses existing world13 collision arrays/actor field names.
+- Render background: `drawWorld33Background(g)` (black); tiles: `world33TileTexture(g,tx,ty,tile)`; actors: `drawWorld33Actors(g,behind)`. Coins use assets.world33.coins; red Koopa/Paratroopa textures may reuse identical world13 sprite palette. Snow palette applies only to terrain group 0.
+- Death dispatch: `updateWorld33DeathReload(g)` provides functional 166-frame reload; parent may use generic definition checkpointPage=4 handling. Exact death-loading timing is not parity validated.
+- `world33LevelDescriptor()` provides pointer 0x20, entry, flag column 151, castle column 154, checkpoint 4, 300 seconds, no bonus/warp branches.
+- Normal exit uses shared flag/settlement. Parent registers 3-4 loader; isolated harness stops at levelComplete and does not fabricate next-stage completion.
+- Strict reference registration: movie world=3,level=3 uses `build_world33_origin_lua` from tools/parity/world33_reference.py. This only selects stage before initialization; full route thereafter is controller-only. Do not register as accepted yet.
+
+## Original data and scope
+
+Verified ROM SHA256 f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de. Streams: area $a46b (99 bytes), enemies $9e59 (37 bytes). ROM is not committed.
+
+164x13 metatiles/collision columns extracted by the original parser in a single forward pass. `assets/world33/map-manifest.json` records source/output hashes. The extraction-only player-above-map fixture is NOT a gameplay movie. First failed capture (64 columns) is retained locally in local-parity/world33-map-01; successful capture world33-map-02. Capture uses the common-repository world23_capture_lock and releases it on success or exception.
+
+Actual objects: horizontal moving platforms, one drop platform, two balance pairs, Goomba, red Koopas and one vertical red Paratroopa. Balance motion conserves paired height, decelerates after stepping off, snaps at top stop and breaks under continued rider load; broken platforms fall independently. Exact enemy-slot allocator/fraction inheritance and rope VRAM/OAM timing still require reference comparison.
+
+## Validation
+
+Controller-only CPU search found a normal-entry to shared levelComplete route in 1763 frames, trial 1464, no deaths, no player patches. Fixed movie: tests/parity/movies/world-3-3-gameplay-clear.json. Independent replay passed: flag frame 1210, settlement frame 1762, minimum lives 3. Isolated mechanics tests pass (inventory, pair height conservation, riding, unloading, break/fall, drop platform and actual death-reload checkpoints). Five Python tests pass: stream/map provenance, palette distinction, reference selection-only writes and fixed-input schema. Not strict acceptance: all six gates remain unrun/unregistered. Dynamic rope length and delayed 1000-point popup are implemented; exact VRAM tile-update latency and score OAM remain unverified.
+
+
+Reproduce (set EVE_EXE/MESEN_AGENT using tools/tool_paths.py; resources may point read-only into the main checkout):
+
+```powershell
+python -m unittest discover -s tests/parity -p test_world33_data.py
+python tools/parity/run_world33_regressions.py --output local-parity/world33-regression-new
+python tools/parity/run_world33_simulation.py --movie tests/parity/movies/world-3-3-gameplay-clear.json --output local-parity/world33-replay-new --require-clear
+python tools/parity/run_world33_reference.py --rom <local-ROM> --movie tests/parity/movies/world-3-3-gameplay-clear.json --output local-parity/world33-reference-new
+```
+
+The first reference launch timed out waiting for other workers' GPU lock (120s); no emulator was started and no lock was removed. A second serialized request uses a bounded 600s lock wait.
+
+
+## Reference-driven platform contact correction
+
+Original same-input replay of the first 1760-frame movie completed in local-parity/world33-reference-03: **failed** (no flag/exit, minimum lives 2, furthest X=1474). ROM and runtime first materially diverged at frame 205: ROM large-platform side collision stopped X speed, but the inherited 1-3 platform helper omitted sides/underside. Added 3-3-specific `world33PlatformContact`, using the 48x13 platform box and original small/big player bounding boxes, shared `impedePlayerMove`, and underside jump cancellation. Isolated fixture covers this exact contact. Dynamic paired platforms are retained until both halves leave the screen.
+
+The old fixed movie no longer clears with this correction and is superseded, not reported as passing. Current 1763-frame movie has been independently replayed after the fix; all three lives retained. Second ROM run is in world33-reference-04. The first runner signature error occurred before launching Mesen and released the lock; corrected runner now takes the explicit ROM path.
+
+
+## Final worker handoff / remaining strict work
+
+Code commits: a2d4df6, ee381f8, 2ab9f1d (in order). Latest CPU movie is 1763 frames; the 1760-frame movie belongs to the superseded code.
+
+Both original full-input diagnostic runs completed normally at the emulator level, but **neither clears the course**:
+
+| Local artifact folder | Movie frames | Min lives | Furthest X | Flag / next stage |
+|---|---:|---:|---:|---|
+| world33-reference-03 | 1760, superseded | 2 | 1474 | neither |
+| world33-reference-04 | 1763, current | 1 | 891 | neither |
+
+Each reference includes all-frame RAM traces, decoded states, APU writes, continuous audio and selected screenshots, at the worktree local-parity path. Source stage-selection is bootstrap-only; capture callbacks do not modify player state. Hash inventory and explicit negative outcomes are committed in tests/fixtures/world33_reference_evidence.json. These are failed diagnostics, not accepted full-route movies. The GPU lock was released after each run.
+
+For the old movie, platform-side correction moved the first >4px coordinate difference to frame 471 (before correction frame 207). For the new movie the first >1px position difference is frame 179 near the first Goomba, and the first >4px difference is frame 235 at the first platform sequence. Shared enemy-contact order/activation and ROM platform slot inheritance need investigation before pursuing six-gate equality. Do not lower comparison tolerances.
+
+Outstanding parent integration: shared startup/render/actor dispatch and 3-4 loader, definition-owned death/checkpoint handling. Outstanding exactness: enemy/platform five-slot allocation and fractional carry; exact platform rider collision order; 8px rope VRAM updates and OAM cell clipping/buffering; score-popup and death-loading timing; independently successful original full-route movie, then all six gates. No formal acceptance manifest or roadmap was changed.
+
+
+## Continued strict-state diagnosis: normal entrance acceleration
+
+The earlier Goomba attribution was premature. Exact register comparison finds the first mismatch at frame 8 (first directional input), before any enemy contact: original entrance acceleration is $0130, whereas the old loader used ordinary running $00e4. `startWorld33` now initializes movingDir=0 and the existing entrance-friction flag once at normal level load. No route-time positions or other states are patched. An isolated regression waits eight frames, then checks the exact first acceleration/speed/fraction tuple (1,48,16).
+
+On the retained 1763-frame failed movie, this correction makes player X/Y exactly equal through frame 404; the first speed disagreement is frame 404 after both players have fallen below the screen. The host starts pit-death motion earlier than the original. This is a shared death/physics issue for parent integration, not a module-local platform-contact defect. The first two horizontal platforms also match at the investigated frames 230¨C240.
+
+The corrected normal-entry gameplay movie is now **1790 frames** (trial 1553), independently replayed without deaths: flag frame 1148, settlement frame 1789. `world-3-3-original-candidate.json` adds 200 neutral controller frames for original next-stage loading; it is a candidate, not an accepted reference. Exact-field diagnostics are reproducible using tools/parity/compare_world33_states.py; this tool does not relax tolerances or grant strict acceptance.
+
+
+## Continued strict-state diagnosis: inclusive platform landing
+
+The 1990-frame candidate in world33-reference-entry failed (minimum lives 1, furthest X=883). Its first live-route mismatch is frame 231: ROM player x=419 reaches a platform at x=432 with bounding-box right edge x+13; the old width=12 rider helper misses it until the following frame. World33 now uses its own rider helper with original small/big bounding-box edges and a 0..5px top-contact window, including contact while the platform moves. Isolated fixture reproduces the exact x=419, y=50, platform=(432,64) contact.
+
+Replaying the retained candidate after this fix gives exact player X/Y through frame 371; the next mismatch is again shared pit-death timing after the failed input path falls below screen. The current gameplay movie is now **1773 frames** (trial 1885): flag frame 1128, settlement frame 1772, minimum lives 3. Search now releases a held jump before requesting another, so landing during a held jump no longer perpetually refreshes the same press; every trial still starts normally and exports controller input only. Candidate original movie is 1973 frames including 200 neutral tail frames.
+
+
+## Successful original whole-course route and slot inheritance
+
+The original **1973-frame** controller-only movie completed without deaths: flag frame 1128, 3-4 transition frame 1746, minimum lives 3. Evidence: local-parity/world33-reference-rider/. The unchanged captured movie bytes are now at tests/parity/movies/world-3-3-original-clear.json (SHA256 412d8595ce18e19fff2e7d2202b0f1d57ffa34d0bdfd0e9db654e559ebc57909); the name inside the JSON remains the original candidate identity to preserve evidence hashes. This proves an original clear only, not host parity or six-gate acceptance. Full-frame RAM/APU/audio and selected screenshots retained; common lock released.
+
+The first remaining live-route position mismatch was frame 996, caused by the sixth horizontal platform. Original slot-3 X fractional byte was $a0 on admission; host hardcoded zero. The module now maintains five slot fractional registers, captures retiring enemy/platform fractions, initializes new occupants from their actual slot, and respects red Paratroopa's aliased original-Y byte. This is general slot reuse, not movie-dependent phase constants. The inherited fractions for the inspected original route's horizontal admissions are 00,00,80,00,00,a0. A regression checks released-slot $a0 reuse. All 76 Python tests and mechanics regressions pass.
+
+Same 1773-frame host movie still clears with three lives. Against the successful original, player X is now exact through frame 1222 (first difference frame 1223), Y through frame 1225, speed first differs frame 1219. All are AFTER flag contact at 1128. Diagnostic summary: tests/fixtures/world33_state_comparison.json. Exactness beyond the listed fields is not claimed.
+
+Parent shared-runtime work still needed: automatic walk off the flag base differs starting frame 1219 (host speed 4 vs ROM 3; grounding diverges frame 1223), and post-clear countdown reaches the next-stage transition 27 frames late when comparing host levelComplete+1 against original frame 1746. Existing shared code uses a fixed level-3 clear delay of 118 except World2-3, and world-3 stage loader time is special-cased in this baseline. Use the actual reference state trace to fix these shared paths; do not time-shift reference frames. Pit death also begins earlier in host after falling below screen. These shared files were not edited.
+
+Latest implementation additions for cherry-pick after the previous worker commits: 6b16026 (entrance), 87b0829 (rider bounds), followed by the slot-inheritance/evidence commit containing this section. Native render, APU/PCM and whole-route state gates remain unrun/unpassed. Shared hooks and next-stage loading must be integrated before strict run_case acceptance.
+
+
+## Entrance timer phase follow-up
+
+Original first-control RAM has GameTimerControl=23 and IntervalTimerControl=1. The loader's pre-pass values must therefore be 24 and 2, because simulateFixed decrements both before the first captured gameplay state. Corrected these module-local initial values and added an isolated exact countdown regression: first second changes at frame 23, not frame 22. Same 1773-frame fixed movie still clears with three lives; gameplay player match is unchanged. The time counter is now exact until frame 1280, where shared post-flag settlement first differs (instead of the old frame-22 mismatch). Parent should preserve shared stage-loader ownership when integrating this initializer. No world34 or shared file changed.

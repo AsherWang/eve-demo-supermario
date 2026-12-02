@@ -163,7 +163,7 @@ function parityStateJson(g, frame) {
         local kindRaw = item.kind == "flower" ? 1 :
             (item.kind == "star" ? 2 : (item.kind == "oneup" ? 3 : 0));
         local stateRaw = item.emerging ? 1 + item.emergePixels :
-            (isWorld21(g) ? item.motionRaw :
+            (usesGroundObjectRuntime(g) ? item.motionRaw :
                 (item.settleFrame >= 1 && item.settleFrame <= 4 ? 0xC0 : 0x80));
         powerupJson = "{\"active\":true" +
             ",\"kind\":\"" + item.kind + "\"" +
@@ -187,14 +187,14 @@ function parityStateJson(g, frame) {
         local frame=g.title.frames;
         operMode=0;operModeTask=frame<=2?0:(frame<27?1:(frame==27?2:3));
         engineSubroutine=frame<=1?6:(frame<29?0:(frame==29?7:8));
-    } else if(isWorld21(g) && g.state=="gameOver") {
+    } else if(usesGroundObjectRuntime(g) && g.state=="gameOver") {
         operMode=3;engineSubroutine=6;
-        operModeTask=g.world21.gameOverFrames==0?0:(g.world21.gameOverFrames<7?1:2);
+        operModeTask=groundObjectState(g).gameOverFrames==0?0:(groundObjectState(g).gameOverFrames<7?1:2);
     } else if (g.state == "playing" && p.dead) {
         engineSubroutine = 11;
     } else if (g.state == "deathReload") {
-        local modeTwoFrame=isWorld21(g) && "lifeScreenEnd" in g.world21?
-            g.world21.lifeScreenEnd+16:164;
+        local modeTwoFrame=usesGroundObjectRuntime(g) && "lifeScreenEnd" in groundObjectState(g)?
+            groundObjectState(g).lifeScreenEnd+16:164;
         if (g.deathReloadFrames == 0) {
             engineSubroutine = 6;
         } else if (g.deathReloadFrames <= 2) {
@@ -247,8 +247,8 @@ function parityStateJson(g, frame) {
     } else if (g.state == "flagSlide") {
         engineSubroutine = 4;
     }
-    if(isWorld24(g)) {
-        local mode=world24RomMode(g);
+    if(isWorld24(g) || isWorld34(g)) {
+        local mode=isWorld34(g)?world34RomMode(g):world24RomMode(g);
         if(mode!=null) {operMode=mode.oper_mode;operModeTask=mode.oper_mode_task;engineSubroutine=mode.game_engine_subroutine;}
     }
     local world22Tasks=isWorld22(g) && "world22Transition" in g;

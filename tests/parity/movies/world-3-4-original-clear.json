@@ -1,0 +1,574 @@
+{
+  "schema": "smb-parity-movie-v1",
+  "name": "world-3-4-original-clear",
+  "level_id": "3-4",
+  "world": 3,
+  "level": 4,
+  "frames": 1821,
+  "description": "Fixed input candidate using normal ROM origin phase. Pure controller replay; reference route audit and host strict gates are separate.",
+  "reference_bootstrap": {
+    "frames": 800,
+    "inputs": [
+      {
+        "start": 40,
+        "end": 46,
+        "buttons": [
+          "start"
+        ]
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "start": 1,
+      "end": 16,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 17,
+      "end": 24,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 25,
+      "end": 32,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 33,
+      "end": 48,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 49,
+      "end": 56,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 57,
+      "end": 72,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 73,
+      "end": 96,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 97,
+      "end": 112,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 113,
+      "end": 120,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 121,
+      "end": 136,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 137,
+      "end": 144,
+      "buttons": [
+        "b"
+      ]
+    },
+    {
+      "start": 145,
+      "end": 184,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 185,
+      "end": 208,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 209,
+      "end": 216,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 217,
+      "end": 256,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 257,
+      "end": 272,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 273,
+      "end": 280,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 281,
+      "end": 304,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 305,
+      "end": 312,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 313,
+      "end": 320,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 321,
+      "end": 328,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 329,
+      "end": 336,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 337,
+      "end": 352,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 353,
+      "end": 360,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 361,
+      "end": 376,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 377,
+      "end": 384,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 385,
+      "end": 392,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 393,
+      "end": 400,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 401,
+      "end": 416,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 417,
+      "end": 432,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 433,
+      "end": 448,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 449,
+      "end": 488,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 489,
+      "end": 496,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 497,
+      "end": 504,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 505,
+      "end": 520,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 521,
+      "end": 528,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 529,
+      "end": 544,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 545,
+      "end": 552,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 553,
+      "end": 560,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 561,
+      "end": 600,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 601,
+      "end": 608,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 609,
+      "end": 632,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 633,
+      "end": 648,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 649,
+      "end": 656,
+      "buttons": [
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 657,
+      "end": 664,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 665,
+      "end": 672,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 673,
+      "end": 680,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 681,
+      "end": 688,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 689,
+      "end": 696,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 697,
+      "end": 704,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 705,
+      "end": 728,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 729,
+      "end": 760,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 761,
+      "end": 768,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 769,
+      "end": 776,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 777,
+      "end": 800,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 801,
+      "end": 816,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 817,
+      "end": 832,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 833,
+      "end": 840,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 841,
+      "end": 856,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 857,
+      "end": 872,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 873,
+      "end": 888,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 889,
+      "end": 896,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 897,
+      "end": 904,
+      "buttons": [
+        "a",
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 905,
+      "end": 912,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 913,
+      "end": 920,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    }
+  ]
+}

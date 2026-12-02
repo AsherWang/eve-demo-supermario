@@ -1,0 +1,127 @@
+{
+  "strict_parity_accepted": false,
+  "original_clear_verified": true,
+  "runs": [
+    {
+      "movie_sha256": "d211d270b809a02c73a2f4196eccbdcc329207e8b4f183ff94423a555a8491bb",
+      "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+      "origin_frame": 67,
+      "comparison_frames": 1760,
+      "flag_frame": null,
+      "transition_frame": null,
+      "minimum_lives": 2,
+      "furthest_x": 1474,
+      "successful_normal_route": false,
+      "exit_code": 0,
+      "summary": {
+        "event": "summary",
+        "ok": true,
+        "reason": "frame_limit",
+        "start_frame": 1,
+        "final_frame": 1829,
+        "frames_executed": 1828,
+        "stop_code": 0
+      },
+      "strict_parity_accepted": false,
+      "limitation": "Continuous diagnostic; audio includes bootstrap and is not normalized for the strict audio gate.",
+      "artifact_directory": "local-parity/world33-reference-03",
+      "artifacts_sha256": {
+        "state.jsonl": "e2f63c05a382141f63b9821fb776fc5fe018170f51709f7e30c1adb1b3c6e4d5",
+        "ram-trace.jsonl": "2b8e09e1d6fe9d2c5e004e9bd280014f462deb666c884192fc4231aa163d9cce",
+        "capture.lua": "28743c0f9c47e18160f83688de97369ab1c24cab05ac4c42f3b62e7967ce2461",
+        "events.jsonl": "0bfda1cea85835d10211e1a0ab8081861adb967da6c0778828807f56410dd74f"
+      }
+    },
+    {
+      "movie_sha256": "56d7a96a3c7f1b52547a9239e961dd3bf4eff69c403137a00fffd6d5950bb8cb",
+      "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+      "origin_frame": 67,
+      "comparison_frames": 1763,
+      "flag_frame": null,
+      "transition_frame": null,
+      "minimum_lives": 1,
+      "furthest_x": 891,
+      "successful_normal_route": false,
+      "exit_code": 0,
+      "summary": {
+        "event": "summary",
+        "ok": true,
+        "reason": "frame_limit",
+        "start_frame": 1,
+        "final_frame": 1832,
+        "frames_executed": 1831,
+        "stop_code": 0
+      },
+      "strict_parity_accepted": false,
+      "limitation": "Continuous diagnostic; audio includes bootstrap and is not normalized for the strict audio gate.",
+      "artifact_directory": "local-parity/world33-reference-04",
+      "artifacts_sha256": {
+        "state.jsonl": "192c212ba106f3aa70568eb44f1d272f3f4ad964f5177457e30812e64e9fbb0c",
+        "ram-trace.jsonl": "069361ced61ea66282c5284bcc731c19b3779effa8889c0135ab6d358aa958b9",
+        "capture.lua": "ef82e87d32b3c419ef1be747792166a4f2d949ffb4ec551378e033ba733744a7",
+        "events.jsonl": "53e69a384f81916d72c3c467870960c03097aa96103386a618518611548d1a59"
+      }
+    },
+    {
+      "movie_sha256": "a7332492072d528d44594561283df601f2a16c67dd82a894a0e7bf93fc261380",
+      "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+      "origin_frame": 67,
+      "comparison_frames": 1990,
+      "flag_frame": null,
+      "transition_frame": null,
+      "minimum_lives": 1,
+      "furthest_x": 883,
+      "successful_normal_route": false,
+      "exit_code": 0,
+      "summary": {
+        "event": "summary",
+        "ok": true,
+        "reason": "frame_limit",
+        "start_frame": 1,
+        "final_frame": 2059,
+        "frames_executed": 2058,
+        "stop_code": 0
+      },
+      "strict_parity_accepted": false,
+      "limitation": "Continuous diagnostic; audio includes bootstrap and is not normalized for the strict audio gate.",
+      "artifact_directory": "local-parity/world33-reference-entry",
+      "artifacts_sha256": {
+        "state.jsonl": "7d27ec45ea5f7b0e3d15c927f642d2c40b9f3a95ebbac874eeed23b3820c617b",
+        "ram-trace.jsonl": "71748963a872f6ca6bc20008abcad11fb9efe955e9cf9fcda7635545e92fe8ec",
+        "capture.lua": "81623c8534d7304ba16f6529e25a635874411eadad66630c4131c792e3a3d4c6",
+        "events.jsonl": "4af210e9cb286930d865ab4ff98e71cf947a015872b96d4f99554f15d20cf02d"
+      }
+    },
+    {
+      "movie_sha256": "412d8595ce18e19fff2e7d2202b0f1d57ffa34d0bdfd0e9db654e559ebc57909",
+      "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+      "origin_frame": 67,
+      "comparison_frames": 1973,
+      "flag_frame": 1128,
+      "transition_frame": 1746,
+      "minimum_lives": 3,
+      "furthest_x": 2499,
+      "successful_normal_route": true,
+      "exit_code": 0,
+      "summary": {
+        "event": "summary",
+        "ok": true,
+        "reason": "frame_limit",
+        "start_frame": 1,
+        "final_frame": 2042,
+        "frames_executed": 2041,
+        "stop_code": 0
+      },
+      "strict_parity_accepted": false,
+      "limitation": "Continuous diagnostic; audio includes bootstrap and is not normalized for the strict audio gate.",
+      "artifact_directory": "local-parity/world33-reference-rider",
+      "artifacts_sha256": {
+        "state.jsonl": "0907065d3f99a4411b75e9677c102e87d630359fa48dac7c19e96f6999435e0c",
+        "ram-trace.jsonl": "0e807151ec0fe80432217ae92b831277b43c6be02e2ee404f5e7546b0ee77648",
+        "capture.lua": "1a43fb63964d56eede7ba5b34e1e509705142ad775d46f64ebf5fb69ab28d84d",
+        "events.jsonl": "819953022441f62ae13a969ddcddb0e1526a9ae8cf6fee20e9e7892680471320"
+      }
+    }
+  ],
+  "successful_movie": "tests/parity/movies/world-3-3-original-clear.json"
+}

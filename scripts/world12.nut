@@ -394,20 +394,20 @@ function updateWorld12Platforms(g) {
 function updateWorld12Actors(g) {
     local p=g.player;
     foreach(plant in g.plants) {
-        if(!plant.active || (!isWorld21(g) &&
+        if(!plant.active || (!usesGroundObjectRuntime(g) &&
             (plant.x>g.cameraX+304 || plant.x<g.cameraX-32))) continue;
         if(isWorld22(g)) plant.world22DisplayY <- "displayY" in plant?plant.displayY:plant.y;
         plant.displayY <- "previousY" in plant?plant.previousY:plant.y;
         plant.previousY <- plant.y;
-        if(isWorld21(g) && p.dead) continue;
+        if(usesGroundObjectRuntime(g) && p.dead) continue;
         local wasWaiting=plant.timer>0;
         if(wasWaiting) plant.timer-=1;
-        if(!wasWaiting || (isWorld21(g) && plant.timer==0)) {
+        if(!wasWaiting || (usesGroundObjectRuntime(g) && plant.timer==0)) {
             if(!plant.moving) {
                 // PlayerEnemyDiff keeps the distance in its low byte; the
                 // page subtraction only chooses its sign before negation.
                 local distance=abs(floor(p.x).tointeger()-plant.x.tointeger());
-                if(isWorld21(g)) distance=distance & 255;
+                if(usesGroundObjectRuntime(g)) distance=distance & 255;
                 if(plant.direction>0 && distance<33) continue;
                 plant.direction=-plant.direction;plant.moving=true;
             }
@@ -429,7 +429,7 @@ function updateWorld12Actors(g) {
             }
         }
         local touchingPlant=overlaps(p.x+3,p.y+4,10,p.height-4,plant.x+3,plant.y+1,10,22);
-        if(isWorld21(g)) {
+        if(usesGroundObjectRuntime(g)) {
             // Piranhas use bounding-box control 9: inclusive [$03,$0e,$0d,$14].
             // PlayerEnemyCollision only runs on even FrameCounter passes.
             local tall=p.big && !p.crouching;

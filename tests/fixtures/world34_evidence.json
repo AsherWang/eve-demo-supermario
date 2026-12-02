@@ -1,0 +1,137 @@
+{
+  "schema": "world34-evidence-index-v1",
+  "scope": "Original-only full route; host common-state prefix is NOT strict whole-level acceptance",
+  "reference": {
+    "schema": "world34-original-route-v1",
+    "passed": true,
+    "checks": {
+      "normal_entrance": true,
+      "frames": true,
+      "full_video": true,
+      "movie_hash": true,
+      "no_death_or_life_loss": true,
+      "axe": true,
+      "retainer": true,
+      "next_world": true,
+      "next_world_control": true,
+      "continuous_video": true
+    },
+    "movie_sha256": "4465a81d9a30f3ea4cc0658703dce9801377a5e8bf26a8a0e76a5d010cef4845",
+    "milestones": {
+      "axe": 915,
+      "retainer": 1239,
+      "next_world": 1618,
+      "next_world_control": 1785
+    },
+    "death_frames": [],
+    "final": {
+      "world": 4,
+      "level": 1,
+      "x": 40,
+      "y": 176,
+      "oper_mode": 1,
+      "oper_task": 3,
+      "lives": 3
+    },
+    "limitation": "Original-only route audit, not six-gate host acceptance"
+  },
+  "continuous_video": {
+    "schema": "smb-continuous-video-proof-v1",
+    "state_frames": 1821,
+    "states_equal": true,
+    "apu_writes_equal": true,
+    "pre_origin_write_count": 9,
+    "capture_frames_complete": true,
+    "bootstrap_frames": 195,
+    "movie_sha256": "4465a81d9a30f3ea4cc0658703dce9801377a5e8bf26a8a0e76a5d010cef4845",
+    "passed": true
+  },
+  "host": {
+    "schema": "world34-host-route-v1",
+    "movie_sha256": "1cace3da4587d9656747693ae8413e859b61149f9bd7bb28ba87ad8ab6b61e49",
+    "frames": 1618,
+    "passed": true,
+    "scope": "host fixed-input entrance-to-next-world-load-request only; strict six gates not checked",
+    "death_or_life_loss_frames": [],
+    "final": {
+      "frame": 1617,
+      "world": 4,
+      "stage": 1,
+      "state": "nextStageLoad",
+      "bridge_offset": 15,
+      "rescued": true,
+      "message": 4,
+      "bowser_hidden": true,
+      "bowser_x": 2216,
+      "bowser_y": 225,
+      "bowser_slot": 0,
+      "feet_timer": 4,
+      "body_controls": 0,
+      "interval": 20,
+      "victory_task": 4,
+      "pod0_y": 89,
+      "pod0_speed": 0,
+      "pod0_force": 207,
+      "pod0_dummy": 33,
+      "bar0_high": 15,
+      "bar0_low": 232
+    },
+    "first_states": {
+      "world34Axe": 914,
+      "world34VictoryWalk": 1050,
+      "world34Rescue": 1237,
+      "nextStageLoad": 1617
+    }
+  },
+  "host_rom_phase": {
+    "schema": "world34-host-route-v1",
+    "movie_sha256": "54e4070a56f4fe4586c2652dc2fc1a15c7d7b29255dc5f8288833ba85a823e57",
+    "frames": 1619,
+    "passed": true,
+    "scope": "host fixed-input entrance-to-next-world-load-request only; strict six gates not checked",
+    "death_or_life_loss_frames": [],
+    "final": {
+      "frame": 1618,
+      "world": 4,
+      "stage": 1,
+      "state": "nextStageLoad",
+      "bridge_offset": 15,
+      "rescued": true,
+      "message": 4,
+      "bowser_hidden": true,
+      "bowser_x": 2213,
+      "bowser_y": 226,
+      "bowser_slot": 0,
+      "feet_timer": 4,
+      "body_controls": 0,
+      "interval": 20,
+      "victory_task": 4,
+      "pod0_y": 88,
+      "pod0_speed": 0,
+      "pod0_force": 179,
+      "pod0_dummy": 110,
+      "bar0_high": 15,
+      "bar0_low": 232
+    },
+    "first_states": {
+      "world34Axe": 915,
+      "world34VictoryWalk": 1052,
+      "world34Rescue": 1239,
+      "nextStageLoad": 1618
+    }
+  },
+  "state_diagnostic": {
+    "passed": false,
+    "common_frames": 1619,
+    "missing_frames": 202,
+    "mismatching_selected_fields": 0
+  },
+  "evidence_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world34-reference-02",
+  "sha256": {
+    "manifest.json": "eb63a572bc6171e85f4a2c93ba1c22818f000fc39531f1858230129f71e9f7cb",
+    "ram-trace.jsonl": "274071b6024d1770a4813f83f9798009156df46212fa6367f9d53966567f4c48",
+    "apu-writes.jsonl": "e7a4ac617363629036eea5a81d4f5118683f1fbe703e151a53904747581a62b2",
+    "audio.wav": "bd0cd66ba2020affeb41d43a1aed024bfaf972167408413b69e5397e295ca191",
+    "continuous-video\\proof.json": "8b44d3f6fc919cc98a34b8f7dbfc3b820b6b70a8bde9a5e9e8522ebf91e9f022"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "enemy_graphics_cpu": 59198,
+  "hammer_tables_cpu": 58560,
+  "bro_tiles": [
+    [
+      125,
+      124,
+      209,
+      140,
+      211,
+      210
+    ],
+    [
+      125,
+      124,
+      137,
+      136,
+      139,
+      138
+    ],
+    [
+      213,
+      212,
+      227,
+      226,
+      211,
+      210
+    ],
+    [
+      213,
+      212,
+      227,
+      226,
+      139,
+      138
+    ]
+  ],
+  "hammer_tables": [
+    [
+      4,
+      0,
+      4,
+      0
+    ],
+    [
+      0,
+      4,
+      0,
+      4
+    ],
+    [
+      0,
+      8,
+      0,
+      8
+    ],
+    [
+      8,
+      0,
+      8,
+      0
+    ],
+    [
+      128,
+      130,
+      129,
+      131
+    ],
+    [
+      129,
+      131,
+      128,
+      130
+    ],
+    [
+      3,
+      3,
+      195,
+      195
+    ]
+  ],
+  "bro_palette": [
+    15,
+    26,
+    48,
+    39
+  ],
+  "hammer_palette": [
+    15,
+    15,
+    54,
+    23
+  ],
+  "source_root": "smb1_src/src",
+  "sources": [
+    "game/enemies/runtime.asm:handler_move_hammer_bro",
+    "game/objects/dynamic.asm:sub_process_hammer_object",
+    "game/physics/movement.asm:sub_apply_object_gravity",
+    "game/collisions/enemy_background.asm:loc_handle_hammer_bro_background_collision",
+    "game/collisions/actors.asm:tbl_stomped_enemy_points",
+    "game/collisions/projectiles.asm:sub_player_hammer_collision",
+    "rendering/actors/enemies.asm",
+    "rendering/actors/misc.asm"
+  ]
+}
