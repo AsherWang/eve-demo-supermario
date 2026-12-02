@@ -21,3 +21,6 @@
 tests/parity/movies/world-2-2-swim-probe.json text eol=crlf
 tests/parity/movies/world-2-2-swim-controls-probe.json text eol=crlf
 tests/parity/movies/world-2-2-whirlpool-probe.json text eol=crlf
+
+# Preserve the exact full-movie bytes used by World 3-3 native/reference evidence.
+tests/parity/movies/world-3-3-original-candidate.json text eol=crlf
