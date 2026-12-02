@@ -63,3 +63,12 @@ Each reference includes all-frame RAM traces, decoded states, APU writes, contin
 For the old movie, platform-side correction moved the first >4px coordinate difference to frame 471 (before correction frame 207). For the new movie the first >1px position difference is frame 179 near the first Goomba, and the first >4px difference is frame 235 at the first platform sequence. Shared enemy-contact order/activation and ROM platform slot inheritance need investigation before pursuing six-gate equality. Do not lower comparison tolerances.
 
 Outstanding parent integration: shared startup/render/actor dispatch and 3-4 loader, definition-owned death/checkpoint handling. Outstanding exactness: enemy/platform five-slot allocation and fractional carry; exact platform rider collision order; 8px rope VRAM updates and OAM cell clipping/buffering; score-popup and death-loading timing; independently successful original full-route movie, then all six gates. No formal acceptance manifest or roadmap was changed.
+
+
+## Continued strict-state diagnosis: normal entrance acceleration
+
+The earlier Goomba attribution was premature. Exact register comparison finds the first mismatch at frame 8 (first directional input), before any enemy contact: original entrance acceleration is $0130, whereas the old loader used ordinary running $00e4. `startWorld33` now initializes movingDir=0 and the existing entrance-friction flag once at normal level load. No route-time positions or other states are patched. An isolated regression waits eight frames, then checks the exact first acceleration/speed/fraction tuple (1,48,16).
+
+On the retained 1763-frame failed movie, this correction makes player X/Y exactly equal through frame 404; the first speed disagreement is frame 404 after both players have fallen below the screen. The host starts pit-death motion earlier than the original. This is a shared death/physics issue for parent integration, not a module-local platform-contact defect. The first two horizontal platforms also match at the investigated frames 230¨C240.
+
+The corrected normal-entry gameplay movie is now **1790 frames** (trial 1553), independently replayed without deaths: flag frame 1148, settlement frame 1789. `world-3-3-original-candidate.json` adds 200 neutral controller frames for original next-stage loading; it is a candidate, not an accepted reference. Exact-field diagnostics are reproducible using tools/parity/compare_world33_states.py; this tool does not relax tolerances or grant strict acceptance.

@@ -162,6 +162,9 @@ function startWorld33(g,page=0) {
     g.player.grounded=true;g.player.entranceFalling=false;
     g.player.vy=0.0;g.player.nesYSpeed=0;g.player.nesYMoveForce=0;
     g.player.fallForce=0x28;
+    // Normal ROM entry retains the entrance acceleration profile until the
+    // first directional input ($0130), even after waiting at the start.
+    g.player.movingDir=0;g.player.parityOriginFriction=true;
     g.time=300;g.displayTime=300;g.gameTimerControl=23;
     g.hurryActive=false;g.nesFrameCounter=0x1a;
     g.intervalTimerControl=0;g.colorRotateOffset=1;

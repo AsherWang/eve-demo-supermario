@@ -4,6 +4,12 @@ dofile("main.nut");loadTexture=function(path) {return path;};loadAssets();PARITY
 dofile("tools/regression/world33_hooks.nut");loadWorld33Assets();
 local g=createGame();initializeWorld33Diagnostic(g);
 requireSelfTest(g.world==3 && g.level==3 && g.time==300 && g.flagX==2416,"world33 entry");
+// Waiting at the normal entrance must preserve the ROM entrance profile.
+for(local i=0;i<8;i+=1) {parityApplyMask(g,0);simulateFixed(g,FIXED_DT);}
+parityApplyMask(g,130);simulateFixed(g,FIXED_DT);
+requireSelfTest(g.player.nesXSpeed==1 && g.player.nesXForce==48 &&
+    g.player.nesXMoveForce==16,"first direction uses ROM entrance acceleration after idle");
+startWorld33(g);
 local scales=[],drops=[],horizontal=[];
 foreach(p in g.platforms) {
     if(p.motion=="balance") scales.append(p);

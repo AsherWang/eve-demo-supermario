@@ -1,18 +1,14 @@
 {
-  "movie_sha256": "56d7a96a3c7f1b52547a9239e961dd3bf4eff69c403137a00fffd6d5950bb8cb",
-  "frames": 1763,
+  "movie_sha256": "4317947e950424b45d25553fe226e3f85065a1782e570e2431a7b2a7091ad6a6",
+  "frames": 1790,
   "entrance_x": 40.0,
-  "flag_frame": 1210,
-  "settlement_frame": 1762,
+  "flag_frame": 1148,
+  "settlement_frame": 1789,
   "minimum_lives": 3,
   "successful_normal_route": true,
   "strict_parity_accepted": false,
   "limitation": "CPU gameplay diagnostic. Shared next-stage loader and all six strict parity gates require separate evidence.",
-  "mechanics_regression": {
-    "passed": true,
-    "scope": "Isolated mechanics/death fixtures, not whole-level parity"
-  },
   "baseline": "5568751",
   "route": "tests/parity/movies/world-3-3-gameplay-clear.json",
-  "supersedes": "1760-frame pre-platform-side-collision movie; archived locally in world33-search-02"
+  "supersedes": "1763-frame movie from before the normal-entry acceleration correction"
 }
