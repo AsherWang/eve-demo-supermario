@@ -75,8 +75,8 @@ def main() -> None:
         "ground palette",
     )
     palettes = list(prg[palette_offset + 3 : palette_offset + 35])
-    snow_offset = find_once(prg, bytes.fromhex("3f00040f30001000"), "snow palette")
-    palettes[:4] = prg[snow_offset+3:snow_offset+7]
+    # Night changes the backdrop only; World 3-3 retains green treetops.
+    # The snow override belongs to other area styles, not this course.
     background_palettes = [palettes[index : index + 4] for index in range(0, 16, 4)]
     sprite_palettes = [palettes[index : index + 4] for index in range(16, 32, 4)]
     graphics_offset = find_once(
