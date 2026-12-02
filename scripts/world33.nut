@@ -160,9 +160,9 @@ function startWorld33(g,page=0) {
     // Normal ROM entry retains the entrance acceleration profile until the
     // first directional input ($0130), even after waiting at the start.
     g.player.movingDir=0;g.player.parityOriginFriction=true;
-    g.time=300;g.displayTime=300;g.gameTimerControl=23;
+    g.time=300;g.displayTime=300;g.gameTimerControl=24;
     g.hurryActive=false;g.nesFrameCounter=0x1a;
-    g.intervalTimerControl=0;g.colorRotateOffset=1;
+    g.intervalTimerControl=2;g.colorRotateOffset=1;
     g.displayColorPhase=0;g.pendingColorPhase=0;g.colorPhasePending=false;
     g.vramAreaParserTask=0;g.vramBufferAddrCtrl=0;
     g.state="playing";g.stateTimer=0.0;g.checkpointPage=page;

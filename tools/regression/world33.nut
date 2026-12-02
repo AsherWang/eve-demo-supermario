@@ -4,6 +4,14 @@ dofile("main.nut");loadTexture=function(path) {return path;};loadAssets();PARITY
 dofile("tools/regression/world33_hooks.nut");loadWorld33Assets();
 local g=createGame();initializeWorld33Diagnostic(g);
 requireSelfTest(g.world==3 && g.level==3 && g.time==300 && g.flagX==2416,"world33 entry");
+// The first simulated pass represents the captured original control frame:
+// countdown $0787=23, interval divider $077f=1; first second ticks at frame 23.
+local timerGame=createGame();initializeWorld33Diagnostic(timerGame);
+for(local f=0;f<24;f+=1) {
+    parityApplyMask(timerGame,0);simulateFixed(timerGame,FIXED_DT);
+    if(f==0) requireSelfTest(timerGame.gameTimerControl==23 && timerGame.intervalTimerControl==1,"ROM initial timer phase");
+    requireSelfTest(timerGame.time==(f<23?300:299),"ROM first countdown frame");
+}
 // Waiting at the normal entrance must preserve the ROM entrance profile.
 for(local i=0;i<8;i+=1) {parityApplyMask(g,0);simulateFixed(g,FIXED_DT);}
 parityApplyMask(g,130);simulateFixed(g,FIXED_DT);
