@@ -147,6 +147,7 @@ function startWorld33(g,page=0) {
     g.cameraX=page*256.0;g.displayCameraX=g.cameraX;
     world13ResetObjects(g);
     if("world33SlotFractions" in g) g.world33SlotFractions=array(5,0);else g.world33SlotFractions<-array(5,0);
+    g.world33OamPhase <- 0;
     applyWorld33Map(g);
     decodeWorld33Enemies(g);world33LinkPlatforms(g);
     foreach(e in g.goombas) if(e.x<g.cameraX) e.alive=false;
@@ -174,9 +175,9 @@ function updateWorld33Platforms(g) {
     local projectedCameraX=g.cameraX+(p.nesXScroll>0?p.nesXScroll:0);
     foreach(platform in g.platforms) {
         if(platform.retired) continue;
-        local retireAfterMove=platform.awake && platform.x<projectedCameraX-73.0;
+        local retireAfterMove=platform.awake && platform.x<=projectedCameraX-73.0;
         if(platform.motion=="balance" && platform.partner!=null)
-            retireAfterMove=retireAfterMove && platform.partner.x<projectedCameraX-73.0;
+            retireAfterMove=retireAfterMove && platform.partner.x<=projectedCameraX-73.0;
         local newlyAwake=false;
         if(!platform.awake) {
             local boundary=floor((g.cameraX+LOGICAL_WIDTH-1.0+48.0)/16.0)*16.0;
@@ -285,12 +286,18 @@ function world33RememberEnemyFractions(g) {
         local flying=("paratroopa" in e) && e.paratroopa;
         if(e.slot>=0 && e.world33LastSlot<0 && !flying)
             e.x=floor(e.x)+g.world33SlotFractions[slot]/256.0;
-        g.world33SlotFractions[slot]=flying?(e.originalY&255):
-            floor((e.x-floor(e.x))*256.0).tointeger();
+        // Shared stomp geometry rounds the stopped Goomba origin, but the
+        // ROM retains Enemy_X_MoveForce. Preserve the last moving fraction
+        // until another actor inherits this slot; the corpse does not move.
+        if(e.state!="defeated")
+            g.world33SlotFractions[slot]=flying?(e.originalY&255):
+                floor((e.x-floor(e.x))*256.0).tointeger();
         e.world33LastSlot=e.slot;
     }
 }
 function updateWorld33Actors(g) {
+    // Visible OAM is two gameplay passes behind the RAM shuffler.
+    g.world33OamPhase=(g.world33OamPhase+1)%3;
     world33RememberEnemyFractions(g);
     foreach(e in g.goombas) {
         if(!e.alive || !("paratroopa" in e) || !e.paratroopa) continue;
@@ -397,14 +404,21 @@ function updateWorld33Scales(g) {
         }
     }
 }
+function world33OamOffset(g,slot) {
+    local amounts=[0,0x58,0xa0];
+    local offset=0x30+slot*24+amounts[g.world33OamPhase];
+    return offset>=256?(offset+0x28)&255:offset;
+}
 function drawWorld33Actors(g,behind) {
     if(behind) return;
-    foreach(p in g.platforms) if(p.awake && !p.retired)
+    foreach(p in g.platforms) if(p.awake && !p.retired && p.slot>=0) {
+        oamBase=world33OamOffset(g,p.slot);
         screenOamTexture(assets.world33.platform,p.previousX-visualCameraX(g),p.previousY+1,48,8,p.previousX-visualCameraX(g));
+    }
 }
 function world33LevelDescriptor() {
     return {world=3,level=3,stage="world33",areaPointer=0x20,
-        entry={x=40,y=176},goal={flagColumn=151,castleColumn=154},
+        entry={x=40,y=176},goal={flagColumn=151,castleColumn=154,starFlagColumn=158},
         checkpoint={page=4,cameraThreshold=1024},time=300,branches=[]};
 }
 function updateWorld33DeathReload(g) {

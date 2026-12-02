@@ -87,4 +87,16 @@ foreach(pf in g.platforms) pf.retired=true;
 local next=g.platforms[0];next.retired=false;next.x=100;next.awake=false;next.slot=-1;
 g.nesFrameCounter=1;updateWorld33Platforms(g);
 requireSelfTest(next.slot==0 && next.fraction==160,"horizontal platform inherits released slot fractional byte");
+// Shared corpse geometry is integral; the ROM slot fraction survives it.
+startWorld33(g);local corpse=g.goombas[0];corpse.slot=0;corpse.awake=true;
+corpse.world33LastSlot <- 0;corpse.x=384.5;world33RememberEnemyFractions(g);
+corpse.x=384;corpse.state="defeated";world33RememberEnemyFractions(g);
+requireSelfTest(g.world33SlotFractions[0]==128,"stomp retains slot fractional byte");
+// OffscreenBoundsCheck erases at the inclusive camera-minus-73 boundary.
+startWorld33(g);foreach(e in g.goombas) {e.alive=false;e.slot=-1;}
+foreach(pf in g.platforms) pf.retired=true;
+local retiring=g.platforms[0];retiring.retired=false;retiring.awake=true;
+retiring.slot=0;retiring.x=100;g.cameraX=173;g.player.nesXScroll=0;
+updateWorld33Platforms(g);
+requireSelfTest(retiring.retired,"platform retires at inclusive left bound");
 print("WORLD33_REGRESSION_OK\n");

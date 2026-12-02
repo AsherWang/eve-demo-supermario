@@ -471,7 +471,7 @@ function positiveModulo(value, divisor) {
 
 function drawBackground(g) {
     if(isWorld22Water(g) || (isWorld22(g) && g.stage=="intro")) return;
-    if(usesGroundObjectRuntime(g)) {if(isWorld31(g) || isWorld32(g)) screenRect(0,0,256,240,0,0,0);else if(g.area=="main") drawWorld13Background(g);return;}
+    if(usesGroundObjectRuntime(g)) {if(g.world==3) screenRect(0,0,256,240,0,0,0);else if(g.area=="main") drawWorld13Background(g);return;}
     if(isWorld23(g)) {drawWorld23Background(g);return;}
     if(isWorld31(g)) {screenRect(0,0,256,240,0,0,0);return;}
     if(isWorld33(g)) {drawWorld33Background(g);return;}
@@ -815,7 +815,8 @@ function drawFireballs(g) {
 
 function drawEnemy(g, e) {
     if(e.kind=="hammerBro") {drawHammerBro(g,e);return;}
-    if(usesGroundObjectRuntime(g)) oamBase=world21OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
+    if(isWorld33(g)) oamBase=world33OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
+    else if(usesGroundObjectRuntime(g)) oamBase=world21OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
     if (!e.alive && e.erasedDisplayFrames <= 0) return;
     if(usesGroundObjectRuntime(g) && !e.displayGraphicsVisible) return;
     // EnemyGfxHandler suppresses the object once its origin is in the left
@@ -923,7 +924,7 @@ function drawEnemy(g, e) {
         if(visualState=="walking" || visualState=="falling") drawX=e.displayX;
     }
     local overwrittenHead=false;
-    if(usesGroundObjectRuntime(g))
+    if(usesGroundObjectRuntime(g) || isWorld33(g))
         foreach(score in g.floatingScores) if(score.owner==e && score.age>=1)
             overwrittenHead=true;
     if(g.level==3 || usesGroundObjectRuntime(g))
@@ -957,12 +958,12 @@ function drawFlag(g) {
 }
 
 function drawFireworks(g) {
-    foreach (burst in (isWorld22(g) && "displayFireworks" in g?g.displayFireworks:g.fireworks)) {
+    foreach (burst in ((isWorld22(g) || g.world==3) && "displayFireworks" in g?g.displayFireworks:g.fireworks)) {
         local frame = floor((24 - burst.frames) / 8).tointeger();
         if (frame < 0) frame = 0;
         if (frame > 2) frame = 2;
         worldTexture(g, assets.items.fireballExplosions[frame],
-                     burst.x-(isWorld22(g)?4:0), burst.y-(isWorld22(g)?3:0), 16.0, 16.0);
+                     burst.x-((isWorld22(g) || g.world==3)?4:0), burst.y-((isWorld22(g) || g.world==3)?3:0), 16.0, 16.0);
     }
 }
 
@@ -1071,10 +1072,10 @@ function drawEffects(g) {
         if (texture != null) {
             // The first enemy OAM row is replaced, not an additional pair.
             local y=score.displayY-(score.displayY<24.0?8.0:7.0);
-            if(usesGroundObjectRuntime(g)) {
+            if(usesGroundObjectRuntime(g) || isWorld33(g)) {
                 local slot=score.owner.slot>=0?score.owner.slot:score.owner.erasedSlot;
                 if(slot>=0) {
-                    local offset=world21OamOffset(g,slot);
+                    local offset=isWorld33(g)?world33OamOffset(g,slot):world21OamOffset(g,slot);
                     if(oamCollecting) {
                         oamEntries[offset] <- {y=floor(y).tointeger()};
                         oamEntries[offset+4] <- {y=floor(y).tointeger()};
@@ -1083,7 +1084,7 @@ function drawEffects(g) {
                     local leftMask=oamMasking && offset in oamLineMasks?oamLineMasks[offset]:255;
                     local rightMask=oamMasking && (offset+4) in oamLineMasks?oamLineMasks[offset+4]:255;
                     local cover=null,dx=0,dy=0;
-                    if(g.bump.active && g.bump.frame>1 && "slot" in g.bump &&
+                    if(usesGroundObjectRuntime(g) && g.bump.active && g.bump.frame>1 && "slot" in g.bump &&
                        world21ShuffledOamOffset(g,0xd8+g.bump.slot*16)<offset) {
                         dx=floor(g.bump.tx*16.0-visualCameraX(g)-score.x).tointeger();
                         dy=floor(g.bump.ty*16.0+world21BlockBumpOffset(g)-y).tointeger();
@@ -1156,7 +1157,7 @@ function drawHud(g) {
         screenRect(0.0, 0.0, LOGICAL_WIDTH, LOGICAL_HEIGHT, 0.0, 0.0, 0.0);
         drawHudGlyphs([0x10, 0x0A, 0x16, 0x0E, 0x24,
                        0x18, 0x1F, 0x0E, 0x1B], 92.0, 112.0);
-    } else if (g.state == "levelComplete" && g.level != 3 && !isWorld22(g)) {
+    } else if (g.state == "levelComplete" && g.level != 3 && !isWorld22(g) && !isWorld32(g)) {
         drawHudGlyphs([0x20, 0x18, 0x1B, 0x15, 0x0D], 88.0, 96.0);
         drawHudGlyphs([g.world, 0x28, g.level], 112.0, 112.0);
     } else if (g.state == "warpComplete") {
@@ -1213,7 +1214,7 @@ function areaTransitionOverlay(g) {
 }
 
 function renderGame(g) {
-    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g)) && g.area=="main" && g.state=="playing" || isWorld22Water(g) || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
+    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld33(g)) && g.area=="main" && g.state=="playing" || isWorld22Water(g) || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
         try {
             oamEntries={};oamEntries[0] <- {y=25}; // fixed HUD sprite zero
             oamCollecting=true;
@@ -1356,7 +1357,7 @@ function renderGameScene(g) {
             screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;
         }
         if (g.stageLoadFrames <= 3) {
-            if(isWorld31(g) || isWorld32(g)) screenRect(0,0,256,240,0,0,0);
+            if(g.world==3) screenRect(0,0,256,240,0,0,0);
             else screenRect(0.0, 0.0, LOGICAL_WIDTH, LOGICAL_HEIGHT,
                        146.0 / 255.0, 144.0 / 255.0, 1.0);
         } else if (g.stageLoadFrames <= (isWorld31(g)?7:8) || g.stageLoadFrames >= 149) {
