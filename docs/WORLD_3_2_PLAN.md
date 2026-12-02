@@ -77,3 +77,34 @@ inventory are in `assets/world32/manifest.json`.
   Renderer must dispatch `world32TileTexture` before broad ground-family map
   handling and draw level coins with night ground color. Generic item/plant
   ground assets are shared with 2-1.
+
+## Controller-only whole host route (completed)
+
+`tests/parity/movies/world-3-2-host-route.json`: **2019 frames**, normal small
+Mario entrance, three lives throughout, no death, reaches settled
+`levelComplete` at frame 2018. Flag slide begins 1458, time bonus 1619,
+castle flag 1860. Evidence `local-parity/world32-route-final-001/` includes
+all 2019 state rows and the exact harness. Expected summary is committed as
+`tests/fixtures/world32_gameplay_expected.json`.
+
+The controller planner inspected terrain/enemies to produce a candidate, but
+this successful proof is a fresh replay of fixed inputs only. No map, enemy,
+player ability, position or invulnerability changes occur in the movie.
+Only the harness hooks listed above differ from base shared runtime.
+The endpoint is this course's full settlement; parent integration must prove
+3-2 -> 3-3 loading. It is not a six-gate or original-ROM completion claim.
+
+Reproduce (set EVE_EXE/MESEN_AGENT to the read-only shared tool paths as needed):
+
+```powershell
+python tools/regression/world32_units.py --output local-parity/world32-units-fresh
+python tools/parity/run_world32_simulation.py --movie tests/parity/movies/world-3-2-host-route.json --output local-parity/world32-route-fresh --require-clear
+python -m unittest discover -s tests/parity -p test_world32_data.py
+```
+
+Original route capture is implemented in `tools/parity/capture_world32_route.py`.
+It holds the shared capture lock, creates a new output directory, bootstraps
+only before the first controllable course frame, then records controller-only
+RAM/APU traces, audio and sparse screenshot evidence. Sparse restored-state
+screenshots are explicitly **not continuous pixel-parity proof**. Failed output
+is retained. Original-ROM route result is pending at this checkpoint.
