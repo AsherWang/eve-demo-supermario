@@ -34,6 +34,11 @@ function world32WalkerStateJson(g) {
     }
     return result+"]";
 }
+function world32FlagAnimationTimer(g) {
+    // Contact occurs after this pass's player movement/animation-speed setup.
+    // Only the following forced-down movement selects climbing reload $04.
+    return g.stateTimer==0.0?g.player.playerAnimTimerSet:4;
+}
 function world32CourseClearDelay(g) {
     // DelayToAreaEnd uses six interval-bank ticks, not a fresh 126 frames.
     // Same ROM divider rule already used by the accepted 2-2/2-3 routes.
