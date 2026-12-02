@@ -16,7 +16,7 @@ from extract_reference_state import decode_line
 
 ROOT=Path(__file__).resolve().parents[2]
 
-def run(movie_path,output):
+def run(movie_path,output,rom):
     movie=load_movie(movie_path)
     if (movie.get('world'),movie.get('level'))!=(3,3): raise ValueError('World 3-3 required')
     if sha256_file(rom)!=EXPECTED_ROM_SHA256: raise ValueError('unverified ROM')

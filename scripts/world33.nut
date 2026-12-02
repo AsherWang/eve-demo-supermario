@@ -199,6 +199,7 @@ function updateWorld33Platforms(g) {
         // The parser's allocation pass only initializes the vertical actor;
         // EnemyMovementSubs begins on its following pass.
         if(newlyAwake && platform.motion=="vertical") continue;
+        world33PlatformContact(g,platform);
         platform.previousX=platform.x;platform.previousY=platform.y;
         local oldX=platform.x,oldY=platform.y,newX=oldX,newY=oldY;
         if(platform.motion=="vertical") {
@@ -389,4 +390,23 @@ function world33UsedMetatiles() {
     foreach(col in ROM_WORLD_3_3_METATILES) foreach(m in col)
         if(m!=0 && !(m in seen)) {seen[m]<-true;result.append(m);}
     return result;
+}
+
+// ProcessLargePlatformCollision: large platforms have a 48x13 collision box,
+// including sides and underside; they are not one-way ledges.
+function world33PlatformContact(g,platform) {
+    local p=g.player;
+    if(p.dead || platform.retired || platform.slot<0 || platform.y<0 || platform.y>=240) return;
+    local small=!p.big || p.crouching;
+    local left=floor(p.x)+(small?3:2),right=floor(p.x)+(small?13:14);
+    local top=floor(p.y)+(small?4:8),bottom=floor(p.y)+p.height;
+    local px=floor(platform.x),py=floor(platform.y);
+    if(right<px || left>px+48 || bottom<py || top>py+13) return;
+    local underside=py+13-top;
+    if(underside>=0 && underside<4 && p.nesYSpeed<0) {p.nesYSpeed=1;p.vy=60.0;}
+    local feet=bottom-py;
+    if(feet>=0 && feet<6 && p.nesYSpeed>=0) return;
+    local side=right-px;
+    if(side>=0 && side<8) impedePlayerMove(g,p,1);
+    else {side=px+48-left-1;if(side>=0 && side<9) impedePlayerMove(g,p,2);}
 }

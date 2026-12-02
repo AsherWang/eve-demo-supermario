@@ -1,9 +1,9 @@
 {
-  "movie_sha256": "d211d270b809a02c73a2f4196eccbdcc329207e8b4f183ff94423a555a8491bb",
-  "frames": 1760,
+  "movie_sha256": "56d7a96a3c7f1b52547a9239e961dd3bf4eff69c403137a00fffd6d5950bb8cb",
+  "frames": 1763,
   "entrance_x": 40.0,
-  "flag_frame": 1206,
-  "settlement_frame": 1759,
+  "flag_frame": 1210,
+  "settlement_frame": 1762,
   "minimum_lives": 3,
   "successful_normal_route": true,
   "strict_parity_accepted": false,
@@ -13,5 +13,6 @@
     "scope": "Isolated mechanics/death fixtures, not whole-level parity"
   },
   "baseline": "5568751",
-  "route": "tests/parity/movies/world-3-3-gameplay-clear.json"
+  "route": "tests/parity/movies/world-3-3-gameplay-clear.json",
+  "supersedes": "1760-frame pre-platform-side-collision movie; archived locally in world33-search-02"
 }

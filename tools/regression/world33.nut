@@ -49,4 +49,13 @@ foreach(page in [0,4]) {
     requireSelfTest(g.world==3 && g.level==3 && g.state=="playing" && g.lives==2 &&
         g.player.x==page*256+40 && !g.player.big,"death reload retains 3-3 checkpoint");
 }
+// Side and underside fixture reproduces the first reference divergence at frame 205.
+startWorld33(g);local platform=g.platforms[0];platform.awake=true;platform.slot=1;
+platform.x=451;platform.y=64;g.player.x=439;g.player.y=68;g.player.nesXSpeed=40;g.player.nesYSpeed=-4;
+world33PlatformContact(g,platform);
+requireSelfTest(g.player.x==438 && g.player.nesXSpeed==0 && (g.player.collisionBits&1)==0,
+    "ROM first-platform side contact stops horizontal motion");
+g.player.x=470;g.player.y=72;g.player.nesYSpeed=-4;
+world33PlatformContact(g,platform);
+requireSelfTest(g.player.nesYSpeed==1,"platform underside kills ascending jump");
 print("WORLD33_REGRESSION_OK\n");

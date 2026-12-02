@@ -25,7 +25,7 @@ Actual objects: horizontal moving platforms, one drop platform, two balance pair
 
 ## Validation
 
-Controller-only CPU search found a normal-entry to shared levelComplete route in 1760 frames, trial 229, no deaths, no player patches. Fixed movie: tests/parity/movies/world-3-3-gameplay-clear.json. Independent replay passed: flag frame 1206, settlement frame 1759, minimum lives 3. Isolated mechanics tests pass (inventory, pair height conservation, riding, unloading, break/fall, drop platform and actual death-reload checkpoints). Five Python tests pass: stream/map provenance, palette distinction, reference selection-only writes and fixed-input schema. Not strict acceptance: all six gates remain unrun/unregistered. Dynamic rope length and delayed 1000-point popup are implemented; exact VRAM tile-update latency and score OAM remain unverified.
+Controller-only CPU search found a normal-entry to shared levelComplete route in 1763 frames, trial 1464, no deaths, no player patches. Fixed movie: tests/parity/movies/world-3-3-gameplay-clear.json. Independent replay passed: flag frame 1210, settlement frame 1762, minimum lives 3. Isolated mechanics tests pass (inventory, pair height conservation, riding, unloading, break/fall, drop platform and actual death-reload checkpoints). Five Python tests pass: stream/map provenance, palette distinction, reference selection-only writes and fixed-input schema. Not strict acceptance: all six gates remain unrun/unregistered. Dynamic rope length and delayed 1000-point popup are implemented; exact VRAM tile-update latency and score OAM remain unverified.
 
 
 Reproduce (set EVE_EXE/MESEN_AGENT using tools/tool_paths.py; resources may point read-only into the main checkout):
@@ -38,3 +38,10 @@ python tools/parity/run_world33_reference.py --rom <local-ROM> --movie tests/par
 ```
 
 The first reference launch timed out waiting for other workers' GPU lock (120s); no emulator was started and no lock was removed. A second serialized request uses a bounded 600s lock wait.
+
+
+## Reference-driven platform contact correction
+
+Original same-input replay of the first 1760-frame movie completed in local-parity/world33-reference-03: **failed** (no flag/exit, minimum lives 2, furthest X=1474). ROM and runtime first materially diverged at frame 205: ROM large-platform side collision stopped X speed, but the inherited 1-3 platform helper omitted sides/underside. Added 3-3-specific `world33PlatformContact`, using the 48x13 platform box and original small/big player bounding boxes, shared `impedePlayerMove`, and underside jump cancellation. Isolated fixture covers this exact contact. Dynamic paired platforms are retained until both halves leave the screen.
+
+The old fixed movie no longer clears with this correction and is superseded, not reported as passing. Current 1763-frame movie has been independently replayed after the fix; all three lives retained. Second ROM run is in world33-reference-04. The first runner signature error occurred before launching Mesen and released the lock; corrected runner now takes the explicit ROM path.
