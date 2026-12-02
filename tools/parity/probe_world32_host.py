@@ -29,15 +29,19 @@ for(local f=0;f<masks.len();f+=1) {
     else simulateFixed(g,FIXED_DT);
     g.input.jumpQueued=false;g.input.fireQueued=false;g.input.resetQueued=false;
     print("STATE "+parityStateJson(g,f)+"\n");
+    print("WALKERS "+world32WalkerStateJson(g)+"\n");
 }
 print("SIMULATION_COMPLETE\n");
 """,encoding='utf-8')
     result=subprocess.run([str(tool_path('eve')),'run','--no-window','-r',str(source)],cwd=ROOT,capture_output=True,text=True,timeout=90)
     (out/'engine.log').write_text(result.stdout+'\n'+result.stderr,encoding='utf-8')
-    rows=[line[6:] for line in result.stdout.splitlines() if line.startswith('STATE ')]
+    rows=[json.loads(line[6:]) for line in result.stdout.splitlines() if line.startswith('STATE ')]
+    walkers=[json.loads(line[8:]) for line in result.stdout.splitlines() if line.startswith('WALKERS ')]
     if result.returncode or len(rows)!=movie['frames'] or 'SIMULATION_COMPLETE' not in result.stdout:
         raise RuntimeError('simulation failed; inspect '+str(out/'engine.log'))
-    (out/'state.jsonl').write_text('\n'.join(rows)+'\n',encoding='utf-8')
+    if len(walkers)!=len(rows):raise RuntimeError('missing walker diagnostics')
+    for row,actors in zip(rows,walkers):row['world32_walkers']=actors
+    (out/'state.jsonl').write_text(''.join(json.dumps(row)+'\n' for row in rows),encoding='utf-8')
     print(f'{len(rows)} simulation states: {out}; image/device-audio acceptance not checked')
 
 if __name__=='__main__':

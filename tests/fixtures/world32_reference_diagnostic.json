@@ -4,7 +4,7 @@
   "examined_frames": 1998,
   "excluded_next_course_frames": 220,
   "reference_sha256": "9057d502b86ba5b7896b651c121fe03277cee16eaf30a78cd5e2cc490440c666",
-  "actual_sha256": "1423b378c8b48075a75e30eebf2b77dde22b2c4565efce0d97b143d040b7fa00",
+  "actual_sha256": "ca7ba591458ff5d4bff1b3518691dc69727e05e761714709595d6ca61be974f0",
   "core_fields_match": true,
   "fields": {
     "camera_x": {
@@ -72,18 +72,75 @@
       "first_frame": null
     }
   },
+  "normalized_walker_fields": [
+    "slot",
+    "x",
+    "y",
+    "x_speed_raw"
+  ],
+  "normalized_walker_ids": [
+    0,
+    6,
+    14
+  ],
+  "normalized_walkers_match": true,
+  "normalized_walker_mismatch_frames": 0,
+  "first_normalized_walker_mismatch": null,
   "enemy_slots_match": false,
-  "enemy_mismatch_frames": 1652,
+  "enemy_mismatch_frames": 1363,
   "first_enemy_mismatch": {
-    "frame": 0,
+    "frame": 103,
     "reference": [
       [
         0,
-        271,
+        219,
+        184,
+        -8
+      ],
+      [
+        1,
+        385,
+        184,
+        -8
+      ],
+      [
+        2,
+        408,
+        184,
+        -8
+      ],
+      [
+        3,
+        432,
         184,
         -8
       ]
     ],
-    "actual": []
+    "actual": [
+      [
+        0,
+        219,
+        184,
+        -8
+      ],
+      [
+        1,
+        385,
+        194,
+        -8
+      ],
+      [
+        2,
+        408,
+        194,
+        -8
+      ],
+      [
+        3,
+        432,
+        194,
+        -8
+      ]
+    ]
   }
 }

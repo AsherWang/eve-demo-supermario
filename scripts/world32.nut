@@ -8,6 +8,31 @@ function initializeWorld32Parity(g) {
     g.nesFrameCounter=0x1a;g.intervalTimerControl=1;
     g.gameTimerControl=23;g.colorRotateOffset=1;g.displayColorPhase=0;
     g.pendingColorPhase=0;g.colorPhasePending=false;g.player.movingDir=0;
+    // The first stream object is already active at normal-control origin.
+    // Reproduce admission and its two pre-origin movement passes; do not
+    // assign actor coordinates or patch any later gameplay frame.
+    for(local pass=0;pass<3;pass+=1) {
+        g.nesFrameCounter=0x18+pass;
+        updateGoombas(g,FIXED_DT);
+    }
+    g.nesFrameCounter=0x1a;
+}
+function rememberWorld32ShellSpeed(enemy) {
+    // Stopping shell motion does not clear the ROM Enemy_X_Speed register.
+    enemy.world32ShellXSpeed <- floor(enemy.vx/NES_FRAME_RATE*16.0).tointeger();
+}
+function world32WalkerStateJson(g) {
+    local result="[",separator="";
+    foreach(e in g.goombas) if(e.awake && e.alive && e.slot>=0) {
+        local shortBody=e.kind=="goomba" || e.state=="shell" || e.state=="shellMoving";
+        local speed=e.state=="shell" && "world32ShellXSpeed" in e?
+            e.world32ShellXSpeed:floor(e.vx/NES_FRAME_RATE*16.0).tointeger();
+        result+=separator+"{\"slot\":"+e.slot+",\"x\":"+floor(e.x)+
+            ",\"y\":"+(floor(e.y)-(shortBody?10:0))+
+            ",\"x_speed_raw\":"+speed+"}";
+        separator=",";
+    }
+    return result+"]";
 }
 function world32CourseClearDelay(g) {
     // DelayToAreaEnd uses six interval-bank ticks, not a fresh 126 frames.
