@@ -176,6 +176,8 @@ function updateWorld33Platforms(g) {
     foreach(platform in g.platforms) {
         if(platform.retired) continue;
         local retireAfterMove=platform.awake && platform.x<projectedCameraX-73.0;
+        if(platform.motion=="balance" && platform.partner!=null)
+            retireAfterMove=retireAfterMove && platform.partner.x<projectedCameraX-73.0;
         local newlyAwake=false;
         if(!platform.awake) {
             local boundary=floor((g.cameraX+LOGICAL_WIDTH-1.0+48.0)/16.0)*16.0;
@@ -301,6 +303,11 @@ function drawWorld33Background(g) {screenRect(0,0,256,240,0,0,0);}
 function world33TileTexture(g,tx,ty,tile) {
     if(ty<2 || ty>=15 || tx<0 || tx>=g.areaWidth) return null;
     local meta=ROM_WORLD_3_3_METATILES[tx][ty-2];
+    // Replace static rope body by the current pair's displayed rope length.
+    if(meta==0x40 || meta==0x44) foreach(p in g.platforms)
+        if(p.motion=="balance" && tx==floor((p.x+24)/16).tointeger() && ty>=3)
+            return p.awake && !p.falling && ty*16<p.previousY?assets.world33.metatiles[0x40]:
+                (!p.awake && meta==0x40?assets.world33.metatiles[0x40]:null);
     if(meta==0 || meta==0x24 || meta==0x25 || meta==0xc2 || meta==0xc3) return null;
     if(tile!=g.world13BaseTiles[tileIndex(tx,ty)]) return tileTexture(g,tile);
     if(meta==0xc0 || meta==0xc1) return assets.world33.questions[g.displayColorPhase%6];
@@ -331,7 +338,9 @@ function updateWorld33Scales(g) {
             local onP=world33Riding(g,p),onQ=world33Riding(g,q),old=p.y,otherOld=q.y;
             if(!p.falling && ((p.y<=45 && onQ) || (q.y<=45 && onP))) {
                 p.falling=true;q.falling=true;world33StopPlatform(p);world33StopPlatform(q);
-                awardScoreControl(g,6);
+                g.floatingScores.append({frames=5,timer=47,control=6,awarded=false,age=0,
+                    owner={alive=true},erasedAge=0,x=floor(g.player.x-g.cameraX).tofloat(),
+                    y=g.player.y,displayY=g.player.y});
             }
             if(p.falling) {
                 world13ImposeGravity(p,0x20,0,3,false);

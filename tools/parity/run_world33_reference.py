@@ -55,4 +55,4 @@ if __name__=='__main__':
     parser.add_argument('--movie',type=Path,required=True);parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--rom',type=Path,required=True)
     args=parser.parse_args()
-    with capture_lock('world33-reference'): run(args.movie,args.output.resolve(),args.rom.resolve())
+    with capture_lock('world33-reference',wait_seconds=600): run(args.movie,args.output.resolve(),args.rom.resolve())

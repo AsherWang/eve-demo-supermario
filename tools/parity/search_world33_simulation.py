@@ -9,10 +9,9 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,required=True)
-    parser.add_argument('--reference-origin',action='store_true');args=parser.parse_args()
+    args=parser.parse_args()
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
-    script=out/'search.nut';script.write_text('WORLD33_SEARCH_REFERENCE_ORIGIN <- '+
-        ('true' if args.reference_origin else 'false')+';\ndofile("tools/regression/world33_search.nut");\n',
+    script=out/'search.nut';script.write_text('dofile("tools/regression/world33_search.nut");\n',
         encoding='utf-8',newline='\n')
     result=subprocess.run([str(tool_path('eve')),'run','--no-window','-r',str(script)],cwd=ROOT,
         capture_output=True,text=True,timeout=300)
@@ -26,7 +25,7 @@ def main():
             if masks[start]: inputs.append(dict(port=0,start=start,end=i-1,
                 buttons=[n for b,n in [(1,'a'),(2,'b'),(128,'right')] if masks[start]&b]))
             start=i
-    name='world-3-3-original-clear-candidate' if args.reference_origin else 'world-3-3-runtime-clear-candidate'
+    name='world-3-3-runtime-clear-candidate'
     movie=dict(schema='smb-parity-movie-v1',name=name,level_id='3-3',world=3,level=3,
         description='Controller-only runtime search candidate. Original ROM independent verification required.',
         frames=len(masks),inputs=inputs,reference_bootstrap=dict(frames=600,inputs=[dict(port=0,start=40,end=46,buttons=['start'])]),

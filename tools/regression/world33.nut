@@ -1,0 +1,52 @@
+// Isolated contact fixtures: deliberate placement here is NOT route evidence.
+eve_init <- function() {};eve_update <- function(dt) {};eve_render <- function() {};eve_quit <- function() {};
+dofile("main.nut");loadTexture=function(path) {return path;};loadAssets();PARITY_MOVIE_ENABLED=false;
+dofile("tools/regression/world33_hooks.nut");loadWorld33Assets();
+local g=createGame();initializeWorld33Diagnostic(g);
+requireSelfTest(g.world==3 && g.level==3 && g.time==300 && g.flagX==2416,"world33 entry");
+local scales=[],drops=[],horizontal=[];
+foreach(p in g.platforms) {
+    if(p.motion=="balance") scales.append(p);
+    if(p.motion=="drop") drops.append(p);
+    if(p.motion=="horizontal") horizontal.append(p);
+}
+requireSelfTest(scales.len()==4 && drops.len()==1 && horizontal.len()==6,"ROM platform inventory");
+requireSelfTest(g.goombas.len()==7,"ROM enemy inventory");
+requireSelfTest(scales[0].y==94 && scales[1].y==126 && drops[0].y==96,"ROM initializer coordinates");
+local a=scales[0],b=scales[1],sum=a.y+b.y;
+a.awake=true;b.awake=true;
+g.player.x=a.x+16;g.player.y=a.y-16;g.player.previousY=g.player.y;g.player.grounded=true;
+for(local i=0;i<80;i+=1) {
+    a.previousY=a.y;b.previousY=b.y;g.player.previousY=g.player.y;
+    updateWorld33Scales(g);
+    requireSelfTest(a.y+b.y==sum,"attached scale pair conserves rope length");
+    requireSelfTest(g.player.y+16==a.y,"rider is carried by scale");
+}
+requireSelfTest(a.y>94 && b.y<126,"loaded scale descends; opposite scale rises");
+// Stop applying a rider and ensure friction settles the pair.
+g.player.x=0;g.player.y=0;g.player.previousY=0;g.player.grounded=false;
+for(local i=0;i<160;i+=1) {a.previousY=a.y;b.previousY=b.y;updateWorld33Scales(g);}
+requireSelfTest(b.verticalSpeed==0 && b.verticalForce==0,"unloaded scale comes to rest");
+// Explicitly place the opposite platform at top stop and load the lower one.
+a.verticalY=180;a.y=180;a.previousY=180;b.verticalY=45;b.y=45;b.previousY=45;
+g.player.x=a.x+16;g.player.y=164;g.player.previousY=164;g.player.grounded=true;
+updateWorld33Scales(g);
+requireSelfTest(a.falling && b.falling && g.floatingScores.len()==1,"continued load breaks rope and schedules 1000");
+local oldA=a.y,oldB=b.y;
+for(local i=0;i<20;i+=1) {a.previousY=a.y;b.previousY=b.y;g.player.previousY=g.player.y;updateWorld33Scales(g);}
+requireSelfTest(a.y>oldA && b.y>oldB,"broken pair falls together");
+local d=drops[0];d.awake=true;g.player.x=d.x+12;g.player.y=d.y-16;g.player.previousY=g.player.y;g.player.grounded=true;
+for(local i=0;i<12;i+=1) {d.previousY=d.y;g.player.previousY=g.player.y;updateWorld33Scales(g);}
+requireSelfTest(d.y>96 && g.player.y+16==d.y,"drop platform carries descending rider");
+local dropY=d.y;g.player.x=0;g.player.y=0;g.player.previousY=0;
+for(local i=0;i<10;i+=1) {d.previousY=d.y;updateWorld33Scales(g);}
+requireSelfTest(d.y==dropY,"unoccupied drop platform does not move");
+// Actual death state machine; fixture only selects the screen under test.
+foreach(page in [0,4]) {
+    startWorld33(g);g.lives=3;g.cameraX=page*256.0;g.player.dead=true;
+    g.state="deathReload";g.deathReloadFrames=0;
+    for(local i=0;i<166;i+=1) updateWorld33DeathReload(g);
+    requireSelfTest(g.world==3 && g.level==3 && g.state=="playing" && g.lives==2 &&
+        g.player.x==page*256+40 && !g.player.big,"death reload retains 3-3 checkpoint");
+}
+print("WORLD33_REGRESSION_OK\n");

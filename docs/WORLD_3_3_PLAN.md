@@ -21,8 +21,20 @@ Verified ROM SHA256 f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f86660714969882
 
 164x13 metatiles/collision columns extracted by the original parser in a single forward pass. `assets/world33/map-manifest.json` records source/output hashes. The extraction-only player-above-map fixture is NOT a gameplay movie. First failed capture (64 columns) is retained locally in local-parity/world33-map-01; successful capture world33-map-02. Capture uses the common-repository world23_capture_lock and releases it on success or exception.
 
-Actual objects: horizontal moving platforms, one drop platform, two balance pairs, Goomba, red Koopas and one vertical red Paratroopa. Balance motion conserves paired height, decelerates after stepping off, snaps at top stop and breaks under continued rider load; broken platforms fall independently. Exact enemy-slot allocator/fraction inheritance and rope VRAM/OAM rendering still require reference comparison.
+Actual objects: horizontal moving platforms, one drop platform, two balance pairs, Goomba, red Koopas and one vertical red Paratroopa. Balance motion conserves paired height, decelerates after stepping off, snaps at top stop and breaks under continued rider load; broken platforms fall independently. Exact enemy-slot allocator/fraction inheritance and rope VRAM/OAM timing still require reference comparison.
 
-## Validation (in progress)
+## Validation
 
-Controller-only CPU search found a normal-entry to shared levelComplete route in 1760 frames, trial 229, no deaths, no player patches. Fixed movie: tests/parity/movies/world-3-3-gameplay-clear.json. Independent replay and ROM reference still pending at this commit. Not strict acceptance: all six gates remain unrun/unregistered. Dynamic balance rope rendering and exact score popup timing remain unfinished.
+Controller-only CPU search found a normal-entry to shared levelComplete route in 1760 frames, trial 229, no deaths, no player patches. Fixed movie: tests/parity/movies/world-3-3-gameplay-clear.json. Independent replay passed: flag frame 1206, settlement frame 1759, minimum lives 3. Isolated mechanics tests pass (inventory, pair height conservation, riding, unloading, break/fall, drop platform and actual death-reload checkpoints). Five Python tests pass: stream/map provenance, palette distinction, reference selection-only writes and fixed-input schema. Not strict acceptance: all six gates remain unrun/unregistered. Dynamic rope length and delayed 1000-point popup are implemented; exact VRAM tile-update latency and score OAM remain unverified.
+
+
+Reproduce (set EVE_EXE/MESEN_AGENT using tools/tool_paths.py; resources may point read-only into the main checkout):
+
+```powershell
+python -m unittest discover -s tests/parity -p test_world33_data.py
+python tools/parity/run_world33_regressions.py --output local-parity/world33-regression-new
+python tools/parity/run_world33_simulation.py --movie tests/parity/movies/world-3-3-gameplay-clear.json --output local-parity/world33-replay-new --require-clear
+python tools/parity/run_world33_reference.py --rom <local-ROM> --movie tests/parity/movies/world-3-3-gameplay-clear.json --output local-parity/world33-reference-new
+```
+
+The first reference launch timed out waiting for other workers' GPU lock (120s); no emulator was started and no lock was removed. A second serialized request uses a bounded 600s lock wait.

@@ -4,7 +4,6 @@ eve_init <- function() {};eve_update <- function(dt) {};eve_render <- function()
 dofile("main.nut");loadTexture=function(path) {return path;};loadAssets();PARITY_MOVIE_ENABLED=false;
 dofile("tools/regression/world33_hooks.nut");loadWorld33Assets();
 local best=0.0;
-local referenceOrigin="WORLD33_SEARCH_REFERENCE_ORIGIN" in getroottable() && WORLD33_SEARCH_REFERENCE_ORIGIN;
 for(local trial=0;trial<2500;trial+=1) {
     local g=createGame();initializeWorld33Diagnostic(g);
     
@@ -25,8 +24,7 @@ for(local trial=0;trial<2500;trial+=1) {
             if(hold>0) {mask=mask|1;hold-=1;}
         } else mask=0;
         masks.append(mask);parityApplyMask(g,mask);
-        if(referenceOrigin && f==0) g.nesFrameCounter=(g.nesFrameCounter+1)&255;
-        else simulateFixed(g,FIXED_DT);
+        simulateFixed(g,FIXED_DT);
         g.input.jumpQueued=false;g.input.fireQueued=false;g.input.resetQueued=false;
         if(g.player.x>best) best=g.player.x;
         if(g.player.dead || g.lives!=3) break;

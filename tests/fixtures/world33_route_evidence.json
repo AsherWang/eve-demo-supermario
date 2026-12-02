@@ -1,0 +1,17 @@
+{
+  "movie_sha256": "d211d270b809a02c73a2f4196eccbdcc329207e8b4f183ff94423a555a8491bb",
+  "frames": 1760,
+  "entrance_x": 40.0,
+  "flag_frame": 1206,
+  "settlement_frame": 1759,
+  "minimum_lives": 3,
+  "successful_normal_route": true,
+  "strict_parity_accepted": false,
+  "limitation": "CPU gameplay diagnostic. Shared next-stage loader and all six strict parity gates require separate evidence.",
+  "mechanics_regression": {
+    "passed": true,
+    "scope": "Isolated mechanics/death fixtures, not whole-level parity"
+  },
+  "baseline": "5568751",
+  "route": "tests/parity/movies/world-3-3-gameplay-clear.json"
+}
