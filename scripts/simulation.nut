@@ -815,7 +815,8 @@ function handlePlayerBackgroundSides(g, p) {
     }
     local courseClear = g.state == "endLevel" ||
         g.state == "timeBonus" || g.state == "raiseFlag" ||
-        g.state == "fireworks" || g.state == "postClearDelay";
+        g.state == "fireworks" || g.state == "postClearDelay" ||
+        g.state == "levelComplete";
     if (g.area != "main" || (g.state != "playing" && !courseClear)) return;
 
     local spriteY = p.big && !p.crouching ? p.y : p.y - 16.0;
@@ -948,7 +949,6 @@ function updateNesHorizontalPhysics(g, p, direction) {
     }
     local swimming=isWorld22Water(g);
     if (!swimming && g.input.run && p.grounded && direction != 0) p.runningTimer = 10;
-    else if (p.runningTimer > 0) p.runningTimer -= 1;
 
     // PlayerPhysicsSub chooses three distinct ROM table paths.  Running is
     // selected only when the held direction still equals the sticky
@@ -2839,19 +2839,14 @@ function updateCourseClear(g, dt) {
             if (g.fireworksRemaining > 0) {
                 g.state = "fireworks";
             } else {
-                // World 1-3 enters DelayToAreaEnd with IntervalTimerControl at
-                // $0c. Its six interval-bank reloads land on frames 1702,
-                // 1723, 1744, 1765, 1786 and 1807; task 5 is visible on the
-                // following pass at 1808.
-                // The end-level timer is six ticks of the shared 21-frame bank.
-                // World 2-3 can reach the castle at any divider phase.
-                g.clearDelayFrames = (isWorld22(g) || isWorld23(g) || isWorld32(g)) ? 5*21+g.intervalTimerControl+1 :
-                    (g.level == 3 ? 118 : 6 * 21);
+                // EnemyIntervalTimer=6: the first tick occurs at the next
+                // shared divider edge, followed by five complete intervals.
+                g.clearDelayFrames = 5*21+g.intervalTimerControl+1;
                 g.state = "postClearDelay";
             }
         }
     } else if (g.state == "fireworks") {
-        if(isWorld22(g) && g.fireworksRemaining==0 && g.clearDelayFrames>0) g.clearDelayFrames-=1;
+        if(g.fireworksRemaining==0 && g.clearDelayFrames>0) g.clearDelayFrames-=1;
         if (g.fireworkSpawnFrames > 0) g.fireworkSpawnFrames -= 1;
         if (g.fireworksRemaining > 0 && g.fireworkSpawnFrames == 0) {
             local xOffsets = [0x00, 0x30, 0x60, 0x60, 0x00, 0x20];
@@ -2864,13 +2859,11 @@ function updateCourseClear(g, dt) {
                 frames = isWorld22(g)?23:24
             });
             g.fireworkSpawnFrames = 32;
-            if(isWorld22(g) && g.fireworksRemaining==0)
+            // The star flag sees the exhausted counter on the next pass.
+            // Its six-tick delay overlaps the final explosion's lifetime.
+            if(g.fireworksRemaining==0)
                 g.clearDelayFrames=5*21+g.intervalTimerControl+1;
         } else if (g.fireworksRemaining == 0 && g.fireworks.len() == 0) {
-            // The end-level timer is six ticks of the shared 21-frame bank.
-                // World 2-3 can reach the castle at any divider phase.
-                if(!isWorld22(g)) g.clearDelayFrames = isWorld23(g) ? 5*21+g.intervalTimerControl+1 :
-                    (g.level == 3 ? 118 : 6 * 21);
             g.state = "postClearDelay";
         }
     } else if (g.state == "postClearDelay") {
@@ -3413,6 +3406,11 @@ function simulateFixed(g, dt) {
     // loading pass, freezing both timer banks for exactly that frame.
     local freezeIntervalTimers = g.state == "areaReload" &&
         g.areaReloadFrames == 1;
+    // RunningTimer ($0783) belongs to NMI's frame-timer bank, not horizontal
+    // movement. In particular it expires while FlagpoleSlide/ClimbingMovement
+    // bypass PlayerPhysicsSub, before the forced-right walk resumes.
+    if(!freezeIntervalTimers && !freezeWorld21Death && g.player.transformFrames<=0 &&
+       g.player.runningTimer>0) g.player.runningTimer-=1;
     if (!freezeIntervalTimers && !freezeWorld21Death) {
         g.intervalTimerControl -= 1;
         if (g.intervalTimerControl < 0) {

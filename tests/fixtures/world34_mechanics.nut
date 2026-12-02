@@ -53,10 +53,8 @@ function runWorld34SelfTest() {
     requireSelfTest(world34CheckAxeContact(erase),"right foot contacts axe cell");
     requireSelfTest(world34TileTexture(erase,141,8,TILE_EMPTY)!=null,"axe remains in queued contact frame");
     world34PrepareActorGraphics(erase);
-    requireSelfTest(world34TileTexture(erase,141,8,TILE_EMPTY)!=null,"axe survives first presentation pass");
-    world34PrepareActorGraphics(erase);
     requireSelfTest(world34TileTexture(erase,141,8,TILE_EMPTY)==null && erase.world34.bridgeOffset==0,
-        "right probe VRAM erase appears before bridge collapse");
+        "right probe VRAM erase is prepared next pass, before bridge collapse");
     local lava=createGame();startLevel(lava,3,4);
     lava.player.x=129*16.0;lava.player.y=202;lava.player.grounded=false;
     updateWorld34Actors(lava);requireSelfTest(lava.player.dead,"lava remains fatal");

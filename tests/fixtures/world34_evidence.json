@@ -133,5 +133,38 @@
     "apu-writes.jsonl": "e7a4ac617363629036eea5a81d4f5118683f1fbe703e151a53904747581a62b2",
     "audio.wav": "bd0cd66ba2020affeb41d43a1aed024bfaf972167408413b69e5397e295ca191",
     "continuous-video\\proof.json": "8b44d3f6fc919cc98a34b8f7dbfc3b820b6b70a8bde9a5e9e8522ebf91e9f022"
+  },
+  "native_followup": {
+    "code_commits": [
+      "8bcdfd7",
+      "fbe0507"
+    ],
+    "common_frames": 1619,
+    "mismatching_image_frames": 0,
+    "channel_tolerance": 0,
+    "mismatching_selected_state_fields": 0,
+    "missing_tail_frames": 202,
+    "full_comparison_passed": false,
+    "strict_six_gates_passed": false,
+    "scope": "Native castle prefix through 4-1 load request; full 1821-frame reference retained; parent must integrate 4-1 tail and all audio gates",
+    "reports": {
+      "world34-image-diagnostic-07/report.json": {
+        "path": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world34-image-diagnostic-07\\report.json",
+        "sha256": "8b2a49212b7f0f9f15cc415a8086ab7ee5c93f87be75117a58797f6efaf6a47c"
+      },
+      "world34-native-state-07/state-report.json": {
+        "path": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world34-native-state-07\\state-report.json",
+        "sha256": "c98f4bb8b117385aeb21302121fa11316e3ad9b1bfcb842f49306466a5a73b4d"
+      },
+      "world34-event-diagnostic-07/event-report.json": {
+        "path": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world34-event-diagnostic-07\\event-report.json",
+        "sha256": "d7f0ea38c379892df9797570b9d6c40c45225811b0c36a9056ff97c7d6502eba"
+      },
+      "world34-native-07/manifest.json": {
+        "path": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world34-native-07\\manifest.json",
+        "sha256": "bda17b8a174c2b099fd02ad1788a9432bacb2abec737800a544a9189db929760"
+      }
+    },
+    "module_sha256": "b73b968a110a93257584b2f3e65b52ba0f00b594534054f00e2d6430d0a673c2"
   }
 }

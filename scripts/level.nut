@@ -1336,14 +1336,16 @@ function runSimulationSelfTest() {
                     clearTest.fireworks[0].y == 48.0 &&
                     clearTest.fireworks[0].frames == 24,
                     "one-firework ending must use ROM position index five");
+    local lastFireworkDelay = clearTest.clearDelayFrames;
     for (local i = 0; i < 24; i += 1) updateFireworks(clearTest, FIXED_DT);
     requireSelfTest(clearTest.fireworks.len() == 0 && clearTest.score == 5550,
                     "a three-frame firework must last 24 frames and award 500 points");
     updateCourseClear(clearTest, FIXED_DT);
     requireSelfTest(clearTest.state == "postClearDelay" &&
-                    clearTest.clearDelayFrames == 126,
-                    "finished fireworks must start the six-interval end delay");
-    for (local i = 0; i < 126; i += 1) updateCourseClear(clearTest, FIXED_DT);
+                    clearTest.clearDelayFrames == lastFireworkDelay - 1,
+                    "last explosion must overlap the six-interval end delay");
+    local remainingClearDelay = clearTest.clearDelayFrames;
+    for (local i = 0; i < remainingClearDelay; i += 1) updateCourseClear(clearTest, FIXED_DT);
     requireSelfTest(clearTest.state == "levelComplete",
                     "six interval timers must complete the World 1-1 clear flow");
 

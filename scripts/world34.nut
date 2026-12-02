@@ -990,11 +990,12 @@ function parseWorld34AreaColumn(g,task) {
 function world34PrepareActorGraphics(g) {
     local w=g.world34,b=w.bowser;
     // EraseCoinMetatile changes collision immediately, but the queued primary
-    // VRAM packet reaches the displayed nametable two presentation passes later.
+    // VRAM packet is consumed on the next presentation pass; capture sees that
+    // prepared nametable on the following frame (two frames after contact).
     // The right probe may erase the axe itself before bridge collapse begins.
     foreach(key,age in w.footEraseAges) {
         w.footEraseAges[key]=age+1;
-        if(age>=1) w.drawClearedFootCells[key] <- true;
+        w.drawClearedFootCells[key] <- true;
     }
     w.oamPhase=(w.oamPhase+1)%3;w.drawGameplay=g.state=="playing";
     w.drawAllHidden=g.state=="world34Axe" && w.stateFrames==0 && !w.clearStarted;

@@ -72,7 +72,9 @@ function parityAdvanceOneFrame(g) {
     g.parity.eventSequence = 0;
     g.parity.inputMask = mask;
     parityApplyMask(g, mask);
-    if (g.parity.frame == 0 && !("PARITY_NORMAL_ENTRY" in getroottable() && PARITY_NORMAL_ENTRY)) {
+    // World 3-3 loads the pre-pass timer/actor state, so its first observation
+    // must execute that pass. Other fixture origins already represent frame 0.
+    if (g.parity.frame == 0 && !isWorld33(g) && !("PARITY_NORMAL_ENTRY" in getroottable() && PARITY_NORMAL_ENTRY)) {
         // Mesen's saved origin frame is an observable pre-control state.  Do
         // not consume the first comparison input until the following frame.
         if(!(isWorld22(g) && "world22Transition" in g)) {
@@ -310,7 +312,7 @@ function parityStateJson(g, frame) {
         ",\"camera_x\":" + g.cameraX +
         ",\"display_camera_x\":" + g.displayCameraX +
         ",\"previous_scroll_amount\":" + g.previousScrollAmount +
-        ",\"frame_counter\":" + ((g.nesFrameCounter + (world22Tasks || (g.state=="nextStageLoad" && g.stageLoadFrames<=1 && "loadingRenderLevel" in g && g.loadingRenderLevel==2)?0:255)) & 0xFF) +
+        ",\"frame_counter\":" + ((g.nesFrameCounter + (world22Tasks || (g.state=="nextStageLoad" && g.stageLoadFrames<=1 && g.world==2 && "loadingRenderLevel" in g && g.loadingRenderLevel==2)?0:255)) & 0xFF) +
         ",\"color_rotation_offset\":" + g.colorRotateOffset +
         ",\"vram_scheduler\":{\"scroll_thirty_two\":" + g.vramScrollThirtyTwo +
         ",\"area_parser_task\":" + g.vramAreaParserTask +
