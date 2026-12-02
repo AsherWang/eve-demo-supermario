@@ -1,0 +1,82 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "scope": "World 3-2 static data; strict whole-level acceptance pending",
+  "palette": [
+    15,
+    41,
+    26,
+    15,
+    15,
+    54,
+    23,
+    15,
+    15,
+    48,
+    33,
+    15,
+    15,
+    39,
+    23,
+    15,
+    15,
+    22,
+    39,
+    24,
+    15,
+    26,
+    48,
+    39,
+    15,
+    22,
+    48,
+    39,
+    15,
+    15,
+    54,
+    23
+  ],
+  "streams": {
+    "AREA": {
+      "cpu_address": "0xac02",
+      "length": 51,
+      "sha256": "887505ac2c428f53943ac67002b7466191563fd0bd44fecd5f27c03c30d1c7b7"
+    },
+    "ENEMIES": {
+      "cpu_address": "0xa0b3",
+      "length": 37,
+      "sha256": "dcf12ecc4083241178533565b2cf23796cd0c1d8bc084a9f017440ce8283a33f"
+    }
+  },
+  "area_pointer": 53,
+  "flag_column": 209,
+  "castle_column": 213,
+  "checkpoint_page": 6,
+  "time": 300,
+  "area_links": [],
+  "items": {
+    "question_powerups": [
+      [
+        60,
+        6
+      ]
+    ],
+    "question_coins": [],
+    "hidden_coins": [],
+    "hidden_oneups": [],
+    "brick_powerups": [],
+    "brick_vines": [],
+    "brick_stars": [
+      [
+        77,
+        5
+      ]
+    ],
+    "brick_coins": [
+      [
+        77,
+        9
+      ]
+    ],
+    "brick_oneups": []
+  }
+}
