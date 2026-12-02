@@ -1,0 +1,242 @@
+{
+  "schema": "smb-parity-movie-v1",
+  "name": "world-3-1-branch-underground",
+  "level_id": "3-1",
+  "world": 3,
+  "level": 1,
+  "frames": 747,
+  "branch_target": "underground",
+  "description": "Controller-only branch candidate from normal entrance; fresh replay and original verification required.",
+  "reference_bootstrap": {
+    "frames": 800,
+    "inputs": [
+      {
+        "start": 40,
+        "end": 46,
+        "buttons": [
+          "start"
+        ]
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "start": 1,
+      "end": 32,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 33,
+      "end": 56,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 57,
+      "end": 88,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 89,
+      "end": 120,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 121,
+      "end": 128,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 129,
+      "end": 144,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 145,
+      "end": 168,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 169,
+      "end": 169,
+      "buttons": [
+        "b"
+      ]
+    },
+    {
+      "start": 170,
+      "end": 185,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 186,
+      "end": 193,
+      "buttons": [
+        "a",
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 194,
+      "end": 209,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 210,
+      "end": 213,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 214,
+      "end": 217,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 222,
+      "end": 225,
+      "buttons": [
+        "a"
+      ]
+    },
+    {
+      "start": 226,
+      "end": 229,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 230,
+      "end": 233,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 234,
+      "end": 237,
+      "buttons": [
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 238,
+      "end": 241,
+      "buttons": [
+        "a",
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 242,
+      "end": 245,
+      "buttons": [
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 246,
+      "end": 257,
+      "buttons": [
+        "a",
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 258,
+      "end": 261,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 262,
+      "end": 265,
+      "buttons": [
+        "a",
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 266,
+      "end": 269,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 270,
+      "end": 273,
+      "buttons": [
+        "a",
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 274,
+      "end": 274,
+      "buttons": [
+        "down"
+      ]
+    },
+    {
+      "start": 366,
+      "end": 464,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    }
+  ]
+}
