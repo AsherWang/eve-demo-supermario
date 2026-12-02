@@ -45,5 +45,14 @@ class HammerBrosTests(unittest.TestCase):
         self.assertIn("HAMMER_BROS_REGRESSION_OK cpu_frames=384",result.stdout)
         self.assertIn("HAMMER_BROS_INTEGRATION_OK",result.stdout)
 
+    def test_original_route_slot_reuse_and_lethal_contact(self):
+        eve=tool_path("eve")
+        if not eve.is_file(): self.skipTest("set EVE_EXE for native Squirrel regression")
+        result=subprocess.run([str(eve),"run","--no-window","-r",
+                               "tools/regression/hammer_bros_contact.nut"],
+                              cwd=ROOT,capture_output=True,text=True,timeout=60)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        self.assertIn("HAMMER_BROS_CONTACT_OK frames=1199 death=1198",result.stdout)
+
 
 if __name__=="__main__": unittest.main()

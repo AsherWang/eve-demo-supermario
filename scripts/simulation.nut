@@ -2210,7 +2210,7 @@ function updateGoombas(g, dt) {
     foreach (e in enemyPass) {
         if (!e.alive) continue;
         if(e.kind=="hammerBro") {
-            if(e.awake && !p.dead && p.transformFrames<=0) stepHammerBro(g,e);
+            if(e.awake && !p.dead && p.transformFrames<=0) stepHammerBro(g,e,projectedCameraX);
             continue;
         }
         if(usesGroundObjectRuntime(g)) {
@@ -2241,7 +2241,7 @@ function updateGoombas(g, dt) {
         }
         if (e.state == "defeated") {
             if (e.intervalTimer == 0x0E) {
-                if (g.level == 3 && !e.eraseDelayPending) {
+                if (g.world == 1 && g.level == 3 && !e.eraseDelayPending) {
                     // The Goomba remains active for the pass that first
                     // observes $0e; EraseEnemyObject is exposed on the
                     // following game frame in the captured route.
@@ -2856,7 +2856,9 @@ function updateCourseClear(g, dt) {
             g.fireworks.append({
                 x = g.castleX + 32.0 - 48.0 + xOffsets[index],
                 y = yPositions[index].tofloat(),
-                frames = isWorld22(g)?23:24
+                // The integrated clear dispatcher has already consumed the first
+                // explosion pass (ROM counter 8 -> 7) when this is queued.
+                frames = (isWorld22(g) || g.world==3)?23:24
             });
             g.fireworkSpawnFrames = 32;
             // The star flag sees the exhausted counter on the next pass.
