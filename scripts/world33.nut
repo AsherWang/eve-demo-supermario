@@ -265,6 +265,9 @@ function updateWorld33Platforms(g) {
             if(newY>=256.0) newY-=256.0;
         }
         platform.x=newX;platform.y=newY;
+        // OffscreenBoundsCheck runs after movement. A right-moving platform
+        // can cross back inside the boundary during its final candidate pass.
+        retireAfterMove=platform.x<=projectedCameraX-73.0;
         if(platform.motion=="horizontal") g.world33SlotFractions[platform.slot]=platform.fraction.tointeger();
         world33PlatformRider(g,platform,oldX,oldY,newX,newY);
         // Erase only after the final movement pass so both horizontal and

@@ -99,4 +99,9 @@ local retiring=g.platforms[0];retiring.retired=false;retiring.awake=true;
 retiring.slot=0;retiring.x=100;g.cameraX=173;g.player.nesXScroll=0;
 updateWorld33Platforms(g);
 requireSelfTest(retiring.retired,"platform retires at inclusive left bound");
+retiring.retired=false;retiring.slot=0;retiring.x=100;
+retiring.primaryCounter=2;retiring.secondaryCounter=1;retiring.fraction=240;
+g.nesFrameCounter=1;updateWorld33Platforms(g);
+requireSelfTest(retiring.x==101 && !retiring.retired,
+    "retirement tests post-movement X when platform moves inside boundary");
 print("WORLD33_REGRESSION_OK\n");
