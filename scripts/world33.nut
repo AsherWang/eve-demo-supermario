@@ -61,8 +61,6 @@ function applyWorld33Map(g) {
 
 function decodeWorld33Enemies(g) {
     local data=ROM_WORLD_3_3_ENEMIES,page=0,cursor=0;
-    local horizontalPlatformCount=0;
-    local horizontalMoveFractions=[0,0,0,0,0];
     g.world13BulletSources=[];
     g.world13Bullets=[];
     while(cursor+1<data.len() && data[cursor]!=255) {
@@ -111,15 +109,11 @@ function decodeWorld33Enemies(g) {
                 width=48.0,awake=false,retired=false,slot=-1,lastSlot=-1,
                 speed=up?-240.0/256.0:240.0/256.0});
         } else if(id==0x28) {
-            // Initial horizontal fraction is provisional until slot-history parity is captured.
-            local moveFraction=horizontalPlatformCount<horizontalMoveFractions.len() ?
-                horizontalMoveFractions[horizontalPlatformCount] : 0;
             g.platforms.append({x=x,y=row*16.0,initialY=row*16.0,
                 previousX=x,previousY=row*16.0,id=id,motion="horizontal",
                 width=48.0,awake=false,retired=false,slot=-1,lastSlot=-1,
-                fraction=moveFraction.tofloat(),
+                fraction=0.0,
                 secondaryCounter=0,primaryCounter=0});
-            horizontalPlatformCount+=1;
         } else if(id==0x17) {
             g.world13BulletSources.append({x=x,y=row*16.0,awake=false,timer=0});
         }
@@ -152,6 +146,7 @@ function startWorld33(g,page=0) {
     g.romBackgroundCollision=true;
     g.cameraX=page*256.0;g.displayCameraX=g.cameraX;
     world13ResetObjects(g);
+    if("world33SlotFractions" in g) g.world33SlotFractions=array(5,0);else g.world33SlotFractions<-array(5,0);
     applyWorld33Map(g);
     decodeWorld33Enemies(g);world33LinkPlatforms(g);
     foreach(e in g.goombas) if(e.x<g.cameraX) e.alive=false;
@@ -198,8 +193,13 @@ function updateWorld33Platforms(g) {
                    other.slot==slot) {occupied=true;break;}
             foreach(bullet in g.world13Bullets)
                 if(bullet.active && bullet.slot==slot) {occupied=true;break;}
-            if(!occupied) {platform.slot=slot;break;}
+            if(!occupied) {
+                platform.slot=slot;
+                if(platform.motion=="horizontal") platform.fraction=g.world33SlotFractions[slot].tofloat();
+                break;
+            }
         }
+        if(platform.slot<0) continue;
         // The parser's allocation pass only initializes the vertical actor;
         // EnemyMovementSubs begins on its following pass.
         if(newlyAwake && platform.motion=="vertical") continue;
@@ -264,6 +264,7 @@ function updateWorld33Platforms(g) {
             if(newY>=256.0) newY-=256.0;
         }
         platform.x=newX;platform.y=newY;
+        if(platform.motion=="horizontal") g.world33SlotFractions[platform.slot]=platform.fraction.tointeger();
         world33PlatformRider(g,platform,oldX,oldY,newX,newY);
         // Erase only after the final movement pass so both horizontal and
         // vertical fractional bytes survive for the next object in this slot.
@@ -274,7 +275,23 @@ function updateWorld33Platforms(g) {
     updateWorld33Scales(g);
 }
 
+// Shared movement runs first. Capture its final slot fraction before a
+// platform can reuse that slot; apply inherited fractions only on admission.
+function world33RememberEnemyFractions(g) {
+    foreach(e in g.goombas) {
+        if(!("world33LastSlot" in e)) e.world33LastSlot <- -1;
+        local slot=e.slot>=0?e.slot:e.world33LastSlot;
+        if(slot<0) continue;
+        local flying=("paratroopa" in e) && e.paratroopa;
+        if(e.slot>=0 && e.world33LastSlot<0 && !flying)
+            e.x=floor(e.x)+g.world33SlotFractions[slot]/256.0;
+        g.world33SlotFractions[slot]=flying?(e.originalY&255):
+            floor((e.x-floor(e.x))*256.0).tointeger();
+        e.world33LastSlot=e.slot;
+    }
+}
 function updateWorld33Actors(g) {
+    world33RememberEnemyFractions(g);
     foreach(e in g.goombas) {
         if(!e.alive || !("paratroopa" in e) || !e.paratroopa) continue;
         if(("world13Facing" in e) && e.vx<0.0) e.world13Facing=-1;

@@ -1,0 +1,116 @@
+{
+  "reference_frames": 1973,
+  "actual_frames": 1773,
+  "fields": {
+    "x": {
+      "mismatch_frames": 83,
+      "first": [
+        {
+          "frame": 1223,
+          "reference": 2428,
+          "actual": 2429
+        }
+      ]
+    },
+    "y": {
+      "mismatch_frames": 31,
+      "first": [
+        {
+          "frame": 1226,
+          "reference": 160,
+          "actual": 162
+        }
+      ]
+    },
+    "x_speed_raw": {
+      "mismatch_frames": 406,
+      "first": [
+        {
+          "frame": 1219,
+          "reference": 3,
+          "actual": 4
+        }
+      ]
+    },
+    "y_speed_raw": {
+      "mismatch_frames": 4,
+      "first": [
+        {
+          "frame": 1225,
+          "reference": 0,
+          "actual": 1
+        }
+      ]
+    },
+    "x_acceleration_fraction": {
+      "mismatch_frames": 557,
+      "first": [
+        {
+          "frame": 1216,
+          "reference": 160,
+          "actual": 200
+        }
+      ]
+    },
+    "x_position_fraction": {
+      "mismatch_frames": 525,
+      "first": [
+        {
+          "frame": 1219,
+          "reference": 192,
+          "actual": 208
+        }
+      ]
+    },
+    "y_move_force": {
+      "mismatch_frames": 8,
+      "first": [
+        {
+          "frame": 1224,
+          "reference": 0,
+          "actual": 144
+        }
+      ]
+    },
+    "y_move_dummy": {
+      "mismatch_frames": 33,
+      "first": [
+        {
+          "frame": 1225,
+          "reference": 88,
+          "actual": 232
+        }
+      ]
+    },
+    "state_raw": {
+      "mismatch_frames": 2,
+      "first": [
+        {
+          "frame": 1223,
+          "reference": 0,
+          "actual": 2
+        }
+      ]
+    },
+    "moving_direction_raw": {
+      "mismatch_frames": 25,
+      "first": [
+        {
+          "frame": 1748,
+          "reference": 0,
+          "actual": 1
+        }
+      ]
+    },
+    "size_raw": {
+      "mismatch_frames": 0,
+      "first": []
+    },
+    "status_raw": {
+      "mismatch_frames": 0,
+      "first": []
+    }
+  },
+  "strict_parity_accepted": false,
+  "limitation": "Selected player registers only. Y is the low byte in both traces; high-byte/absolute position, actors and all six gates require separate checks."
+}

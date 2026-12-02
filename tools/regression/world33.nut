@@ -70,4 +70,13 @@ platform.x=432;platform.y=64;
 world33PlatformRider(g,platform,432,64,432,64);
 requireSelfTest(g.player.y==48 && g.player.grounded && g.player.nesYSpeed==0,
     "ROM inclusive right edge lands on first platform without one-frame delay");
+// Reuse a released slot's fraction without a route-specific phase table.
+startWorld33(g);local previous=g.goombas[0];previous.awake=true;previous.slot=0;
+previous.world33LastSlot <- 0;previous.x=100.625;world33RememberEnemyFractions(g);
+previous.slot=-1;previous.alive=false;world33RememberEnemyFractions(g);
+foreach(e in g.goombas) {e.alive=false;e.slot=-1;}
+foreach(pf in g.platforms) pf.retired=true;
+local next=g.platforms[0];next.retired=false;next.x=100;next.awake=false;next.slot=-1;
+g.nesFrameCounter=1;updateWorld33Platforms(g);
+requireSelfTest(next.slot==0 && next.fraction==160,"horizontal platform inherits released slot fractional byte");
 print("WORLD33_REGRESSION_OK\n");
