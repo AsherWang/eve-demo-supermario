@@ -114,4 +114,27 @@ foreach(phase in [0,1,2]) {
     requireSelfTest(world23OamOffset(drawGame,0)==[48,136,208][phase] &&
         world23OamOffset(drawGame,5)==[168,40,112][phase],"ROM sprite shuffle must rebase wrapped slots");
 }
+// The row-$f green fish must retain its high Y byte when initially moving
+// down, remain allocated below the screen, and return within its 15px range.
+foreach(direction in [0,16]) foreach(slot in [2,3,4]) {
+    local t=createGame();startWorld23(t);t.cameraX=2016;t.player.x=2056;
+    t.world23.enemyCursor=16;t.world23.enemyPage=8;t.world23.enemyPageSelected=false;
+    t.world23.random[slot]=direction;
+    requireSelfTest(consumeWorld23EnemyCommand(t,slot,2016),"row-f fish is parsed");
+    local fish=t.world23.enemies[slot];t.world23.frenzy=false;
+    t.world23.enemyCursor=ROM_WORLD_2_3_ENEMIES.len();
+    local crossedBottom=false,returned=false;
+    for(local f=0;f<250;f+=1) {
+        updateWorld23Actors(t);
+        requireSelfTest(t.world23.enemies[slot]==fish && fish.y>=233 && fish.y<=263,
+            "green fish retains its slot and stays around the offscreen origin");
+        if(fish.y>255) crossedBottom=true;
+        if(crossedBottom && fish.y<=255) returned=true;
+        oamEntries={};oamCollecting=true;drawWorld23Actors(t);oamCollecting=false;
+        foreach(key,entry in oamEntries)
+            requireSelfTest(entry.y>=232,"offscreen fish must not produce OAM at screen top");
+    }
+    if(direction==16) requireSelfTest(crossedBottom && returned,
+        "downward fish crosses the low-byte boundary then swims back without wrapping");
+}
 print("WORLD23_REGRESSION_OK\n");

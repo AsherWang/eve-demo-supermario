@@ -222,7 +222,7 @@ function updateWorld23Actors(g) {
         }
         // Flying horizontal motion still runs once before the vertical helper
         // erases an object whose high Y byte has already crossed the screen.
-        if(e.y>255) {
+        if(e.y>255 && (e.id!=10 || e.dead)) {
             if(!e.dead && e.id==20) s.fractions[slot]=(s.fractions[slot]+(e.speed<<4))&255;
             e.alive=false;s.enemies[slot]=null;continue;
         }
@@ -248,7 +248,10 @@ function updateWorld23Actors(g) {
             local sum=s.fractions[slot]-64;s.fractions[slot]=sum&255;if(sum<0) e.x-=1;
             if(slot>=2) {
                 sum=e.nesYDummy+(e.speed>=16?32:-32);e.nesYDummy=sum&255;
-                if(sum<0) e.y=(e.y-1)&255;else if(sum>=256) e.y=(e.y+1)&255;
+                // Swimming fish update Enemy_Y_HighPos on carry/borrow too.
+                // Keep the full coordinate: a row-$f fish may swim below 255
+                // and turn back, but must never wrap into the top of the screen.
+                if(sum<0) e.y-=1;else if(sum>=256) e.y+=1;
                 local delta=e.y-e.nesYMoveForce;if(abs(delta)>=15) e.speed=delta<0?16:0;
             }
         } else if(!e.dead) {
