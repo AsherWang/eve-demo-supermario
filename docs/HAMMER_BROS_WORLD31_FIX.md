@@ -39,3 +39,9 @@ The first capture corrected spawn/shape and left 18 differing frames. Thirteen w
 ## Asset ownership
 
 The four checked-in combined `hammer-{0..3}.png` previews are legacy and are not loaded by the current per-cell OAM renderer. This task's explicit file scope excludes production assets, so they were not edited. The extractor now generates correct composites; the reproducibility test still requires every runtime sprite/cell and provenance file to match byte-for-byte, and separately checks all four regenerated composites against their two original cells. A future authorized asset refresh should regenerate these four previews with the corrected extractor. No ROM is committed.
+
+## Final native result
+
+Second capture `actual-02` / `comparison-02/report.json`: 1100 frames compared, 1095 exact, five mismatches, zero missing; channel tolerance and allowed mismatch count both zero. Frames 0..986 are entirely pixel-exact, including every Hammer Bro/hammer frame. Remaining differences are 987 (67 pixels), 990 (19), 1010 (1), 1011 (17), 1012 (41). They occur after all original hammer misc states are zero, around the shared Koopa stomp/floating-score region (e.g. frame987 box x109..124,y143..158). No shared score/render changes were made. Full screenshot parity therefore remains FAIL for this 1100-frame prefix, and whole-level six-gate acceptance was not run or claimed.
+
+The common GPU lock was released normally after both captures. Corrected preview outputs are available locally at `local-parity/hammer31-fix-01/corrected-assets/`; they are not staged. All six regression tests were rerun successfully after the final OAM assertions.
