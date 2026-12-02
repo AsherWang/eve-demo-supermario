@@ -216,3 +216,43 @@ of walking-shell/moving-shell register retention, as well as previous units;
 three lives and no death; all 74 Python tests pass. No 3-3 code or assets were
 changed. Strict full-image/event/APU/PCM gates and plant/goal/OAM state are
 still pending parent integration; this is not a six-gate completion claim.
+
+## Integrated native rendering follow-up (main 3f0cabf)
+
+Merged main `3f0cabf` into the worker for diagnostics (merge `64e90d2`; do not
+cherry-pick that merge back to main). Keep parent's `groundObjectRuntime=true`,
+`loadWorld21Assets()` dependency and per-course `groundObjectState` dispatch;
+the obsolete `g.world21` alias is no longer needed by integrated runtime.
+No shared source files are edited in this follow-up.
+
+`probe_world32_host.py --integrated` now exercises actual main hooks without
+legacy wrapper replacements. All 1998 course-prefix core/walker fields remain
+identical. Full 2218-frame replay enters 3-3 playing with three lives; world,
+level, time, score, coins and lives match every original frame. Only X and
+frame_counter differ at shared loading frames 1998 and 1999. That shared
+transition issue is reported to parent, not patched by this worker.
+
+Native baseline `local-parity/world32-native-001` found two texture dispatch
+errors: `drawLevelCoins` picked underground cyan coins and `drawFlagpole`
+picked daytime green shaft/ball. Stage-local fixes provide six verified ROM
+coin palettes plus `world32CoinTexture(g)` and `world32FlagpoleTexture(ball)`.
+Parent must wire exactly these three render selections:
+
+- In `drawLevelCoins`, choose `isWorld32(g)?world32CoinTexture(g):...` before
+  the fallback to other world assets.
+- In `drawFlagpole`, choose `isWorld32(g)?world32FlagpoleTexture(false):assets.scenery.flagShaft`.
+- Likewise choose `isWorld32(g)?world32FlagpoleTexture(true):assets.scenery.flagBall`.
+
+`run_world32_actual.py --stage-render-hooks` applies those three substitutions
+only to its fresh integration snapshot, records them in `stage-render-hooks.json`,
+and holds the common main-repository GPU lock. Without that flag it captures
+the actual integrated source unchanged. Read-only shared native/bin is copied
+into the snapshot so no worker modifies a shared binary or source checkout.
+
+After fixes (`local-parity/world32-native-002`), sampled frames 120,240,...,1920
+are all zero-difference at tolerance 0. Frame 0 has 143 differing Mario pixels
+against the old restored-state screenshot; full continuous-reference video is
+queued to distinguish snapshot-prefix loss from an initial OAM error. The
+17-sample diagnostic is committed as `tests/fixtures/world32_native_samples.json`.
+This is explicitly not whole-movie image acceptance. Full-frame continuous
+reference and native captures are being collected under new output directories.

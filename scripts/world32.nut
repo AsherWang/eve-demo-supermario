@@ -50,8 +50,12 @@ function loadWorld32Assets() {
     local metatiles={};
     foreach(column in ROM_WORLD_3_2_METATILES) foreach(meta in column)
         if(meta!=0 && !(meta in metatiles)) metatiles[meta] <- loadTexture("assets/world32/metatile-"+meta+".png");
-    assets.world32 <- {metatiles=metatiles};
+    local coins=[];
+    for(local phase=0;phase<6;phase+=1) coins.append(loadTexture("assets/world32/coin-"+phase+".png"));
+    assets.world32 <- {metatiles=metatiles,coins=coins};
 }
+function world32CoinTexture(g) {return assets.world32.coins[g.displayColorPhase];}
+function world32FlagpoleTexture(ball) {return assets.world32.metatiles[ball?0x24:0x25];}
 function startWorld32(g) {
     loadWorld32Assets();
     if("world32Main" in g) delete g.world32Main;

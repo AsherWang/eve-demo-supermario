@@ -12,6 +12,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--movie',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--integrated',action='store_true',help='Use main runtime hooks without legacy wrapper replacements')
     args=parser.parse_args()
     movie=load_movie(args.movie)
     if (movie.get('world',1),movie.get('level',1))!=(3,2):
@@ -21,6 +22,13 @@ def main():
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
     source=out/'replay.nut'
     from world32_harness import PRELUDE
+    if args.integrated:
+        PRELUDE='''eve_init <- function() {};eve_update <- function(dt) {};
+eve_render <- function() {};eve_quit <- function() {};
+dofile("main.nut");loadTexture=function(path){return path;};
+loadAssets();loadWorld13Assets();loadWorld14Assets();loadWorld32Assets();
+PARITY_MOVIE_ENABLED=false;
+'''
     source.write_text(PRELUDE+"local g=createGame();startLevel(g,3,2);initializeWorld32Parity(g);\n"+
         'parityInitialize(g);g.player.parityOriginFriction=true;\nlocal masks='+json.dumps(expand_input_masks(movie))+';\n'+r"""
 for(local f=0;f<masks.len();f+=1) {

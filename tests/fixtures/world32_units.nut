@@ -1,6 +1,7 @@
 // Explicit unit fixtures: direct hits/deaths/position setup are NOT movies.
 local g=createGame();startLevel(g,3,2);
-requireSelfTest(isWorld32(g) && g.world32==g.world21,"ground helper state must alias this course");
+requireSelfTest(isWorld32(g) && usesGroundObjectRuntime(g) && groundObjectState(g)==g.world32,
+    "integrated ground capability must resolve this course's own state");
 requireSelfTest(g.time==300 && g.flagX==3344 && g.castleX==3408,"ROM timer and goal");
 requireSelfTest(g.areaWidth==223 && g.enterablePipes.len()==0,"complete map and no bonus entrance");
 requireSelfTest(getTile(g,60,6)==TILE_POWERUP_BLOCK,"original powerup block");
