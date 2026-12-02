@@ -27,7 +27,12 @@ Nine short firebars (both directions), six Podoboos, one horizontal platform (co
 - Fixed inputs: `tests/parity/movies/world-3-4-host-route.json`. Search state copies are discarded; verification creates a fresh game and replays inputs only.
 - Mechanics regression + full 1618-frame replay passed together in `local-parity/world34-unit-route-01/`: both Bowser defeat branches, firebar rotation, lava, three death locations, power/progress loading, rescue timer behavior.
 - Unit state mutation is isolated in `tests/fixtures/world34_mechanics.nut`; it is not route evidence.
-- Strict six gates: **NOT PASSED**. Shared strict registration, native rendering and audio integration are parent work. Reference route capture/audit remains in progress; no tolerance changed, no formal acceptance/ROADMAP entries changed.
+- Original-only whole route: `tests/parity/movies/world-3-4-original-clear.json`, **1821 frames**, verified in `local-parity/world34-reference-02/verification.json`. No deaths, three lives; axe 915, retainer 1239, next world 1618, restored 4-1 control 1785. All 1821 screenshots retained. Continuous boot versus restored origin has identical decoded state and APU writes (`continuous-video/proof.json`). This is original evidence, not host acceptance.
+- ROM-phase host replay: `local-parity/world34-rom-phase-host-03/`, 1619 frames through 4-1 load request. `compare_states.py` against the **untrimmed 1821-frame reference** reports **FAIL with 202 missing frames**; all existing selected state fields have **zero mismatches across 1619 common frames**. No fields/tolerances were changed. The missing tail needs the authentic host 4-1 entry loader.
+- Found and fixed Podoboo reused-slot vertical fraction inheritance (`Enemy_YMF_Dummy`). This also fixes Bowser fall / victory-walk timing; added an explicit unit fixture. Both normal route and ROM-phase route pass again. Normal route's updated walk/rescue frames are 1050/1237; axe and exit remain 914/1617.
+- Python regression: all **75 tests pass**, including four new stream/hash/map/texture/origin/movie checks.
+- Failed first reference attempt remains in `local-parity/world34-reference-01/`: normal-host input origin phase caused death at 440 and continuous-video mismatch. It is not accepted evidence. Failed short host-tail attempt remains in `world34-rom-phase-host-01/`.
+- Strict six gates: **NOT PASSED**. Shared strict registration, native rendering and audio integration are parent work. No tolerance changed, no formal acceptance/ROADMAP entries changed.
 
 ## Reproduce
 
@@ -36,6 +41,9 @@ Set `EVE_EXE` / `MESEN_AGENT` to the main repository `.tools` executables (see `
 ```powershell
 python tools/parity/run_world34_simulation.py --movie tests/parity/movies/world-3-4-host-route.json --output local-parity/world34-recheck-new --normal-start --self-test --require-clear
 python tools/parity/capture_world34_map.py --rom <local-rom> --output local-parity/world34-map-new
+python tools/parity/run_world34_reference.py --rom <local-rom> --movie tests/parity/movies/world-3-4-original-clear.json --output local-parity/world34-reference-new
+python tools/parity/verify_world34_reference.py --movie tests/parity/movies/world-3-4-original-clear.json --reference local-parity/world34-reference-new
+python -m unittest discover -s tests/parity
 ```
 
 Use a new output directory for each attempt. All Mesen captures use `world23_capture_lock.capture_lock`, resolving to the main repository lock.

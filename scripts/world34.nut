@@ -542,7 +542,10 @@ function updateWorld34Actors(g) {
         if(!pod.awake) {
             if((g.vramAreaParserTask&7)==7) continue;
             for(local slot=0;slot<5;slot+=1) if(w.firebarSlots[slot]==null) {
-                pod.slot=slot;pod.awake=true;w.firebarSlots[slot]=pod;break;
+                pod.slot=slot;pod.awake=true;w.firebarSlots[slot]=pod;
+                // InitPodoboo clears speed/force but retains Enemy_YMF_Dummy.
+                // Reused slots in 3-4 affect later Podoboos and Bowser's fall.
+                pod.verticalDummy=w.slotVerticalDummy[slot];break;
             }
             continue;
         }

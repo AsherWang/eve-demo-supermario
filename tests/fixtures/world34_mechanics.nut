@@ -16,6 +16,15 @@ function runWorld34SelfTest() {
         requireSelfTest(bar.spinLow==origin.spinLow && bar.spinHigh==origin.spinHigh,
             "short firebar completes five rotations in 1024 ticks");
     }
+    local reused=createGame();startLevel(reused,3,4);
+    local pod=reused.world34.podoboos[4];
+    reused.world34.podoboos=[pod];reused.world34.firebars=[];reused.platforms=[];
+    reused.world34.bowser=null;reused.world34.flameSourceX=-1;
+    reused.world34.firebarSlots=array(5,null);reused.world34.slotVerticalDummy[0]=110;
+    reused.cameraX=1600;
+    updateWorld34Actors(reused);
+    requireSelfTest(pod.awake && pod.slot==0 && pod.verticalDummy==110,
+        "Podoboo inherits reused enemy slot vertical fraction");
     foreach(page in [0,5,8]) {
         local dead=createGame();startLevel(dead,3,4);dead.cameraX=page*256.0;
         dead.score=12300;dead.coins=7;dead.player.big=true;dead.player.fire=true;

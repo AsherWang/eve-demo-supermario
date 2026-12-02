@@ -12,7 +12,8 @@ def verify(movie_path,folder):
     def find(predicate):return next((i for i,r in enumerate(ram) if predicate(r)),None)
     milestones=dict(axe=find(lambda r:r[0x770]==2),
         retainer=find(lambda r:r[0x770]==2 and r[0x772]==3),
-        next_world=find(lambda r:r[0x75f]==3))
+        next_world=find(lambda r:r[0x75f]==3),
+        next_world_control=find(lambda r:r[0x75f]==3 and r[0x75c]==0 and r[0x770]==1 and r[0x772]==3 and r[0xe]==8))
     initial=first[0x75f]==2 and first[0x75c]==3 and first[0x750]==0x63 and first[0x6d]*256+first[0x86]==40 and first[0xce]==80 and first[0x770]==1 and first[0xe]==8
     deaths=[i for i,r in enumerate(ram) if r[0xe]==11 or r[0x75a]!=first[0x75a]]
     captures=[i for i in range(movie['frames']) if (folder/'frames'/f'frame-{i:06d}.png').is_file()]
@@ -20,6 +21,7 @@ def verify(movie_path,folder):
         full_video=len(captures)==movie['frames'],movie_hash=manifest['movie_sha256']==sha256_file(movie_path),
         no_death_or_life_loss=not deaths,axe=milestones['axe'] is not None,
         retainer=milestones['retainer'] is not None,next_world=milestones['next_world'] is not None,
+        next_world_control=milestones['next_world_control'] is not None,
         continuous_video=manifest.get('continuous_video_passed') is True)
     result=dict(schema='world34-original-route-v1',passed=all(checks.values()),checks=checks,
         movie_sha256=sha256_file(movie_path),milestones=milestones,death_frames=deaths,
