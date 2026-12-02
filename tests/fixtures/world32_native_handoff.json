@@ -1,0 +1,48 @@
+{
+  "scope": "Worker handoff; complete native image comparison, NOT six-gate acceptance",
+  "reference": "C:\\Users\\ash\\.codex\\worktrees\\world32-development\\super-mario\\local-parity\\world32-continuous-reference-005",
+  "native": "C:\\Users\\ash\\.codex\\worktrees\\world32-development\\super-mario\\local-parity\\world32-native-animation-006",
+  "image_report": "C:\\Users\\ash\\.codex\\worktrees\\world32-development\\super-mario\\local-parity\\world32-native-comparison-006\\report.json",
+  "movie_sha256": "bf2b0b867a31ae98cbac9efd538173f1bb06b135cec84868bed84b38df4f1155",
+  "parent_movie_sha256": "09d3eefb12dc159002efea1b9032a76a243f0ac07b8db5b2cecb3f2909c4ac0c",
+  "movie_json_content_equal": true,
+  "compared_frames": 2218,
+  "missing_frames": 0,
+  "channel_tolerance": 0,
+  "max_mismatched_pixels": 0,
+  "failed_frames": [
+    {
+      "frame": 1998,
+      "pixels": 216
+    },
+    {
+      "frame": 2000,
+      "pixels": 61440
+    },
+    {
+      "frame": 2001,
+      "pixels": 61440
+    },
+    {
+      "frame": 2002,
+      "pixels": 61440
+    }
+  ],
+  "remaining_shared_render": [
+    "Exclude isWorld32 from drawHud central levelComplete label; frame 1998,216 pixels",
+    "Night black loading for destination World 3-3; frames 2000..2002,61440 pixels each; parent 4d0d6ca addresses this"
+  ],
+  "old_native_audio_diagnostic": {
+    "semantic_events": 158,
+    "event_gate": "PASS",
+    "apu_writes": 13823,
+    "apu_gate": "PASS",
+    "pcm_gate": "not run by worker"
+  },
+  "parent_final_reference": "D:/workspace/eve-demos/super-mario/local-parity/world3-development-20261203/strict32-main/reference/world-3-2-original-clear",
+  "parent_final_owner": "Parent handles final native and all six gates; worker queued 010 canceled before GPU acquisition",
+  "graphical_failures_retained": [
+    "world32-native-integrated-004",
+    "world32-native-transition-008"
+  ]
+}
