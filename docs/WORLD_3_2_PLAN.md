@@ -256,3 +256,25 @@ queued to distinguish snapshot-prefix loss from an initial OAM error. The
 17-sample diagnostic is committed as `tests/fixtures/world32_native_samples.json`.
 This is explicitly not whole-movie image acceptance. Full-frame continuous
 reference and native captures are being collected under new output directories.
+
+
+## Continuous original video proof
+
+`local-parity/world32-continuous-reference-005/` provides all 2218 continuous
+screenshots for the unchanged original-clear movie. Its proof passes exact
+comparison of all decoded states and all comparison APU writes against
+`world32-original-route-final-002`. Nine origin-boundary APU writes remain
+in the raw evidence; the existing shared proof excludes them only because
+the saved-origin trace has no frame-zero writes.
+
+The 3-2 wrapper must omit the controller input at comparison frame zero:
+the saved-state run observes that origin without advancing input. All later
+input boundaries retain their original frame indices. This is input schedule
+alignment, not image/state shifting or tolerance relaxation. Failed attempts
+003 (input consumed at origin) and 004 (all input boundaries delayed) remain
+on disk. The successful 005 proof is summarized in
+`tests/fixtures/world32_continuous_reference.json`.
+
+Main `13cc2bc` has the three render hooks and shared clear/transition fixes.
+Subsequent native runs omit `--stage-render-hooks`; no shared files are patched
+in the worker. Complete native comparisons and modeled audio are pending.

@@ -1,0 +1,15 @@
+{
+  "schema": "smb-continuous-video-proof-v1",
+  "state_frames": 2218,
+  "states_equal": true,
+  "apu_writes_equal": true,
+  "pre_origin_write_count": 9,
+  "capture_frames_complete": true,
+  "bootstrap_frames": 68,
+  "movie_sha256": "bf2b0b867a31ae98cbac9efd538173f1bb06b135cec84868bed84b38df4f1155",
+  "passed": true,
+  "reference_directory": "local-parity/world32-continuous-reference-005",
+  "source_reference_directory": "local-parity/world32-original-route-final-002",
+  "scope": "Continuous original video provenance only; not six-gate remake acceptance",
+  "input_boundary": "Comparison frame 0 observes saved origin; omit input at only that boundary; later movie input indices unchanged"
+}

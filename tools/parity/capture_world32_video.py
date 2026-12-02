@@ -24,7 +24,21 @@ def main():
     sys.argv=['continuous_reference_video','--rom',str(args.rom.resolve()),'--movie',str(args.movie.resolve()),
         '--reference',str(out),'--origin-frame',str(identity['origin_frame']),
         '--mesen-agent',str(tool_path('mesen'))]
-    with capture_lock('world32-continuous-video',wait_seconds=1800):
-        return continuous_reference_video.main()
+    # The restored origin is comparison frame zero, before its first input.
+    # Mesen's continuous controller schedule otherwise consumes input zero
+    # while producing that origin. Leave that single boundary input empty;
+    # all later input boundaries and trace/image rows keep their movie index.
+    original_inputs=continuous_reference_video.mesen_section_input_arguments
+    def origin_inputs(sections, offset=0):
+        if offset:
+            sections=[dict(section,start=max(1,section['start']))
+                      for section in sections if section['end']>=1]
+        return original_inputs(sections, offset=offset)
+    continuous_reference_video.mesen_section_input_arguments=origin_inputs
+    try:
+        with capture_lock('world32-continuous-video',wait_seconds=1800):
+            return continuous_reference_video.main()
+    finally:
+        continuous_reference_video.mesen_section_input_arguments=original_inputs
 
 if __name__=='__main__':raise SystemExit(main())
