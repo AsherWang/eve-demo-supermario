@@ -128,3 +128,13 @@ Module OAM interface: `world33OamOffset(g,slot)` now exposes each actor's six-ce
 
 
 Retirement-order follow-up: native-05 cleared the sixth-platform offsets but exposed another Koopa's inherited fraction. ROM OffscreenBoundsCheck executes AFTER movement; testing the old X prematurely retires a right-moving platform that steps back inside the boundary. Recompute the inclusive boundary after assigning newX. With this correction all five Enemy_X_MoveForce registers match original RAM for every frame0-1127 (5640 exact byte comparisons). The 1973-frame integrated CPU state gate still passes, flag1128/control1912/3lives/no deaths. Added a regression for moving right back inside the retirement boundary. Native-05 remains failed diagnostic evidence (162 failed, zero missing); subsequent native includes this correction and parent4d0d6ca.
+
+
+Reproducible all-frame native command (shared GPU lock is acquired by this stage-only wrapper; do not nest another lock):
+
+```powershell
+$env:EVE_EXE='D:/workspace/eve-demos/super-mario/.tools/evengine/eve-sdk/win32/bin/eve.exe'
+python tools/parity/run_world33_native.py --movie tests/parity/movies/world-3-3-original-clear.json --rom 'D:/workspace/eve-demos/super-mario/roms/Super Mario Bros. (World).nes' --output local-parity/world33-native-NEW --reference local-parity/world33-native-01/reference
+```
+
+Omit --reference to collect a fresh original full reference. Every output directory must be new; failures are retained and locks are released by context cleanup. Reused references must have the exact expanded capture-movie hash and all1973 PNGs; the old six-screenshot reference is rejected. The expanded movie hash is dc4cb310c0d6f33c628a4bb5e47514a2d4403216ee622f53ef378c2892303326; only screenshot selection differs from the original committed movie. run_actual takes an immutable runtime-project snapshot. compare_frames uses unchanged strict zero tolerances. This wrapper tests graphics only and never grants six-gate acceptance.
