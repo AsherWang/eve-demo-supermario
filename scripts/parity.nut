@@ -173,8 +173,8 @@ function parityStateJson(g, frame) {
             ",\"state_raw\":" + stateRaw +
             ",\"x\":" + floor(item.x) +
             ",\"y\":" + floor(item.romY) +
-            ",\"x_speed_raw\":" + (item.emerging ? 0 :
-                floor(item.vx / NES_FRAME_RATE * 16.0)) +
+            ",\"x_speed_raw\":" + ("nesXSpeed" in item ? item.nesXSpeed :
+                (item.emerging ? 0 : floor(item.vx / NES_FRAME_RATE * 16.0))) +
             ",\"visible\":" + parityBool(item.visible) + "}";
         break;
     }
