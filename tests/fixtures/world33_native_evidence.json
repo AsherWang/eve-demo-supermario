@@ -1,0 +1,60 @@
+{
+  "schema": "world33-native-evidence-v1",
+  "snapshot_commit": "a80ad44c3efc5c4e4d6ed42856b74cb455ae9241",
+  "shared_render_commit": "d1e4584",
+  "module_corrections": [
+    "1c5a84b",
+    "e0c0699",
+    "d384a83",
+    "01d4288"
+  ],
+  "movie": "tests/parity/movies/world-3-3-original-clear.json",
+  "movie_sha256": "412d8595ce18e19fff2e7d2202b0f1d57ffa34d0bdfd0e9db654e559ebc57909",
+  "expanded_movie_sha256": "dc4cb310c0d6f33c628a4bb5e47514a2d4403216ee622f53ef378c2892303326",
+  "reference_directory": "C:\\Users\\ash\\.codex\\worktrees\\world33-development\\super-mario\\local-parity\\world33-native-01\\reference",
+  "actual_directory": "C:\\Users\\ash\\.codex\\worktrees\\world33-development\\super-mario\\local-parity\\world33-native-06\\actual",
+  "pixel_report": {
+    "schema": "smb-parity-report-v1",
+    "passed": true,
+    "logical_size": [
+      256,
+      240
+    ],
+    "channel_tolerance": 0,
+    "max_mismatched_pixels": 0,
+    "compared_frames": 1973,
+    "failed_frames": 0,
+    "missing_frames": 0
+  },
+  "state_report": {
+    "schema": "smb-state-parity-report-v1",
+    "passed": true,
+    "compared_frames": 1973,
+    "missing_frames": 0
+  },
+  "native_manifest": {
+    "schema": "smb-parity-artifact-v1",
+    "producer": "evengine-remake",
+    "created_utc": "2026-12-02T18:01:45.101381+00:00",
+    "movie": "world-3-3-original-candidate",
+    "movie_sha256": "dc4cb310c0d6f33c628a4bb5e47514a2d4403216ee622f53ef378c2892303326",
+    "comparison_frames": 1973,
+    "captured_frames": 1973,
+    "state_rows": 1973,
+    "event_rows": 191,
+    "runtime_errors": []
+  },
+  "reports_sha256": {
+    "pixels": "9565ca51566a7f0c7e6afc7a5d72c06b7921869091b12265afe6aee79c4b4c0c",
+    "states": "28edb58d8be8c05bf0711ebb2f2619beded2c72e0b0098d5e1cc849181c5be0e"
+  },
+  "runtime_source_sha256": {
+    "scripts/world33.nut": "bfac9eb32d5ee9072f4430ed02475cac4f209c9b6f69472d71295049c35cafa8",
+    "scripts/render.nut": "6837ab5cd769000b851dc8cfe0cbd6ff6ef8f4c5fb63f046899d9977668bec98",
+    "scripts/simulation.nut": "6c5b848a7d9bbeaf0d00e8ba31d5077d6ca2b58407a033bcf0a6c81bc5a313e6",
+    "scripts/parity.nut": "2958c0be8bc396848a9b6689aa800cdd6606ac8abef554d63cf6ab7a87adba07"
+  },
+  "coverage": "Controller-only normal entrance through flag and next-stage controllability, all 1973 original/native frames. Zero channel/pixel tolerance.",
+  "six_gate_acceptance": false,
+  "remaining": "Parent must run/register artifacts, events, APU and audio gates. Alternate routes, balance-rope activation and death/checkpoint paths are not covered by this successful movie; mechanics fixtures are separate."
+}

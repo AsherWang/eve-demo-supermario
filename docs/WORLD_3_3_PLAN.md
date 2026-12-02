@@ -2,6 +2,16 @@
 
 Base: main 5568751. Isolated branch codex/world33-development. No shared runtime edits.
 
+## Current verification result (2026-12-03)
+
+**Full native graphics PASS: 1973/1973 frames, zero failed/missing, zero channel/pixel tolerances.** Native state comparison also passes all1973 frames. The controller-only successful original route starts at normal entrance, triggers flag1128, retains3lives/no deaths, and restores3-4control1912. Capture snapshot a80ad44 includes module fixes through01d4288 and parent shared renderer d1e4584, including starFlagColumn158.
+
+Final local evidence: `local-parity/world33-native-06/reports/report.html`, `state-report/state-report.html`, immutable `actual/runtime-project`, and all1973 original PNGs at `local-parity/world33-native-01/reference/frames`. Committed hash/provenance index: `tests/fixtures/world33_native_evidence.json`. The original state's1973 rows/APU15019 writes match the earlier successful reference. Capture lock released; all prior failed directories preserved.
+
+Worker changes: green treetop palette extraction; defeated-slot fractional carry; inclusive post-movement platform retirement; shuffled platform OAM offsets. Parent integrated shared OAM collection/enemy/score rows and postflag rendering. No shared source edited by worker. Module Python tests5/5, isolated mechanics regressions and full integrated CPU state comparison pass. All five slot-fraction RAM bytes match across0-1127 (5640 comparisons).
+
+**Not six-gate acceptance:** parent still runs/registers artifacts/events/APU/audio. This movie does not cover every alternative scale/rope activation or death/checkpoint path; isolated mechanics fixtures do not establish native parity for those cases. The earlier dated sections below are diagnostic history and superseded outcomes, not current acceptance claims.
+
 ## Parent integration hooks
 
 - Load `scripts/world33.nut` after world13 helpers; module loads its generated data/map.
@@ -9,7 +19,7 @@ Base: main 5568751. Isolated branch codex/world33-development. No shared runtime
 - Registry: `{world=3,stage=3,checkpointPage=4,load=function(g){startWorld33(g);}}`.
 - `startWorld33(g,page=0)`: retains big/fire, creates fresh enemies/platforms, normal entry x=page*256+40,y=176. Sets world=3,level=3,stage="world33",area="main",time=300.
 - Gameplay dispatch: `updateWorld33Actors(g)` instead of `updateWorld13Actors(g)` for `isWorld33(g)`. Shared player, coin, shell, red Koopa and red Paratroopa demotion remain active. Module deliberately uses existing world13 collision arrays/actor field names.
-- Render background: `drawWorld33Background(g)` (black); tiles: `world33TileTexture(g,tx,ty,tile)`; actors: `drawWorld33Actors(g,behind)`. Coins use assets.world33.coins; red Koopa/Paratroopa textures may reuse identical world13 sprite palette. Snow palette applies only to terrain group 0.
+- Render background: `drawWorld33Background(g)` (black); tiles: `world33TileTexture(g,tx,ty,tile)`; actors: `drawWorld33Actors(g,behind)`. Coins use assets.world33.coins; red Koopa/Paratroopa textures may reuse identical world13 sprite palette. World3-3 retains the original green ground palette; only the backdrop is black.
 - Death dispatch: `updateWorld33DeathReload(g)` provides functional 166-frame reload; parent may use generic definition checkpointPage=4 handling. Exact death-loading timing is not parity validated.
 - `world33LevelDescriptor()` provides pointer 0x20, entry, flag column 151, castle column 154, checkpoint 4, 300 seconds, no bonus/warp branches.
 - Normal exit uses shared flag/settlement. Parent registers 3-4 loader; isolated harness stops at levelComplete and does not fabricate next-stage completion.
