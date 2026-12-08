@@ -11,7 +11,7 @@ function world31LevelDescriptor() {
         groundObjectRuntime=true,checkpoint={cameraThreshold=1536,page=6},
         undergroundMetatiles=ROM_WORLD_3_1_UNDERGROUND_METATILES,undergroundBlocks=ROM_WORLD_3_1_UNDERGROUND_BLOCKS,
         skyMetatiles=ROM_WORLD_3_1_SKY_METATILES,skyBlocks=ROM_WORLD_3_1_SKY_BLOCKS,
-        bonusPipeColumn=38,bonusPipeRow=9,bonusReturnPage=4,skyReturnPage=10,skyScrollColumns=70};
+        undergroundEntrancePage=4,bonusPipeColumn=38,bonusPipeRow=9,bonusReturnPage=4,skyReturnPage=10,skyScrollColumns=70};
 }
 function loadWorld31Assets() {
     loadWorld21Assets();
@@ -68,7 +68,9 @@ function startWorld31(g) {
 function world31TileTexture(g,tx,ty,tile) {
     if(ty<2 || ty>=15 || tx<0 || tx>=g.areaWidth) return null;
     if(g.area=="underground") {
-        local meta=ROM_WORLD_3_1_UNDERGROUND_METATILES[tx][ty-2];
+        local localX=tx-groundObjectState(g).descriptor.undergroundEntrancePage*16;
+        if(localX<0 || localX>=ROM_WORLD_3_1_UNDERGROUND_METATILES.len()) return null;
+        local meta=ROM_WORLD_3_1_UNDERGROUND_METATILES[localX][ty-2];
         if(meta==0 || meta==0xc2) return null;
         return meta in assets.world12.metatiles?assets.world12.metatiles[meta]:tileTexture(g,tile);
     }

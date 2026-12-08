@@ -15,9 +15,10 @@ foreach(power in [0,1,2]) {
  requireSelfTest(tryStartAreaTransition(g) && g.state=="pipeDown","3-1 pipe entry");g.input.down=false;
  for(local i=0;i<250 && !(g.area=="underground" && g.state=="playing");i+=1) simulateFixed(g,FIXED_DT);
  requireSelfTest(g.area=="underground" && g.state=="playing" && g.levelCoins.len()>0 && g.world==3 && g.player.big==(power>0),"3-1 underground initialization");
+ requireSelfTest(g.cameraX==1024 && g.areaWidth==80 && g.sidePipeX==77,"3-1 underground preserves ROM entrance page four");
  local coin=g.levelCoins[0];g.player.x=coin.x;g.player.y=coin.y-(power>0?4:2);updateLevelCoins(g);updateLevelCoins(g);
  requireSelfTest(g.coins==9 && g.score==12500,"bonus coin awards once");
- g.player.x=180;g.player.y=208-g.player.height;g.player.grounded=true;g.player.facing=1;g.input.right=true;
+ g.player.x=g.sidePipeX*16-28;g.player.y=208-g.player.height;g.player.grounded=true;g.player.facing=1;g.input.right=true;
  for(local i=0;i<80 && g.state=="playing";i+=1) simulateFixed(g,FIXED_DT);
  requireSelfTest(g.state=="pipeSide","bonus exit is reachable by walking");g.input.right=false;
  for(local i=0;i<350 && !(g.area=="main" && g.state=="playing");i+=1) simulateFixed(g,FIXED_DT);

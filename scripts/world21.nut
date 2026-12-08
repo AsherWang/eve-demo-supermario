@@ -197,7 +197,7 @@ function tryWorld21BonusPipe(g) {
         abs(p.y+p.height-descriptor.bonusPipeRow*16)<1;
     local leaving=g.area=="underground" && p.grounded && g.input.right &&
         // ROM block probes use integer X and the inclusive X+13 edge.
-        p.facing>0 && floor(p.x)+13>=13*16;
+        p.facing>0 && floor(p.x)+13>=g.sidePipeX*16;
     if(!entering && !leaving) return false;
     g.transitionTimer=0;g.areaTransitionFrames=0;
     g.areaReloadTarget=entering?"underground":"main";
@@ -212,7 +212,9 @@ function loadWorld21Underground(g) {
     // Snapshot mutable objects without sharing the new branch's actor arrays.
     g[groundObjectStateKey(g)+"Main"] <- g[groundObjectStateKey(g)];
     clearAreaObjects(g);g.plants=[];g.platforms=[];
-    g.area="underground";g.areaWidth=16;g.sidePipeX=13;
+    local descriptor=groundObjectState(g).descriptor;
+    local firstColumn=("undergroundEntrancePage" in descriptor?descriptor.undergroundEntrancePage:0)*16;
+    g.area="underground";g.areaWidth=firstColumn+16;g.sidePipeX=firstColumn+13;
     g.world12SidePipeBottomRow <- 12;
     local main=g[groundObjectStateKey(g)];
     g[groundObjectStateKey(g)]={descriptor=main.descriptor,baseTiles=[],vines=[],springs=[],
@@ -224,13 +226,13 @@ function loadWorld21Underground(g) {
         [0x20,TILE_SIDE_PIPE_BOTTOM_SHAFT],[0x21,TILE_SIDE_PIPE_BOTTOM_JOINT]]) roles[pair[0]]<-pair[1];
     for(local x=0;x<16;x+=1) for(local r=0;r<13;r+=1) {
         local meta=groundObjectState(g).descriptor.undergroundMetatiles[x][r];
-        if(meta==0xc2) g.levelCoins.append({x=x*16.0,y=(r+2)*16.0,
+        if(meta==0xc2) g.levelCoins.append({x=(x+firstColumn)*16.0,y=(r+2)*16.0,
             width=16.0,height=16.0,active=true});
-        else setTile(g,x,r+2,meta in roles?roles[meta]:
+        else setTile(g,x+firstColumn,r+2,meta in roles?roles[meta]:
             (groundObjectState(g).descriptor.undergroundBlocks[x][r]!=0?TILE_SOLID:TILE_EMPTY));
     }
     g[groundObjectStateKey(g)].baseTiles=clone g.tiles;
-    g.cameraX=0;g.displayCameraX=0;
+    g.cameraX=firstColumn*16.0;g.displayCameraX=g.cameraX;
 }
 
 function restoreWorld21Main(g,page=7) {
@@ -293,7 +295,7 @@ function updateWorld21BonusReload(g) {
         g.soundEvents.append("resume_music");
     } else if(frame==26) {
         local returnPage="returnPage" in g[groundObjectStateKey(g)]?g[groundObjectStateKey(g)].returnPage:7;
-        resetPlayerForArea(g,g.area=="underground"?24:(g.area=="sky"?56:returnPage*256+56),
+        resetPlayerForArea(g,g.area=="underground"?g.cameraX+24:(g.area=="sky"?56:returnPage*256+56),
             g.area=="underground"?32:240);
         g.player.parityOriginFriction=true;g.player.fallForce=0x28;
         g.areaEntranceFrames=0;
@@ -310,6 +312,7 @@ function updateWorld21BonusReload(g) {
     if(frame==3 || (frame==21 && g.areaReloadTarget=="underground")) g.vramBufferAddrCtrl=3;
     else if(frame==21) g.vramBufferAddrCtrl=2;
     else if(frame>=9 && frame<=20) g.vramBufferAddrCtrl=6;
+    else if(frame==22 && isWorld31(g) && g.area=="main") g.vramBufferAddrCtrl=10;
 }
 
 function beginWorld21Block(g) {

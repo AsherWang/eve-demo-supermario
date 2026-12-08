@@ -193,6 +193,8 @@ function tryStartAreaTransition(g) {
     return false;
 }
 
+function sidePipeTransitionLimit(g) {return g.cameraX>=256?0x34:0xa0;}
+
 function updateAreaTransition(g, dt) {
     g.transitionTimer += dt;
     if (g.state == "pipeDown") {
@@ -208,11 +210,16 @@ function updateAreaTransition(g, dt) {
         g.areaTransitionFrames += 1;
         local p = g.player;
         // EnterSidePipe writes speed $08 every frame until the low position
-        // nybble reaches zero, then waits on the 160-frame area-change timer.
+        // nybble reaches zero. The area-change table selects $a0 on page
+        // zero, otherwise $34; normal acceleration retains RunningTimer.
         if ((floor(p.x).tointeger() & 0x0F) != 0) {
             p.nesXSpeed = 8;
-            applyNesXAcceleration(p, 1,
-                g.areaTransitionFrames == 1 && !usesGroundObjectRuntime(g) ? 0xD0 : 0x98);
+            if(usesGroundObjectRuntime(g)) {
+                local heldRun=g.input.run,heldUp=g.input.up,heldDown=g.input.down;
+                g.input.run=false;g.input.up=false;g.input.down=false;
+                updateNesHorizontalPhysics(g,p,1);
+                g.input.run=heldRun;g.input.up=heldUp;g.input.down=heldDown;
+            } else applyNesXAcceleration(p,1,g.areaTransitionFrames==1?0xD0:0x98);
             local deltaX = nesHorizontalDelta(p);
             p.x += deltaX;
             p.vx = p.nesXSpeed * 3.75;
@@ -220,7 +227,7 @@ function updateAreaTransition(g, dt) {
             p.nesXSpeed = 0;
             p.vx = 0.0;
         }
-        if (g.areaTransitionFrames >= 160) {
+        if (g.areaTransitionFrames >= sidePipeTransitionLimit(g)) {
             g.areaReloadFrames = 0;
             g.state = "areaReload";
         }
@@ -2551,8 +2558,10 @@ function updateCamera(g) {
         g.displayCameraX=g.cameraX;g.previousScrollAmount=0;return;
     }
     if (g.area == "underground" && !(g.level == 2 && g.stage == "underground")) {
-        g.cameraX = 0.0;
-        g.displayCameraX = 0.0;
+        local page=usesGroundObjectRuntime(g) && "undergroundEntrancePage" in groundObjectState(g).descriptor?
+            groundObjectState(g).descriptor.undergroundEntrancePage:0;
+        g.cameraX = g.state=="areaReload" && g.areaReloadFrames==1?0.0:page*256.0;
+        g.displayCameraX = g.cameraX;
         g.previousScrollAmount = 0.0;
         return;
     }
@@ -3512,7 +3521,7 @@ function simulateFixed(g, dt) {
         // Normal enemy handlers continue while Mario is being moved through
         // the entrance pipe, until area initialization clears the slots.
         local finalWorld21PipePass=usesGroundObjectRuntime(g) &&
-            g.areaTransitionFrames+1>=(g.state=="pipeSide"?160:48);
+            g.areaTransitionFrames+1>=(g.state=="pipeSide"?sidePipeTransitionLimit(g):48);
         if(!finalWorld21PipePass) updateGoombas(g, dt);
         updateAreaTransition(g, dt);
         if(usesGroundObjectRuntime(g) && g.state!="areaReload") updateWorld21Actors(g);
