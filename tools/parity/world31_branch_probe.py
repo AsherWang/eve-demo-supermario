@@ -12,7 +12,7 @@ def main():
     p.add_argument('--prefix',type=Path,required=True)
     p.add_argument('--prefix-frames',type=int)
     p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--goal',choices=['base','vine'],default='base')
+    p.add_argument('--goal',choices=['base','vine','top'],default='base')
     a=p.parse_args();out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
     prefix=expand_input_masks(load_movie(a.prefix))[1:a.prefix_frames]
     code=PRELUDE+r'''
@@ -26,10 +26,10 @@ for(local run=0;run<=28 && found==null;run+=1) {
   local g=createGame();startLevel(g,3,1);initializeWorld31Parity(g);
   g.player.parityOriginFriction=true;g.nesFrameCounter=(g.nesFrameCounter+1)&255;
   local path=clone prefix;foreach(mask in prefix) step(g,mask);
-  for(local t=0;t<run;t+=1) {step(g,66);path.append(66);}
+  if(!TOP) for(local t=0;t<run;t+=1) {step(g,66);path.append(66);}
   local peak=g.player.y,px=g.player.x;
   for(local t=0;t<80;t+=1) {
-   local mask=t<50?jumpMask:16;step(g,mask);path.append(mask);
+   local mask=TOP?(t<run?131:(t<run+50?67:16)):(t<50?jumpMask:16);step(g,mask);path.append(mask);
    local p=g.player;if(p.y<peak) {peak=p.y;px=p.x;}
    if(GOAL) {found=path;print("FOUND run="+run+" x="+p.x+" y="+p.y+" vines="+g.world31.vines.len()+"\n");break;}
    if(p.dead || g.lives!=3) break;
@@ -40,7 +40,7 @@ for(local run=0;run<=28 && found==null;run+=1) {
  collectgarbage();
 }
 if(found!=null) {local csv="0";foreach(mask in found) csv+=","+mask;print("MASKS ["+csv+"]\n");}
-'''.replace('PREFIX',json.dumps(prefix)).replace('GOAL','p.grounded && p.x>=2064 && p.x<=2111 && p.y+p.height==128' if a.goal=='base' else 'g.world31.vines.len()>0')
+'''.replace('PREFIX',json.dumps(prefix)).replace('TOP','true' if a.goal=='top' else 'false').replace('GOAL', {'base':'p.grounded && p.x>=2064 && p.x<=2111 && p.y+p.height==128','vine':'g.world31.vines.len()>0','top':'(p.grounded && p.x>=2080 && p.x<=2111 && p.y+p.height==80) || ("vineClimbing" in p && p.vineClimbing)'}[a.goal])
     script=out/'probe.nut';script.write_text(code,encoding='utf-8',newline='\n')
     runtime=prepare(out/'runtime')
     with (out/'engine.log').open('w',encoding='utf-8') as log:

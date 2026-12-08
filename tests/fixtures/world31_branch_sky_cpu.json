@@ -1,0 +1,24 @@
+{
+  "traversed": true,
+  "maximum_branch_x": 1359,
+  "movie_sha256": "cf9c9cf3a396b3b7e58cf83c80f03df7c0f2f7224c78ade8216bb005a1bf6c6b",
+  "frames": 2332,
+  "target": "sky",
+  "entered_control": 1595,
+  "returned_control": 2331,
+  "minimum_lives": 3,
+  "death_frames": 0,
+  "final": {
+    "frame": 2331,
+    "area": "main",
+    "state": "playing",
+    "x": 2600,
+    "y": 66,
+    "dead": false,
+    "lives": 3,
+    "vines": 0
+  },
+  "six_gates_passed": false,
+  "controller_roundtrip_passed": true,
+  "scope": "Host CPU controller traversal only; complete original capture pending. Prefix 1100 state comparison-022 passed."
+}
