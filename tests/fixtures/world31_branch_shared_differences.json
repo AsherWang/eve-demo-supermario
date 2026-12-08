@@ -1,5 +1,5 @@
 {
-  "status": "Historical differences resolved by shared commit 2690029; selected state comparison-014 passes. Strict six gates pending.",
+  "status": "historical pre-fix differences; resolved selected state comparison, strict image gate pending",
   "movie": "tests/parity/movies/world-3-1-branch-underground.json",
   "reference": "local-parity/world31-branch-pipe-reference-007",
   "actual_cpu": "local-parity/world31-branch-pipe-cpu-007",
@@ -39,5 +39,11 @@
     "original": 748,
     "host": 856
   },
-  "scope": "Controller-only normal entrance, no gameplay state injection; no shared files changed by branch worker"
+  "scope": "Controller-only normal entrance, no gameplay state injection; no shared files changed by branch worker",
+  "resolution": {
+    "commit": "2690029",
+    "evidence": "local-parity/world31-bonus-page-cpu-03-20261208/reports/state-report.json",
+    "compared_frames": 857,
+    "state_gate_passed": true
+  }
 }
