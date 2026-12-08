@@ -185,9 +185,16 @@ function world21TileTexture(g,tx,ty,tile) {
 function tryWorld21BonusPipe(g) {
     if(!("bonusPipeColumn" in groundObjectState(g).descriptor)) return false;
     local p=g.player;
-    local entering=g.area=="main" && g.input.down && p.grounded &&
-        floor((p.x+3)/16)==groundObjectState(g).descriptor.bonusPipeColumn && floor((p.x+12)/16)==groundObjectState(g).descriptor.bonusPipeColumn+1 &&
-        abs(p.y+p.height-groundObjectState(g).descriptor.bonusPipeRow*16)<1;
+    local descriptor=groundObjectState(g).descriptor;
+    local column=descriptor.bonusPipeColumn,row=descriptor.bonusPipeRow-2;
+    // HandlePipeEntry requires the actual $10/$11 entrance metatiles.
+    // Ordinary $12/$13 pipe rims look identical but cannot enter a bonus.
+    local entranceRim=row>=0 && column>=0 && column+1<descriptor.metatiles.len() &&
+        row<descriptor.metatiles[column].len() && row<descriptor.metatiles[column+1].len() &&
+        descriptor.metatiles[column][row]==0x10 && descriptor.metatiles[column+1][row]==0x11;
+    local entering=g.area=="main" && entranceRim && g.input.down && p.grounded &&
+        floor((p.x+3)/16)==column && floor((p.x+12)/16)==column+1 &&
+        abs(p.y+p.height-descriptor.bonusPipeRow*16)<1;
     local leaving=g.area=="underground" && p.grounded && g.input.right &&
         // ROM block probes use integer X and the inclusive X+13 edge.
         p.facing>0 && floor(p.x)+13>=13*16;
