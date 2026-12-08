@@ -592,7 +592,8 @@ function drawTiles(g) {
                 if(!vineBump && g.bump.active && g.bump.tx==tx && g.bump.ty==ty &&
                    g.bump.frame>1 && "backgroundErasePending" in g.bump &&
                    g.bump.backgroundErasePending) {
-                    local original=world21TileTexture(g,tx,ty,g.bump.tile);
+                    local original=isWorld31(g)?world31TileTexture(g,tx,ty,g.bump.tile):
+                        world21TileTexture(g,tx,ty,g.bump.tile);
                     if(original!=null) worldTexture(g,original,tx*16.0,ty*16.0,16,16);
                 }
                 if(texture!=null && !vineBump) worldTexture(g,texture,tx*16.0,ty*16.0+offsetY,16,16);
@@ -968,7 +969,7 @@ function drawFireworks(g) {
 }
 
 function drawCastle(g) {
-    if(isWorld31(g) || (isWorld22(g) && g.stage=="intro")) return;
+    if(isWorld22(g) && g.stage=="intro") return;
     if(usesGroundObjectRuntime(g)) {
         if(g.castleFlagVisible) worldTexture(g,assets.scenery.castleFlag,
             g.castleX+32,g.displayCastleFlagY+1,16,16);
@@ -1071,7 +1072,9 @@ function floatingScorePixelCovered(column,row,offset,covers) {
     local key=offset+(column<8?0:4);
     foreach(cover in covers) {
         if(cover.key>=key) continue;
-        local cx=column-cover.dx,cy=row-cover.dy;
+        // Score positions are integral screen pixels stored as floats.
+        // Squirrel's bit shifts require an integer scanline index.
+        local cx=(column-cover.dx).tointeger(),cy=(row-cover.dy).tointeger();
         if(cx>=0 && cx<8 && cy>=0 && cy<8 && (cover.rows&(1<<cy))!=0 &&
            cover.pixels.getPixelA(cx,cy)>0) return true;
     }

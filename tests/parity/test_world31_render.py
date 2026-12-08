@@ -14,6 +14,43 @@ from common import expand_input_masks, tool_path
 
 
 class World31RenderTests(unittest.TestCase):
+    def test_castle_flag_and_visible_background_erase(self):
+        fixture = json.loads((ROOT / 'tests/fixtures/world31_finish_render.json').read_text())
+        movie = json.loads((ROOT / 'tests/parity/movies/world-3-1-contact-clear.json').read_text())
+        source = '''
+eve_init <- function() {};eve_update <- function(dt) {};eve_render <- function() {};eve_quit <- function() {};
+dofile("main.nut");loadTexture=function(path){return path;};loadAssets();PARITY_MOVIE_ENABLED=false;
+local g=createGame();startLevel(g,3,1);initializeWorld31Parity(g);
+g.player.parityOriginFriction=true;parityInitialize(g);
+worldTexture=function(g,texture,x,y,w,h) {
+    if(texture!="assets/scenery/castle-flag.png") throw "wrong castle flag texture";
+    print("CASTLE_FLAG "+g.parity.frame+" "+(x-visualCameraX(g)).tointeger()+" "+y.tointeger()+"\\n");
+};
+local masks=MASKS,erases=ERASES;
+for(local f=0;f<masks.len();f+=1) {
+    g.parity.frame=f;g.parity.eventSequence=0;g.parity.inputMask=masks[f];parityApplyMask(g,masks[f]);
+    if(f==0) g.nesFrameCounter=(g.nesFrameCounter+1)&255;else simulateFixed(g,FIXED_DT);
+    g.input.jumpQueued=false;g.input.fireQueued=false;g.input.resetQueued=false;
+    foreach(row in erases) if(f==row[0] && g.bump.backgroundErasePending!=row[1])
+        throw "background erase must follow the captured PPU write";
+    if(f>=1810 && f<1955) drawCastle(g);
+}
+print("WORLD31_FINISH_COMPLETE\\n");
+'''.replace('MASKS', json.dumps(expand_input_masks(movie)[:1955])).replace(
+            'ERASES', json.dumps(fixture['pending_erase_rows']))
+        eve = Path(os.environ.get('EVE_EXE', str(tool_path('eve'))))
+        self.assertTrue(eve.is_file(), 'EVE_EXE must point to the native Squirrel runtime')
+        with tempfile.TemporaryDirectory() as directory:
+            script = Path(directory) / 'world31-finish.nut'
+            script.write_text(source)
+            result = subprocess.run([str(eve), 'run', '--no-window', '-r', str(script)],
+                                    cwd=ROOT, capture_output=True, text=True, timeout=90)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('WORLD31_FINISH_COMPLETE', result.stdout)
+        actual = [list(map(int, line.split()[1:])) for line in result.stdout.splitlines()
+                  if line.startswith('CASTLE_FLAG ')]
+        self.assertEqual(actual, fixture['castle_flag_rows'])
+
     def test_floating_scores_against_rom_oam(self):
         fixture = json.loads((ROOT / 'tests/fixtures/world31_floating_score_oam.json').read_text())
         movie_path = ROOT / 'tests/parity/movies/world-3-1-contact-clear.json'
@@ -26,7 +63,7 @@ local g=createGame();startLevel(g,3,1);initializeWorld31Parity(g);
 g.player.parityOriginFriction=true;parityInitialize(g);
 local opaque={getPixelA=function(x,y){return 1.0;}};
 local transparent={getPixelA=function(x,y){return 0.0;}};
-local covers=[{key=0x40,dx=4,dy=2,rows=255,pixels=opaque}];
+local covers=[{key=0x40,dx=4.0,dy=2.0,rows=255,pixels=opaque}];
 if(!floatingScorePixelCovered(4,2,0x48,covers) ||
    floatingScorePixelCovered(3,2,0x48,covers) ||
    floatingScorePixelCovered(4,1,0x48,covers)) throw "score overlap bounds";
