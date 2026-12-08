@@ -4,6 +4,8 @@ dofile("main.nut");loadTexture=function(path){return path;};loadAssets();PARITY_
 foreach(world in [2,3]) {
  local g=createGame();startLevel(g,world,1);g.goombas=[];g.plants=[];
  local d=groundObjectState(g).descriptor;
+ requireSelfTest(d.bonusPipeColumn==(world==3?38:103) && d.bonusPipeRow==9,
+  "ground level descriptor must select the original enterable pipe");
  // A mistaken descriptor must not turn an ordinary pipe into an entrance.
  if(world==3) {d.bonusPipeColumn=32;d.bonusPipeRow=10;}
  else {
