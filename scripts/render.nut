@@ -1056,6 +1056,68 @@ function drawCoinEffect(g, effect) {
     }
 }
 
+function floatingScoreDrawY(g,score) {
+    // A falling Koopa can enter the stopped-shell state without shortening
+    // its collision box. Convert that retained 24px box to the 14px shell
+    // origin used by the score record before applying the OAM Y offset.
+    local originCorrection=isWorld31(g) && score.owner.kind=="koopa" &&
+        (score.owner.state=="shell" || score.owner.state=="shellMoving") ?
+        score.owner.height-14.0 : 0.0;
+    local y=score.displayY+originCorrection;
+    return y-(y<24.0?8.0:7.0);
+}
+
+function floatingScorePixelCovered(column,row,offset,covers) {
+    local key=offset+(column<8?0:4);
+    foreach(cover in covers) {
+        if(cover.key>=key) continue;
+        local cx=column-cover.dx,cy=row-cover.dy;
+        if(cx>=0 && cx<8 && cy>=0 && cy<8 && (cover.rows&(1<<cy))!=0 &&
+           cover.pixels.getPixelA(cx,cy)>0) return true;
+    }
+    return false;
+}
+
+if (!("floatingScorePriorityTextures" in getroottable())) floatingScorePriorityTextures <- {};
+function floatingScoreOamTexture(texture,x,y,offset,cover,dx,dy,leftMask,rightMask) {
+    // FloateyNumbersRoutine replaces two enemy OAM cells. Drawing the number
+    // after all enemies must not let it cover an opaque lower-index enemy.
+    // Keep the two cell indexes separate across the 16px score texture.
+    local keys=[];
+    foreach(key,entry in oamEntries)
+        if(key<offset+4 && "texture" in entry && entry.x<x+16 && entry.x+8>x &&
+           entry.y<y+8 && entry.y+8>y) keys.append(key);
+    if(keys.len()==0) return occludedOamTexture(texture,cover,dx,dy,leftMask,rightMask);
+    keys.sort();
+    local covers=[],variant=""+offset+":"+leftMask+":"+rightMask+":"+
+        (cover==null?"none":oamTexturePaths[cover])+":"+dx+":"+dy;
+    foreach(key in keys) {
+        local entry=oamEntries[key],rows=key in oamLineMasks?oamLineMasks[key]:255;
+        if(rows==0) continue;
+        local cx=entry.x-x,cy=entry.y-y;
+        covers.append({key=key,dx=cx,dy=cy,rows=rows,
+            pixels=eve.Image().newImageDataFromFile(oamTexturePaths[entry.texture])});
+        variant+=":"+key+":"+oamTexturePaths[entry.texture]+":"+cx+":"+cy+":"+rows;
+    }
+    if(!(texture in floatingScorePriorityTextures)) floatingScorePriorityTextures[texture] <- {};
+    local cache=floatingScorePriorityTextures[texture];
+    if(variant in cache) return cache[variant];
+    local pixels=eve.Image().newImageDataFromFile(oamTexturePaths[texture])["clone"]();
+    local block=cover==null?null:eve.Image().newImageDataFromFile(oamTexturePaths[cover]);
+    for(local row=0;row<8;row+=1) for(local column=0;column<16;column+=1) {
+        local hidden=((column<8?leftMask:rightMask)&(1<<row))==0;
+        local bx=column-dx,by=row-dy;
+        if(block!=null && bx>=0 && bx<block.getWidth() && by>=0 && by<block.getHeight() &&
+           block.getPixelA(bx,by)>0) hidden=true;
+        if(hidden || floatingScorePixelCovered(column,row,offset,covers))
+            pixels.setPixel(column,row,0.0,0.0,0.0,0.0);
+    }
+    local clipped=gfx.newTexture(pixels,false,false);
+    gfx.setTextureSampler(clipped,"nearest","none",1.0,0.0);
+    cache[variant] <- clipped;
+    return clipped;
+}
+
 function drawEffects(g) {
     foreach (effect in g.archivedCoinEffects) drawCoinEffect(g, effect);
     drawCoinEffect(g, g.coinEffect);
@@ -1071,7 +1133,7 @@ function drawEffects(g) {
                          (score.control == 3 ? assets.items.flagScores[3] : null));
         if (texture != null) {
             // The first enemy OAM row is replaced, not an additional pair.
-            local y=score.displayY-(score.displayY<24.0?8.0:7.0);
+            local y=floatingScoreDrawY(g,score);
             if(usesGroundObjectRuntime(g) || isWorld33(g)) {
                 local slot=score.owner.slot>=0?score.owner.slot:score.owner.erasedSlot;
                 if(slot>=0) {
@@ -1088,10 +1150,13 @@ function drawEffects(g) {
                        world21ShuffledOamOffset(g,0xd8+g.bump.slot*16)<offset) {
                         dx=floor(g.bump.tx*16.0-visualCameraX(g)-score.x).tointeger();
                         dy=floor(g.bump.ty*16.0+world21BlockBumpOffset(g)-y).tointeger();
-                        cover=world21TileTexture(g,g.bump.tx,g.bump.ty,
-                            getTile(g,g.bump.tx,g.bump.ty));
+                        local tile=getTile(g,g.bump.tx,g.bump.ty);
+                        cover=isWorld31(g)?world31TileTexture(g,g.bump.tx,g.bump.ty,tile):
+                            world21TileTexture(g,g.bump.tx,g.bump.ty,tile);
                     }
-                    texture=occludedOamTexture(texture,cover,dx,dy,leftMask,rightMask);
+                    texture=isWorld31(g) && oamMasking?
+                        floatingScoreOamTexture(texture,score.x,y,offset,cover,dx,dy,leftMask,rightMask):
+                        occludedOamTexture(texture,cover,dx,dy,leftMask,rightMask);
                 }
             }
             screenTexture(texture,score.x,y,16.0,8.0);
