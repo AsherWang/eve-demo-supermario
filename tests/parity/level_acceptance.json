@@ -178,11 +178,27 @@
       "id": "3-3",
       "world": 3,
       "stage": 3,
-      "required_cases": [],
+      "required_cases": [
+        "world-3-3-original-candidate"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
+      "route_review": {
+        "case": "world-3-3-original-candidate",
+        "movie_sha256": "dc4cb310c0d6f33c628a4bb5e47514a2d4403216ee622f53ef378c2892303326",
+        "entrance_frame": 0,
+        "exit_frame": 1746,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-08",
+        "evidence": "Reviewed entrance, treetop and moving-platform route, flag1128, fireworks1578 and restored3-4 control1912. Complete1973-frame fixed-input route, no deaths, three lives; all six zero-tolerance gates pass. Covers this recorded route, not all possible play paths."
+      },
       "required_branches": [],
-      "branch_review": null
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-08",
+        "evidence": "Original area pointer0x20 and parsed course have no bonus/warp branch. Platform mechanisms and checkpoint/death have separate regression coverage.",
+        "branches": []
+      }
     },
     {
       "id": "3-4",

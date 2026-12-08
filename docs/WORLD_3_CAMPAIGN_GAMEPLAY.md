@@ -57,3 +57,7 @@ Independent fixed replays: local-parity/world3-campaign-fixed-01 (before subsequ
 - campaign_validator_sha256: `45561417bb47952aca419529287ac68664113ba03e64c7aa7d661dbabf95a77f`.
 - replay_sha256: `038e42f4200a23e30058c3f7bcddfd4c5126215baed823f678be13528c92ceeb`.
 - Final summary SHA256: `2786d08551607eb4a57344d92ef942ead1562ae98743f19b91c3777e1948a1f5`.
+
+## Main integration replay (2026-12-08)
+
+After integration at0aec501, the same fixed8064-input movie passed from normal3-1 to4-1 with three lives and no death. Evidence: local-parity/world3-campaign-main-20261208/summary.json. Runtime source SHA256:00865087409a36b2c794b96bf35c314d7eea135d215652dee591cab97003484d. This remains host gameplay coverage, not strict ROM parity.

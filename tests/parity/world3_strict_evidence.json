@@ -1,6 +1,6 @@
 {
   "schema": "world3-strict-evidence-v1",
-  "date": "2026-12-03",
+  "date": "2026-12-08",
   "cases": [
     {
       "case": "world-3-4-original-clear",
@@ -71,6 +71,41 @@
       "reports": "local-parity/reports/world-3-2-original-clear/index.html",
       "capture_root": "local-parity/world3-development-20261203/strict32-final-retry",
       "runtime_snapshot_commit": "e6e7b24"
+    },
+    {
+      "case": "world-3-3-original-candidate",
+      "movie_sha256": "dc4cb310c0d6f33c628a4bb5e47514a2d4403216ee622f53ef378c2892303326",
+      "frames": 1973,
+      "failed_frames": 0,
+      "checks": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "reports": "local-parity/reports/world-3-3-original-candidate/index.html",
+      "capture_root": "local-parity/world3-development-20261203/strict33-main",
+      "runtime_snapshot": "actual/world-3-3-original-candidate/runtime-project"
     }
   ]
 }

@@ -148,3 +148,7 @@ python tools/parity/run_world33_native.py --movie tests/parity/movies/world-3-3-
 ```
 
 Omit --reference to collect a fresh original full reference. Every output directory must be new; failures are retained and locks are released by context cleanup. Reused references must have the exact expanded capture-movie hash and all1973 PNGs; the old six-screenshot reference is rejected. The expanded movie hash is dc4cb310c0d6f33c628a4bb5e47514a2d4403216ee622f53ef378c2892303326; only screenshot selection differs from the original committed movie. run_actual takes an immutable runtime-project snapshot. compare_frames uses unchanged strict zero tolerances. This wrapper tests graphics only and never grants six-gate acceptance.
+
+## Integrated acceptance (2026-12-08)
+
+The standard strict33-main pipeline passed all six gates for all1973 frames of world-3-3-original-candidate. Registered in level_acceptance.json; canonical reference/actual/reports copied under local-parity. See WORLD_3_INTEGRATION.md for current integrated status. Earlier pending notes above are historical.
