@@ -348,5 +348,10 @@
       2281
     ],
     "source_risk": "areaTransitionOverlay sky-entry/return first three frames return sky without night distinction; native capture required after shared fixes"
+  },
+  "resolution": {
+    "commit": "f9ea074",
+    "status": "All 2332 selected-state frames pass; historical failing observations retained below. Native six-gate acceptance pending.",
+    "evidence": "local-parity/world31-sky-parser-fix-20261208/state-report.json"
   }
 }
