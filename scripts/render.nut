@@ -1264,14 +1264,14 @@ function areaTransitionOverlay(g) {
         if(usesGroundObjectRuntime(g) && g.areaReloadTarget=="sky" && g.areaReloadFrames<=3) return "sky";
         if (g.areaReloadTarget == "underground") {
             if (g.areaReloadFrames <= 3)
-                return "sky";
+                return isWorld31(g)?"black":"sky";
             if (g.areaReloadFrames >= 4 && g.areaReloadFrames <= 25)
                 return "black";
         } else {
             if (g.areaReloadFrames <= 22)
                 return "black";
             if (g.areaReloadFrames >= 23 && g.areaReloadFrames <= 25)
-                return "sky";
+                return isWorld31(g)?"black":"sky";
         }
         return null;
     }
