@@ -1716,6 +1716,7 @@ function updateFireballs(g, dt) {
 
 function moveEnemyBody(g, e, dt) {
     local collisionX = e.x;
+    local landedGroundWalker=false;
     if (g.level != 3 && "red" in e && e.red && e.state == "walking" && e.grounded) {
         local footX=e.vx<0?e.x:e.x+e.width;
         if(!isSolidAt(g,floor(footX/16).tointeger(),floor((e.y+e.height+1)/16).tointeger()))
@@ -1741,6 +1742,9 @@ function moveEnemyBody(g, e, dt) {
                 local originY = floor(e.y).tointeger() - originOffset;
                 local landingNibble = originY & 0x0f;
                 if (landingNibble >= 8 && landingNibble <= 12) {
+                    // EnemyLanding returns from background collision; side
+                    // probes resume on the next pass, after this movement.
+                    landedGroundWalker=usesGroundObjectRuntime(g);
                     local landedOrigin = (originY & 0xf0) | 8;
                     e.y = (landedOrigin + originOffset).tofloat();
                     e.nesYSpeed = 0;
@@ -1807,7 +1811,7 @@ function moveEnemyBody(g, e, dt) {
     local wallRow = top;
     for (local ty = top; ty <= bottom; ty += 1)
         if (isSolidAt(g, tx, ty)) {hitWall = true;wallRow = ty;}
-    if (hitWall) {
+    if (hitWall && !landedGroundWalker) {
         if (g.level == 2 && g.area == "underground") {
             // Group spawns can start inside a two-column pipe. A direction
             // flip alone leaves the probe embedded and flips it back next
@@ -3239,6 +3243,12 @@ function updateNextStageLoad(g) {
         g.stageLoadFrames = 165;
         g.time += 1; // InitializeGameTimer uses the selected stage's time limit.
         g.displayTime = g.time;
+        if(isWorld32(g)) {
+            // InitializeGame and PlayerEntrance still dispatch enemy slots.
+            // The first pass admits the Koopa before normal input resumes.
+            local counter=g.nesFrameCounter;g.nesFrameCounter=(counter+255)&255;
+            updateGoombas(g,FIXED_DT);g.nesFrameCounter=counter;
+        }
         return;
     }
     if (g.stageLoadFrames == 166) {
@@ -3246,6 +3256,10 @@ function updateNextStageLoad(g) {
         g.time -= 1;
         g.displayTime = g.time;
         g.gameTimerControl = 24;
+        if(isWorld32(g)) {
+            local counter=g.nesFrameCounter;g.nesFrameCounter=(counter+255)&255;
+            updateGoombas(g,FIXED_DT);g.nesFrameCounter=counter;
+        }
     }
 }
 
