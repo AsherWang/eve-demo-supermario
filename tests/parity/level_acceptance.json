@@ -145,7 +145,10 @@
       "required_cases": [],
       "supplemental_cases": [],
       "route_review": null,
-      "required_branches": [],
+      "required_branches": [
+        "underground-roundtrip",
+        "sky-roundtrip"
+      ],
       "branch_review": null
     },
     {
