@@ -1,0 +1,344 @@
+{
+  "schema": "world31-sky-motion-rom-v1",
+  "movie_sha256": "cf9c9cf3a396b3b7e58cf83c80f03df7c0f2f7224c78ade8216bb005a1bf6c6b",
+  "reference_state_sha256": "ee706108d1001023d97ea60e21b87383c61b261169b05037ed7aa957cc0c465e",
+  "description": "Original full normal-input sky roundtrip: vine attach, snow palette, parser-triggered end lock, right edge and return.",
+  "rows": [
+    {
+      "camera_x": 2068,
+      "vram_scheduler": {
+        "scroll_thirty_two": 20,
+        "area_parser_task": 0,
+        "buffer_addr_ctrl": 0
+      },
+      "rom_state": {
+        "oper_mode": 1,
+        "oper_mode_task": 3,
+        "game_engine_subroutine": 8
+      },
+      "lives": 3,
+      "frame": 1182,
+      "player": {
+        "x": 2106,
+        "y": 32,
+        "x_speed_raw": -9,
+        "y_speed_raw": -1
+      }
+    },
+    {
+      "camera_x": 2068,
+      "vram_scheduler": {
+        "scroll_thirty_two": 20,
+        "area_parser_task": 0,
+        "buffer_addr_ctrl": 0
+      },
+      "rom_state": {
+        "oper_mode": 1,
+        "oper_mode_task": 3,
+        "game_engine_subroutine": 1
+      },
+      "lives": 3,
+      "frame": 1183,
+      "player": {
+        "x": 2103,
+        "y": 31,
+        "x_speed_raw": 0,
+        "y_speed_raw": -1
+      }
+    },
+    {
+      "camera_x": 2068,
+      "vram_scheduler": {
+        "scroll_thirty_two": 20,
+        "area_parser_task": 0,
+        "buffer_addr_ctrl": 0
+      },
+      "rom_state": {
+        "oper_mode": 1,
+        "oper_mode_task": 3,
+        "game_engine_subroutine": 1
+      },
+      "lives": 3,
+      "frame": 1184,
+      "player": {
+        "x": 2103,
+        "y": 31,
+        "x_speed_raw": 0,
+        "y_speed_raw": -1
+      }
+    },
+    {
+      "camera_x": 0,
+      "vram_scheduler": {
+        "scroll_thirty_two": 0,
+        "area_parser_task": 0,
+        "buffer_addr_ctrl": 2
+      },
+      "rom_state": {
+        "oper_mode": 1,
+        "oper_mode_task": 1,
+        "game_engine_subroutine": 0
+      },
+      "lives": 3,
+      "frame": 1274,
+      "player": {
+        "x": 0,
+        "y": 0,
+        "x_speed_raw": 0,
+        "y_speed_raw": 0
+      }
+    },
+    {
+      "camera_x": 0,
+      "vram_scheduler": {
+        "scroll_thirty_two": 0,
+        "area_parser_task": 0,
+        "buffer_addr_ctrl": 10
+      },
+      "rom_state": {
+        "oper_mode": 1,
+        "oper_mode_task": 1,
+        "game_engine_subroutine": 0
+      },
+      "lives": 3,
+      "frame": 1275,
+      "player": {
+        "x": 0,
+        "y": 0,
+        "x_speed_raw": 0,
+        "y_speed_raw": 0
+      }
+    },
+    {
+      "camera_x": 0,
+      "vram_scheduler": {
+        "scroll_thirty_two": 0,
+        "area_parser_task": 0,
+        "buffer_addr_ctrl": 0
+      },
+      "rom_state": {
+        "oper_mode": 1,
+        "oper_mode_task": 1,
+        "game_engine_subroutine": 0
+      },
+      "lives": 3,
+      "frame": 1276,
+      "player": {
+        "x": 0,
+        "y": 0,
+        "x_speed_raw": 0,
+        "y_speed_raw": 0
+      }
+    },
+    {
+      "camera_x": 0,
+      "vram_scheduler": {
+        "scroll_thirty_two": 0,
+        "area_parser_task": 0,
+        "buffer_addr_ctrl": 0
+      },
+      "rom_state": {
+        "oper_mode": 1,
+        "oper_mode_task": 3,
+        "game_engine_subroutine": 8
+      },
+      "lives": 3,
+      "frame": 1595,
+      "player": {
+        "x": 75,
+        "y": 152,
+        "x_speed_raw": 0,
+        "y_speed_raw": 0
+      }
+    },
+    {
+      "camera_x": 1120,
+      "vram_scheduler": {
+        "scroll_thirty_two": 0,
+        "area_parser_task": 7,
+        "buffer_addr_ctrl": 0
+      },
+      "rom_state": {
+        "oper_mode": 1,
+        "oper_mode_task": 3,
+        "game_engine_subroutine": 8
+      },
+      "lives": 3,
+      "frame": 2085,
+      "player": {
+        "x": 1232,
+        "y": 176,
+        "x_speed_raw": 40,
+        "y_speed_raw": 0
+      }
+    },
+    {
+      "camera_x": 1122,
+      "vram_scheduler": {
+        "scroll_thirty_two": 2,
+        "area_parser_task": 6,
+        "buffer_addr_ctrl": 6
+      },
+      "rom_state": {
+        "oper_mode": 1,
+        "oper_mode_task": 3,
+        "game_engine_subroutine": 8
+      },
+      "lives": 3,
+      "frame": 2086,
+      "player": {
+        "x": 1234,
+        "y": 176,
+        "x_speed_raw": 40,
+        "y_speed_raw": 0
+      }
+    },
+    {
+      "camera_x": 1245,
+      "vram_scheduler": {
+        "scroll_thirty_two": 29,
+        "area_parser_task": 0,
+        "buffer_addr_ctrl": 0
+      },
+      "rom_state": {
+        "oper_mode": 1,
+        "oper_mode_task": 3,
+        "game_engine_subroutine": 8
+      },
+      "lives": 3,
+      "frame": 2135,
+      "player": {
+        "x": 1357,
+        "y": 186,
+        "x_speed_raw": 40,
+        "y_speed_raw": 1
+      }
+    },
+    {
+      "camera_x": 1247,
+      "vram_scheduler": {
+        "scroll_thirty_two": 31,
+        "area_parser_task": 0,
+        "buffer_addr_ctrl": 0
+      },
+      "rom_state": {
+        "oper_mode": 1,
+        "oper_mode_task": 3,
+        "game_engine_subroutine": 8
+      },
+      "lives": 3,
+      "frame": 2136,
+      "player": {
+        "x": 1359,
+        "y": 188,
+        "x_speed_raw": 40,
+        "y_speed_raw": 2
+      }
+    },
+    {
+      "camera_x": 1250,
+      "vram_scheduler": {
+        "scroll_thirty_two": 2,
+        "area_parser_task": 7,
+        "buffer_addr_ctrl": 0
+      },
+      "rom_state": {
+        "oper_mode": 1,
+        "oper_mode_task": 3,
+        "game_engine_subroutine": 8
+      },
+      "lives": 3,
+      "frame": 2137,
+      "player": {
+        "x": 1362,
+        "y": 190,
+        "x_speed_raw": 40,
+        "y_speed_raw": 2
+      }
+    },
+    {
+      "camera_x": 1250,
+      "vram_scheduler": {
+        "scroll_thirty_two": 2,
+        "area_parser_task": 6,
+        "buffer_addr_ctrl": 6
+      },
+      "rom_state": {
+        "oper_mode": 1,
+        "oper_mode_task": 3,
+        "game_engine_subroutine": 8
+      },
+      "lives": 3,
+      "frame": 2138,
+      "player": {
+        "x": 1364,
+        "y": 192,
+        "x_speed_raw": 40,
+        "y_speed_raw": 2
+      }
+    },
+    {
+      "camera_x": 1250,
+      "vram_scheduler": {
+        "scroll_thirty_two": 2,
+        "area_parser_task": 0,
+        "buffer_addr_ctrl": 0
+      },
+      "rom_state": {
+        "oper_mode": 1,
+        "oper_mode_task": 3,
+        "game_engine_subroutine": 8
+      },
+      "lives": 3,
+      "frame": 2200,
+      "player": {
+        "x": 1489,
+        "y": 187,
+        "x_speed_raw": 0,
+        "y_speed_raw": 4
+      }
+    },
+    {
+      "camera_x": 2560,
+      "vram_scheduler": {
+        "scroll_thirty_two": 0,
+        "area_parser_task": 0,
+        "buffer_addr_ctrl": 0
+      },
+      "rom_state": {
+        "oper_mode": 1,
+        "oper_mode_task": 1,
+        "game_engine_subroutine": 0
+      },
+      "lives": 3,
+      "frame": 2300,
+      "player": {
+        "x": 0,
+        "y": 0,
+        "x_speed_raw": 0,
+        "y_speed_raw": 0
+      }
+    },
+    {
+      "camera_x": 2560,
+      "vram_scheduler": {
+        "scroll_thirty_two": 0,
+        "area_parser_task": 0,
+        "buffer_addr_ctrl": 0
+      },
+      "rom_state": {
+        "oper_mode": 1,
+        "oper_mode_task": 3,
+        "game_engine_subroutine": 8
+      },
+      "lives": 3,
+      "frame": 2331,
+      "player": {
+        "x": 2600,
+        "y": 50,
+        "x_speed_raw": 0,
+        "y_speed_raw": 4
+      }
+    }
+  ]
+}
