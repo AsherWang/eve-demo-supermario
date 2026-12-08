@@ -26,18 +26,21 @@ worldTexture=function(g,texture,x,y,w,h) {
     if(texture!="assets/scenery/castle-flag.png") throw "wrong castle flag texture";
     print("CASTLE_FLAG "+g.parity.frame+" "+(x-visualCameraX(g)).tointeger()+" "+y.tointeger()+"\\n");
 };
-local masks=MASKS,erases=ERASES;
+local masks=MASKS,erases=ERASES,anims=ANIMS;
 for(local f=0;f<masks.len();f+=1) {
     g.parity.frame=f;g.parity.eventSequence=0;g.parity.inputMask=masks[f];parityApplyMask(g,masks[f]);
     if(f==0) g.nesFrameCounter=(g.nesFrameCounter+1)&255;else simulateFixed(g,FIXED_DT);
     g.input.jumpQueued=false;g.input.fireQueued=false;g.input.resetQueued=false;
     foreach(row in erases) if(f==row[0] && g.bump.backgroundErasePending!=row[1])
         throw "background erase must follow the captured PPU write";
+    foreach(row in anims) if(f==row[0] &&
+        (g.player.playerAnimTimer!=row[1] || g.player.playerAnimTimerSet!=row[2] ||
+         g.player.playerAnimCtrl!=row[3])) throw "flag contact animation must match ROM timing";
     if(f>=1810 && f<1955) drawCastle(g);
 }
 print("WORLD31_FINISH_COMPLETE\\n");
 '''.replace('MASKS', json.dumps(expand_input_masks(movie)[:1955])).replace(
-            'ERASES', json.dumps(fixture['pending_erase_rows']))
+            'ERASES', json.dumps(fixture['pending_erase_rows'])).replace('ANIMS', json.dumps(fixture['flag_animation_rows']))
         eve = Path(os.environ.get('EVE_EXE', str(tool_path('eve'))))
         self.assertTrue(eve.is_file(), 'EVE_EXE must point to the native Squirrel runtime')
         with tempfile.TemporaryDirectory() as directory:
