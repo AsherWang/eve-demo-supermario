@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-09",
+  "version": "0.0.7",
+  "release_created": false,
+  "package": "dist/super-mario-world3-20261209-win64",
+  "archive": "dist/super-mario-world3-20261209-win64.zip",
+  "archive_sha256": "82c67f710b9d01e83af3ce77529c4e6f8b428d0ca1d492b4709851d81c4ded3e",
+  "exe_sha256": "c466f2cf2473cbdae4899290be210a9646282fb46ac67d1c3057ef11946c2e61",
+  "package_manifest_sha256": "989655006fde1eafdcd43bf47736f8144a2638805015b9e1d004222a23f34837",
+  "runtime_source_commit": "9cc78c345f5a7f8360c3d91f2acfd90200267bf0",
+  "package_config_overrides": {
+    "startWorld": 3,
+    "startLevel": 1,
+    "hotReload": false,
+    "startupSelfTests": false
+  },
+  "python_tests_passed": 101,
+  "native_audio_mixer_passed": true,
+  "startup": {
+    "passed": true,
+    "visible_before_present": false,
+    "first_present_ms": 2390,
+    "visible_ms": 2437,
+    "error_dialog": false,
+    "window_title": "Super Mario Bros. - EVEngine",
+    "small_icon": true,
+    "large_icon": true,
+    "exe_icon_count": 1,
+    "close_exit_code": 0
+  },
+  "acceptance": {
+    "total": 32,
+    "complete": 7,
+    "pending": 25
+  },
+  "world3_strict_frames": 11394,
+  "world3_continuous_frames": 8064,
+  "world2_continuous_frames": 7701,
+  "world2_continuous_evidence": "local-parity/world2-final-campaign-20261209",
+  "world24_final_recheck": {
+    "source_commit": "9cc78c345f5a7f8360c3d91f2acfd90200267bf0",
+    "root": "local-parity/world24-final-world3-retry-20261209",
+    "frames": 2800,
+    "summary_sha256": "d4218f5e29746e18e50207a57a2de434e7c4f0b4126c096d1768541111ced3ab",
+    "checks": {
+      "artifacts": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "frames": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "states": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "events": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "apu": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "audio": {
+        "passed": true,
+        "exit_code": 0
+      }
+    }
+  },
+  "limitations": [
+    "Fixed routes plus targeted regressions do not exhaust all player choices.",
+    "World 4-1 only implements the next-world entrance; its complete enemies and bonus routes remain pending.",
+    "Local captures and packaged files are ignored by Git; tracked hashes describe this delivery."
+  ]
+}

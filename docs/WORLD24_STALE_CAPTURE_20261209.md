@@ -62,3 +62,7 @@ SHA256 anchors:
 Parent owns the final main `9cc78c3` full capture. This worker has released the
 GPU and will not launch another capture. No shared runtime changes or other
 level recaptures are required by this diagnosis.
+
+## Final parent full capture
+
+`local-parity/world24-final-world3-retry-20261209`, frozen `9cc78c3`, passes all six gates over the complete 2800-frame original movie, including the continuous 3-1 tail. No runtime patch was required. The failed capture remains preserved. Delivery hashes are in `docs/evidence/world3-delivery-20261209.json`.

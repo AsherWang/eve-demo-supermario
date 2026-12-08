@@ -6,12 +6,13 @@ runtime and does not treat a case name, movie description, or passing summary as
 proof of gameplay semantics.
 
 The checked-in inventory at `tests/parity/level_acceptance.json` lists all 32
-levels. World 2-2, 2-3 and 2-4 have reviewed whole routes: 3800, 2132 and 2800
-frames respectively, with all six gates passing and zero pixel mismatches.
-Transitions occur at frames 3597, 2103 and 1807. Their reviewed optional area
-branch matrices are empty; 2-2 mandatory entrance/exit pipes are covered by its
-main route. The other 29 levels remain pending, including the full World 3-1
-course (only its entry is covered by the World 2-4 route).
+levels. As of 2026-12-09, seven are complete: World 2-2 through 3-4.
+World 3 has six reviewed controller routes totaling 11,394 frames: 3-1 main
+(2,193), underground roundtrip (857), sky roundtrip (2,332), 3-2 (2,218),
+3-3 (1,973), and 3-4 (1,821). All six gates pass with zero pixel mismatches.
+The 3-1 branches start from the normal main entrance and return to it;
+3-4 includes restored control in the next world. The other 25 stages remain
+pending, including earlier playable levels that lack complete strict evidence.
 Evidence is local; a fresh checkout without the ignored captures correctly
 reports missing evidence. Existing short diagnostics remain supplemental.
 
