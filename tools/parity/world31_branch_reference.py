@@ -18,8 +18,13 @@ def verify_roundtrip(output,movie):
     entered=next((r['frame'] for r in states if r['area_data']==base and r['engine']==8 and r['task']==3),None)
     returned=next((r['frame'] for r in states if entered is not None and r['frame']>entered and r['area_data']==0xa61b and r['engine']==8 and r['task']==3),None)
     death=next((r['frame'] for r in states if r['engine']==11 or r['lives']!=3),None)
-    report=dict(frames=len(states),branch=target,entered_control=entered,returned_control=returned,
-        first_death=death,final=states[-1],passed=len(states)==movie['frames'] and returned is not None and death is None,
+    # Underground exit contact uses X+13 >= 13*16 (local X195),
+    # 171 pixels beyond entrance X24. Include the side-pipe transition.
+    branch_rows=[r for r in states if entered is not None and r['frame']>=entered and r['area_data']==base and (r['engine']==8 or target=='underground' and r['engine']==2) and r['task']==3]
+    maximum_x=max((r['x'] for r in branch_rows),default=None)
+    traversed=maximum_x is not None and maximum_x >= (branch_rows[0]['x']+171 if target=='underground' else 1328)
+    report=dict(traversed=traversed,maximum_branch_x=maximum_x,frames=len(states),branch=target,entered_control=entered,returned_control=returned,
+        first_death=death,final=states[-1],passed=len(states)==movie['frames'] and returned is not None and death is None and traversed,
         scope='Original controller-only roundtrip; separate from six comparison gates')
     (output/'branch-verification.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))

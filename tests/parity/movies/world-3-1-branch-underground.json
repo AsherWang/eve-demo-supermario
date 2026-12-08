@@ -4,7 +4,7 @@
   "level_id": "3-1",
   "world": 3,
   "level": 1,
-  "frames": 747,
+  "frames": 857,
   "branch_target": "underground",
   "description": "Controller-only branch candidate from normal entrance; fresh replay and original verification required.",
   "reference_bootstrap": {
@@ -225,14 +225,107 @@
     },
     {
       "start": 274,
-      "end": 274,
+      "end": 277,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 278,
+      "end": 297,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 298,
+      "end": 305,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 306,
+      "end": 317,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 318,
+      "end": 321,
+      "buttons": [
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 322,
+      "end": 333,
+      "buttons": [
+        "a",
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 334,
+      "end": 341,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 342,
+      "end": 361,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 362,
+      "end": 365,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 366,
+      "end": 373,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 374,
+      "end": 381,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 382,
+      "end": 384,
       "buttons": [
         "down"
       ]
     },
     {
-      "start": 366,
-      "end": 464,
+      "start": 476,
+      "end": 574,
       "buttons": [
         "b",
         "right"

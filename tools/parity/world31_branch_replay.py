@@ -41,9 +41,14 @@ print("BRANCH_REPLAY_COMPLETE\\n");
     rows=streams['branch'];target=movie.get('branch_target','underground')
     entered=next((x['frame'] for x in rows if x['area']==target and x['state']=='playing'),None)
     returned=next((x['frame'] for x in rows if entered is not None and x['frame']>entered and x['area']=='main' and x['state']=='playing'),None)
-    report=dict(movie_sha256=sha256_file(args.movie),frames=len(rows),target=target,entered_control=entered,returned_control=returned,
+    # Underground exit contact uses X+13 >= 13*16 (local X195),
+    # 171 pixels beyond entrance X24. Include the side-pipe transition.
+    branch_rows=[x for x in rows if entered is not None and x['frame']>=entered and x['area']==target and (x['state']=='playing' or target=='underground' and x['state']=='pipeSide')]
+    maximum_x=max((x['x'] for x in branch_rows),default=None)
+    traversed=maximum_x is not None and maximum_x >= (branch_rows[0]['x']+171 if target=='underground' else 1328)
+    report=dict(traversed=traversed,maximum_branch_x=maximum_x,movie_sha256=sha256_file(args.movie),frames=len(rows),target=target,entered_control=entered,returned_control=returned,
                 minimum_lives=min(x['lives'] for x in rows),death_frames=sum(x['dead'] for x in rows),final=rows[-1],six_gates_passed=False)
-    report['controller_roundtrip_passed']=returned is not None and report['minimum_lives']==3 and report['death_frames']==0
+    report['controller_roundtrip_passed']=returned is not None and report['minimum_lives']==3 and report['death_frames']==0 and traversed
     (out/'summary.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
 

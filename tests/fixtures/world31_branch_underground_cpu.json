@@ -1,13 +1,13 @@
 {
-  "movie_sha256": "80f6d546af0d8a39d6b8a93466c7b3319e5f1c077ecd872b795d35b794051bfe",
-  "frames": 747,
+  "movie_sha256": "f2046a1730e7ad8e909f35c7e8b6b0eb0d7c4e34adba1643379066e6fe4965cf",
+  "frames": 857,
   "target": "underground",
-  "entered_control": 365,
-  "returned_control": 746,
+  "entered_control": 475,
+  "returned_control": 856,
   "minimum_lives": 3,
   "death_frames": 0,
   "final": {
-    "frame": 746,
+    "frame": 856,
     "area": "main",
     "state": "playing",
     "x": 1080,
@@ -18,6 +18,6 @@
   },
   "six_gates_passed": false,
   "controller_roundtrip_passed": true,
-  "original_reference_status": "Pending; earlier 711-frame candidate dies on original at frame 238 while host enters pipe",
-  "scope": "Host CPU only, not branch six-gate acceptance"
+  "original_reference_status": "Original roundtrip passed: entered 475, returned 748, no death. Host return 856 differs by 108 frames; strict gates NOT passed.",
+  "scope": "Controller route evidence only; original capture world31-branch-pipe-reference-007, host CPU world31-branch-pipe-cpu-007"
 }

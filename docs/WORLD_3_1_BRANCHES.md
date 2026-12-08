@@ -1,50 +1,82 @@
 # World 3-1 branch roundtrips
 
-Worker baseline main 5b50ad7, isolated codex/world32-development worktree.
-No shared simulation, world21, parity, hammer, or World 3-2 files are edited.
+Working tree: `codex/world32-development`, integrated with main's pipe-rim
+validation `4f50b19`. Descriptor/fixture correction committed separately as
+`7e7dcfd` (main cherry-pick `174ff22`). No comparison tolerance is changed.
 
-## Routes and evidence scope
+## Acceptance scope
 
-Both branches must use controller-only traversal from the normal main-course
-entrance. A page-6 halfway fixture may supplement this but cannot replace
-normal-entry evidence, and no fixture inserts Mario directly into a bonus.
-The optional-room parser captures already exist; they are map evidence only.
+Both branches require controller-only entry from the normal main-course
+entrance, traversal, and return, plus all six original comparison gates.
+Parser captures and injected branch fixtures are map/unit evidence only.
+No branch has passed all six gates yet.
 
-- Underground: main pipe column 32, row 10; return page 4, pipe column 67.
-  Candidate `tests/parity/movies/world-3-1-branch-underground.json` has 747
-  frames. Fresh integrated CPU replay enters underground control at 365 and
-  returns at 746, x1080, three lives, no death. Original capture is pending.
-- Sky: vine brick column 131, row 5; lower access ledge row 8; return page 10.
-  Controller approach search is ongoing. The sky route must traverse its
-  course, not merely fall out immediately after entering.
+## Underground
 
-## Tools
+The actual entrance is column **38**, row **9**, metatiles `$10/$11`.
+Column 32, row 10 is an ordinary `$12/$13` pipe and cannot be entered.
+The return is page 4, pipe column 67.
 
-`world31_branch_search.py` searches controller sequences in copied candidate
-states, then exports only inputs. Explicit garbage collection bounds search
-memory. Waypoint candidates are not gameplay acceptance. Prefix inputs are
-replayed from the same normal entrance; no state file jumps to the waypoint.
+`tests/parity/movies/world-3-1-branch-underground.json` now contains the 857-frame
+normal-controller route from `local-parity/world31-branch-pipe-search-007`.
+Movie SHA256: `f2046a1730e7ad8e909f35c7e8b6b0eb0d7c4e34adba1643379066e6fe4965cf`.
 
-`world31_branch_replay.py` replays each exported movie from a fresh integrated
-runtime snapshot and records states, semantic events, branch milestones,
-lives, and death. It reports CPU scope and never claims image/audio gates.
+- Original `world31-branch-pipe-reference-007`: entered control frame 475,
+  returned frame 748, three lives, no death. Continuous video reproduces all
+  857 states and comparison APU writes.
+- Host `world31-branch-pipe-cpu-007`: entered 475, returned 856, x1080, three
+  lives, no death. CPU evidence is not six-gate acceptance.
+- `world31-branch-pipe-comparison-007/state-report.json`: original camera is
+  1024 from frame 434, host camera 0; original player x1048 at frame 458,
+  host x24. These are page-coordinate differences, not permission to relax
+  state comparison.
+- Both start the side pipe on frame 574. Original begins reload at 626;
+  host at 734 (108 frames late). First horizontal acceleration difference
+  is frame 575. These shared-runtime findings are reported to the parent;
+  the branch worker does not edit shared implementation files.
 
-`world31_branch_reference.py` uses standard run_reference and continuous-video
-proof under the shared capture_lock with wait_seconds=1200. It additionally
-checks actual area-data bases ($a61b main, $ad7b underground, $abd9 sky), normal
-control, return, lives and death. Continuous-video provenance passing alone
-is not proof that the route succeeded.
+## Sky
 
-## Shared collision counterexample (reported to parent)
+Vine brick: column 131, row 5. Lower access ledge: row 8. Return: page 10.
+Normal-entry controller approach search is ongoing. Waypoint movies in
+`world31-branch-vine-*` are not accepted branch routes. Acceptance requires
+reaching x1328 (column 83, after the far cloud floor) while in normal sky
+control before returning; an immediate fall near the entrance is rejected.
 
-Retained `local-parity/world31-branch-pipe-{cpu,reference,comparison}-002`
-uses the earlier 711-frame candidate. Host returns successfully, but original
-Mario dies at frame 238 while the plant at x520 still has Y142. Player core
-state agrees until that collision; host starts pipeDown and bypasses the
-fatal contact. This suggests shared entrance/collision ordering. Worker does
-not patch the shared simulation. The revised search rejects pipe entry while
-the plant is exposed, seeking a route valid in both implementations without
-changing collision tolerance or adding immunity.
+## Tools and evidence preservation
 
-No branch has passed all six gates yet. Original failures and search logs are
-preserved in separate output directories. No ROM is committed.
+`world31_branch_search.py` searches copied states but exports only controller
+inputs. Every candidate is replayed from a fresh normal entrance. Stride,
+search target, and optional best-waypoint export affect search only.
+`WAYPOINT_ONLY` is not a successful route.
+
+`world31_branch_replay.py` records CPU states, events, branch milestones,
+lives and death. It never claims image/audio gates.
+
+`world31_branch_reference.py` uses standard original capture and continuous
+video proof under `world23_capture_lock.capture_lock`. It checks actual area
+bases (`$a61b`, `$ad7b`, `$abd9`), normal control, traversal, return and death.
+`test_world31_branch_verifier.py` uses explicitly synthetic RAM to test
+acceptance rejection rules; it is not gameplay evidence.
+
+`world31_branch_case.py` freezes runtime/assets/tools/movie and writes a hash
+manifest before waiting for GPU availability. It invokes standard `run_case`
+without nesting its lock, retaining all standard six-gate thresholds.
+`world31-branch-pipe-six-008` preserves the 120-second lock-acquisition
+failure; `world31-branch-pipe-six-009` is the subsequent frozen case.
+
+## Superseded failures: not a collision-order finding
+
+The old 711-frame candidate in `world31-branch-pipe-{cpu,reference,comparison}-002`
+died on original frame 238 because the host descriptor incorrectly allowed
+the ordinary column-32 pipe. The prior suspicion of shared collision ordering
+is withdrawn. Original frame-238 block buffers `$580/$581` contain `$12/$13`.
+
+The old 747-frame candidate did not enter on original (`reference-003`).
+Holding down longer (`reference-005`) and aligning x520 (`reference-006`)
+also failed to enter that ordinary pipe. Their complete evidence remains.
+The old input is additionally retained as
+`local-parity/world31-branch-pipe-old-movie-747.json`.
+
+No ROM is committed. Failed captures, searches and comparisons are retained
+in their original directories.
