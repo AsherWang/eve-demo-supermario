@@ -1,12 +1,11 @@
 # Super Mario Bros. — EVEngine
 
-Personal-study, ROM-data-driven reconstruction in EVEngine. World 1-1 through
-1-4 are playable; the World 2-1 main-route prototype is under development.
-World 2-1 includes underground and vine/sky bonus branches, with checkpoint-origin
-replays tracked in the implementation plan. Strict whole-level acceptance remains pending.
-The fixed-input World 2-1 course-clear replay now matches all 2,398 frames at
-zero pixel tolerance. Its final transition into World 2-2 is not implemented;
-this is not a claim of complete cross-level acceptance.
+Personal-study, ROM-data-driven reconstruction in EVEngine. Worlds 1–3 are
+playable through their stage transitions. World 4-1 currently provides only the
+next-world entrance; its full enemies and bonus routes are not implemented.
+Playable coverage and strict original-ROM acceptance are tracked separately in
+[`docs/ROADMAP.md`](docs/ROADMAP.md) and
+[`docs/WORLD_3_INTEGRATION.md`](docs/WORLD_3_INTEGRATION.md).
 The packaged game does not include a ROM. Runtime assets were extracted locally
 from a user-provided ROM for this study build.
 
@@ -35,7 +34,10 @@ or endorsed by Nintendo.
 - World 1-2 underground map and coin room from the original ROM parser's metatiles
 - World 1-2 entrance, pipe return, surface exit, lifts, piranha plants and roof route
 - Playable World 1-3 and World 1-4, including stage transitions and the castle ending
-- World 2-1 prototype with underground coins, climbable vines and a moving-cloud sky branch
+- World 2-1 with underground coins, climbable vines and a moving-cloud sky branch
+- World 2-2 underwater gameplay, World 2-3 flying fish and World 2-4 castle
+- World 3-1 night/snow course and bonus routes, World 3-2, World 3-3 platforms,
+  and World 3-4 castle, including Hammer Bros. and continuous stage transitions
 
 World 1-2 implementation and its current comparison coverage are documented in
 [`docs/WORLD_1_2_PLAN.md`](docs/WORLD_1_2_PLAN.md). Warp Zone destinations beyond
@@ -59,9 +61,10 @@ Whole-level acceptance evidence for all 32 stages is tracked using
 - Start a new single-player game from the returned title screen: Enter (or R)
 - Start World 1-2 at its entrance: F2 (or finish World 1-1)
 - Start World 1-3 / World 1-4: F3 / F4
-- Start the World 2-1 development prototype: F5
+- Start World 2-1: F5
 
-For development, set `startLevel = 2` in `config.nut`; `startArea` accepts
+For development, add `startWorld = 3` and set `startLevel = 1` in `config.nut`
+to start World 3-1 directly. For World 1-2, set `startLevel = 2` in `config.nut`; `startArea` accepts
 `intro`, `underground`, `bonus`, or `exit` to inspect that World 1-2 area.
 
 ## Run from source
