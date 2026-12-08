@@ -125,3 +125,27 @@ suffix (probe-021), triggers the vine (grow-022), settles on the lower rim
 from the normal entrance; copied search states never become replay fixtures.
 Final roundtrip-028 exports only controller inputs. Native six-gate capture
 awaits the parent's shared-state fixes; this is not strict acceptance yet.
+
+## Sky native baseline and tail correction
+
+`world31-branch-sky-six-029` preserves a Vulkan window-creation failure.
+The successful capture in `world31-branch-sky-six-030` runs all 2332 frames:
+artifact, selected state, events, APU and audio pass; images fail only at
+1254-1257 and 2089-2281 (197 total). No threshold changed.
+
+The tail correction restores columns 86-101 from the original 102-column
+map capture whose SHA256 already matches the committed manifest:
+`e42f5aca3d9df74d4bf2ca21944d92e818758ee52b9f936ed4266e117c0cbbcd`.
+Existing columns 0-85 remain identical. Only columns 86/87 contain additional
+coins; the rest are empty. Main and underground maps are unchanged.
+`world31_branch_restore_map.py --columns <original sky/columns.jsonl>` checks
+that hash and the complete existing prefix before restoring the full export.
+After regenerating with the older capture tool, run this restoration step.
+The original evidence is retained in main's
+`local-parity/world3-development-20261203/branch-maps/sky/columns.jsonl`.
+
+Sky-return blanking is black for World 3-1 at 2279-2281; the branch worker
+changes only that return condition. Parent handles the separate entry
+frames 1254-1257. CPU-031/comparison-031 still pass every selected state
+field after the map extension. Three-power branch regressions assert all
+three tail coins. Final native verification remains pending integration.

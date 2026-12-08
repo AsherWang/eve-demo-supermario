@@ -1263,7 +1263,7 @@ function areaTransitionOverlay(g) {
     if (g.state == "areaReload") {
         if(usesGroundObjectRuntime(g) && g.areaReloadTarget=="main" &&
             (g.area=="sky" || ("returnPage" in groundObjectState(g) && groundObjectState(g).returnPage==10)) &&
-            g.areaReloadFrames<=3) return "sky";
+            g.areaReloadFrames<=3) return isWorld31(g)?"black":"sky";
         if(usesGroundObjectRuntime(g) && g.areaReloadTarget=="sky" && g.areaReloadFrames<=3)
             return isWorld31(g)?"black":"sky";
         if (g.areaReloadTarget == "underground") {

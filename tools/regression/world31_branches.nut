@@ -25,7 +25,9 @@ foreach(power in [0,1,2]) {
  requireSelfTest(g.area=="main" && g.state=="playing" && g.player.x==4*256+56 && g.areaWidth==214 && g.coins==9 && g.score==12500 && g.player.big==(power>0) && g.player.fire==(power==2) && getTile(g,16,9)==TILE_EMPTY && !("world31Main" in g),"3-1 return page four and persistent terrain/progress");
  local sky=createGame();startLevel(sky,3,1);sky.goombas=[];sky.plants=[];sky.areaReloadTarget="sky";sky.areaReloadFrames=0;sky.state="areaReload";
  for(local i=0;i<400 && !(sky.area=="sky" && sky.state=="playing");i+=1) simulateFixed(sky,FIXED_DT);
- requireSelfTest(sky.area=="sky" && sky.state=="playing" && sky.areaWidth==86,"cloud entrance releases control");
+ requireSelfTest(sky.area=="sky" && sky.state=="playing" && sky.areaWidth==102,"cloud entrance releases control");
+ local tailCoins=0;foreach(coin in sky.levelCoins) if(coin.y==176 && coin.x>=85*16 && coin.x<=87*16) tailCoins+=1;
+ requireSelfTest(tailCoins==3,"complete sky tail retains the original three coins");
  beginWorld21SkyReturn(sky);
  for(local i=0;i<200 && !(sky.area=="main" && sky.state=="playing");i+=1) simulateFixed(sky,FIXED_DT);
  requireSelfTest(sky.area=="main" && sky.state=="playing" && sky.player.x==10*256+40 && !("world31Main" in sky),"cloud return page ten");
