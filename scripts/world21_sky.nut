@@ -55,6 +55,9 @@ function updateWorld21Climbing(g) {
     if(!("vineClimbing" in p) || !p.vineClimbing) return false;
     if(!("vineAuto" in p)) p.vineAuto <- false;
     if("vineExitPending" in p && p.vineExitPending) {
+        // The last enemy graphics pass still transfers the vine's prepared
+        // height before the area loader blanks the following frame.
+        foreach(vine in groundObjectState(g).vines) vine.displayHeight <- vine.height;
         g.areaReloadTarget="sky";g.areaReloadFrames=0;g.state="areaReload";return true;
     }
     if(!p.vineAuto && g.input.jumpQueued) {
