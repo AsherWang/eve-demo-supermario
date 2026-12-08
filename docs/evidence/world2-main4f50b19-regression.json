@@ -1,0 +1,214 @@
+{
+  "schema": "world2-independent-regression-v1",
+  "main": "4f50b19e7f863c2d7202af44f3ca36b73c4647f1",
+  "merge_commit": "363941ac6f2a0fd7be12c7725da693ba8fd8003b",
+  "evidence_root": "C:\\Users\\ash\\.codex\\worktrees\\world33-development\\super-mario\\local-parity\\world2-main4f50b19-regression",
+  "freeze_manifest_sha256": "64c3692fe7ff1d03167b00b5f49eb939cb99708fb871a4e3a90612c26c50cf94",
+  "frozen_files_unchanged": 3580,
+  "runtime_files": 3357,
+  "runtime_manifest_sha256": "37e81a4dde7f8cb37ed979ac37a6b5e0c5ef61ddfde61624065c5ef29dbb2065",
+  "cases": {
+    "world-2-2-strict-clear": {
+      "frames": 3800,
+      "movie_sha256": "846e681bd4f756093cb0a0de6c9f13fd90ea11e988bf3211e92e50aac5e680c9",
+      "canonical": "D:\\workspace\\eve-demos\\super-mario\\local-parity\\reference\\world-2-2-strict-clear",
+      "canonical_files_unchanged": 7633,
+      "reference_copy_unchanged": true,
+      "runtime_snapshot_matches": true,
+      "cpu_states_events_passed": true,
+      "native_checks": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "failed_frames": 0,
+      "missing_frames": 0,
+      "pcm_sha256": "4fa205b22559f114a04310d11a7aa5d75754b1aa932df5057a00fee472585409",
+      "pcm_sample_frames": 3034935,
+      "report_hashes": {
+        "apu-report.json": "ae5eb1f2cc4da6b70c7ec32d45f919cc20ada4a29e17afc4d5848966e3a4aa35",
+        "artifact-report.json": "d565c37695eadcc7213fbf68978674c5f1c3d31fee748a60df9ec37787f6fffa",
+        "audio-report.json": "eee5507c993f58e6850f80cffcd6863c056e0cf17caf26c2fbc7132e8dd68190",
+        "event-report.json": "07f9d933f4ff5e75e340a93e7fd456e2f3653448185f44ce5e61c6b03ea0fe34",
+        "report.json": "b3e4198041001dcf1f35203453a964ca0bf8a4842fff0af189dbc6ceac3f05ea",
+        "state-report.json": "90b23d3b9729ef925e20b9999b913280cb712f8612ba515a2820e3d0c84fb42d",
+        "summary.json": "896404b3b7c68fcc70c1303b1f54bf794ba1b1eae337393a0d135662947a2952"
+      }
+    },
+    "world-2-3-strict-clear": {
+      "frames": 2132,
+      "movie_sha256": "bbcfa206ce376ac475dacb48ca0b9c5ad33dfdad13401d8fa6e2113db539af2e",
+      "canonical": "D:\\workspace\\eve-demos\\super-mario\\local-parity\\reference\\world-2-3-strict-clear",
+      "canonical_files_unchanged": 4297,
+      "reference_copy_unchanged": true,
+      "runtime_snapshot_matches": true,
+      "cpu_states_events_passed": true,
+      "native_checks": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "failed_frames": 0,
+      "missing_frames": 0,
+      "pcm_sha256": "1117e3316663df087416f69c3435cf33abf1e7fec9a0e06ec2d051e055a7fd80",
+      "pcm_sample_frames": 1702729,
+      "report_hashes": {
+        "apu-report.json": "c8fd437924221248229518e0d8f04133a3c14baac5aae14a9d567c815682d16c",
+        "artifact-report.json": "84f3e48196ecf5f38bda995c8778f58cdf536e73da8f543d14808e97eb2a0c0c",
+        "audio-report.json": "9e8b4fab9c34384eec4b432ddd66d3c96f76f69b6f656e485bc1336b704dfdbb",
+        "event-report.json": "e464f923c26b4e052315b7102e9852390565b103542e037c481fa324b3a6975b",
+        "report.json": "de59bc4d0f93637d66bfd979c60f1a5ebbfcd193e770db65d641e1431a6d7d94",
+        "state-report.json": "abeec7655ed7a30e1acfd76d445f3aadfb57ae1f5d86a3df0a7da0dfaee04567",
+        "summary.json": "63b23dba9db74024dbbfad9484957670541fa662240a625702c2b53830ee07bc"
+      }
+    },
+    "world-2-4-original-clear": {
+      "frames": 2800,
+      "movie_sha256": "71e117e31349a1e0e8856b87de5816c3331ef12296bf3862bee21db91323a849",
+      "canonical": "D:\\workspace\\eve-demos\\super-mario\\local-parity\\reference\\world-2-4-original-clear",
+      "canonical_files_unchanged": 5634,
+      "reference_copy_unchanged": true,
+      "runtime_snapshot_matches": true,
+      "cpu_states_events_passed": true,
+      "native_checks": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "failed_frames": 0,
+      "missing_frames": 0,
+      "pcm_sha256": "3aa667ffb19800bfa945298cc92497dc3a15c6644ea92abe84c313139ff53b78",
+      "pcm_sample_frames": 2236249,
+      "report_hashes": {
+        "apu-report.json": "f3f45583d9ece0e984d0ced15bd2db35faff8f45df08dcc917a2674df910ba2e",
+        "artifact-report.json": "763dff6d36cdf407a18ddfc62da5a6f4df8b6f5add43158962bb9b9cb48ab4ed",
+        "audio-report.json": "f9a9c54c227ffbcf281cc2cf2d72b4a20f03746d2fc5247b8ee82a4848529c92",
+        "event-report.json": "fb1779887e24d06c8d11e9b1618a01808064556873376bf752a36e50e81c0d92",
+        "report.json": "500cdc5ada16e4dec64e299bad7a2efb3ceaf8084723e7ced40edb464bdc7b08",
+        "state-report.json": "43442ce3fed21f055f7994b3851c4fbf146b89e2452a4d425bbd9945ec842efd",
+        "summary.json": "d4218f5e29746e18e50207a57a2de434e7c4f0b4126c096d1768541111ced3ab"
+      }
+    }
+  },
+  "condition_audit": {
+    "main_simulation_sha256": "933c3004cf1573b2ed232395696621d9bb064cff6742bbb716d60b3713cc94a4",
+    "instrumented_simulation_sha256": "fb9b65566aeed568ad997632ff3b1513401b06674792679ae43c44b52d6d8094",
+    "scope": "Frozen baseline plus current main simulation only; logging conditional branch hits; CPU diagnostic",
+    "cases": {
+      "world-2-2-strict-clear": {
+        "checks": {
+          "compare_states.py": 0,
+          "compare_events.py": 0
+        },
+        "conditional_hits": [],
+        "stages": {
+          "2-2": [
+            0,
+            3596
+          ],
+          "2-3": [
+            3597,
+            3799
+          ]
+        }
+      },
+      "world-2-3-strict-clear": {
+        "checks": {
+          "compare_states.py": 0,
+          "compare_events.py": 0
+        },
+        "conditional_hits": [],
+        "stages": {
+          "2-3": [
+            0,
+            2102
+          ],
+          "2-4": [
+            2103,
+            2131
+          ]
+        }
+      },
+      "world-2-4-original-clear": {
+        "checks": {
+          "compare_states.py": 0,
+          "compare_events.py": 0
+        },
+        "conditional_hits": [],
+        "stages": {
+          "2-4": [
+            0,
+            1806
+          ],
+          "3-1": [
+            1807,
+            2799
+          ]
+        }
+      }
+    }
+  }
+}
