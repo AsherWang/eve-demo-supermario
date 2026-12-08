@@ -107,5 +107,103 @@
       "capture_root": "local-parity/world3-development-20261203/strict33-main",
       "runtime_snapshot": "actual/world-3-3-original-candidate/runtime-project"
     }
+  ],
+  "rechecks": [
+    {
+      "date": "2026-12-08",
+      "case": "world-3-2-original-clear",
+      "runtime_snapshot_commit": "4f50b19",
+      "capture_root": "local-parity/world3-main-recheck-20261208",
+      "checks": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "case": "world-3-3-original-candidate",
+      "runtime_snapshot_commit": "4f50b19",
+      "capture_root": "local-parity/world3-main-recheck-20261208",
+      "checks": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "case": "world-3-4-original-clear",
+      "runtime_snapshot_commit": "4f50b19",
+      "capture_root": "local-parity/world3-main-recheck-20261208",
+      "checks": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      }
+    }
   ]
 }
