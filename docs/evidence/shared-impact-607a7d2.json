@@ -1,0 +1,290 @@
+{
+  "schema": "shared-runtime-impact-audit-v1",
+  "date": "2026-12-09",
+  "baseline_commit": "4f50b19e7f863c2d7202af44f3ca36b73c4647f1",
+  "audited_commit": "607a7d2fda55c2e25c6c95f1b52bd29fe36a01c8",
+  "scope": "Fixed-route CPU and source reachability audit; no GPU capture or new native six-gate claim. Reaudit after subsequent shared fixes.",
+  "archive_root": "C:\\Users\\ash\\.codex\\worktrees\\world33-development\\super-mario\\local-parity\\shared-impact-607a7d2-20261209",
+  "original_temp_root": "C:\\Users\\ash\\AppData\\Local\\Temp\\smb607-impact-v7_3kkb2",
+  "archive_copy_hash_verified": true,
+  "runtime_manifest_sha256": "059c629d288a3c141e8fb602d7b4609f5e9c0e75df416c2cb444e58cc1a6ff44",
+  "source_simulation_sha256": "1b65bae4d0d66aa155c1ff8eb2e57e7ee338dafd34a863e8b8a331f29bb898f3",
+  "instrumented_simulation_sha256": "53190b8c572a69ff199011641dcf7947ac8497bb8741e1009acf251182b471af",
+  "instrumentation": "Print only when landedGroundWalker is true and on entry to both isWorld32 loader branches; initialization uses frame -1 before parity exists. Restoring those three logging insertions exactly recovers committed simulation source.",
+  "instrumentation_reversal_verified": true,
+  "source_render_sha256": "9fb090945b51a2e68dba75d419916b43ea397aa19fce9247de8ff87fd539674c",
+  "total_state_rows": 11944,
+  "total_event_rows": 939,
+  "cases": [
+    {
+      "case": "world-2-2-strict-clear",
+      "movie_sha256": "846e681bd4f756093cb0a0de6c9f13fd90ea11e988bf3211e92e50aac5e680c9",
+      "baseline_actual": "C:\\Users\\ash\\.codex\\worktrees\\world33-development\\super-mario\\local-parity\\world2-main4f50b19-regression\\actual\\world-2-2-strict-clear",
+      "branch_hits": {
+        "ground_landing": 0,
+        "world32_loader": 0
+      },
+      "cpu_comparator_exit_codes": {
+        "compare_states.py": 0,
+        "compare_events.py": 0
+      },
+      "new_capture_required_for_this_delta": false,
+      "files": {
+        "state.jsonl": {
+          "rows": 3800,
+          "complete_record_equality": true,
+          "baseline_raw_sha256": "90013078dd309f0834f7dc02a5ad1729f193e65e7f231e147dec396394c61323",
+          "audit_raw_sha256": "3b4323ebd35b9a5ba462ff35207d219c8e248e47bb8dcb925e37df141c4a6b65",
+          "shared_semantic_sha256": "0a8dfc9e07c8838bcf1a20d70e94677c7c3998656a2de02bab2b5d23da2802b9"
+        },
+        "events.jsonl": {
+          "rows": 336,
+          "complete_record_equality": true,
+          "baseline_raw_sha256": "fb445677f274a9fddc6d33e2568cd277f94d0bda461b74b25c3dc4abdc0a7ab3",
+          "audit_raw_sha256": "6bef80e8b6503c239d232ea4950d1eecf41412bf7cda6d6cd5066be91f0333f3",
+          "shared_semantic_sha256": "e21331cf63a675cd03018912888f664ece4a0146adb4ee4644f17210d73e478d"
+        },
+        "replay.nut": {
+          "sha256": "d2c39eea890edabf4c9f40b0d79f4089696ad71a822d541a204fe222bc5753c5"
+        },
+        "engine.log": {
+          "sha256": "612424f9b71874e9eb140c658dd69066f0e4215583cb2e93fce04029cc76e5f0"
+        },
+        "reports/state-report.json": {
+          "sha256": "90b23d3b9729ef925e20b9999b913280cb712f8612ba515a2820e3d0c84fb42d"
+        },
+        "reports/event-report.json": {
+          "sha256": "07f9d933f4ff5e75e340a93e7fd456e2f3653448185f44ce5e61c6b03ea0fe34"
+        }
+      },
+      "stage_frame_ranges": {
+        "2-2": [
+          0,
+          3596
+        ],
+        "2-3": [
+          3597,
+          3799
+        ]
+      }
+    },
+    {
+      "case": "world-2-3-strict-clear",
+      "movie_sha256": "bbcfa206ce376ac475dacb48ca0b9c5ad33dfdad13401d8fa6e2113db539af2e",
+      "baseline_actual": "C:\\Users\\ash\\.codex\\worktrees\\world33-development\\super-mario\\local-parity\\world2-main4f50b19-regression\\actual\\world-2-3-strict-clear",
+      "branch_hits": {
+        "ground_landing": 0,
+        "world32_loader": 0
+      },
+      "cpu_comparator_exit_codes": {
+        "compare_states.py": 0,
+        "compare_events.py": 0
+      },
+      "new_capture_required_for_this_delta": false,
+      "files": {
+        "state.jsonl": {
+          "rows": 2132,
+          "complete_record_equality": true,
+          "baseline_raw_sha256": "66952f12593b874f9d3baf7d8717a895f9844aad87dbb864bada574610cfc145",
+          "audit_raw_sha256": "27d245903e50c602fdc1c40d6f1df7d3ee1638979974a2e91344c145f0ac6263",
+          "shared_semantic_sha256": "247ee08b9966b1cfa950bb1b039b020885502247a73df94a14e532f3dbd90266"
+        },
+        "events.jsonl": {
+          "rows": 183,
+          "complete_record_equality": true,
+          "baseline_raw_sha256": "5b5c745ec8bb641fd0005f3593e8262ae897f0b2d901abdfd6d03ecf3137ee07",
+          "audit_raw_sha256": "51b2e1be89ce529e50afc338c6377c0dfdb6493e072665d8735808647ab339f1",
+          "shared_semantic_sha256": "c35ff1768224a6628bade37146574187455064f111697fa0007384632bb10fa0"
+        },
+        "replay.nut": {
+          "sha256": "1ed6c0132b785c9e6a7d8ed6d72e38a1a436630a93918751f7a1cf55e4f5717b"
+        },
+        "engine.log": {
+          "sha256": "81a4f96f505f7f1b4787cb6adb4ef406971ee7776f3b30a01c2eb48af90e10a4"
+        },
+        "reports/state-report.json": {
+          "sha256": "abeec7655ed7a30e1acfd76d445f3aadfb57ae1f5d86a3df0a7da0dfaee04567"
+        },
+        "reports/event-report.json": {
+          "sha256": "e464f923c26b4e052315b7102e9852390565b103542e037c481fa324b3a6975b"
+        }
+      },
+      "stage_frame_ranges": {
+        "2-3": [
+          0,
+          2102
+        ],
+        "2-4": [
+          2103,
+          2131
+        ]
+      }
+    },
+    {
+      "case": "world-3-2-original-clear",
+      "movie_sha256": "09d3eefb12dc159002efea1b9032a76a243f0ac07b8db5b2cecb3f2909c4ac0c",
+      "baseline_actual": "D:\\workspace\\eve-demos\\super-mario\\local-parity\\world3-main-recheck-20261208\\actual\\world-3-2-original-clear",
+      "branch_hits": {
+        "ground_landing": 0,
+        "world32_loader": 0
+      },
+      "cpu_comparator_exit_codes": {
+        "compare_states.py": 0,
+        "compare_events.py": 0
+      },
+      "new_capture_required_for_this_delta": false,
+      "files": {
+        "state.jsonl": {
+          "rows": 2218,
+          "complete_record_equality": true,
+          "baseline_raw_sha256": "f5690df661d5bf06a36c0c5532e65840200b707860b47733f9088c748f663717",
+          "audit_raw_sha256": "18154c604cf5432e0c78052a1d2d24b801dae39a02e1958c762a49a5c3f38dbb",
+          "shared_semantic_sha256": "0364dee65e76759593b482611e96da0d2bdbe3f3eff0323f7de8637ae4c0823b"
+        },
+        "events.jsonl": {
+          "rows": 158,
+          "complete_record_equality": true,
+          "baseline_raw_sha256": "f06be0289662cba5be4af1dc2811a96477b0df2e978070e452e09952d7960b9b",
+          "audit_raw_sha256": "5660792b0a3ab165e9056cd4272aa90fca3faa75d3be0e51ddc1ed29e3e10c18",
+          "shared_semantic_sha256": "df9c9c01d279f4a3d9acf4ad58d202a6cda84ecd852c7f19d02808c4f41b4174"
+        },
+        "replay.nut": {
+          "sha256": "df61395b3045ae62232bec96e82b443fbf7c7536bf0a2e632423fcdbfa470630"
+        },
+        "engine.log": {
+          "sha256": "67759799d36f1b4875cb55ee3d1584bb770602abe4f67346b71ac3ab9cd5795e"
+        },
+        "reports/state-report.json": {
+          "sha256": "f081de645061c9aa2fe51798a0c7b5b2c2f957045b7ba57cecdda90b6b2351d7"
+        },
+        "reports/event-report.json": {
+          "sha256": "449f6951632aa9cf15d5f50d44b9e50daea478424e26d0b157ecd0f0784639aa"
+        }
+      },
+      "stage_frame_ranges": {
+        "3-2": [
+          0,
+          1997
+        ],
+        "3-3": [
+          1998,
+          2217
+        ]
+      }
+    },
+    {
+      "case": "world-3-3-original-candidate",
+      "movie_sha256": "dc4cb310c0d6f33c628a4bb5e47514a2d4403216ee622f53ef378c2892303326",
+      "baseline_actual": "D:\\workspace\\eve-demos\\super-mario\\local-parity\\world3-main-recheck-20261208\\actual\\world-3-3-original-candidate",
+      "branch_hits": {
+        "ground_landing": 0,
+        "world32_loader": 0
+      },
+      "cpu_comparator_exit_codes": {
+        "compare_states.py": 0,
+        "compare_events.py": 0
+      },
+      "new_capture_required_for_this_delta": false,
+      "files": {
+        "state.jsonl": {
+          "rows": 1973,
+          "complete_record_equality": true,
+          "baseline_raw_sha256": "5afa62a93971ea62a08dae497d2b5c11132111790abf199226805517b577330c",
+          "audit_raw_sha256": "93b3748de9728be2fbd6ef53fa6fdfbe0952a13211ef7679fb02f9c175844ffc",
+          "shared_semantic_sha256": "264aaa6ae54ce34dd77f69436968c3b0527e128a326d4bc24d438f083bce6dd4"
+        },
+        "events.jsonl": {
+          "rows": 191,
+          "complete_record_equality": true,
+          "baseline_raw_sha256": "4e7b3b8d4a91824ed8c2f31360293d66e06aa9b4736213cef457ccb1091ec3a3",
+          "audit_raw_sha256": "89572601a1a1c35c151f1b3fd00f450936c236ae1f055bbf50779fccdf09690e",
+          "shared_semantic_sha256": "9885a2f66a725e951ab7c3afa8661fbc3377d2d02d237ac6abf5f7f82eea0d9e"
+        },
+        "replay.nut": {
+          "sha256": "2761d2a6450988440076be0c83ce99c4e129c8e96efca5b3f357d40dfe072d68"
+        },
+        "engine.log": {
+          "sha256": "4284d3eb509b0ddaa8e5ac022ddcca58b059ec722bd8146d797d2caa61e7fd6b"
+        },
+        "reports/state-report.json": {
+          "sha256": "28edb58d8be8c05bf0711ebb2f2619beded2c72e0b0098d5e1cc849181c5be0e"
+        },
+        "reports/event-report.json": {
+          "sha256": "85c55227ea0c4500c766b0c71833909a8e594bc083ed0416435d2d83c115dc19"
+        }
+      },
+      "stage_frame_ranges": {
+        "3-3": [
+          0,
+          1745
+        ],
+        "3-4": [
+          1746,
+          1972
+        ]
+      }
+    },
+    {
+      "case": "world-3-4-original-clear",
+      "movie_sha256": "4465a81d9a30f3ea4cc0658703dce9801377a5e8bf26a8a0e76a5d010cef4845",
+      "baseline_actual": "D:\\workspace\\eve-demos\\super-mario\\local-parity\\world3-main-recheck-20261208\\actual\\world-3-4-original-clear",
+      "branch_hits": {
+        "ground_landing": 0,
+        "world32_loader": 0
+      },
+      "cpu_comparator_exit_codes": {
+        "compare_states.py": 0,
+        "compare_events.py": 0
+      },
+      "new_capture_required_for_this_delta": false,
+      "files": {
+        "state.jsonl": {
+          "rows": 1821,
+          "complete_record_equality": true,
+          "baseline_raw_sha256": "09a512c96d8d278386cf8678ede8442ba4b452d1b14880b4f1b0516b84cbfdbb",
+          "audit_raw_sha256": "fb4e5ecfa01bfda1494f5494dcc8af83bb88e78714d695578c14c684653c8900",
+          "shared_semantic_sha256": "2dd802bae6acc583e59690a5a038ffaae370aad00d8c5fc3d1e2a5c3cecd182f"
+        },
+        "events.jsonl": {
+          "rows": 71,
+          "complete_record_equality": true,
+          "baseline_raw_sha256": "d78f45846029d20ac6d662b1c17dbec491b3d60003bdb83f7da51be3b9040d18",
+          "audit_raw_sha256": "0f63ee0c2322335ec57f30ca06b03a74a05daafaf7dc31e39ef88af2aae97aff",
+          "shared_semantic_sha256": "28a61ec102e59faba94f681139f741cbac37b33d41bd1f7f06acd7162ac117a5"
+        },
+        "replay.nut": {
+          "sha256": "2af878eb42306db7fa455ab258c479a7ca61a54c0baacc10b40be9b2ee4f0281"
+        },
+        "engine.log": {
+          "sha256": "2816b2878e5da9c9ad954fc60c96bde233518daeed077ce8a8894d7cbf01b961"
+        },
+        "reports/state-report.json": {
+          "sha256": "344a44324e6828f5cd6cd74335bc70cde269652a44fabf20fc89ea2857b74a5e"
+        },
+        "reports/event-report.json": {
+          "sha256": "58c1c0de749204d16a718a603d6b694623fdc67907b31107aaa9519bff8da031"
+        }
+      },
+      "stage_frame_ranges": {
+        "3-4": [
+          0,
+          1617
+        ],
+        "4-1": [
+          1618,
+          1820
+        ]
+      }
+    }
+  ],
+  "render_audit": {
+    "effective_changes": "Changed floating-score origin/OAM priority, bump tile texture, castle-flag early return and blanking colors are restricted to World 3-1; non-3-1 floating-score Y arithmetic is unchanged.",
+    "route_exclusion": "All five complete movies including stage transitions avoid World 3-1, sky and vine/areaReload routes.",
+    "world32_note": "Ground capability is enabled, but added landing and loader branches have zero hits, including initialization. Standalone parity initialization is not the continuous 3-1 -> 3-2 loader."
+  },
+  "limitations": [
+    "Semantic equality compares every parsed field and record, not byte formatting and not only comparator FIELD_SPECS.",
+    "CPU audit does not render pixels or validate a new PCM/APU capture. Existing native captures retain their original revision provenance.",
+    "World 2-4 is excluded; its known pixel failure and repair belong to the separate owner. Any later shared repair requires a fresh impact audit."
+  ]
+}
