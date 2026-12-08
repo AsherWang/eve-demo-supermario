@@ -9,7 +9,11 @@ validation `4f50b19`. Descriptor/fixture correction committed separately as
 Both branches require controller-only entry from the normal main-course
 entrance, traversal, and return, plus all six original comparison gates.
 Parser captures and injected branch fixtures are map/unit evidence only.
-No branch has passed all six gates yet.
+Underground has passed all six gates on the parent's frozen `17c025c`
+runtime, registered by main `6f08d25`: 857/857 exact images, artifact/state/
+event/APU/audio gates all pass. Main evidence is
+`local-parity/reports/world-3-1-branch-underground/summary.json` and capture
+root `local-parity/world31-underground-final-20261208`. Sky remains pending.
 
 Latest integration includes shared fix `2690029`. The unchanged 857-frame
 movie now passes all selected state fields in
@@ -17,7 +21,9 @@ movie now passes all selected state fields in
 reference-007. CPU-014 enters at 475 and returns at 748, three lives, no death.
 The earlier 108-frame and page-coordinate differences below are historical,
 resolved by that shared fix. `world31-branch-pipe-six-013` is the frozen
-post-fix six-gate run; strict acceptance remains pending its full results.
+post-state-fix six-gate run: five gates passed, with only six uniform
+night-blanking images failing (434-436, 650-652). The parent subsequently
+fixed those in `17c025c` and completed the passing capture cited above.
 
 The completed pre-fix `world31-branch-pipe-six-012` preserves all six failures:
 857 image pairs, 622 exact matches; first pixel mismatch is 434. Its artifact

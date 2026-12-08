@@ -313,5 +313,40 @@
         }
       }
     }
-  ]
+  ],
+  "map_tail": {
+    "reference_frame": 2086,
+    "row": 11,
+    "columns": [
+      85,
+      86,
+      87
+    ],
+    "block_buffer_addresses": [
+      "0x0665",
+      "0x0666",
+      "0x0667"
+    ],
+    "metatiles": [
+      194,
+      194,
+      194
+    ],
+    "captured_width": 86,
+    "missing_columns": [
+      86,
+      87
+    ]
+  },
+  "night_blanking": {
+    "original_uniform_black_frames": [
+      1255,
+      1256,
+      1257,
+      2279,
+      2280,
+      2281
+    ],
+    "source_risk": "areaTransitionOverlay sky-entry/return first three frames return sky without night distinction; native capture required after shared fixes"
+  }
 }
