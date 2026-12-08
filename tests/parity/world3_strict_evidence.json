@@ -106,6 +106,42 @@
       "reports": "local-parity/reports/world-3-3-original-candidate/index.html",
       "capture_root": "local-parity/world3-development-20261203/strict33-main",
       "runtime_snapshot": "actual/world-3-3-original-candidate/runtime-project"
+    },
+    {
+      "case": "world-3-1-branch-underground",
+      "movie_sha256": "f2046a1730e7ad8e909f35c7e8b6b0eb0d7c4e34adba1643379066e6fe4965cf",
+      "frames": 857,
+      "failed_frames": 0,
+      "checks": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "reports": "local-parity/reports/world-3-1-branch-underground/index.html",
+      "capture_root": "local-parity/world31-underground-final-20261208",
+      "runtime_snapshot_commit": "17c025c",
+      "scope": "required underground branch; World3-1 main and sky still pending"
     }
   ],
   "rechecks": [

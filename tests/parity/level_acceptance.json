@@ -142,14 +142,31 @@
       "id": "3-1",
       "world": 3,
       "stage": 1,
-      "required_cases": [],
+      "required_cases": [
+        "world-3-1-contact-clear",
+        "world-3-1-branch-underground",
+        "world-3-1-branch-sky"
+      ],
       "supplemental_cases": [],
       "route_review": null,
       "required_branches": [
         "underground-roundtrip",
         "sky-roundtrip"
       ],
-      "branch_review": null
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-08",
+        "evidence": "Underground reviewed and all six gates passed; sky traversal/return remains pending. Main route alone cannot complete this level.",
+        "branches": [
+          {
+            "id": "underground-roundtrip",
+            "case": "world-3-1-branch-underground",
+            "frame": 748,
+            "movie_sha256": "f2046a1730e7ad8e909f35c7e8b6b0eb0d7c4e34adba1643379066e6fe4965cf",
+            "evidence": "Reviewed normal entrance, original column38 pipe385, underground control475, floor traversal540, side exit600 and main return748.857 fixed controller frames, three lives, no death, all six zero-tolerance gates passed. Coin collection has separate three-power regression coverage."
+          }
+        ]
+      }
     },
     {
       "id": "3-2",
