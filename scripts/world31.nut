@@ -11,7 +11,7 @@ function world31LevelDescriptor() {
         groundObjectRuntime=true,checkpoint={cameraThreshold=1536,page=6},
         undergroundMetatiles=ROM_WORLD_3_1_UNDERGROUND_METATILES,undergroundBlocks=ROM_WORLD_3_1_UNDERGROUND_BLOCKS,
         skyMetatiles=ROM_WORLD_3_1_SKY_METATILES,skyBlocks=ROM_WORLD_3_1_SKY_BLOCKS,
-        bonusPipeColumn=32,bonusPipeRow=10,bonusReturnPage=4,skyReturnPage=10,skyScrollColumns=70};
+        bonusPipeColumn=38,bonusPipeRow=9,bonusReturnPage=4,skyReturnPage=10,skyScrollColumns=70};
 }
 function loadWorld31Assets() {
     loadWorld21Assets();
