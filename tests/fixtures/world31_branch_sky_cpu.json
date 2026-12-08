@@ -20,5 +20,6 @@
   },
   "six_gates_passed": false,
   "controller_roundtrip_passed": true,
-  "scope": "Host CPU controller traversal only; complete original capture pending. Prefix 1100 state comparison-022 passed."
+  "scope": "Host CPU controller traversal and original full roundtrip both pass: entered 1595, returned 2331, 3 lives, no death. Selected states differ; strict six gates pending.",
+  "original_reference": "local-parity/world31-branch-vine-reference-028/branch-verification.json"
 }

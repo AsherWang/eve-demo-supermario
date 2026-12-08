@@ -1,0 +1,317 @@
+{
+  "scope": "Original controller sky roundtrip passed; selected-state failures before shared fix; not six-gate acceptance",
+  "movie": "tests/parity/movies/world-3-1-branch-sky.json",
+  "movie_sha256": "cf9c9cf3a396b3b7e58cf83c80f03df7c0f2f7224c78ade8216bb005a1bf6c6b",
+  "reference": "local-parity/world31-branch-vine-reference-028",
+  "actual_cpu": "local-parity/world31-branch-vine-cpu-028",
+  "frames": [
+    {
+      "frame": 1183,
+      "original": {
+        "x": 2103,
+        "y": 31,
+        "camera": 2068,
+        "engine": 1,
+        "vram": {
+          "scroll_thirty_two": 20,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 0
+        },
+        "parser_column": 152,
+        "scroll_lock": 0,
+        "area_offset": 80
+      },
+      "host": {
+        "x": 2103,
+        "y": 31,
+        "camera": 2068,
+        "engine": 8,
+        "vram": {
+          "scroll_thirty_two": 20,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 0
+        }
+      }
+    },
+    {
+      "frame": 1275,
+      "original": {
+        "x": 0,
+        "y": 0,
+        "camera": 0,
+        "engine": 0,
+        "vram": {
+          "scroll_thirty_two": 0,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 10
+        },
+        "parser_column": 24,
+        "scroll_lock": 0,
+        "area_offset": 6
+      },
+      "host": {
+        "x": 0,
+        "y": 0,
+        "camera": 0,
+        "engine": 0,
+        "vram": {
+          "scroll_thirty_two": 0,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 0
+        }
+      }
+    },
+    {
+      "frame": 2086,
+      "original": {
+        "x": 1234,
+        "y": 176,
+        "camera": 1122,
+        "engine": 8,
+        "vram": {
+          "scroll_thirty_two": 2,
+          "area_parser_task": 6,
+          "buffer_addr_ctrl": 6
+        },
+        "parser_column": 92,
+        "scroll_lock": 0,
+        "area_offset": 38
+      },
+      "host": {
+        "x": 1234,
+        "y": 176,
+        "camera": 1120,
+        "engine": 8,
+        "vram": {
+          "scroll_thirty_two": 0,
+          "area_parser_task": 6,
+          "buffer_addr_ctrl": 6
+        }
+      }
+    },
+    {
+      "frame": 2136,
+      "original": {
+        "x": 1359,
+        "y": 188,
+        "camera": 1247,
+        "engine": 8,
+        "vram": {
+          "scroll_thirty_two": 31,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 0
+        },
+        "parser_column": 100,
+        "scroll_lock": 0,
+        "area_offset": 38
+      },
+      "host": {
+        "x": 1359,
+        "y": 188,
+        "camera": 1120,
+        "engine": 8,
+        "vram": {
+          "scroll_thirty_two": 0,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 0
+        }
+      }
+    },
+    {
+      "frame": 2137,
+      "original": {
+        "x": 1362,
+        "y": 190,
+        "camera": 1250,
+        "engine": 8,
+        "vram": {
+          "scroll_thirty_two": 2,
+          "area_parser_task": 7,
+          "buffer_addr_ctrl": 0
+        },
+        "parser_column": 100,
+        "scroll_lock": 1,
+        "area_offset": 40
+      },
+      "host": {
+        "x": 1359,
+        "y": 190,
+        "camera": 1120,
+        "engine": 8,
+        "vram": {
+          "scroll_thirty_two": 0,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 0
+        }
+      }
+    },
+    {
+      "frame": 2138,
+      "original": {
+        "x": 1364,
+        "y": 192,
+        "camera": 1250,
+        "engine": 8,
+        "vram": {
+          "scroll_thirty_two": 2,
+          "area_parser_task": 6,
+          "buffer_addr_ctrl": 6
+        },
+        "parser_column": 100,
+        "scroll_lock": 1,
+        "area_offset": 40
+      },
+      "host": {
+        "x": 1359,
+        "y": 192,
+        "camera": 1120,
+        "engine": 8,
+        "vram": {
+          "scroll_thirty_two": 0,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 0
+        }
+      }
+    },
+    {
+      "frame": 2277,
+      "original": {
+        "x": 1489,
+        "y": 0,
+        "camera": 1250,
+        "engine": 8,
+        "vram": {
+          "scroll_thirty_two": 2,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 0
+        },
+        "parser_column": 102,
+        "scroll_lock": 1,
+        "area_offset": 40
+      },
+      "host": {
+        "x": 1359,
+        "y": 0,
+        "camera": 1120,
+        "engine": 8,
+        "vram": {
+          "scroll_thirty_two": 0,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 0
+        }
+      }
+    },
+    {
+      "frame": 2278,
+      "original": {
+        "x": 1489,
+        "y": 0,
+        "camera": 0,
+        "engine": 8,
+        "vram": {
+          "scroll_thirty_two": 0,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 0
+        },
+        "parser_column": 0,
+        "scroll_lock": 0,
+        "area_offset": 0
+      },
+      "host": {
+        "x": 1359,
+        "y": 0,
+        "camera": 0,
+        "engine": 8,
+        "vram": {
+          "scroll_thirty_two": 0,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 0
+        }
+      }
+    },
+    {
+      "frame": 2279,
+      "original": {
+        "x": 0,
+        "y": 0,
+        "camera": 2560,
+        "engine": 0,
+        "vram": {
+          "scroll_thirty_two": 0,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 0
+        },
+        "parser_column": 160,
+        "scroll_lock": 0,
+        "area_offset": 0
+      },
+      "host": {
+        "x": 0,
+        "y": 0,
+        "camera": 2560,
+        "engine": 0,
+        "vram": {
+          "scroll_thirty_two": 0,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 0
+        }
+      }
+    },
+    {
+      "frame": 2300,
+      "original": {
+        "x": 0,
+        "y": 0,
+        "camera": 2560,
+        "engine": 0,
+        "vram": {
+          "scroll_thirty_two": 0,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 0
+        },
+        "parser_column": 184,
+        "scroll_lock": 0,
+        "area_offset": 110
+      },
+      "host": {
+        "x": 0,
+        "y": 0,
+        "camera": 2560,
+        "engine": 0,
+        "vram": {
+          "scroll_thirty_two": 0,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 0
+        }
+      }
+    },
+    {
+      "frame": 2331,
+      "original": {
+        "x": 2600,
+        "y": 50,
+        "camera": 2560,
+        "engine": 8,
+        "vram": {
+          "scroll_thirty_two": 0,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 0
+        },
+        "parser_column": 184,
+        "scroll_lock": 0,
+        "area_offset": 110
+      },
+      "host": {
+        "x": 2600,
+        "y": 50,
+        "camera": 2560,
+        "engine": 8,
+        "vram": {
+          "scroll_thirty_two": 0,
+          "area_parser_task": 0,
+          "buffer_addr_ctrl": 0
+        }
+      }
+    }
+  ]
+}

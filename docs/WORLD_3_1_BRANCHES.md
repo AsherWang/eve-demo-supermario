@@ -94,3 +94,28 @@ The old input is additionally retained as
 
 No ROM is committed. Failed captures, searches and comparisons are retained
 in their original directories.
+
+## Sky normal-controller route (2332 frames)
+
+Committed candidate: `tests/parity/movies/world-3-1-branch-sky.json`,
+SHA256 `cf9c9cf3a396b3b7e58cf83c80f03df7c0f2f7224c78ade8216bb005a1bf6c6b`.
+Host CPU-028 and original reference-028 both enter normal sky control at 1595
+and return to main x2600 at 2331, three lives and no death. Original reaches
+x1489, host is incorrectly clamped at x1359; both traverse beyond the far
+cloud floor. Reference continuous-video proof passes all 2332 states and APU
+writes against the restored original capture, not against the host.
+
+The 1100-frame vine-growth prefix reference/cpu/comparison-022 passes selected
+state comparison. Full comparison-028 still fails: engine subroutine at 1183,
+snow palette packet at 1275, and early sky scroll clamp from 2086. On original
+frame 2137 parser column 100 is consumed, `$0723` becomes 1, and camera stops
+at 1250 after that frame's scroll. Do not hard-code the observed final camera
+position or relax comparison. Parent owns these shared fixes and descriptor
+boundaries. `world31_branch_sky_shared_differences.json` records exact rows.
+
+Route search reaches the lower ledge from the right with a held run/jump
+suffix (probe-021), triggers the vine (grow-022), settles on the lower rim
+(edge-025), then jumps and attaches (probe-027). All prefixes are replayed
+from the normal entrance; copied search states never become replay fixtures.
+Final roundtrip-028 exports only controller inputs. Native six-gate capture
+awaits the parent's shared-state fixes; this is not strict acceptance yet.
