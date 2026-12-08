@@ -1,0 +1,23 @@
+{
+  "movie_sha256": "80f6d546af0d8a39d6b8a93466c7b3319e5f1c077ecd872b795d35b794051bfe",
+  "frames": 747,
+  "target": "underground",
+  "entered_control": 365,
+  "returned_control": 746,
+  "minimum_lives": 3,
+  "death_frames": 0,
+  "final": {
+    "frame": 746,
+    "area": "main",
+    "state": "playing",
+    "x": 1080,
+    "y": 160,
+    "dead": false,
+    "lives": 3,
+    "vines": 0
+  },
+  "six_gates_passed": false,
+  "controller_roundtrip_passed": true,
+  "original_reference_status": "Pending; earlier 711-frame candidate dies on original at frame 238 while host enters pipe",
+  "scope": "Host CPU only, not branch six-gate acceptance"
+}

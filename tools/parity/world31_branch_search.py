@@ -1,0 +1,114 @@
+"""Search branch approach inputs; candidates are always replayed afresh afterwards."""
+import argparse,json,subprocess
+from pathlib import Path
+from common import load_movie,expand_input_masks,NES_BUTTON_BITS,tool_path
+from search_world31_route import PRELUDE,prepare
+
+def movie_from_masks(masks,target):
+    inputs=[];start=0
+    for end in range(1,len(masks)+1):
+        if end<len(masks) and masks[end]==masks[start]:continue
+        if masks[start]:inputs.append(dict(start=start,end=end-1,buttons=[b for b,bit in NES_BUTTON_BITS.items() if masks[start]&bit]))
+        start=end
+    return dict(schema='smb-parity-movie-v1',name='world-3-1-branch-'+target,level_id='3-1',world=3,level=1,
+        frames=len(masks),branch_target=target,description='Controller-only branch candidate from normal entrance; fresh replay and original verification required.',
+        reference_bootstrap=dict(frames=800,inputs=[dict(start=40,end=46,buttons=['start'])]),inputs=inputs)
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--target',choices=['underground','sky'],required=True)
+    p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--goal',choices=['entry','ledge','base'],default='entry');p.add_argument('--prefix',type=Path);p.add_argument('--prefix-frames',type=int)
+    p.add_argument('--steps',type=int,default=140);p.add_argument('--beam',type=int,default=60)
+    args=p.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
+    prefix=expand_input_masks(load_movie(args.prefix))[1:args.prefix_frames] if args.prefix else []
+    code=PRELUDE+r'''
+function copyState(value,memo=null) {
+ local t=typeof value;if(t!="table" && t!="array") return value;
+ if(memo==null) memo={};if(value in memo) return memo[value];
+ local out=t=="table"?{}:[];memo[value]<-out;
+ if(t=="table") foreach(k,v in value) {
+  if(k=="descriptor" || k=="metatiles") out[k]<-v;else out[k]<-copyState(v,memo);
+ } else foreach(v in value) out.append(copyState(v,memo));return out;
+}
+function pipeSafe(g) {
+ foreach(plant in g.plants) if(plant.x==520 && plant.active && plant.y<plant.baseY) return false;
+ return true;
+}
+function advance(g,mask) {
+ parityApplyMask(g,mask);simulateFixed(g,FIXED_DT);
+ g.input.jumpQueued=false;g.input.fireQueued=false;g.input.resetQueued=false;g.soundEvents.clear();
+}
+local origin=createGame();startLevel(origin,3,1);initializeWorld31Parity(origin);
+origin.player.parityOriginFriction=true;origin.nesFrameCounter=(origin.nesFrameCounter+1)&255;
+local initial=PREFIX;foreach(mask in initial) advance(origin,mask);
+local beam=[{g=origin,path=initial,score=0}],found=null;
+for(local step=0;step<STEPS && found==null;step+=1) {
+ collectgarbage();
+ local candidates=[],seen={};
+ foreach(node in beam) {
+  foreach(mask in [130,131,128,129,66,67,64,65,0,1,32,160,16,144,145]) {
+   local g=copyState(node.g),path=clone node.path;
+   g.hammerBros.miscAvailable=function(slot,alias){return world31MiscAvailable(g,slot,alias);};
+   g.hammerBros.oamOffset=function(offset){return world21ShuffledOamOffset(g,offset);};
+   for(local f=0;f<4;f+=1) {
+    advance(g,mask);path.append(mask);
+    if(g.player.dead || GOAL) break;
+   }
+   local p=g.player;
+   if(p.dead || g.lives!=3 || p.y>240 || p.x>TARGET_X+80) continue;
+   if(g.state=="pipeDown" && !pipeSafe(g)) continue;
+   if(GOAL) {found={g=g,path=path};break;}
+   local key=floor(p.x/2)+":"+floor(p.y/4)+":"+(p.grounded?1:0)+":"+
+    (g.input.jumpDown?1:0)+":"+p.nesYSpeed+":"+floor(p.nesXSpeed/8);
+   if(key in seen) continue;seen[key]<-true;
+   local score=-abs(p.x-TARGET_X)-abs(p.y-TARGET_Y)*0.4;
+   candidates.append({g=g,path=path,score=score});
+  }
+  if(found!=null) break;
+ }
+ if(found!=null) break;
+ candidates.sort(function(a,b){return a.score>b.score?-1:(a.score<b.score?1:0);});beam=[];
+ for(local i=0;i<candidates.len() && i<BEAM;i+=1) beam.append(candidates[i]);
+ if(beam.len()==0) {print("NO_CANDIDATES\n");break;}
+ if(step%10==0) print("PROGRESS "+step+" x="+beam[0].g.player.x+" y="+beam[0].g.player.y+"\n");
+}
+if(found!=null) {
+ local g=found.g,path=found.path,entered=false,returned=false;
+ for(local f=0;f<FOLLOWUP;f+=1) {
+  local mask=0;
+  if(TARGET_SKY) {
+   if(g.area=="main") mask=16;
+   else if(g.state=="playing") mask=130;
+  } else if(g.area=="underground" && g.state=="playing") mask=130;
+  advance(g,mask);path.append(mask);
+  if(g.area==TARGET_AREA && g.state=="playing") entered=true;
+  if(entered && g.area=="main" && g.state=="playing") {returned=true;break;}
+  if(g.player.dead) break;
+ }
+ local csv="0";foreach(mask in path) csv+=","+mask;
+ print("MASKS ["+csv+"]\n");
+ print("RESULT "+g.area+" "+g.state+" x="+g.player.x+" returned="+returned+"\n");
+} else print("SEARCH_FAILED\n");
+'''
+    replacements={'PREFIX':json.dumps(prefix),'STEPS':str(args.steps),'BEAM':str(args.beam),
+        'TARGET_X':'522' if args.target=='underground' else '2096','TARGET_Y':'144' if args.target=='underground' else '100',
+        'GOAL':'g.state=="pipeDown"' if args.target=='underground' else 'g.world31.vines.len()>0',
+        'TARGET_SKY':'true' if args.target=='sky' else 'false','TARGET_AREA':json.dumps(args.target)}
+    replacements['FOLLOWUP']='1600' if args.goal=='entry' else '0'
+    if args.goal=='ledge':
+        replacements.update(TARGET_X='2048',TARGET_Y='88',GOAL='p.x>=2044 && p.x<=2051 && p.y>=80 && p.y<=96 && p.nesYSpeed>=0')
+    if args.goal=='base':
+        replacements.update(TARGET_X='2072',TARGET_Y='112',GOAL='p.grounded && p.x>=2064 && p.x<=2096 && p.y+p.height==128')
+    # The inner stepping loop also needs the player's local name.
+    code=code.replace('advance(g,mask);path.append(mask);\n    if', 'advance(g,mask);path.append(mask);local p=g.player;\n    if')
+    for key,value in replacements.items():code=code.replace(key,value)
+    script=out/'search.nut';script.write_text(code,encoding='utf-8',newline='\n')
+    r=subprocess.run([str(tool_path('eve')),'run','--no-window','-r',str(script)],cwd=prepare(out/'runtime'),capture_output=True,text=True,timeout=600)
+    (out/'engine.log').write_text(r.stdout+'\n'+r.stderr,encoding='utf-8')
+    print('\n'.join(l for l in r.stdout.splitlines() if not l.startswith('MASKS ')))
+    rows=[json.loads(l[6:]) for l in r.stdout.splitlines() if l.startswith('MASKS ')]
+    if r.returncode or not rows:raise RuntimeError('No candidate; inspect engine.log')
+    (out/'movie.json').write_text(json.dumps(movie_from_masks(rows[-1],args.target),indent=2)+'\n',encoding='utf-8',newline='\n')
+
+if __name__=='__main__':main()

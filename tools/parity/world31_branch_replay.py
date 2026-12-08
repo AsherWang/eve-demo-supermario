@@ -1,0 +1,50 @@
+"""Fresh controller-only CPU branch replay; never an image/audio acceptance claim."""
+import argparse
+import json
+import subprocess
+from pathlib import Path
+from common import load_movie, sha256_file, tool_path
+from run_actual import squirrel_source
+from search_world31_route import PRELUDE, prepare
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--movie',type=Path,required=True)
+    p.add_argument('--output',type=Path,required=True)
+    args=p.parse_args();movie=load_movie(args.movie)
+    if (movie.get('world'),movie.get('level'))!=(3,1):p.error('World 3-1 required')
+    if movie.get('checkpoint_page',0):p.error('This replay currently requires normal entrance')
+    out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
+    runtime=prepare(out/'runtime')
+    code=PRELUDE+squirrel_source(movie,out)+'''
+local g=createGame();startLevel(g,3,1);initializeWorld31Parity(g);parityInitialize(g);
+for(local frame=0;frame<PARITY_FRAME_MASKS.len();frame+=1) {
+ g.parity.frame=frame;parityAdvanceOneFrame(g);
+ print("STATE "+parityStateJson(g,frame)+"\\n");
+ print("BRANCH {\\"frame\\":"+frame+",\\"area\\":\\""+g.area+"\\",\\"state\\":\\""+g.state+
+ "\\",\\"x\\":"+g.player.x+",\\"y\\":"+g.player.y+",\\"dead\\":"+(g.player.dead?"true":"false")+
+ ",\\"lives\\":"+g.lives+",\\"vines\\":"+g.world31.vines.len()+"}\\n");
+ g.parity.awaitingCapture=false;g.soundEvents.clear();
+}
+print("BRANCH_REPLAY_COMPLETE\\n");
+'''
+    script=out/'replay.nut';script.write_text(code,encoding='utf-8',newline='\n')
+    r=subprocess.run([str(tool_path('eve')),'run','--no-window','-r',str(script)],cwd=runtime,capture_output=True,text=True,timeout=120)
+    (out/'engine.log').write_text(r.stdout+'\n'+r.stderr,encoding='utf-8')
+    streams={}
+    for prefix,name in [('STATE ','state'),('BRANCH ','branch'),('PARITY_EVENT ','events')]:
+        rows=[json.loads(line[len(prefix):]) for line in r.stdout.splitlines() if line.startswith(prefix)]
+        streams[name]=rows
+        (out/(name+'.jsonl')).write_text(''.join(json.dumps(row)+'\n' for row in rows),encoding='utf-8')
+    if r.returncode or len(streams['state'])!=movie['frames'] or 'BRANCH_REPLAY_COMPLETE' not in r.stdout:
+        raise RuntimeError('Replay failed: '+str(out/'engine.log'))
+    rows=streams['branch'];target=movie.get('branch_target','underground')
+    entered=next((x['frame'] for x in rows if x['area']==target and x['state']=='playing'),None)
+    returned=next((x['frame'] for x in rows if entered is not None and x['frame']>entered and x['area']=='main' and x['state']=='playing'),None)
+    report=dict(movie_sha256=sha256_file(args.movie),frames=len(rows),target=target,entered_control=entered,returned_control=returned,
+                minimum_lives=min(x['lives'] for x in rows),death_frames=sum(x['dead'] for x in rows),final=rows[-1],six_gates_passed=False)
+    report['controller_roundtrip_passed']=returned is not None and report['minimum_lives']==3 and report['death_frames']==0
+    (out/'summary.json').write_text(json.dumps(report,indent=2)+'\n')
+    print(json.dumps(report,indent=2))
+
+if __name__=='__main__':main()
