@@ -20,6 +20,8 @@
   },
   "six_gates_passed": false,
   "controller_roundtrip_passed": true,
-  "scope": "Host CPU controller traversal and original full roundtrip both pass: entered 1595, returned 2331, 3 lives, no death. Selected states differ; strict six gates pending.",
-  "original_reference": "local-parity/world31-branch-vine-reference-028/branch-verification.json"
+  "scope": "Historical pre-fix host CPU snapshot: maximum_branch_x1359 and six_gates_passed=false are preserved as recorded. This snapshot is superseded for current acceptance by native032 on frozen21c272c, all2332 frames and all six gates PASS; see world31_branch_sky_native.json.",
+  "original_reference": "local-parity/world31-branch-vine-reference-028/branch-verification.json",
+  "status": "historical",
+  "superseded_by": "tests/fixtures/world31_branch_sky_native.json"
 }

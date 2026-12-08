@@ -1,0 +1,124 @@
+{
+  "schema": "world31-branch-native-evidence-v1",
+  "reviewed_at": "2026-12-09",
+  "reviewed_by": "Codex",
+  "case": "world-3-1-branch-sky",
+  "movie_sha256": "cf9c9cf3a396b3b7e58cf83c80f03df7c0f2f7224c78ade8216bb005a1bf6c6b",
+  "runtime_snapshot_commit": "21c272ca832da0eca44a82ee7b0398547973a792",
+  "capture_root": "C:/Users/ash/.codex/worktrees/world32-development/super-mario/local-parity/world31-branch-sky-six-032",
+  "canonical_copy_verified_files": {
+    "reference": 4698,
+    "actual": 5705,
+    "reports": 14
+  },
+  "summary_sha256": "39d6719dfe8ee95737ff25f203fc616a079a5c684d86b0df3f4c7238d33a6791",
+  "frozen_manifest_sha256": "6d2cf2f76d487e87f143621914f2738eb225d4b51e832063bccb881a2309c083",
+  "checks": {
+    "artifacts": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "frames": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "states": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "events": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "apu": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "audio": {
+      "passed": true,
+      "exit_code": 0
+    }
+  },
+  "frames": 2332,
+  "failed_frames": 0,
+  "missing_frames": 0,
+  "original_roundtrip": {
+    "traversed": true,
+    "maximum_branch_x": 1489,
+    "frames": 2332,
+    "branch": "sky",
+    "entered_control": 1595,
+    "returned_control": 2331,
+    "first_death": null,
+    "final": {
+      "frame": 2331,
+      "area_data": 42523,
+      "engine": 8,
+      "task": 3,
+      "lives": 3,
+      "x": 2600,
+      "world": 3,
+      "level": 1
+    },
+    "passed": true,
+    "scope": "Original controller-only roundtrip; separate from six comparison gates"
+  },
+  "reviewed_screenshots": [
+    {
+      "frame": 0,
+      "review": "Normal main entrance",
+      "actual": "local-parity/actual/world-3-1-branch-sky/frames/frame-000000.png",
+      "actual_file_sha256": "0d9e5591ad2959b32484e3d7c7ded3b2f1ee70f87fcf49d7959732eb325cc615",
+      "reference": "local-parity/reference/world-3-1-branch-sky/frames/frame-000000.png",
+      "reference_file_sha256": "1dcc3c4ae72d2d9d0a672d52b47b7284b8b166798c65301ae8bef6f46f2f189e"
+    },
+    {
+      "frame": 1183,
+      "review": "Controller attaches and climbs vine",
+      "actual": "local-parity/actual/world-3-1-branch-sky/frames/frame-001183.png",
+      "actual_file_sha256": "ac3196c472f84e6f492774c954c1a9aad4a8b47e7254bdaedcfad34ec55bea1e",
+      "reference": "local-parity/reference/world-3-1-branch-sky/frames/frame-001183.png",
+      "reference_file_sha256": "4fe0819bd02e1b5f9ad6cc45d302cc38bb4499cea974a67a6348eebd96e89832"
+    },
+    {
+      "frame": 1595,
+      "review": "Sky entrance control",
+      "actual": "local-parity/actual/world-3-1-branch-sky/frames/frame-001595.png",
+      "actual_file_sha256": "bf95b9941867bfd3ef531d052616d96c93231235f42ff38c46d664a55f15353c",
+      "reference": "local-parity/reference/world-3-1-branch-sky/frames/frame-001595.png",
+      "reference_file_sha256": "ab79cf6542669eb016365b6b07a144158454447c6d024c4724c5a477d97b4813"
+    },
+    {
+      "frame": 1800,
+      "review": "Cloud floor traversal",
+      "actual": "local-parity/actual/world-3-1-branch-sky/frames/frame-001800.png",
+      "actual_file_sha256": "b19c6159723179077379900434785faf93f9e3707c73f733ec84c56f7a6d488b",
+      "reference": "local-parity/reference/world-3-1-branch-sky/frames/frame-001800.png",
+      "reference_file_sha256": "79ae938fd782385d985e301c2b53c3714de6b04d79ed96305abedab50ddcedae"
+    },
+    {
+      "frame": 2180,
+      "review": "Tail coins and departure",
+      "actual": "local-parity/actual/world-3-1-branch-sky/frames/frame-002180.png",
+      "actual_file_sha256": "ad1a82c454fbc5fc2dbea8bcbada3dd26de4319e6c9ad1d49b9316eceb9d681e",
+      "reference": "local-parity/reference/world-3-1-branch-sky/frames/frame-002180.png",
+      "reference_file_sha256": "268b759549a8b49e9861e0a0c965e253688e907edbc1bde47482f22a207093f9"
+    },
+    {
+      "frame": 2331,
+      "review": "Return to main snow course",
+      "actual": "local-parity/actual/world-3-1-branch-sky/frames/frame-002331.png",
+      "actual_file_sha256": "7b48e6b0a471b2589dce09732995e6565c8058ecf0131671071bdd89e9ded553",
+      "reference": "local-parity/reference/world-3-1-branch-sky/frames/frame-002331.png",
+      "reference_file_sha256": "1c122de7c2f78103bc55fdb4be07cc1ab1d0d3854594f6f2ed485920951d2c5c"
+    }
+  ],
+  "review_contact_sheet": "local-parity/reports/world-3-1-branch-sky/review-contact-sheet.png",
+  "continuous_video_proof_sha256": "0e0c95fa17dc482b05a6298fd347ba262287719d15aaa1e38e24cfd69fedd2f3",
+  "acceptance_inventory_summary": {
+    "total": 32,
+    "complete": 7,
+    "pending": 25
+  },
+  "acceptance_inventory_report": "local-parity/world31-branch-sky-six-032/level-acceptance.json"
+}

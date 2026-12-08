@@ -1,6 +1,6 @@
 {
   "schema": "world3-strict-evidence-v1",
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "cases": [
     {
       "case": "world-3-4-original-clear",
@@ -141,7 +141,7 @@
       "reports": "local-parity/reports/world-3-1-branch-underground/index.html",
       "capture_root": "local-parity/world31-underground-final-20261208",
       "runtime_snapshot_commit": "17c025c",
-      "scope": "required underground branch; World3-1 main and sky still pending"
+      "scope": "required underground branch; both branch reviews now complete"
     },
     {
       "case": "world-3-1-contact-clear",
@@ -177,7 +177,44 @@
       "reports": "local-parity/reports/world-3-1-contact-clear/index.html",
       "capture_root": "local-parity/world31-main-final-20261208",
       "runtime_snapshot_commit": "28f3c7a",
-      "scope": "required main route; World 3-1 remains pending sky-roundtrip"
+      "scope": "required main route; both branch reviews now complete"
+    },
+    {
+      "case": "world-3-1-branch-sky",
+      "movie_sha256": "cf9c9cf3a396b3b7e58cf83c80f03df7c0f2f7224c78ade8216bb005a1bf6c6b",
+      "frames": 2332,
+      "failed_frames": 0,
+      "checks": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "reports": "local-parity/reports/world-3-1-branch-sky/index.html",
+      "capture_root": "C:/Users/ash/.codex/worktrees/world32-development/super-mario/local-parity/world31-branch-sky-six-032",
+      "runtime_snapshot_commit": "21c272ca832da0eca44a82ee7b0398547973a792",
+      "scope": "required sky roundtrip; reviewed normal entrance, vine, cloud traversal, tail and main return",
+      "review_fixture": "tests/fixtures/world31_branch_sky_native.json"
     }
   ],
   "rechecks": [

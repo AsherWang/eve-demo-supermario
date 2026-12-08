@@ -156,7 +156,7 @@
         "endpoint_kind": "transition",
         "reviewed_by": "Codex",
         "reviewed_at": "2026-12-08",
-        "evidence": "Reviewed normal 3-1 entrance, enemy route, flag1292, transition to3-2 at1956 and restored control2122. Frozen28f3c7a complete fixed2193-frame controller movie retains three lives with no death; all six zero-tolerance gates pass. Main route only: underground evidence is retained, sky-roundtrip remains pending and whole-level acceptance is not complete."
+        "evidence": "Reviewed normal 3-1 entrance, enemy route, flag1292, transition to3-2 at1956 and restored control2122. Frozen28f3c7a complete fixed2193-frame controller movie retains three lives with no death; all six zero-tolerance gates pass. Both required branches now have separate six-gate evidence and reviews."
       },
       "required_branches": [
         "underground-roundtrip",
@@ -164,8 +164,8 @@
       ],
       "branch_review": {
         "reviewed_by": "Codex",
-        "reviewed_at": "2026-12-08",
-        "evidence": "Underground reviewed and all six gates passed; sky traversal/return remains pending. Main route alone cannot complete this level.",
+        "reviewed_at": "2026-12-09",
+        "evidence": "Both controller-only roundtrips reviewed from normal entrance through traversal and main return; underground857 and sky2332 pass all six strict gates.",
         "branches": [
           {
             "id": "underground-roundtrip",
@@ -173,6 +173,13 @@
             "frame": 748,
             "movie_sha256": "f2046a1730e7ad8e909f35c7e8b6b0eb0d7c4e34adba1643379066e6fe4965cf",
             "evidence": "Reviewed normal entrance, original column38 pipe385, underground control475, floor traversal540, side exit600 and main return748.857 fixed controller frames, three lives, no death, all six zero-tolerance gates passed. Coin collection has separate three-power regression coverage."
+          },
+          {
+            "id": "sky-roundtrip",
+            "case": "world-3-1-branch-sky",
+            "frame": 2331,
+            "movie_sha256": "cf9c9cf3a396b3b7e58cf83c80f03df7c0f2f7224c78ade8216bb005a1bf6c6b",
+            "evidence": "Reviewed screenshots: normal entrance0, vine attachment/climb1183, sky control1595, cloud traversal1800, tail2180, main return2331. Original reaches x1489 and returns main x2600; three lives, no death. Frozen21c272c: all2332 images exact; artifacts, states, events, APU and audio PASS. Native review hashes: tests/fixtures/world31_branch_sky_native.json."
           }
         ]
       }

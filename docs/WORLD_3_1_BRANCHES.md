@@ -13,7 +13,11 @@ Underground has passed all six gates on the parent's frozen `17c025c`
 runtime, registered by main `6f08d25`: 857/857 exact images, artifact/state/
 event/APU/audio gates all pass. Main evidence is
 `local-parity/reports/world-3-1-branch-underground/summary.json` and capture
-root `local-parity/world31-underground-final-20261208`. Sky remains pending.
+root `local-parity/world31-underground-final-20261208`. Sky also passes all
+six gates on frozen `21c272c`: 2332/2332 exact images, no missing frames.
+Canonical evidence: `local-parity/reports/world-3-1-branch-sky/summary.json`.
+The diagnostic sections below retain their original failed/pending stages;
+the final review below supersedes those historical acceptance statuses.
 
 Latest integration includes shared fix `2690029`. The unchanged 857-frame
 movie now passes all selected state fields in
@@ -149,3 +153,44 @@ changes only that return condition. Parent handles the separate entry
 frames 1254-1257. CPU-031/comparison-031 still pass every selected state
 field after the map extension. Three-power branch regressions assert all
 three tail coins. Final native verification remains pending integration.
+
+## Final sky review (2026-12-09)
+
+`world31-branch-sky-six-032` passes artifacts, frames, states, events, APU,
+and audio with unchanged comparison tolerances. The frozen runtime is
+`21c272ca832da0eca44a82ee7b0398547973a792`; movie SHA256 is
+`cf9c9cf3a396b3b7e58cf83c80f03df7c0f2f7224c78ade8216bb005a1bf6c6b`.
+The original reference028 and its continuous-video provenance are reused;
+no successful capture was repeated for registration. Failed029/030 remain.
+
+The full normal-controller route retains three lives without death: sky
+control1595, maximum sky x1489, main return2331 at x2600. Reviewed native
+screenshots (and matching original frame hashes) are recorded in
+`tests/fixtures/world31_branch_sky_native.json`:
+
+| Frame | Visual review |
+| --- | --- |
+| 0 | Normal 3-1 castle entrance and snow course |
+| 1183 | Mario attached to the grown vine above the brick ledge |
+| 1595 | Vine emerging through the cloud floor, sky control restored |
+| 1800 | Mario traversing cloud floor below coins and moving platform |
+| 2180 | Cloud floor ends; the restored tail coins remain visible during departure |
+| 2331 | Mario back above the main snow course after branch return |
+
+Canonical evidence is archived in the main repository under
+`local-parity/{reference,actual,reports}/world-3-1-branch-sky`.
+All 4698 reference, 5705 actual and 14 report files were SHA256-checked
+against032. The canonical actual directory also carries
+`branch-frozen-manifest.json`; reports carry `review-contact-sheet.png`.
+The fixture records screenshot file hashes, summary/manifest hashes,
+roundtrip verification and all six gate results. `branch_review` now includes
+both required roundtrips; `world3_strict_evidence.json` includes the sky case.
+This registration changes no runtime, movie, comparator or tolerance and
+performs no new main-route or 2-4 capture.
+
+The canonical inventory check now reports **7/32 complete, 25 pending**,
+including all four World 3 levels. The check used main canonical artifacts
+and this worktree's updated inventory; full output is retained at
+`local-parity/world31-branch-sky-six-032/level-acceptance.json`.
+The earlier CPU fixture retains x1359 and its false six-gate flag as historical
+pre-fix data, explicitly superseded by `world31_branch_sky_native.json`.
