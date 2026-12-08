@@ -2214,7 +2214,8 @@ function projectedEnemyCameraX(g) {
     local p=g.player;
     local projectedCameraX = g.cameraX;
     if (p.nesXScroll > 0 && !p.scrollSideCollisionTimer &&
-        !(usesGroundObjectRuntime(g) && g.area=="sky" && p.previousY-(p.big?0:16)>=256)) {
+        !(usesGroundObjectRuntime(g) && g.area=="sky" &&
+          (groundObjectState(g).skyScrollLocked || p.previousY-(p.big?0:16)>=256))) {
         local positionForScroll = p.previousX - g.cameraX;
         if (positionForScroll >= 80.0) {
             local scroll = p.nesXScroll;
@@ -2573,7 +2574,8 @@ function updateCamera(g) {
         (!p.dead || p.deadTimer == 0.0) &&
         p.nesXScroll > 0 && !p.scrollSideCollisionTimer &&
         !((isWorld24(g) && g.world24.scrollLocked) || (isWorld34(g) && g.world34.scrollLocked)) &&
-        !(usesGroundObjectRuntime(g) && g.area=="sky" && p.previousY-(p.big?0:16)>=256)) {
+        !(usesGroundObjectRuntime(g) && g.area=="sky" &&
+          (groundObjectState(g).skyScrollLocked || p.previousY-(p.big?0:16)>=256))) {
         // Player_Pos_ForScroll is prepared from the preceding frame's player
         // position. ScrollHandler starts at $50; below $70 it removes one
         // pixel from displacements of two or more pixels.
@@ -2596,8 +2598,12 @@ function updateCamera(g) {
     // Main-area scrolling ends through ScrollLock/castle collision, not the
     // finite metatile extraction width; the castle walk can expose its tail.
     if(usesGroundObjectRuntime(g) && g.area=="main") maximum=g.areaWidth*TILE_SIZE;
-    // Sky end command at column 84 is consumed by the parser 22 columns ahead.
-    if(usesGroundObjectRuntime(g) && g.area=="sky") maximum=groundObjectState(g).descriptor.skyScrollColumns*TILE_SIZE;
+    // A parsed sky end command locks scrolling after this frame's movement.
+    if(usesGroundObjectRuntime(g) && g.area=="sky") {
+        local descriptor=groundObjectState(g).descriptor;
+        maximum=("skyScrollLockColumn" in descriptor?descriptor.skyScrollLockColumn:
+            descriptor.skyScrollColumns)*TILE_SIZE;
+    }
     g.cameraX = clampValue(g.cameraX, 0.0, maximum.tofloat());
     if(usesGroundObjectRuntime(g) && g.area=="sky") scrollAmount=g.cameraX-cameraBeforeScroll;
     // The PPU renders the frame from the left edge that existed before this
@@ -2636,7 +2642,16 @@ function updateVramAreaParserScheduler(g) {
     if(isWorld22Water(g)) parseWorld22AreaColumn(g,completedTask);
     if(isWorld34(g)) parseWorld34AreaColumn(g,completedTask);
     else if(isWorld24(g)) parseWorld24AreaColumn(g,completedTask);
-    if(usesGroundObjectRuntime(g)) parseWorld21PlantColumn(g,completedTask);
+    if(usesGroundObjectRuntime(g)) {
+        parseWorld21PlantColumn(g,completedTask);
+        local sky=groundObjectState(g);
+        if(g.area=="sky" && "skyScrollLockColumn" in sky.descriptor &&
+            (completedTask==7 || completedTask==3)) {
+            if(completedTask==7) sky.skyParserColumn=floor(g.cameraX/32).tointeger()*2+22;
+            local column=sky.skyParserColumn+(completedTask==3?1:0);
+            if(column==sky.descriptor.skyScrollLockColumn) sky.skyScrollLocked=!sky.skyScrollLocked;
+        }
+    }
     if (completedTask == 6 || completedTask == 5 ||
         completedTask == 2 || completedTask == 1 || completedTask == 0)
         g.vramBufferAddrCtrl = 6;

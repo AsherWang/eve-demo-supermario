@@ -312,7 +312,7 @@ function updateWorld21BonusReload(g) {
     if(frame==3 || (frame==21 && g.areaReloadTarget=="underground")) g.vramBufferAddrCtrl=3;
     else if(frame==21) g.vramBufferAddrCtrl=2;
     else if(frame>=9 && frame<=20) g.vramBufferAddrCtrl=6;
-    else if(frame==22 && isWorld31(g) && g.area=="main") g.vramBufferAddrCtrl=10;
+    else if(frame==22 && isWorld31(g) && g.area!="underground") g.vramBufferAddrCtrl=10;
 }
 
 function beginWorld21Block(g) {

@@ -19,6 +19,7 @@ function loadWorld21Sky(g) {
     g.area="sky";g.areaWidth=descriptor.skyMetatiles.len();
     g.cameraX=0;g.displayCameraX=0;
     g[groundObjectStateKey(g)]={descriptor=descriptor,baseTiles=[],springs=[],
+        skyScrollLocked=false,skyParserColumn=0,
         vines=[{x=64.0,y=240.0,height=0.0,maximum=96}],
         slotXFractions=[0.0,0.0,0.0,0.0,0.0],
         cloudPlatform={x=256.0,y=160.0,previousX=256.0,displayX=256.0,
@@ -104,7 +105,7 @@ function attachWorld21Vine(g) {
         local column=floor(vine.x/16);
         if(rowY<vine.y-vine.height+16 || rowY>=vine.y) continue;
         if(floor((p.x+2)/16)!=column && floor((p.x+13)/16)!=column) continue;
-        p.vineClimbing <- true;p.vineAuto <- false;p.vineX <- vine.x;p.climbSideFrames=0;
+        p.vineClimbing <- true;p.vineAuto <- g.area=="main" && canonicalY<32;p.vineX <- vine.x;p.climbSideFrames=0;
         p.x=vine.x+(p.facing>0?-7:7);
         p.nesXSpeed=0;p.nesXForce=0;p.vx=0;p.grounded=false;p.entranceFalling=false;
         break;
