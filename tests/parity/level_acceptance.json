@@ -148,7 +148,16 @@
         "world-3-1-branch-sky"
       ],
       "supplemental_cases": [],
-      "route_review": null,
+      "route_review": {
+        "case": "world-3-1-contact-clear",
+        "movie_sha256": "c563d9aa6232555e73feb1a771bd451d81fcbcf04c0a8241b43c9a161fae1a6e",
+        "entrance_frame": 0,
+        "exit_frame": 1956,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-08",
+        "evidence": "Reviewed normal 3-1 entrance, enemy route, flag1292, transition to3-2 at1956 and restored control2122. Frozen28f3c7a complete fixed2193-frame controller movie retains three lives with no death; all six zero-tolerance gates pass. Main route only: underground evidence is retained, sky-roundtrip remains pending and whole-level acceptance is not complete."
+      },
       "required_branches": [
         "underground-roundtrip",
         "sky-roundtrip"

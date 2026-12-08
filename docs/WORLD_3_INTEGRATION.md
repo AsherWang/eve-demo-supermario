@@ -101,3 +101,9 @@ python -m unittest discover -s tests/parity -p 'test_*.py'
 分支原生six013中完整性、状态、事件、APU、音频均通过，仅入口434-436和出口650-652六帧误蓝色背景。`17c025c`已修正为3-1夜景黑色；新冻结快照`world31-underground-final-20261208`复采中，尚不计作严格完成。云区仍需正常输入遍历/返回及严格六项证据。
 
 地下分支最终结果：`world31-underground-final-20261208`（冻结17c025c）全857帧六项全部通过，画面零差异。已审核正常入口、实际管道、房间遍历及主图返回，登记为3-1必需分支；主线和云区尚未完成，整关不计通过。99项Python测试在此集成状态通过。
+
+## 3-1 主线严格证据登记（2026-12-08）
+
+`world31-main-final-20261208`（冻结 `28f3c7a`）的 `world-3-1-contact-clear` 全2193帧六门通过，逐像素零差异、事件零帧容差、PCM逐字节一致。审核轨迹为正常入口0、触旗1292、进入3-2加载1956、恢复控制2122，全程三命无死亡。电影原始SHA256为 `c563d9aa6232555e73feb1a771bd451d81fcbcf04c0a8241b43c9a161fae1a6e`；已逐文件核对并归档到主仓 `local-parity/{reference,actual,reports}/world-3-1-contact-clear`，登记 `world3_strict_evidence.json` 与3-1 `route_review`。
+
+此前主线待修复记录为历史诊断。地下分支 `6f08d25` 的857帧六门证据及branch review原样保留；sky-roundtrip仍未完成，3-1整关保持pending，不增加whole-level通过数。本次仅登记已有冻结证据，未修改runtime、movie、比较器或容差，未重新采集。
