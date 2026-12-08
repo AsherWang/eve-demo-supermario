@@ -11,6 +11,20 @@ entrance, traversal, and return, plus all six original comparison gates.
 Parser captures and injected branch fixtures are map/unit evidence only.
 No branch has passed all six gates yet.
 
+Latest integration includes shared fix `2690029`. The unchanged 857-frame
+movie now passes all selected state fields in
+`local-parity/world31-branch-pipe-comparison-014/state-report.json` against
+reference-007. CPU-014 enters at 475 and returns at 748, three lives, no death.
+The earlier 108-frame and page-coordinate differences below are historical,
+resolved by that shared fix. `world31-branch-pipe-six-013` is the frozen
+post-fix six-gate run; strict acceptance remains pending its full results.
+
+The completed pre-fix `world31-branch-pipe-six-012` preserves all six failures:
+857 image pairs, 622 exact matches; first pixel mismatch is 434. Its artifact
+failure is APU replay write mismatch, not missing images. Run 009 failed to
+load the missing native audio DLL; restored main's existing native/bin before
+012. The wrapper now checks that prerequisite before freezing or waiting.
+
 ## Underground
 
 The actual entrance is column **38**, row **9**, metatiles `$10/$11`.
@@ -30,7 +44,7 @@ Movie SHA256: `f2046a1730e7ad8e909f35c7e8b6b0eb0d7c4e34adba1643379066e6fe4965cf`
   1024 from frame 434, host camera 0; original player x1048 at frame 458,
   host x24. These are page-coordinate differences, not permission to relax
   state comparison.
-- Both start the side pipe on frame 574. Original begins reload at 626;
+- Both started the side pipe on frame 574 in this historical capture. Original begins reload at 626;
   host at 734 (108 frames late). First horizontal acceleration difference
   is frame 575. These shared-runtime findings are reported to the parent;
   the branch worker does not edit shared implementation files.

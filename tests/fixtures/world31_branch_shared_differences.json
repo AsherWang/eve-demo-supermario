@@ -1,0 +1,43 @@
+{
+  "status": "Historical differences resolved by shared commit 2690029; selected state comparison-014 passes. Strict six gates pending.",
+  "movie": "tests/parity/movies/world-3-1-branch-underground.json",
+  "reference": "local-parity/world31-branch-pipe-reference-007",
+  "actual_cpu": "local-parity/world31-branch-pipe-cpu-007",
+  "differences": [
+    {
+      "frame": 434,
+      "field": "camera_x",
+      "original": 1024,
+      "host": 0
+    },
+    {
+      "frame": 458,
+      "field": "player.x",
+      "original": 1048,
+      "host": 24
+    },
+    {
+      "frame": 575,
+      "field": "player.x_acceleration_fraction",
+      "original": 144,
+      "host": 68
+    },
+    {
+      "frame": 576,
+      "field": "player.x_speed_raw",
+      "original": 9,
+      "host": 8
+    },
+    {
+      "frame": 626,
+      "field": "rom_state.oper_mode_task",
+      "original": 0,
+      "host": 3
+    }
+  ],
+  "return_control": {
+    "original": 748,
+    "host": 856
+  },
+  "scope": "Controller-only normal entrance, no gameplay state injection; no shared files changed by branch worker"
+}

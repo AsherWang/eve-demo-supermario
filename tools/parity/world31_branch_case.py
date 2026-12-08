@@ -8,7 +8,7 @@ import subprocess
 import sys
 import time
 from common import load_movie, sha256_file, tool_path
-from world23_capture_lock import lock_directory
+from world23_capture_lock import lock_directory, capture_lock
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -17,7 +17,10 @@ def main():
     parser.add_argument('--movie', type=Path, required=True)
     parser.add_argument('--rom', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--reference', type=Path, help='Reuse complete capture of the exact same movie')
     args = parser.parse_args()
+    if not (ROOT / 'native/bin/mario_audio.dll').is_file():
+        parser.error('Missing native/bin/mario_audio.dll; build or restore it before capture')
     movie = load_movie(args.movie)
     if (movie.get('world'), movie.get('level'), movie.get('checkpoint_page', 0)) != (3, 1, 0):
         parser.error('Normal World 3-1 entrance required')
@@ -33,6 +36,12 @@ def main():
         shutil.copytree(ROOT / name, frozen / name, ignore=shutil.ignore_patterns('__pycache__'))
     if (ROOT / 'native/bin').exists():
         shutil.copytree(ROOT / 'native/bin', frozen / 'native/bin')
+    if args.reference:
+        ref = args.reference.resolve()
+        ref_manifest = json.loads((ref / 'manifest.json').read_text())
+        if ref_manifest['movie_sha256'] != sha256_file(args.movie) or not ref_manifest.get('continuous_video_passed'):
+            raise ValueError('Reference movie hash/provenance mismatch')
+        shutil.copytree(ref, out / 'case/reference' / movie['name'])
     saved_movie = out / 'movie.json'
     shutil.copy2(args.movie, saved_movie)
     manifest = dict(commit=subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),
@@ -59,6 +68,14 @@ def main():
             raise TimeoutError('Capture remains occupied; frozen evidence preserved')
         time.sleep(1)
     with (out / 'case.log').open('w', encoding='utf-8') as log:
+        if args.reference:
+            actual_command = [sys.executable, str(frozen / 'tools/parity/run_actual.py'),
+                '--movie', str(saved_movie), '--project', str(frozen),
+                '--output', str(out / 'case/actual' / movie['name']), '--timeout', '600']
+            with capture_lock('world31-branch-actual', wait_seconds=1200):
+                subprocess.run(actual_command, cwd=frozen, env=env, stdout=log, stderr=subprocess.STDOUT, check=True)
+            # The actual lock is released before run_case acquires its own.
+            command.append('--skip-runs')
         result = subprocess.run(command, cwd=frozen, env=env, stdout=log, stderr=subprocess.STDOUT)
     print(f'Case exit {result.returncode}: {out / "case.log"}', flush=True)
     return result.returncode

@@ -18,7 +18,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--target',choices=['underground','sky'],required=True)
     p.add_argument('--output',type=Path,required=True)
-    p.add_argument('--goal',choices=['entry','ledge','base','ground'],default='entry');p.add_argument('--prefix',type=Path);p.add_argument('--prefix-frames',type=int)
+    p.add_argument('--goal',choices=['entry','ledge','base','ground','runup','vine','climb','top'],default='entry');p.add_argument('--prefix',type=Path);p.add_argument('--prefix-frames',type=int)
     p.add_argument('--steps',type=int,default=140);p.add_argument('--beam',type=int,default=60)
     p.add_argument('--stride',type=int,default=4)
     p.add_argument('--save-best',action='store_true')
@@ -106,16 +106,26 @@ if(found!=null) {
         replacements.update(TARGET_X='2072',TARGET_Y='112',GOAL='p.grounded && p.x>=2064 && p.x<=2111 && p.y+p.height==128')
     if args.goal=='ground':
         replacements.update(TARGET_X='2132',TARGET_Y='192',GOAL='p.grounded && p.x>=2112 && p.x<=2140 && p.y+p.height==208')
+    if args.goal=='runup':
+        replacements.update(TARGET_X='2180',TARGET_Y='192',GOAL='p.grounded && p.x>=2170 && p.x<=2196 && p.nesXSpeed<=-16')
+    if args.goal=='climb':
+        replacements.update(TARGET_X='2089',TARGET_Y='48',GOAL='("vineClimbing" in p) && p.vineClimbing && g.area=="main"',FOLLOWUP='1600')
+    if args.goal=='top':
+        replacements.update(TARGET_X='2110',TARGET_Y='64',GOAL='p.grounded && p.x>=2096 && p.x<=2111 && p.y+p.height==80')
     if args.target_x is not None:replacements['TARGET_X']=str(args.target_x)
     if args.target_y is not None:replacements['TARGET_Y']=str(args.target_y)
     # The inner stepping loop also needs the player's local name.
     code=code.replace('advance(g,mask);path.append(mask);\n    if', 'advance(g,mask);path.append(mask);local p=g.player;\n    if')
     for key,value in replacements.items():code=code.replace(key,value)
     script=out/'search.nut';script.write_text(code,encoding='utf-8',newline='\n')
-    r=subprocess.run([str(tool_path('eve')),'run','--no-window','-r',str(script)],cwd=prepare(out/'runtime'),capture_output=True,text=True,timeout=600)
-    (out/'engine.log').write_text(r.stdout+'\n'+r.stderr,encoding='utf-8')
-    print('\n'.join(l for l in r.stdout.splitlines() if not l.startswith('MASKS ')))
-    rows=[json.loads(l[6:]) for l in r.stdout.splitlines() if l.startswith('MASKS ')]
+    # Write directly to disk so a timeout retains partial search evidence.
+    runtime=prepare(out/'runtime')
+    with (out/'engine.log').open('w',encoding='utf-8') as log:
+        r=subprocess.run([str(tool_path('eve')),'run','--no-window','-r',str(script)],
+            cwd=runtime,stdout=log,stderr=subprocess.STDOUT,text=True,timeout=600)
+    stdout=(out/'engine.log').read_text(encoding='utf-8')
+    print('\n'.join(l for l in stdout.splitlines() if not l.startswith('MASKS ')))
+    rows=[json.loads(l[6:]) for l in stdout.splitlines() if l.startswith('MASKS ')]
     if r.returncode or not rows:raise RuntimeError('No candidate; inspect engine.log')
     (out/'movie.json').write_text(json.dumps(movie_from_masks(rows[-1],args.target),indent=2)+'\n',encoding='utf-8',newline='\n')
 
