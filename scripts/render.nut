@@ -838,7 +838,7 @@ function drawEnemy(g, e) {
     // OAM writer has already hidden.
     if (e.x < g.cameraX && g.level!=3 && !usesGroundObjectRuntime(g)) return;
     local visualState = e.displayState;
-    local levelTexture=g.level==3?world13EnemyTexture(g,e,visualState):null;
+    local levelTexture=isWorld42(g)?world42EnemyTexture(g,e,visualState):g.level==3?world13EnemyTexture(g,e,visualState):null;
     local texture = null;
     // Shell collision bounds shorten while keeping the same feet position.
     // Recover the invariant sprite origin instead of mixing a delayed pose
@@ -922,7 +922,7 @@ function drawEnemy(g, e) {
         (visualState=="walking" || visualState=="falling" ||
          (visualState=="defeated" && "defeatedMotionRaw" in e && e.defeatedMotionRaw!=4))) drawX=e.displayX;
     if(usesGroundObjectRuntime(g) && e.kind=="koopa" && (visualState=="shell" || visualState=="shellMoving")) {
-        drawX=e.displayX;drawY=e.displayY+e.displayHeight-24.0+3.0;
+        drawX=e.displayX;drawY=e.displayY+e.displayHeight-24.0+(("beetle" in e && e.beetle)?2.0:3.0);
     }
     if (g.level == 3) {
         if (e.kind == "koopa") {
@@ -1480,7 +1480,7 @@ function renderGameScene(g) {
         (g.level == 2 && g.state == "world12Pipe") ||
         (hasPipeAreaTasks(g) &&
             (pipeAreaTaskState(g).behindPipe || pipeAreaTaskState(g).phase=="rise"));
-    if((usesGroundObjectRuntime(g) || isWorld22(g)) && "displayBehindBackground" in g.player)
+    if((usesGroundObjectRuntime(g) || hasPipeAreaTasks(g)) && "displayBehindBackground" in g.player)
         playerBehindBackground=g.player.displayBehindBackground;
     local playerHidden = g.state == "areaReload" || (usesGroundObjectRuntime(g) && g.state=="deathEntrance") || ("displayVisible" in g.player && !g.player.displayVisible) || (isWorld44(g) && g.world44.drawAllHidden) || (isWorld34(g) && g.world34.drawAllHidden) || (isWorld24(g) && g.world24.drawAllHidden);
     if (playerBehindBackground && !playerHidden) drawPlayer(g);
@@ -1533,6 +1533,7 @@ function renderGameScene(g) {
     else if (isWorld24(g)) drawWorld24Actors(g, false);
     else if (g.level == 4) drawWorld14Actors(g, false);
     if(usesGroundObjectRuntime(g)) drawWorld21Actors(g,false);
+    if(isWorld42(g)) drawWorld42Actors(g);
     if(isWorld22Water(g)) drawWorld22Enemies(g);
     if(isWorld23(g)) drawWorld23Actors(g);
     if (!playerBehindBackground && !playerHidden) drawPlayer(g);

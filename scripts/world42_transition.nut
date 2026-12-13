@@ -2,7 +2,7 @@
 // Counters are the ROM's task timers; no controller movie/frame conditions.
 function initializeWorld42Transition(g,target,phase) {
     local random="world42Transition" in g?g.world42Transition.random:[165,0,0,0,0,0,0];
-    local t={phase=phase,target=target,behindPipe=phase=="side",areaTimer=0,
+    local t={phase=phase,target=target,behindPipe=phase=="side" || phase=="down",areaTimer=0,
         screenTask=12,columns=0,operTask=3,engineTask=7,screenDisabled=false,
         playerYHigh=1,hudTimeReady=phase!="intro",random=random};
     if(phase=="side") {t.areaTimer=g.cameraX>=256?0x34:0xa0;t.engineTask=2;}
@@ -59,6 +59,7 @@ function updateWorld42Transition(g) {
     local t=g.world42Transition,p=g.player;
     if(t.phase=="done") return false;
     if(t.phase=="blockedDestination") return true;
+    t.risePass <- t.phase=="rise";
     if(g.colorPhasePending && g.vramBufferAddrCtrl!=6) {
         g.displayColorPhase=g.pendingColorPhase;g.colorPhasePending=false;
     }

@@ -1721,7 +1721,8 @@ function updateFireballs(g, dt) {
             if (!enemy.alive || enemy.state == "defeated" || enemy.state == "flipped") continue;
             if (!overlaps(fireball.x, fireball.y, fireball.width, fireball.height,
                           enemy.x, enemy.y, enemy.width, enemy.height)) continue;
-            if(isWarpEntryBeetle(enemy)) {explodeFireball(fireball);break;}
+            // The fireball explodes, but either Beetle marker remains immune.
+            if(isWarpEntryBeetle(enemy) || ("beetle" in enemy && enemy.beetle)) {explodeFireball(fireball);break;}
             launchDefeatedEnemy(g, enemy);
             parityRecordEvent(g, "gameplay", "fireball_enemy_hit",
                 ",\"enemy\":\"" + enemy.kind + "\"");
