@@ -457,6 +457,7 @@ function startJumpingCoin(g, tx, ty) {
             frame = g.coinEffect.frame,
             scoreFrame = g.coinEffect.scoreFrame,
             scorePhaseOffset = "scorePhaseOffset" in g.coinEffect?g.coinEffect.scorePhaseOffset:0,
+            scoreOriginOffset = "scoreOriginOffset" in g.coinEffect?g.coinEffect.scoreOriginOffset:0,
             spawnCarryYOffset = g.coinEffect.spawnCarryYOffset
         });
     }
@@ -478,6 +479,7 @@ function startJumpingCoin(g, tx, ty) {
     // inherited clear carry subtracts 17 instead.  Preserve that original
     // 6502 side effect instead of special-casing a capture frame.
     g.coinEffect.spawnCarryYOffset = occupiedMiscSlot ? 1.0 : 0.0;
+    g.coinEffect.scoreOriginOffset <- 0;
 }
 
 function retainOldTileForPpu(g, tx, ty, tile) {
@@ -540,6 +542,8 @@ function collectCoinAboveBlock(g, tx, ty) {
         coin.visualErasePending <- true;
         g.vramBufferAddrCtrl=6;
         startJumpingCoin(g,tx,ty);
+        // SetupJumpCoin uses ADC for the background coin origin, not CoinBlock SBC.
+        if(isWorld42(g)) {g.coinEffect.spawnCarryYOffset=1;g.coinEffect.scoreOriginOffset=1;}
         awardCoin(g,true);
         return;
     }
@@ -3059,7 +3063,7 @@ function updatePlayerAnimationState(g, allowInput=true) {
         // (downward) Y speed.  The US ROM trace therefore reloads $04 while
         // FlagpoleSlide forces down input. ProcessPlayerAction advances
         // AnimCtrl over the exclusive upper bound $02.
-        p.playerAnimTimerSet = (isWorld31(g) || isWorld32(g) || isWorld43(g))?world32FlagAnimationTimer(g):4;
+        p.playerAnimTimerSet = (isWorld31(g) || isWorld32(g) || isWorld42(g) || isWorld43(g))?world32FlagAnimationTimer(g):4;
         if (p.nesYSpeed == 0) {
             p.animationFrame = -5;
             p.playerAnimCtrl = 0;

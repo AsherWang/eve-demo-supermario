@@ -1054,7 +1054,7 @@ function coinEffectDrawY(effect) {
     // DrawFloateyNumber_Coin retains the coin's Y, then raises the number.
     local scoreIndex = effect.scoreFrame-("scorePhaseOffset" in effect?effect.scorePhaseOffset:0);
     if (scoreIndex < 0) scoreIndex = 0;
-    return effect.y - 5.0 - floor(scoreIndex / 2.0);
+    return effect.y - 5.0 - floor(scoreIndex / 2.0) + ("scoreOriginOffset" in effect?effect.scoreOriginOffset:0);
 }
 
 function drawCoinEffect(g, effect) {
@@ -1333,6 +1333,7 @@ function renderGameScene(g) {
         if(t.phase=="initialize" || t.phase=="screen" || t.phase=="secondary" || t.phase=="setup") {
             local sky=t.phase!="screen" || g.nesFrameCounter<=1 || t.screenTask>=(t.target=="water"?11:12);
             if(isWorld42(g) && g.area=="underground" && t.screenTask>=9) sky=false;
+            if(isWorld42(g) && t.sourceUnderground && (t.phase=="initialize" || t.phase=="screen" && t.screenTask<=1)) sky=false;
             screenRect(0,0,256,240,sky?146.0/255:0,sky?144.0/255:0,sky?1.0:0);return;
         }
     }
@@ -1556,6 +1557,7 @@ function renderGameScene(g) {
     if (!playerBehindBackground && !playerHidden) drawPlayer(g);
     if(usesGroundObjectRuntime(g) && g.area!="underground")
         screenTexture(assets.world21.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
+    if(isWorld42(g) && g.area=="underground") screenTexture(assets.world42.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld22Water(g)) screenTexture(assets.world22.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld43(g)) screenTexture(assets.world43.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(!hudBeforeSprites) drawHud(g);
