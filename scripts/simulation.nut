@@ -1334,7 +1334,7 @@ function updateLevelCoins(g) {
             if (floor(coin.x / TILE_SIZE).tointeger() == tx &&
                 floor(coin.y / TILE_SIZE).tointeger() == ty) {
                 coin.active = false;
-                if(g.level==3 || usesGroundObjectRuntime(g) || isWorld24(g) || isWorld34(g) || isWorld22Water(g)) coin.visualErasePending <- true;
+                if(g.level==3 || usesGroundObjectRuntime(g) || isWorld24(g) || isWorld34(g) || isWorld44(g) || isWorld22Water(g)) coin.visualErasePending <- true;
                 // EraseCoinMetatile writes through the second VRAM buffer.
                 g.vramBufferAddrCtrl = 6;
                 awardCoin(g);
@@ -2552,7 +2552,7 @@ function updateEffects(g, dt) {
         // The first block pass queues the background erase in primary VRAM.
         if(usesGroundObjectRuntime(g) && g.bump.frame==1) g.bump.backgroundErasePending <- true;
         // Castle block OAM finishes before the primary VRAM restoration.
-        if (g.bump.frame > ((isWorld24(g) || isWorld34(g))?18:15)) g.bump.active = false;
+        if (g.bump.frame > ((isWorld24(g) || isWorld34(g) || isWorld44(g))?18:15)) g.bump.active = false;
     }
     updateCoinEffect(g, g.coinEffect, dt);
     for (local effectIndex = g.archivedCoinEffects.len() - 1;
@@ -2592,7 +2592,7 @@ function updateCamera(g) {
          (g.state == "endLevel" && !g.endLevelScrollLocked)) &&
         (!p.dead || p.deadTimer == 0.0) &&
         p.nesXScroll > 0 && !p.scrollSideCollisionTimer &&
-        !((isWorld24(g) && g.world24.scrollLocked) || (isWorld34(g) && g.world34.scrollLocked)) &&
+        !((isWorld24(g) && g.world24.scrollLocked) || (isWorld34(g) && g.world34.scrollLocked) || (isWorld44(g) && g.world44.scrollLocked)) &&
         !(usesGroundObjectRuntime(g) && g.area=="sky" &&
           (groundObjectState(g).skyScrollLocked || p.previousY-(p.big?0:16)>=256))) {
         // Player_Pos_ForScroll is prepared from the preceding frame's player
@@ -2659,7 +2659,8 @@ function updateVramAreaParserScheduler(g) {
     g.vramAreaParserTask -= 1;
     local completedTask = g.vramAreaParserTask;
     if(isWorld22Water(g)) parseWorld22AreaColumn(g,completedTask);
-    if(isWorld34(g)) parseWorld34AreaColumn(g,completedTask);
+    if(isWorld44(g)) parseWorld44AreaColumn(g,completedTask);
+    else if(isWorld34(g)) parseWorld34AreaColumn(g,completedTask);
     else if(isWorld24(g)) parseWorld24AreaColumn(g,completedTask);
     if(usesGroundObjectRuntime(g)) {
         parseWorld21PlantColumn(g,completedTask);
@@ -3074,6 +3075,7 @@ function updateDeathReload(g) {
     if(isWorld22(g)) {updateWorld22DeathReload(g);return;}
     if(usesGroundObjectRuntime(g)) {updateWorld21DeathReload(g);return;}
     if(isWorld23(g)) {updateWorld23DeathReload(g);return;}
+    if(isWorld44(g)) {updateWorld44DeathReload(g);return;}
     if(isWorld34(g)) {updateWorld34DeathReload(g);return;}
     if(isWorld43(g)) {updateWorld43DeathReload(g);return;}
     if(isWorld33(g)) {updateWorld33DeathReload(g);return;}
@@ -3264,7 +3266,7 @@ function updateNextStageLoad(g) {
         g.vramBufferAddrCtrl = 6;
     else if (g.stageLoadFrames == 160)
         g.vramBufferAddrCtrl = g.level==4?4:2;
-    if (g.stageLoadFrames == 161 && (isWorld31(g) || isWorld32(g))) g.vramBufferAddrCtrl=10; // Snow palette packet.
+    if (g.stageLoadFrames == 161 && (isWorld31(g) || isWorld32(g) || isWorld51(g))) g.vramBufferAddrCtrl=10; // Snow palette packet.
     if (g.stageLoadFrames == 164) {
         parityRecordEvent(g, "music", g.level==4?"castle":"overworld");
         g.soundEvents.append("resume_music");
@@ -3390,7 +3392,7 @@ function simulateFixed(g, dt) {
         }
         return;
     }
-    if (g.level == 4 && (isWorld34(g)?updateWorld34Transition(g):(isWorld24(g)?updateWorld24Transition(g):updateWorld14Transition(g)))) {
+    if (g.level == 4 && (isWorld44(g)?updateWorld44Transition(g):isWorld34(g)?updateWorld34Transition(g):(isWorld24(g)?updateWorld24Transition(g):updateWorld14Transition(g)))) {
         if(g.player.playerAnimTimer>0) g.player.playerAnimTimer-=1;
         updatePlayerAnimationState(g);
         preparePlayerPresentation(g);
@@ -3408,8 +3410,8 @@ function simulateFixed(g, dt) {
     }
     // NMI consumes exactly one selected VRAM buffer.  Preserve the selection
     // made by the preceding gameplay pass before preparing this pass's state.
-    if((isWorld24(g) || isWorld34(g)) && g.vramBufferAddrCtrl==8) g.colorPhasePending=false;
-    local secondaryBufferWasSelected = g.vramBufferAddrCtrl == 6 || ((isWorld24(g) || isWorld34(g)) && g.vramBufferAddrCtrl==8);
+    if((isWorld24(g) || isWorld34(g) || isWorld44(g)) && g.vramBufferAddrCtrl==8) g.colorPhasePending=false;
+    local secondaryBufferWasSelected = g.vramBufferAddrCtrl == 6 || ((isWorld24(g) || isWorld34(g) || isWorld44(g)) && g.vramBufferAddrCtrl==8);
     if(usesGroundObjectRuntime(g)) consumeWorld21BlockRestorations(g,secondaryBufferWasSelected);
     if(usesGroundObjectRuntime(g) && !secondaryBufferWasSelected && "backgroundErasePending" in g.bump)
         g.bump.backgroundErasePending=false;
@@ -3536,7 +3538,8 @@ function simulateFixed(g, dt) {
             else if (isWorld33(g)) updateWorld33Actors(g);
             else if (isWorld23(g)) updateWorld23Actors(g);
             else if (g.level == 3) updateWorld13Actors(g);
-            if (isWorld34(g)) updateWorld34Actors(g);
+            if (isWorld44(g)) updateWorld44Actors(g);
+            else if (isWorld34(g)) updateWorld34Actors(g);
             else if (isWorld24(g)) updateWorld24Actors(g);
             else if (g.level == 4) updateWorld14Actors(g);
             if(usesGroundObjectRuntime(g)) updateWorld21Actors(g);
