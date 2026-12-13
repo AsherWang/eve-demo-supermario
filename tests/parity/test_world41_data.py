@@ -32,6 +32,17 @@ class World41DataTests(unittest.TestCase):
         self.assertEqual(main[133][7], 0x11)
         self.assertEqual(main[116][7], 0x12)
 
+    def test_terminal_camera_has_complete_floor(self):
+        main = array('scripts/generated/world41_map.nut', 'ROM_WORLD_4_1_METATILES')
+        manifest = json.loads((ROOT / 'assets/world41/map-manifest.json').read_text())
+        self.assertEqual(manifest['world'], 4)
+        self.assertEqual(len(main), manifest['width'])
+        # The castle locks the camera at X3561, exposing column238 at the right.
+        self.assertGreater(len(main) * 16, 3561 + 255)
+        self.assertEqual(main[238][-2:], [0x54, 0x54])
+        self.assertEqual(hashlib.sha256((ROOT / manifest['output']).read_bytes()).hexdigest(),
+                         manifest['output_sha256'])
+
     def test_bonus_capture(self):
         manifest = json.loads((ROOT / 'assets/world41/branch-maps-manifest.json').read_text())
         source = ROOT / 'scripts/generated/world41_branch_maps.nut'

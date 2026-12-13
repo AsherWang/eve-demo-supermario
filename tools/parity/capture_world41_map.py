@@ -12,7 +12,9 @@ from world41_reference import build_world41_origin_lua
 
 
 ROOT = Path(__file__).resolve().parents[2]
-WIDTH = 238
+# Include the entire final nametable page. The locked goal camera is X=3561,
+# so its rightmost nine pixels still display column 238.
+WIDTH = 240
 
 
 def main() -> None:
@@ -153,7 +155,7 @@ end,emu.eventType.endFrame)
     manifest = {
         "rom_sha256": sha256_file(args.rom),
         "parser_cpu_address": hex(offset + 0x8000),
-        "world": 3,
+        "world": 4,
         "stage": 1,
         "area_pointer": 0x22,
         "area_data_address": hex(area_start),

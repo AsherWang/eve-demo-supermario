@@ -1,13 +1,13 @@
 {
   "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
   "parser_cpu_address": "0x88ae",
-  "world": 3,
+  "world": 4,
   "stage": 1,
   "area_pointer": 34,
   "area_data_address": "0xa539",
-  "width": 238,
+  "width": 240,
   "height": 13,
-  "columns": 238,
+  "columns": 240,
   "capture_mode": "continuous-forward-with-verified-tail",
   "tail_overlap_columns": [],
   "fixture_player_above_terrain": true,
@@ -15,10 +15,10 @@
   "fixture_enemy_contact_immunity": true,
   "runtime_implemented": false,
   "output": "scripts/generated/world41_map.nut",
-  "output_sha256": "8128c3c5a2adf784e806a01d42ef8f55f707f7275a727da5727b150db35e2221",
-  "capture_script_sha256": "4cd9d86a4152c20abbafa9ad3e8c8d196a03b3836340f3d5e1a770eea4dd9333",
+  "output_sha256": "a85c3d542dd85a6b91920f2206edc82926b41eb9a4db60317f03c0cf3d254257",
+  "capture_script_sha256": "996d2775fbdf50e2ea8c7fc40ed6aab27ba3786f157b6fefa133b68fb9d866ac",
   "columns_sha256": "9e88cb1a159708345145ecff496532f84899a348c44de9e9d07143b283ccd509",
   "tail_columns_sha256": null,
   "tail_capture_script_sha256": null,
-  "generator_sha256": "24746b5e73dc12a5ced801cfae7d65a64da6fa473c66cf919dbe316f85829666"
+  "generator_sha256": "092428d5469e710aed7e3c803d71de23e73ab03d8cea55ddba5f47943a35ca2c"
 }
