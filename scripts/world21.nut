@@ -249,6 +249,7 @@ function restoreWorld21Main(g,page=7) {
     // inside the return pipe.
     g.goombas=[];decodeWorld11Enemies(g,g[groundObjectStateKey(g)].descriptor.enemies);
     if(isWorld31(g)) initializeWorld31EnemySchedule(g);
+    if(isWorld41(g)) initializeWorld41EnemySchedule(g);
     foreach(plant in g.plants) {
         plant.y=plant.baseY;plant.direction=1;plant.moving=false;plant.timer=0;
         plant.active=false;plant.awake=false;plant.retired=false;plant.slot=-1;
@@ -564,6 +565,7 @@ function drawWorld21Actors(g,behind) {
 
 function updateWorld21DeathReload(g) {
     if(isWorld31(g) && g.deathReloadFrames==0) deactivateWorld31HammerBros(g);
+    if(isWorld41(g) && g.deathReloadFrames==0) deactivateWorld41Enemies(g);
     g.deathReloadFrames+=1;
     local frame=g.deathReloadFrames;
     if(frame==1) {

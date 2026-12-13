@@ -9,6 +9,7 @@ function createAreaState() {
 }
 
 function clearAreaObjects(g) {
+    if("lakitu" in g) g.lakitu.enabled=false;
     local fresh=createAreaState();
     foreach(key,value in fresh) g[key]=value;
 }

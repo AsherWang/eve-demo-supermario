@@ -3353,6 +3353,8 @@ function preparePlayerPresentation(g) {
 
 function simulateFixed(g, dt) {
     if(isWorld31(g) && "world31Random" in g) hammerBrosAdvanceRandom(g.world31Random);
+    // NMI's LFSR continues through pipes, TimerControl and loading screens.
+    if(isWorld41(g)) hammerBrosAdvanceRandom(world41SharedRandom(g));
     if(isWorld22(g) || g.world==3 || isWorld43(g)) {
         g.displayFireworks <- [];foreach(burst in g.fireworks) g.displayFireworks.append(clone burst);
     }
