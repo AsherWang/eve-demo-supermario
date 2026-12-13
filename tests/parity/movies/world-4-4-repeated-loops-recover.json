@@ -1,0 +1,803 @@
+{
+  "schema": "smb-parity-movie-v1",
+  "name": "world-4-4-repeated-loops-recover",
+  "level_id": "4-4",
+  "world": 4,
+  "level": 4,
+  "frames": 2947,
+  "description": "Fixed controller candidate from normal small-Mario entrance. Must pass fresh whole-route verification; no strict parity claim.",
+  "reference_bootstrap": {
+    "frames": 800,
+    "inputs": [
+      {
+        "start": 40,
+        "end": 46,
+        "buttons": [
+          "start"
+        ]
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "start": 1,
+      "end": 8,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 9,
+      "end": 24,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 25,
+      "end": 40,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 41,
+      "end": 56,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 57,
+      "end": 64,
+      "buttons": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "start": 65,
+      "end": 80,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 81,
+      "end": 88,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 89,
+      "end": 104,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 105,
+      "end": 120,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 121,
+      "end": 136,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 137,
+      "end": 144,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 145,
+      "end": 152,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 153,
+      "end": 176,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 177,
+      "end": 184,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 185,
+      "end": 200,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 201,
+      "end": 208,
+      "buttons": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "start": 209,
+      "end": 399,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 400,
+      "end": 422,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 423,
+      "end": 432,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 433,
+      "end": 440,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 441,
+      "end": 448,
+      "buttons": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "start": 449,
+      "end": 456,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 457,
+      "end": 464,
+      "buttons": [
+        "a",
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 465,
+      "end": 504,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 505,
+      "end": 520,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 521,
+      "end": 536,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 537,
+      "end": 544,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 545,
+      "end": 829,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 830,
+      "end": 836,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 837,
+      "end": 846,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 847,
+      "end": 854,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 855,
+      "end": 886,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 887,
+      "end": 902,
+      "buttons": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "start": 903,
+      "end": 934,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 935,
+      "end": 950,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 951,
+      "end": 958,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 959,
+      "end": 1014,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1015,
+      "end": 1046,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1047,
+      "end": 1318,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1319,
+      "end": 1326,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1327,
+      "end": 1334,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1335,
+      "end": 1342,
+      "buttons": [
+        "a",
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 1343,
+      "end": 1358,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1359,
+      "end": 1374,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1375,
+      "end": 1382,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1383,
+      "end": 1398,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1399,
+      "end": 1422,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1423,
+      "end": 1438,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1439,
+      "end": 1454,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1455,
+      "end": 1462,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1463,
+      "end": 1470,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1471,
+      "end": 1478,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1479,
+      "end": 1486,
+      "buttons": [
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 1487,
+      "end": 1510,
+      "buttons": [
+        "a",
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 1511,
+      "end": 1518,
+      "buttons": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "start": 1519,
+      "end": 1526,
+      "buttons": [
+        "a",
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 1527,
+      "end": 1534,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1535,
+      "end": 1542,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1543,
+      "end": 1558,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1559,
+      "end": 1590,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1591,
+      "end": 1598,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1599,
+      "end": 1606,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1607,
+      "end": 1614,
+      "buttons": [
+        "b"
+      ]
+    },
+    {
+      "start": 1615,
+      "end": 1622,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1623,
+      "end": 1630,
+      "buttons": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "start": 1631,
+      "end": 1638,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1639,
+      "end": 1646,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1647,
+      "end": 1662,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1663,
+      "end": 1670,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1671,
+      "end": 1758,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1759,
+      "end": 1766,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1767,
+      "end": 1798,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1799,
+      "end": 1806,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1807,
+      "end": 1822,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1823,
+      "end": 1830,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1831,
+      "end": 1854,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1855,
+      "end": 1862,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1863,
+      "end": 1902,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1903,
+      "end": 1910,
+      "buttons": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "start": 1911,
+      "end": 1918,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1919,
+      "end": 1942,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1943,
+      "end": 1966,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1967,
+      "end": 1974,
+      "buttons": [
+        "a",
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 1975,
+      "end": 1982,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1983,
+      "end": 1998,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1999,
+      "end": 2022,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 2023,
+      "end": 2030,
+      "buttons": [
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 2031,
+      "end": 2038,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 2039,
+      "end": 2046,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 2911,
+      "end": 2946,
+      "buttons": [
+        "right"
+      ]
+    }
+  ],
+  "maze_decisions": [
+    {
+      "page": 5,
+      "correct": false
+    },
+    {
+      "page": 5,
+      "correct": false
+    },
+    {
+      "page": 5,
+      "correct": true
+    },
+    {
+      "page": 9,
+      "correct": true
+    }
+  ]
+}
