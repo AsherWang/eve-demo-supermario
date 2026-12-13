@@ -2250,6 +2250,15 @@ function projectedEnemyCameraX(g) {
 }
 
 function updateGoombas(g, dt) {
+    // The normal pipe-origin task clock retains the preceding NMI until the
+    // end of simulateFixed. Run enemy collision/graphics on the active pass.
+    local counter=g.nesFrameCounter;
+    if(isWorld42(g)) g.nesFrameCounter=(counter+1)&255;
+    updateGoombasFrame(g,dt);
+    g.nesFrameCounter=counter;
+}
+
+function updateGoombasFrame(g, dt) {
     if(usesGroundObjectRuntime(g)) groundObjectState(g).releasedSlots <- [false,false,false,false,false];
     local p = g.player;
     // Enemy stream parsing follows ScrollHandler in the original frame.  Use
