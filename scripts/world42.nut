@@ -283,3 +283,18 @@ function world42UpdatePlatforms(g) {
   if(riding) {p.y=q.y-p.height;p.grounded=true;p.entranceFalling=false;p.nesYSpeed=0;p.nesYMoveForce=0;p.vy=0;}
  }
 }
+
+function drawWorld42MovingBlock(g) {
+    if(!g.bump.active || g.bump.frame<=1 || g.bump.tile==TILE_BRICK_VINE) return;
+    local tile=getTile(g,g.bump.tx,g.bump.ty);
+    worldTexture(g,world42BlockSpriteTexture(g,tile),g.bump.tx*16.0,
+        g.bump.ty*16.0+world21BlockBumpOffset(g),16,16);
+}
+
+// PlayerCtrlRoutine clears both directional groups for down+horizontal
+// while grounded, before movement and HandlePipeEntry consume them.
+function world42FilterController(g) {
+    if(g.player.grounded && g.input.down && (g.input.left || g.input.right)) {
+        g.input.left=false;g.input.right=false;g.input.down=false;g.input.up=false;
+    }
+}
