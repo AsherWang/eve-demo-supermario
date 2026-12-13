@@ -1,0 +1,50 @@
+{
+  "scope": "Normal 4-3 to real 4-4 transition; CPU state diagnostic only",
+  "shared_hook_commit": "3bcc5e6",
+  "original_route": {
+    "schema": "world43-original-route-v1",
+    "passed": true,
+    "movie_sha256": "ffa1dd844fd7d606eb87a93c6e3b1a147bb10bdb323b5f32784af43473569efe",
+    "frames": 1725,
+    "normal_entrance": true,
+    "flag_frame": 949,
+    "restored_4_4_control_frame": 1681,
+    "directional_control_frames": 35,
+    "final_x": 63,
+    "death_or_life_loss_frames": [],
+    "strict_six_gates_claimed": false
+  },
+  "actual_route": {
+    "movie_sha256": "ffa1dd844fd7d606eb87a93c6e3b1a147bb10bdb323b5f32784af43473569efe",
+    "frames": 1725,
+    "collected_map_coins": [
+      "1072:96",
+      "1088:96",
+      "1120:32",
+      "1136:32",
+      "1152:32",
+      "1808:128",
+      "1824:128",
+      "384:128",
+      "400:128",
+      "448:128",
+      "640:176"
+    ],
+    "powerup_collection_frame": -1,
+    "entrance_x": 40.0,
+    "flag_frame": 949,
+    "settlement_frame": 1514,
+    "minimum_lives": 3,
+    "next_stage_control_frame": 1681,
+    "next_stage_directional_frames": 35,
+    "next_stage_control_tail": true,
+    "final_world": 4,
+    "final_level": 4,
+    "final_x": 63,
+    "successful_normal_route": true,
+    "strict_parity_accepted": false,
+    "limitation": "CPU gameplay diagnostic. Shared next-stage loader and all six strict parity gates require separate evidence."
+  },
+  "state_report": "local-parity/world43-tail-cpu-04/comparison/state-report.json",
+  "six_gates_accepted": false
+}
