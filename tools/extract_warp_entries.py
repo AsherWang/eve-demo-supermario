@@ -40,6 +40,12 @@ def main():
     for world in POINTERS:
         data = streams(prg, world)
         palette = list(prg[ground + 3:ground + 35])
+        # AreaStyle 2 requests the snow scenery palette (7-1). This is
+        # independent of the day/night universal backdrop, as in the ROM.
+        style = data['AREA']['data'][1] >> 6
+        if style == 2:
+            snow = find_once(prg, bytes.fromhex('3f00042230001000'), 'day snow palette')
+            palette[:4] = prg[snow+3:snow+7]
         out = ROOT / f'assets/warp_entries/{world}1'
         out.mkdir(parents=True, exist_ok=True)
         enemy_graphics = find_once(prg, bytes.fromhex('fcfcaaabacadfcfcaeafb0b1'), 'EnemyGraphicsTable')
@@ -59,7 +65,8 @@ def main():
         (ROOT / f'scripts/generated/warp_entry{world}1_data.nut').write_text('\n'.join(lines)+'\n', encoding='utf-8', newline='\n')
         manifest = dict(rom_sha256=SHA256, world=world, level=1, area_pointer=POINTERS[world],
                         scope='First 48 columns / entrance dependency only; not a complete course',
-                        palette=palette, streams=data)
+                        palette=palette, area_style=style,
+                        backdrop=0x0f if world==6 else 0x22, streams=data)
         (out / 'manifest.json').write_text(json.dumps(manifest, indent=2)+'\n', encoding='utf-8')
         print(world, {k: (hex(v['address']), len(v['data'])) for k,v in data.items()})
 

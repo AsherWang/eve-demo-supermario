@@ -1,11 +1,11 @@
 """Offline warp destination fixture; game runtime never reads or writes emulator RAM."""
 def build_warp_entry_origin_lua(world: int, checkpoint_page: int=0) -> str:
-    from extract_warp_entries import POINTERS, streams, read_rom
+    from extract_warp_entries import POINTERS
     # Verified CPU addresses, also checked by the extractor against ROM tables.
     bases={6:0xa95d,7:0xab80,8:0xaa01}
     if world not in bases: raise ValueError('Unsupported entrance')
     base=bases[world]
-    if not 0<=checkpoint_page<=15: raise ValueError('checkpoint outside warp destination')
+    if checkpoint_page!=0: raise ValueError('Only the normal entrance is supported')
     return f'''
 local selected=false
 local found=false
@@ -14,10 +14,10 @@ emu.addEventCallback(function()
   local ram=emu.memType.nesInternalRam
   if not selected and emu.read(0x0770,ram)==1 and emu.read(0x000e,ram)==8 then
     selected=true
-    emu.write(0x075f,{world-1},ram) -- WorldNumber: world 4
+    emu.write(0x075f,{world-1},ram) -- zero-based WorldNumber
     emu.write(0x075c,0,ram) -- LevelNumber: stage 1
     emu.write(0x0760,0,ram) -- AreaNumber: first area
-    emu.write(0x0750,{POINTERS[world]},ram) -- World5Areas[0]
+    emu.write(0x0750,{POINTERS[world]},ram) -- selected World's first area
     emu.write(0x0752,0,ram)
     emu.write(0x075b,{checkpoint_page},ram)
     emu.write(0x0757,1,ram)

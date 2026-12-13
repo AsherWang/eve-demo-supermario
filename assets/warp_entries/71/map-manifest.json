@@ -1,0 +1,11 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "world": 7,
+  "level": 1,
+  "width": 48,
+  "active_area_data": 43904,
+  "scope": "Entrance geometry only; not gameplay evidence",
+  "lua_sha256": "7db6b07b44c381ae26d04f302d3bf8c6e6975ab7b8aad9a5558c0c60cd156512",
+  "columns_sha256": "ccc94fa2eecda94bf465206b53831d248bb28cf4ca45beb908da4e7c0a168129",
+  "map_sha256": "3e6504d2834ceb8585179415f4771327d5709496c7a20c8a72346d8b2ace2205"
+}

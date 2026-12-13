@@ -112,9 +112,11 @@ function initializeWarpDestinationEnemies(g) {
     }
     // The host advances the existing global NMI register once per frame.
     // Parent integration supplies that shared register; never seed by movie.
-    if(!("warpEntryRandom" in g)) g.warpEntryRandom <- [0xa5,0,0,0,0,0,0];
+    if("world42Transition" in g && g.world42Transition.target=="warp")
+        g.nesRandom <- g.world42Transition.random;
+    g.warpEntryRandom <- world41SharedRandom(g);
     initializeLakitu(g,g.warpEntryRandom);g.lakitu.hard=true;
-    g.lakitu.enemyPass=function(game,camera) {return warpDestinationEnemyPass(game,camera);};
+    g.lakitu.enemyPass=warpDestinationEnemyPass;
 }
 
 function warpDestinationEnemyPass(g,camera) {
@@ -122,7 +124,7 @@ function warpDestinationEnemyPass(g,camera) {
     for(local slot=0;slot<5;slot+=1) {
         local e=lakituSlotActor(g,slot);
         if(e!=null) {yield e;continue;}
-        if(lakituSlotOccupied(g,slot) || (g.vramAreaParserTask&7)==7 || g.player.dead) continue;
+        if(lakituSlotOccupied(g,slot) || (g.vramAreaParserTask&7)==7 || g.player.dead || g.player.transformFrames>0) continue;
         if(s.enemyCursor>=s.enemyCommands.len()) {lakituFrenzySlot(g,slot,camera);continue;}
         local c=s.enemyCommands[s.enemyCursor];
         if(c.x<right) {
@@ -130,7 +132,7 @@ function warpDestinationEnemyPass(g,camera) {
             s.enemyCursor+=1;continue;
         }
         if(c.x>boundary) {lakituFrenzySlot(g,slot,camera);continue;}
-        if(c.id==17) activateLakitu(g,c.x,c.y,slot);
+        if(c.id==17 && activateLakitu(g,c.x,c.y,slot)==null) continue;
         else if(c.id==24) endLakituFrenzy(g);
         else if(c.group) {
             local member=0;

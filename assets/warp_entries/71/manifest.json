@@ -5,10 +5,10 @@
   "area_pointer": 51,
   "scope": "First 48 columns / entrance dependency only; not a complete course",
   "palette": [
-    15,
-    41,
-    26,
-    15,
+    34,
+    48,
+    0,
+    16,
     15,
     54,
     23,
@@ -38,6 +38,8 @@
     54,
     23
   ],
+  "area_style": 2,
+  "backdrop": 34,
   "streams": {
     "AREA": {
       "address": 43902,

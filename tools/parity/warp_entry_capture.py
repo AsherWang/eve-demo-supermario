@@ -74,8 +74,8 @@ end, emu.callbackType.exec, {offset + 0x8000}, {offset + 0x8000}, emu.cpuType.ne
 '''
     )
 
-    # Parse the entire course in one forward pass. Restarting at checkpoints
-    # loses long object continuations (e.g. the question row at columns 79..82).
+    # Parse forward from the actual entrance and retain its first 48 columns.
+    # Restarting in later pages would lose long-object continuations.
     # Keep the offline fixture player above terrain; never modify map/parser RAM.
     lua += f"""
 emu.addEventCallback(function()
@@ -116,6 +116,12 @@ end,emu.eventType.endFrame)
     for key,name in [('tiles','METATILES'),('blocks','BLOCKS')]:
         source+=f'ROM_WARP_ENTRY_{args.world}1_'+name+' <- '+json.dumps([columns[x][key] for x in range(WIDTH)])+';\n'
     destination.write_text(source,encoding='utf-8',newline='\n')
+    manifest=dict(rom_sha256=EXPECTED_ROM_SHA256,world=args.world,level=1,width=WIDTH,
+        active_area_data=area_start,scope='Entrance geometry only; not gameplay evidence',
+        lua_sha256=sha256_file(script),columns_sha256=sha256_file(out/'columns.jsonl'),
+        map_sha256=sha256_file(destination))
+    (ROOT/f'assets/warp_entries/{args.world}1/map-manifest.json').write_text(
+        json.dumps(manifest,indent=2)+'\n',encoding='utf-8',newline='\n')
     print(f'Captured {WIDTH} entrance columns: {destination}')
 
 if __name__=='__main__':
