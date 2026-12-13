@@ -130,3 +130,29 @@ strict accepted coverage. All-coins search01 stalled at X=577 and is retained.
 
 All-coins search02 adds walking/released-input choices and reaches X=853, then
 exhausts its frontier without a complete route. It is planning evidence only.
+
+
+## Mushroom route correction (not accepted)
+
+The resumed scope requires main and mushroom routes, without imposing a single
+all-coins run. Main-06 exhausted its 1800-second GPU queue wait without native
+capture. Main-07 is a fresh freeze after parent dd80b4b, with identical original
+main evidence reused.
+
+ROM trace and the published SMBDIS PlayerChangeSize/SetPRout routines establish
+TimerControl=$ff, PlayerSize toggle at $f8, and control restoration at $c4.
+The 4-3-owned growth handler preserves movement registers, freezes world timers,
+retains pre-growth controller history, and delays the score through the existing
+floatey-number path. Power-up collision checks use alternate frame phase and
+original box geometry; growth uses the global four-frame phase. The middle grow
+pose and 1000-point tiles are extracted from the verified ROM into owned assets.
+Source: https://gist.github.com/emilyst/976f75ca3a2c51daa831
+
+`world43-powerup-cpu-08` matches the old original route through frame622, including
+all growth animation-control bytes at frames390..449. Its later falling/death
+behavior is not accepted. The new controller-only v2 route is 2057 frames:
+CPU pickup378, flag1125, settlement1846, real 4-4 control2013, then 35 direction
+frames to X63, three lives. `world43-powerup-02` freezes the initial v2 diagnostic
+before the alternate-frame collision/render refinements; original replay and
+all six gates remain pending. No accepted whole-route claim follows from CPU
+or component evidence.

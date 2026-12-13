@@ -172,7 +172,19 @@ def main() -> None:
             right_side_up=False,
         ).save(out / f"red-shell-{frame}.png")
 
+    player_offset=find_once(prg,bytes(range(16)),"player graphics")
+    for index in range(3):
+        pose=compose_sprite(chr_data,prg[player_offset+184+index*8:player_offset+192+index*8],
+                            sprite_palettes[0],4,flip_x_indices={5,7} if index==2 else {7})
+        pose.save(out/f"grow-{index}-right.png")
+        pose.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save(out/f"grow-{index}-left.png")
+    score=Image.new("RGBA",(16,8),(0,0,0,0))
+    for x,tile in ((0,0xf6),(8,0x50)):
+        score.alpha_composite(tile_image(chr_data,tile,sprite_palettes[2],0,True),(x,0))
+    score.save(out/"score-1000.png")
     metadata["graphics"] = {
+        "growth_graphics_cpu_address":hex(0x8000+player_offset+184),
+        "score_1000_tiles":[0xf6,0x50],
         "palette_cpu_address": hex(0x8000 + palette_offset),
         "mushroom_palette_cpu_address": hex(0x8000 + mushroom_offset),
         "mushroom_palette": palettes[:4],

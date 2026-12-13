@@ -131,8 +131,8 @@
   ],
   "route_requirements": [
     "normal entrance to flagpole, settlement and controllable World 4-4",
-    "all reachable item blocks and coins",
-    "scale pairs and vertical platforms"
+    "power-up block collection and real next-stage control",
+    "scale pairs and vertical platforms; map coins independently collectible, no all-coins route requirement"
   ],
   "strict_accepted": false,
   "item_routes": [
@@ -144,11 +144,11 @@
       "normal_entrance": true,
       "requires_collection": true,
       "requires_flag_and_next_stage": true,
-      "status": "CPU complete; six gates pending",
-      "movie": "tests/parity/movies/world-4-3-powerup-complete.json",
-      "cpu_collection_frame": 408,
-      "cpu_flag_frame": 1143,
-      "cpu_next_stage_control_frame": 1933
+      "status": "v2 CPU complete; independent original and six gates pending",
+      "movie": "tests/parity/movies/world-4-3-powerup-complete-v2.json",
+      "cpu_collection_frame": 378,
+      "cpu_flag_frame": 1125,
+      "cpu_next_stage_control_frame": 2013
     }
   ],
   "map_coin_count": 27,

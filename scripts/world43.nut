@@ -14,9 +14,12 @@ function loadWorld43Assets() {
         coins.append(loadTexture("assets/world43/coin-"+i+".png"));
     }
     assets.world43 <- {metatiles=metatiles,questions=questions,coins=coins,
+        growth=[],score1000=loadTexture("assets/world43/score-1000.png"),
         platform=assets.world33.platform,
         ropes=[metatiles[0x44],loadTexture("assets/world43/rope-top.png"),
                loadTexture("assets/world43/rope-bottom.png"),metatiles[0x40]]};
+    for(local i=0;i<3;i+=1) assets.world43.growth.append([
+        loadTexture("assets/world43/grow-"+i+"-right.png"),loadTexture("assets/world43/grow-"+i+"-left.png")]);
 }
 function applyWorld43Map(g) {
     g.world13Metatiles=array(TILE_STRIDE*LEVEL_HEIGHT,0);
@@ -298,6 +301,10 @@ function updateWorld43Platforms(g) {
 function updateWorld43Actors(g) {
     // Visible OAM is two gameplay passes behind the RAM shuffler.
     g.world33OamPhase=(g.world33OamPhase+1)%3;
+    if(g.player.transformFrames>0) {
+        foreach(p in g.platforms) {p.previousX=p.x;p.previousY=p.y;}
+        return;
+    }
     foreach(e in g.goombas) {
         local slot=e.slot>=0?e.slot:("world33LastSlot" in e?e.world33LastSlot:-1);
         if(slot>=0) g.world43SlotYDummy[slot]=("paratroopa" in e && e.paratroopa)?e.verticalDummy:e.nesYDummy;
@@ -361,4 +368,41 @@ function consumeWorld43Ropes(g,secondaryBufferWasSelected) {
     foreach(update in g.world43RopeQueued)
         g.world43RopeRows[update.column][update.row]=update.filled;
     g.world43RopeQueued.clear();
+}
+
+function collectWorld43Mushroom(g,item) {
+    local p=g.player;
+    item.active=false;
+    parityRecordEvent(g,"gameplay","powerup_collect",",\"kind\":\"mushroom\"");
+    emitSound(g,"powerup");
+    // SetPRout selects task 9 and TimerControl=$ff without clearing motion.
+    p.big=true;p.crouching=false;p.height=32;p.y-=16;
+    p.romSizeRaw <- 1;p.grounded=true;p.entranceFalling=false;
+    p.transformFrames=59;p.transformTimer=59*FIXED_DT;
+    p.transformKind="grow";p.transformToBig=true;
+    p.world43GrowthJump <- g.input.jumpDown;p.world43GrowthFlag <- false;
+    local owner={kind="powerup",state="walking",x=item.x,y=item.romY+11,
+                 alive=true,slot=5,erasedSlot=5};
+    awardStomp(g,owner,6);
+}
+
+function updateWorld43Growth(g) {
+    local p=g.player;
+    p.transformFrames-=1;p.transformTimer=p.transformFrames*FIXED_DT;
+    p.nesXScroll=0;g.input.jumpDown=p.world43GrowthJump;
+    // PlayerChangeSize toggles PlayerSize at TimerControl=$f8 and
+    // DonePlayerTask resumes control at $c4 (59 subsequent NMIs).
+    if(p.transformFrames==52) {p.romSizeRaw=0;p.world43GrowthFlag=true;p.playerAnimCtrl=0;}
+    if(p.transformFrames==0) p.transformKind="none";
+}
+
+function world43GrowthAnimation(g) {
+    local p=g.player;
+    if(!("world43GrowthFlag" in p) || !p.world43GrowthFlag) return false;
+    if((g.nesFrameCounter&3)==0) {
+        p.playerAnimCtrl+=1;
+        if(p.playerAnimCtrl>=10) {p.playerAnimCtrl=0;p.world43GrowthFlag=false;}
+    }
+    p.animationFrame=-30-[0,1,0,1,0,1,2,0,1,2][p.playerAnimCtrl];
+    return true;
 }

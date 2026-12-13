@@ -13,6 +13,11 @@
     }
   },
   "graphics": {
+    "growth_graphics_cpu_address": "0xeecf",
+    "score_1000_tiles": [
+      246,
+      80
+    ],
     "palette_cpu_address": "0x8cc8",
     "mushroom_palette_cpu_address": "0x8d44",
     "mushroom_palette": [
