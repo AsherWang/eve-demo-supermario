@@ -126,6 +126,20 @@ def extract(rom, dest):
                             original.call(cpu,"player_collision")
                             contacts.append([row,[frame,speed,px,py,power],actor(cpu,0),m[0xe],m[0x491],m[0x110],m[0x9f]])
     data["contacts"]=contacts
+    original.addresses["fireball_collision"]=original.find("8a0a0a18691ca8a204")-12
+    shots=[]
+    for ident,state in ((17,0),(17,0x20),(18,0),(18,5),(18,0x22)):
+        for frame in (0,1):
+            for fx in (118,121,122,127,128,140,142,143):
+                for fy in (80,81,85,89,94,100,101,102):
+                    cpu=original.cpu();m=cpu.memory;row=[ident,state,128,80,8,0,0,71,22,1,0]
+                    seed_actor(cpu,row);set_camera(cpu,0);m[0x49a]=3 if ident==17 else 9
+                    m[9]=frame;m[0x74e]=1;m[0x86]=100;m[0x24]=1
+                    original.call(cpu,"offscreen_bits");original.call(cpu,"relative");original.call(cpu,"bbox")
+                    m[0x4c8:0x4cc]=[fx,fy,fx+8,fy+8]
+                    original.call(cpu,"fireball_collision")
+                    shots.append([row,[frame,fx,fy],actor(cpu,0),m[0x24],m[0x110]])
+    data["fireballs"]=shots
     cpu=original.cpu();m=cpu.memory
     seed_actor(cpu,[17,0,720,40,0,0,0,0,0,2,1])
     m[0xf]=1;m[0x16]=13  # A piranha reserves normal slot zero.

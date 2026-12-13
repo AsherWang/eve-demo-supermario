@@ -132,3 +132,25 @@ foreach(i,c in LAKITU_CPU.schedule) {
 }
 isSolidAt=solid;collideLakituPlayer=playerCollision;updateNormalEnemyCollisions=enemyCollision;
 print("LAKITU_ROM_SCHEDULE_OK frames="+LAKITU_CPU.schedule.len()+"\n");
+g=lakituScenario();g.cameraX=0;g.player.x=100;g.player.previousX=100;g.player.nesXScroll=0;
+foreach(i,c in LAKITU_CPU.fireballs) {
+    local e=lakituFromRow(g,c[0]),r=c[1];g.nesFrameCounter=r[0];g.floatingScores=[];
+    cacheLakituCollision(g,e,0);
+    local shot={x=r[1],y=r[2],width=8,height=8,active=true,exploding=false,vx=1,vy=0,explosionFrames=0};
+    collideLakituFireball(g,e,shot);lakituCheckRow(e,c[2],"ROM fireball "+i);
+    requireSelfTest(shot.exploding==(c[3]==128),"ROM fireball explosion "+i);
+    requireSelfTest((g.floatingScores.len()>0?g.floatingScores[0].control:0)==c[4],"ROM fireball score "+i);
+}
+print("LAKITU_ROM_FIREBALL_OK cases="+LAKITU_CPU.fireballs.len()+"\n");
+local cached=lakituFromRow(g,[17,0,128,80,8,0,0,0,0,1,0]);
+cacheLakituCollision(g,cached,0);cached.x=130;g.nesFrameCounter=0;
+local shot={x=122,y=89,width=8,height=8,active=true,exploding=false,vx=1,vy=0,explosionFrames=0};
+requireSelfTest(collideLakituFireball(g,cached,shot),"fireball pass consumes preceding enemy bounding box");
+g=lakituScenario();g.cameraX=0;g.player.x=100;g.player.previousX=100;g.player.nesXScroll=0;g.nesFrameCounter=0;
+local owner=makeLakituEnemy(g,"lakitu",128,80,0),overlapEgg=makeLakituEnemy(g,"spiny",128,72,1);
+overlapEgg.rawState=5;cacheLakituCollision(g,owner,0);cacheLakituCollision(g,overlapEgg,0);
+g.fireballs=[{x=130.0,y=88.0,width=8,height=8,active=true,exploding=false,vx=0.0,vy=0.0,
+    explosionFrames=0,nesYSpeed=0,nesYMoveForce=0,nesYDummy=0,bouncing=false}];
+updateFireballs(g,FIXED_DT);
+requireSelfTest((owner.rawState&32) && (overlapEgg.rawState&32) && g.fireballs[0].exploding,
+    "ROM fireball loop continues through overlapping slots after explosion");

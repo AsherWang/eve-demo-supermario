@@ -57,8 +57,19 @@ class LakituTests(unittest.TestCase):
         run=subprocess.run([str(eve),"run","--no-window","-r","tools/regression/lakitu.nut"],
                            cwd=ROOT,capture_output=True,text=True,timeout=60)
         self.assertEqual(run.returncode,0,run.stdout+run.stderr)
-        for label in ("MOTION","BACKGROUND","OFFSCREEN","SPAWN","DEFEAT","CONTACT","OAM","SCHEDULE"):
+        for label in ("MOTION","BACKGROUND","OFFSCREEN","SPAWN","DEFEAT","CONTACT","OAM","SCHEDULE","FIREBALL"):
             self.assertIn("LAKITU_ROM_"+label+"_OK",run.stdout)
+
+    def test_native_normal_entry_and_lifecycle(self):
+        eve=tool_path("eve")
+        if not eve.is_file():self.skipTest("set EVE_EXE for native regression")
+        for name,markers in (("lakitu_route",["LAKITU_NORMAL_ENTRY_RAM_OK frames=240 death=196",
+                                             "LAKITU_NORMAL_ENTRY_OAM_OK frames=240"]),
+                             ("lakitu_integration",["LAKITU_INTEGRATION_OK"])):
+            run=subprocess.run([str(eve),"run","--no-window","-r",f"tools/regression/{name}.nut"],
+                               cwd=ROOT,capture_output=True,text=True,timeout=60)
+            self.assertEqual(run.returncode,0,run.stdout+run.stderr)
+            for marker in markers:self.assertIn(marker,run.stdout)
 
 
 if __name__=="__main__":unittest.main()
