@@ -3504,7 +3504,7 @@ function simulateFixed(g, dt) {
     if(g.level==3 && !secondaryBufferWasSelected && g.vramPrimaryBytes>=64)
         g.displayBackgroundYOffset=1.0;
     if(!secondaryBufferWasSelected) g.vramPrimaryBytes=0;
-    local scoreBeforeVram=g.score,timeBeforeVram=g.time;
+    local scoreBeforeVram=g.score,timeBeforeVram=g.time,coinsBeforeVram=g.coins;
     g.vramBufferAddrCtrl = 0;
     // UpdateScreen consumes the status and metatile VRAM work prepared by the
     // preceding gameplay pass.  The capture adapter observes one additional
@@ -3763,6 +3763,9 @@ function simulateFixed(g, dt) {
     // increment.  Area initialization/lives display skip the routine.
     if(g.level==3) {
         if(g.score!=scoreBeforeVram) g.vramPrimaryBytes+=9;
+        // Coin digits add a separate two-byte HUD payload plus three-byte
+        // header. Scale rope writes stop once the primary buffer reaches $20.
+        if(isWorld43(g) && g.coins!=coinsBeforeVram) g.vramPrimaryBytes+=5;
         if(g.time!=timeBeforeVram) g.vramPrimaryBytes+=6;
     }
     if (ranGameEngine && !(usesGroundObjectRuntime(g) && g.state=="areaReload" && g.areaReloadFrames==0) &&

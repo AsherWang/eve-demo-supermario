@@ -67,6 +67,7 @@ function world13EnemyTexture(g,e,visualState) {
     // six-tile frame. Render-side RAM is two gameplay counts ahead, matching
     // the shared Goomba animation hook.
     local frame=(((g.nesFrameCounter+254)&0xff)&0x08)==0 ? 1 : 0;
+    if(isWorld43(g) && g.player.transformFrames>0) frame=0;
     if(e.displayParatroopa)
         return facing<0 ? assets.world13.redParatroopaLeft[frame] :
                           assets.world13.redParatroopaRight[frame];
