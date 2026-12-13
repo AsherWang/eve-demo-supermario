@@ -3301,7 +3301,7 @@ function updateNextStageLoad(g) {
         g.vramBufferAddrCtrl = g.level==4?4:2;
     if (g.stageLoadFrames == 161 && (isWorld31(g) || isWorld32(g) || isWorld51(g))) g.vramBufferAddrCtrl=isWorld51(g)?9:10; // Snow palette packet.
     if (g.stageLoadFrames == 164) {
-        parityRecordEvent(g, "music", g.level==4?"castle":"overworld");
+        parityRecordEvent(g, "music", isWorld42(g)?"pipe_intro":(g.level==4?"castle":"overworld"));
         g.soundEvents.append("resume_music");
     }
     if (g.stageLoadFrames == 165) {
@@ -3320,6 +3320,7 @@ function updateNextStageLoad(g) {
         g.colorPhasePending = false;
         g.state = "nextStageLoad";
         g.stageLoadFrames = 165;
+        if(isWorld42(g)) {finishWorld42NextStageLoad(g,frameCounter);return;}
         g.time += 1; // InitializeGameTimer uses the selected stage's time limit.
         g.displayTime = g.time;
         if(isWorld32(g) || isWorld51(g)) {
