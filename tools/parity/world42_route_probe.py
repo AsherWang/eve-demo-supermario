@@ -24,7 +24,8 @@ def main():
     frames=len(masks) if args.movie else args.frames
     controller=args.controller.read_text(encoding='utf-8') if args.controller else 'function world42RouteControl(g) {return -1;}'
     (out/'controller.nut').write_text(controller,encoding='utf-8')
-    source=PRELUDE+controller+'''
+    event_setup=('PARITY_MOVIE_ENABLED=true;PARITY_FRAME_MASKS='+json.dumps(masks)+';\n') if args.movie else ''
+    source=PRELUDE+event_setup+controller+'''
 local g=createGame();initializeWorld42Parity(g);parityInitialize(g);
 local supplied='''+json.dumps(masks)+''';
 local jumpLeft=0,destinationControlFrames=0;
@@ -50,6 +51,7 @@ for(local frame=0;frame<'''+str(frames)+''';frame+=1) {
             }
         }
     }
+    g.parity.frame=frame;g.parity.inputMask=mask;
     if(frame>0) {parityApplyMask(g,mask);simulateFixed(g,FIXED_DT);}
     g.input.jumpQueued=false;g.input.fireQueued=false;g.input.resetQueued=false;
     print("STATE "+parityStateJson(g,frame)+"\\n");
@@ -65,6 +67,7 @@ print("WORLD42_ROUTE_COMPLETE\\n");
         cwd=project,capture_output=True,text=True,timeout=120)
     (out/'engine.log').write_text(result.stdout+'\n'+result.stderr,encoding='utf-8')
     (out/'state.jsonl').write_text(''.join(line[6:]+'\n' for line in result.stdout.splitlines() if line.startswith('STATE ')),encoding='utf-8')
+    (out/'events.jsonl').write_text(''.join(line[13:]+'\n' for line in result.stdout.splitlines() if line.startswith('PARITY_EVENT ')),encoding='utf-8')
     rows=[]
     for line in result.stdout.splitlines():
         if not line.startswith('ROUTE '):continue
