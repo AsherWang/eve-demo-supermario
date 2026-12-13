@@ -2592,7 +2592,11 @@ function updateCoinEffect(g, effect, dt) {
             // Both coin producers share the same number origin; the carry
             // adjustment belongs only to the preceding ballistic coin.
             local phase=g.nesFrameCounter&1;
-            effect.scorePhaseOffset <- isWorld42(g)?3-phase:phase;
+            // Floatey numbers retain the coin producer's carry-dependent Y.
+            // Empty-slot question coins start one pixel above SetupJumpCoin;
+            // preserve that origin instead of applying its extra half-step.
+            effect.scorePhaseOffset <- isWorld42(g)?
+                phase+1+((phase==0 && effect.spawnCarryYOffset!=0)?2:0):phase;
         }
     } else {
         // ProcJumpCoin keeps floatey-number objects screen-relative by adding
