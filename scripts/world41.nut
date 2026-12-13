@@ -45,6 +45,13 @@ function startWorld41(g) {
     for(local x=0;x<g.areaWidth;x+=1) for(local row=0;row<13;row+=1) {
         local meta=ROM_WORLD_4_1_METATILES[x][row],block=ROM_WORLD_4_1_BLOCKS[x][row];
         local tile=meta in mapping?mapping[meta]:(block!=0?TILE_SOLID:TILE_EMPTY);
+        // Coin metatiles retain $c2 in the ROM block buffer, but are handled
+        // by CoinChk before solid-background collision. Use the shared coin
+        // actors so collection also queues the original VRAM erase/HUD update.
+        if(meta==0xc2 || meta==0xc3) {
+            tile=TILE_EMPTY;
+            g.levelCoins.append({x=x*16.0,y=(row+2)*16.0,width=16.0,height=16.0,active=true});
+        }
         setTile(g,x,row+2,tile);
         if(meta==0x10 || meta==0x12)
             g.plants.append({x=x*16.0+8.0,y=(row+2)*16.0,baseY=(row+2)*16.0,
@@ -76,7 +83,7 @@ function world41TileTexture(g,tx,ty,tile) {
         return meta in assets.world12.metatiles?assets.world12.metatiles[meta]:tileTexture(g,tile);
     }
     local meta=ROM_WORLD_4_1_METATILES[tx][ty-2];
-    if(meta==0 || meta==0x24 || meta==0x25 || meta==0x5f || meta==0x60) return null;
+    if(meta==0 || meta==0x24 || meta==0x25 || meta==0x5f || meta==0x60 || meta==0xc2 || meta==0xc3) return null;
     if(tile!=g.world41.baseTiles[tileIndex(tx,ty)]) return tileTexture(g,tile);
     if(meta==0xc0 || meta==0xc1) return assets.tiles.questions[g.displayColorPhase];
     return meta in assets.world41.metatiles?assets.world41.metatiles[meta]:null;
