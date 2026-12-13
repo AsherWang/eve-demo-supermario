@@ -1,7 +1,7 @@
-"""Freeze 4-2 plus explicit local dispatch hooks, then run unmodified six gates.
+"""Freeze the integrated 4-2 runtime, then run unmodified six gates.
 
-Parent owns shared dispatch. This prepares reviewable hooks only in a new local
-snapshot; it does not modify shared checkout files or tolerances.
+The snapshot is completed before run_case waits for the common capture lock.
+No local dispatch overrides or changes to gate tolerances are applied.
 """
 from __future__ import annotations
 import argparse
@@ -11,7 +11,6 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
-from world42_harness import PRELUDE
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -28,38 +27,6 @@ def freeze(out):
         shutil.copytree(ROOT/name,project/name)
     for name in ('main.nut','config.nut'):
         shutil.copy2(ROOT/name,project/name)
-    hooks=PRELUDE[PRELUDE.index('LEVEL_DATA.append'):]
-    hooks += '''
-local transition42=updateWorld42Transition;
-updateWorld42Transition=function(g){
-    local handled=transition42(g);
-    g.world22Transition <- g.world42Transition;
-    if(g.state=="playing") g.world42Transition.hudTimeReady=true;
-    if(handled) {updatePlayerAnimationState(g,false);preparePlayerPresentation(g);}
-    return handled;
-};
-'''
-    (project/'scripts/world42_local_hooks.nut').write_text(hooks,encoding='utf-8')
-    main=project/'main.nut'
-    patch(main,'eve_init = function()',
-        'dofile("scripts/world42.nut");\ndofile("scripts/world42_transition.nut");\ndofile("scripts/world42_local_hooks.nut");\n\neve_init = function()')
-    patch(main,'startLevel(game,4,PARITY_START_LEVEL);',
-        'startLevel(game,4,PARITY_START_LEVEL);\n        if(PARITY_START_LEVEL==2) initializeWorld42Parity(game);')
-    common=project/'tools/parity/common.py'
-    patch(common,'world==4 and stage==1','world==4 and (stage==1 or stage==2 and movie.get("origin")=="normal-entrance")')
-    reference=project/'tools/parity/run_reference.py'
-    patch(reference,'    require_supported_stage(movie)\n',
-        '    require_supported_stage(movie)\n    if movie.get("world")==4 and movie.get("level")==2:\n        from world42_reference import build_world42_origin_lua\n        return build_world42_origin_lua()\n')
-    render=project/'scripts/render.nut'
-    patch(render,'function drawBackground(g) {',
-        'function drawBackground(g) {\n    if(isWorld42(g)) return;')
-    patch(render,'            if(isWorld22Water(g)) {',
-        '            if(isWorld42(g)) {\n                local texture=world42TileTexture(g,tx,ty,tile);\n                if(texture!=null) worldTexture(g,texture,tx*16.0,ty*16.0,16,16);\n                continue;\n            }\n            if(isWorld22Water(g)) {')
-    for file in (render,project/'scripts/parity.nut'):
-        patch(file,'isWorld22(g) && "world22Transition" in g',
-                   '(isWorld22(g) || isWorld42(g)) && "world22Transition" in g')
-    patch(project/'scripts/parity.nut','isWorld22(g) && g.state=="world12Intro"',
-          '(isWorld22(g) || isWorld42(g)) && g.state=="world12Intro"')
     files={str(p.relative_to(project)):hashlib.sha256(p.read_bytes()).hexdigest()
            for p in project.rglob('*') if p.is_file()}
     (out/'freeze.json').write_text(json.dumps(files,indent=2)+'\n',encoding='utf-8')

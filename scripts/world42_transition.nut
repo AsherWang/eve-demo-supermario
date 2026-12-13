@@ -75,6 +75,7 @@ function updateWorld42Transition(g) {
         if(t.phase=="down") {p.y+=1;t.areaTimer-=1;}
         else world42EntranceControl(g,t.behindPipe || t.phase=="side");
         if(t.areaTimer==0 && (t.behindPipe || t.phase=="down")) {
+            parityRecordEvent(g,"music","silence");
             t.phase="header";t.operTask=0;t.screenDisabled=true;g.state="world42Load";
         }
     } else if(t.phase=="header") {
@@ -118,7 +119,7 @@ function updateWorld42Transition(g) {
         g.soundEvents.append("resume_music");
     } else if(t.phase=="setup") {
         local rising=t.target=="return" || t.target=="exit";
-        resetPlayerForArea(g,g.cameraX+(rising?56:(t.target=="vineWarp"?64:40)),rising?240:0);
+        resetPlayerForArea(g,g.cameraX+(rising?56:(t.target=="vineWarp"?64:40)),rising?240:32);
         t.playerYHigh=1;p=g.player;p.grounded=true;p.movingDir=0;p.preparedVisible <- false;
         p.fallForce=40;t.engineTask=7;t.phase=rising?"rise":"drop";g.state="world42Entrance";
         if(t.target=="vineWarp") {
@@ -131,7 +132,7 @@ function updateWorld42Transition(g) {
         if(p.y-(p.big?0:16)<145) {t.phase="done";t.engineTask=8;g.state="playing";}
     } else if(t.phase=="drop") {
         local y=p.y-(p.big?0:16);
-        if(y>=48) {t.phase="done";t.engineTask=8;g.state="playing";}
+        if(y>=48) {t.phase="done";t.engineTask=8;g.state="playing";g.gameTimerControl=24;g.time-=1;}
         else if(p.grounded) {p.grounded=false;p.entranceFalling=true;}
         else {p.y+=nesVerticalDelta(p,false);p.vy=p.nesYSpeed*NES_FRAME_RATE;}
     } else if(t.phase=="vine") {
@@ -143,12 +144,14 @@ function updateWorld42Transition(g) {
         g.colorRotateOffset=(g.colorRotateOffset+1)%6;
     }
     if(!initialize) g.nesFrameCounter=(g.nesFrameCounter+1)&255;
+    if(p.playerAnimTimer>0) p.playerAnimTimer-=1;
+    updatePlayerAnimationState(g,false);preparePlayerPresentation(g);
     return true;
 }
 
 function initializeWorld42Parity(g) {
     startWorld42(g);g.intervalTimerControl=3;
-    updateWorld42Transition(g);updatePlayerAnimationState(g);preparePlayerPresentation(g);
+    updateWorld42Transition(g);
 }
 
 function updateWorld42Climbing(g,sharedClimbing) {
@@ -161,3 +164,21 @@ function updateWorld42Climbing(g,sharedClimbing) {
     }
     return result;
 }
+
+function world42UpdateWarpActivation(g) {
+    local boundary=floor(g.cameraX/32).tointeger()*2+22;
+    local column=g.stage=="underground"?230:(g.stage=="vineWarp"?70:100000);
+    if(boundary>=column) {
+        g.world42.warpActive=true;
+        foreach(plant in g.plants) {plant.active=false;plant.retired=true;}
+    }
+}
+
+// Shared consumers can inspect either underground/water entrance task without
+// aliasing one world's mutable state under another world's key.
+function pipeAreaTaskState(g) {
+    if(isWorld42(g) && "world42Transition" in g) return g.world42Transition;
+    if(isWorld22(g) && "world22Transition" in g) return g.world22Transition;
+    return null;
+}
+function hasPipeAreaTasks(g) {return pipeAreaTaskState(g)!=null;}

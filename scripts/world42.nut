@@ -90,7 +90,7 @@ function loadWorld42Assets() {
 function buildWorld42Area(g,stage) {
     local descriptor=world42AreaDescriptor(stage),maps=world42Map(stage);
     descriptor.metatiles <- maps[0];descriptor.blocks <- maps[1];
-    descriptor.groundObjectRuntime <- true;
+    descriptor.groundObjectRuntime <- stage!="intro";
     descriptor.checkpoint <- {cameraThreshold=1536,page=6};
     g.world=4;g.level=2;g.stage=stage;
     g.area=(stage=="underground" || stage=="bonus")?"underground":"main";
