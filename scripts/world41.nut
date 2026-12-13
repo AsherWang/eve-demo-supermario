@@ -15,6 +15,7 @@ function world41LevelDescriptor() {
 }
 function loadWorld41Assets() {
     loadWorld21Assets();
+    loadLakituAssets();
     if("world41" in assets) return;
     local metatiles={};
     foreach(column in ROM_WORLD_4_1_METATILES) foreach(meta in column)
@@ -54,6 +55,7 @@ function startWorld41(g) {
     }
     state.baseTiles=clone g.tiles;
     decodeWorld11Enemies(g,descriptor.enemies);
+    initializeWorld41EnemySchedule(g);
     g.flagX=descriptor.goal.flagColumn*16.0;g.castleX=descriptor.goal.castleColumn*16.0;g.flagY=48.0;
     g.preparedFlagY=48.0;g.displayFlagY=48.0;g.castleFlagVisible=false;
     g.preparedCastleFlagY=144.0;g.displayCastleFlagY=144.0;
@@ -84,5 +86,83 @@ function world41TileTexture(g,tx,ty,tile) {
 // frame. Normal campaign entry uses the loader rather than this test adapter.
 function initializeWorld41Parity(g) {
     initializeWorld21Parity(g);
+    // Reference origin only; gameplay never reseeds on an egg, branch or death.
+    g.nesRandom <- [200,173,60,102,30,210,239];g.lakitu.random=g.nesRandom;
     initializeWorld21Checkpoint(g,0,(g.nesFrameCounter+255)&255);
+    // The ROM has already consumed the initial area-link command at origin.
+    foreach(e in world41EnemyPass(g,g.cameraX)) {}
+}
+
+function world41SharedRandom(g) {
+    if(!("nesRandom" in g)) {
+        // Campaign handoff keeps the same RAM bytes used by the preceding
+        // castle. A fresh direct loader starts from the ROM's cold LFSR seed.
+        if("world34" in g && "random" in g.world34) g.nesRandom <- g.world34.random;
+        else if("world31Random" in g) g.nesRandom <- g.world31Random;
+        else g.nesRandom <- [0xa5,0,0,0,0,0,0];
+    }
+    return g.nesRandom;
+}
+
+function initializeWorld41EnemySchedule(g) {
+    initializeLakitu(g,world41SharedRandom(g));
+    // A global function reference, not a closure over this particular game.
+    // Memoized deepcopy preserves the RNG alias and needs no closure rebinding.
+    g.lakitu.enemyPass=world41EnemyPass;
+    g.world41.enemyOffset <- 0;g.world41.enemyPage <- 0;g.world41.enemyPageSelected <- false;
+}
+
+function deactivateWorld41Enemies(g) {
+    if("lakitu" in g) g.lakitu.enabled=false;
+}
+
+function world41AdvanceEnemyStream(s,count) {
+    s.enemyOffset+=count;s.enemyPageSelected=false;
+}
+
+function world41ParseEnemySlot(g,slot,camera) {
+    local s=g.world41,data=s.descriptor.enemies,right=camera.tointeger()+255;
+    local boundary=(right+48)&~15;
+    while(s.enemyOffset<data.len()) {
+        local a=data[s.enemyOffset];
+        if(a==255) {lakituFrenzySlot(g,slot,camera);return;}
+        local b=data[s.enemyOffset+1],row=a&15;
+        if((b&128) && !s.enemyPageSelected) {s.enemyPage+=1;s.enemyPageSelected=true;}
+        if(row==15 && !s.enemyPageSelected) {
+            s.enemyPage=b&63;s.enemyOffset+=2;s.enemyPageSelected=true;continue;
+        }
+        local x=s.enemyPage*256+(a&240);
+        if(x>boundary) {lakituFrenzySlot(g,slot,camera);return;}
+        if(row==14) {
+            local third=data[s.enemyOffset+2];
+            if((third>>5)==g.world-1) {
+                s.streamAreaPointer <- b;s.streamEntrancePage <- third&31;
+            }
+            world41AdvanceEnemyStream(s,3);return;
+        }
+        if(x<right || ((b&64) && !g.lakitu.hard)) {world41AdvanceEnemyStream(s,2);return;}
+        local id=b&63;
+        if(id==17) {
+            local e=activateLakitu(g,x,row*16+8,slot);
+            if(e!=null) {e.streamOffset <- s.enemyOffset;world41AdvanceEnemyStream(s,2);}
+            // InitLakitu erases a duplicate, leaving the stream cursor in
+            // place until the command falls behind ScreenRight.
+        } else if(id==24) endLakituFrenzy(g);
+        else if(id==18) {
+            g.lakitu.frenzy=18;
+            local e=lakituFrenzySlot(g,slot,camera);
+            if(e!=null && e.slot==slot) world41AdvanceEnemyStream(s,2);
+        } else throw "unsupported World 4-1 enemy stream ID "+id;
+        return;
+    }
+}
+
+function world41EnemyPass(g,camera) {
+    for(local slot=0;slot<5;slot+=1) {
+        local actor=lakituSlotActor(g,slot);
+        if(actor!=null) {yield actor;continue;}
+        if(lakituSlotOccupied(g,slot) || (g.vramAreaParserTask&7)==7 ||
+           g.player.dead || g.player.transformFrames>0) continue;
+        world41ParseEnemySlot(g,slot,camera);
+    }
 }
