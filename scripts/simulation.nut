@@ -3635,7 +3635,7 @@ function simulateFixed(g, dt) {
             if(isWorld22Water(g)) updateWorld22Enemies(g);
         } else if(isWorld22Water(g) && g.state=="world12Pipe") {
             updateWorld22Enemies(g);
-        } else if (g.state == "pipeDown" || g.state == "pipeSide") {
+        } else if (g.state == "pipeDown" || g.state == "pipeSide" || (isWorld42(g) && g.state=="world12Pipe")) {
             // Pipe-entry player control is a game-engine subroutine; normal
             // enemy objects still run on the transition's first frame.
             updateGoombas(g, dt);
