@@ -1,6 +1,34 @@
 # World 4-4 implementation and evidence
 
-Branch: `codex/world44-development`, base `bc24b4a`. Owned module/assets/tools only. No whole-level acceptance yet.
+Branch: `codex/world44-development`, base `bc24b4a`. Owned module/assets/tools; shared simulation hooks committed separately. All seven required full routes are strictly accepted.
+
+## Final full-route acceptance (2026-12-13)
+
+All seven required fixed-input normal-entrance routes pass artifacts, frames, states, events, APU and audio: **42/42 gates, 17,969/17,969 frames, no missing frames, zero channel tolerance and zero allowed mismatched pixels**. Each original trace proves the exact grounded/airborne maze decisions, no death or life loss, normal 5-1 loading and subsequent real right-input movement. No injected checkpoint/test state or map/component-only evidence is accepted. The castle has no reward side-area or warp route.
+
+| Route | Frames | Strict case | 5-1 control frame |
+|---|---:|---|---:|
+| correct-clear | 2117 | `world44-palette-final-correct-01` | 2079 |
+| first-loop-recover | 2525 | `world44-first-loop-strict-05` | 2478 |
+| first-lower-recover | 2581 | `world44-first-lower-strict-04` | 2541 |
+| second-loop-recover | 2605 | `world44-palette-final-second-loop-01-initretry1` | 2562 |
+| second-upper-recover | 2621 | `world44-palette-final-second-upper-01` | 2583 |
+| second-middle-recover | 2573 | `world44-second-middle-strict-final-03` | 2541 |
+| repeated-loops-recover | 2947 | `world44-palette-final-repeated-loops-01` | 2898 |
+
+`tests/fixtures/world44_evidence.json` records movie identity, frozen manifests, all report hashes, exact route predicates and original control-tail evidence. Its `whole_level_accepted` and `runtime_consistency.passed` are both true. All seven final snapshots have the same 4556 runtime/asset files; the sorted path-to-hash mapping SHA-256 is `e6f4089874dfdf2955e6c3c2843df05fda5a53486fd3993f3e774a0c6181c5a2`. The runtime source includes `9fcdb9a` and `8d6e63c`; queue tool fix `6dee5f3` changes no runtime behavior.
+
+Final fixes preserve Bowser's initial `$df` direction byte, use bit 0 for rear placement and bit 1 for sprite flipping, and retain the castle sprite palette until the axe-selected VRAM palette packet is consumed. Timer packets discarded by that selection are not later recreated from RAM. This resolves the second-middle edge sprite and repeated-loop HUD discrepancies without frame-specific patches or tolerance changes.
+
+The previously accepted routes were rerun after the flame/shared-hook fixes; all seven final cases also include the final Bowser palette fix. Failed captures and `VK_INCOMPLETE` initialization attempts remain in `local-parity`. The old correct `strict-10` report-only queue timeout was recovered using its existing native capture; final acceptance instead references `world44-palette-final-correct-01`. Only one capture request was queued at a time, with a 1800-second shared-lock window and no nested locks.
+
+Re-audit the seven case directories below with `tools/parity/world44_acceptance.py`; runtime consistency additionally compares the `main.nut`, `config.nut`, `scripts/`, `assets/`, and `native/bin/` entries of their frozen manifests. Parent owns final integration. This accepts World 4-4 and the real 5-1 entry/control dependency; it does not claim the whole of 5-1.
+
+```powershell
+./.venv/Scripts/python.exe tools/parity/world44_acceptance.py --case local-parity/world44-palette-final-correct-01 --case local-parity/world44-first-loop-strict-05 --case local-parity/world44-first-lower-strict-04 --case local-parity/world44-palette-final-second-loop-01-initretry1 --case local-parity/world44-palette-final-second-upper-01 --case local-parity/world44-second-middle-strict-final-03 --case local-parity/world44-palette-final-repeated-loops-01 --output local-parity/world44-final-reaudit.json
+```
+
+The development milestones below are historical; their pending/failure notes are superseded by this final acceptance.
 
 ## ROM data and interface
 
@@ -32,7 +60,7 @@ Map capture freezes its Lua before waiting on the common `world23_capture_lock.c
 
 ## Runtime milestone (not strict acceptance)
 
-`startWorld44(g)` and `isWorld44(g)` own castle state `g.world44`; dispatch mirrors the accepted World34 hooks. Loader registration: world=4, stage=4, checkpointPage=0. Parent owns shared main/registry/reference dispatch. `world44_harness.py` copies/adapts shared files solely in ignored output snapshots.
+`startWorld44(g)` and `isWorld44(g)` own castle state `g.world44`; dispatch mirrors the accepted World34 hooks. Loader registration: world=4, stage=4, checkpointPage=0. Parent owns shared main/registry/reference dispatch. `world44_harness.py` copies runtime files into ignored output snapshots without replacing runtime behavior.
 `beginWorld51Load(g)` retains progress and enters the shared normal next-stage loader. `scripts/world44_entry51.nut` provides `startWorld51(g)`, `world51TileTexture`, `isWorld51`; register world=5,stage=1. Only the first 48 real ROM columns are supplied; 5-1 is NOT complete.
 
 Map `local-parity/world44-map-02` captured all 192 course columns plus 16 guard columns. First failed extraction is retained at `world44-map-01` (2000 frames insufficient for complete tail).

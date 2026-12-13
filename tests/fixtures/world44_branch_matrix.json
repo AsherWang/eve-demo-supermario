@@ -29,40 +29,40 @@
     {
       "id": "correct-clear",
       "description": "Both grounded correct lanes, axe/rescue and 5-1 movement",
-      "strict_six_gates": "passed: world44-strict-06, 2117 frames"
+      "strict_six_gates": "passed: world44-palette-final-correct-01, 2117 frames"
     },
     {
       "id": "first-lower-recover",
       "description": "First lower grounded lane fails; recover and clear",
-      "strict_six_gates": "passed: world44-first-lower-strict-03, 2581 frames"
+      "strict_six_gates": "passed: world44-first-lower-strict-04, 2581 frames"
     },
     {
       "id": "first-loop-recover",
       "description": "Airborne first decision fails; recover and clear",
-      "strict_six_gates": "passed: world44-first-loop-strict-04, 2525 frames"
+      "strict_six_gates": "passed: world44-first-loop-strict-05, 2525 frames"
     },
     {
       "id": "second-upper-recover",
       "description": "Second upper grounded lane fails; recover and clear",
-      "strict_six_gates": "pending"
+      "strict_six_gates": "passed: world44-palette-final-second-upper-01, 2621 frames"
     },
     {
       "id": "second-middle-recover",
       "description": "Second middle grounded lane fails; recover and clear",
-      "strict_six_gates": "pending"
+      "strict_six_gates": "passed: world44-second-middle-strict-final-03, 2573 frames"
     },
     {
       "id": "second-loop-recover",
       "description": "Jumping from the correct lower lane fails the second decision; recover and clear",
-      "strict_six_gates": "pending"
+      "strict_six_gates": "passed: world44-palette-final-second-loop-01-initretry1, 2605 frames"
     },
     {
       "id": "repeated-loops-recover",
       "description": "Multiple failures before successful correction and full clear",
-      "strict_six_gates": "pending"
+      "strict_six_gates": "passed: world44-palette-final-repeated-loops-01, 2947 frames"
     }
   ],
-  "acceptance": "pending: correct route and both first-maze recovery routes accepted; second-maze and repeated-loop strict coverage remains",
+  "acceptance": "passed: all seven controller-only full routes, all six unchanged zero-tolerance gates, identical final runtime snapshots and real 5-1 control tails",
   "reachable_ground_lanes": {
     "first": {
       "upper": {

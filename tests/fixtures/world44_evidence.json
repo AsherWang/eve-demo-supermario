@@ -1,22 +1,17 @@
 {
   "schema": "world44-route-evidence-v2",
-  "whole_level_accepted": false,
-  "missing_routes": [
-    "repeated-loops-recover",
-    "second-loop-recover",
-    "second-middle-recover",
-    "second-upper-recover"
-  ],
+  "whole_level_accepted": true,
+  "missing_routes": [],
   "routes": {
     "correct-clear": {
       "passed": true,
       "frames": 2117,
-      "report_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-strict-06\\artifacts\\reports\\world-4-4-correct-clear",
+      "report_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-correct-01\\artifacts\\reports\\world-4-4-correct-clear",
       "six_gates_passed": true,
       "exact_full_frames": true,
       "maze_predicates_passed": true,
       "movie_sha256": "3824c740a02982f0321d8dc97d856e2a9bdf3be07b55251bc084ae3dae215762",
-      "frozen_files_sha256": "b4409bb1089c2ed6a8962619d8efffc48dc8fed70b88d9233f3eadf807ccfae2",
+      "frozen_files_sha256": "33134af773386dd452797a76b970a277ab0af2b5a94a47bc167a9c343ce8159f",
       "reports": {
         "apu-report.json": "04eb24f81f96ad7400d887248409ca5856afe43e62310912842174b04d8d3b27",
         "artifact-report.json": "322ab1bad061b83b115a8ffbfc2c112183b2648bc90a840cb2b182e7de567ef8",
@@ -61,17 +56,21 @@
         "restored_5_1_control_frame": 2079,
         "final_x": 64,
         "strict_six_gates_claimed": false
-      }
+      },
+      "case_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-correct-01",
+      "artifact_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-correct-01\\artifacts",
+      "actual_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-correct-01\\artifacts\\actual\\world-4-4-correct-clear",
+      "reference_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-correct-01\\artifacts\\reference\\world-4-4-correct-clear"
     },
     "first-loop-recover": {
       "passed": true,
       "frames": 2525,
-      "report_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-first-loop-strict-04\\artifacts\\reports\\world-4-4-first-loop-recover",
+      "report_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-first-loop-strict-05\\artifacts\\reports\\world-4-4-first-loop-recover",
       "six_gates_passed": true,
       "exact_full_frames": true,
       "maze_predicates_passed": true,
       "movie_sha256": "d5e9d0524c38d718f91e1d54e5ee7266e929956addeaf1e2b3d55b6364efab85",
-      "frozen_files_sha256": "8649490883b8a5cd6611783e0bd860e7957d2d05095f99f6e7cc55e99c58ea20",
+      "frozen_files_sha256": "33134af773386dd452797a76b970a277ab0af2b5a94a47bc167a9c343ce8159f",
       "reports": {
         "apu-report.json": "4418bcf3fabcb78f1c446fb5abea4d9110fc8ca31f0ec82d3d0be34e90c2803c",
         "artifact-report.json": "6868aed8962d63c9d10e63a48a6ca4f43da34642fb50b08f807541eeb441981a",
@@ -127,17 +126,21 @@
         "restored_5_1_control_frame": 2478,
         "final_x": 78,
         "strict_six_gates_claimed": false
-      }
+      },
+      "case_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-first-loop-strict-05",
+      "artifact_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-first-loop-strict-05\\artifacts",
+      "actual_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-first-loop-strict-05\\artifacts\\actual\\world-4-4-first-loop-recover",
+      "reference_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-first-loop-strict-05\\artifacts\\reference\\world-4-4-first-loop-recover"
     },
     "first-lower-recover": {
       "passed": true,
       "frames": 2581,
-      "report_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-first-lower-strict-03\\capture\\reports\\world-4-4-first-lower-recover",
+      "report_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-first-lower-strict-04\\capture\\reports\\world-4-4-first-lower-recover",
       "six_gates_passed": true,
       "exact_full_frames": true,
       "maze_predicates_passed": true,
       "movie_sha256": "689f0083948aff5f1f56610639e369a13d8c30d1236af9a30d4db51a4a6ba420",
-      "frozen_files_sha256": "8649490883b8a5cd6611783e0bd860e7957d2d05095f99f6e7cc55e99c58ea20",
+      "frozen_files_sha256": "33134af773386dd452797a76b970a277ab0af2b5a94a47bc167a9c343ce8159f",
       "reports": {
         "apu-report.json": "34d19a132099b5d27f0791a0bd823111542b4d3a43ec8423a8f19434930855b4",
         "artifact-report.json": "cd2bf1e9ac4f4e60d8af2c3054c1c5812ef5423f031c14c8c2a2ee4e999b8f57",
@@ -193,7 +196,325 @@
         "restored_5_1_control_frame": 2541,
         "final_x": 64,
         "strict_six_gates_claimed": false
-      }
+      },
+      "case_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-first-lower-strict-04",
+      "artifact_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-first-lower-strict-04\\capture",
+      "actual_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-first-lower-strict-04\\capture\\actual\\world-4-4-first-lower-recover",
+      "reference_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-first-lower-strict-04\\capture\\reference\\world-4-4-first-lower-recover"
+    },
+    "second-loop-recover": {
+      "passed": true,
+      "frames": 2605,
+      "report_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-second-loop-01-initretry1\\capture\\reports\\world-4-4-second-loop-recover",
+      "six_gates_passed": true,
+      "exact_full_frames": true,
+      "maze_predicates_passed": true,
+      "movie_sha256": "2ecc0066c910b4de4e9c7c2e306d476b6530ce8946bb137d2c0352adb824fc10",
+      "frozen_files_sha256": "33134af773386dd452797a76b970a277ab0af2b5a94a47bc167a9c343ce8159f",
+      "reports": {
+        "apu-report.json": "400052c39e2da3f8cfc6bf5bdf3939b3488e82b01e72c22c80853b223ea6c0cf",
+        "artifact-report.json": "fe1c3d3a75e226352b89321cd636b89ba3c09a0ae9881d2bc24a13f3083d1773",
+        "audio-report.json": "86a3c22dae4c2df8bf253e003eba6f931e173dd8fed4965d6bc7288a0bcc6855",
+        "event-report.json": "bf7d369eba8b2532c29bbf8881b2d87ae71915032abcddf3617615137a4a70d0",
+        "report.json": "e1ed7c5aa1e9dddda8e18378de4975535b5588db56a74dea5116177fe803a0bc",
+        "state-report.json": "b515fc70175ad676d5c70da1b3ce1fa550c5ec1118aaf70a6ba137f1f8d1e559",
+        "summary.json": "2225c595f7b987834e7032bfb84ce835c4b7777c4c62ae956f96bc8cb01d3f2d"
+      },
+      "route_verification": {
+        "schema": "world44-original-route-v1",
+        "passed": true,
+        "movie_sha256": "2ecc0066c910b4de4e9c7c2e306d476b6530ce8946bb137d2c0352adb824fc10",
+        "frames": 2605,
+        "maze_decisions": [
+          {
+            "frame": 424,
+            "page": 5,
+            "correct": true,
+            "y": 64,
+            "player_state": 0
+          },
+          {
+            "frame": 924,
+            "page": 9,
+            "correct": false,
+            "y": 166,
+            "player_state": 1
+          },
+          {
+            "frame": 1418,
+            "page": 9,
+            "correct": true,
+            "y": 176,
+            "player_state": 0
+          }
+        ],
+        "expected_maze_decisions": [
+          {
+            "page": 5,
+            "correct": true
+          },
+          {
+            "page": 9,
+            "correct": false
+          },
+          {
+            "page": 9,
+            "correct": true
+          }
+        ],
+        "death_or_life_loss_frames": [],
+        "restored_5_1_control_frame": 2562,
+        "final_x": 64,
+        "strict_six_gates_claimed": false
+      },
+      "case_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-second-loop-01-initretry1",
+      "artifact_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-second-loop-01-initretry1\\capture",
+      "actual_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-second-loop-01-initretry1\\capture\\actual\\world-4-4-second-loop-recover",
+      "reference_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-second-loop-01-initretry1\\capture\\reference\\world-4-4-second-loop-recover"
+    },
+    "second-upper-recover": {
+      "passed": true,
+      "frames": 2621,
+      "report_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-second-upper-01\\capture\\reports\\world-4-4-second-upper-recover",
+      "six_gates_passed": true,
+      "exact_full_frames": true,
+      "maze_predicates_passed": true,
+      "movie_sha256": "b397a8725aa4d5ff6b6b6d78b0b049250b43ec413df31412708efa2d7c2f8c1b",
+      "frozen_files_sha256": "33134af773386dd452797a76b970a277ab0af2b5a94a47bc167a9c343ce8159f",
+      "reports": {
+        "apu-report.json": "83d376bafbb6f42509d4e2a3a58c36f9274343bf355f398106e0ef4bdb292a56",
+        "artifact-report.json": "d88e54ebfc25924ebe23bbee66fd60f3b60cd9ac35516af7e8f4ace8dbfc62d0",
+        "audio-report.json": "17e6489f9e132e10e0d858dbd62cc9ca22185aebdc587c732932a9a344bbc634",
+        "event-report.json": "50f017ca4ae6ff2d13a4c09b9a5fdd620a14fc9ce6c1039d5f523634fa79aace",
+        "report.json": "d722ac87ae7796e55fecaeef6f3b4644717d837f0981c0d6e436569168f37307",
+        "state-report.json": "5ade295eeb97473b22eb45f47a1e4b6918a7d1cbd596e358cd15364e28346d32",
+        "summary.json": "29893a0b38fbee544b43467af5123c38eb257dd1caf4be1bcc191b680c50e14f"
+      },
+      "route_verification": {
+        "schema": "world44-original-route-v1",
+        "passed": true,
+        "movie_sha256": "b397a8725aa4d5ff6b6b6d78b0b049250b43ec413df31412708efa2d7c2f8c1b",
+        "frames": 2621,
+        "maze_decisions": [
+          {
+            "frame": 424,
+            "page": 5,
+            "correct": true,
+            "y": 64,
+            "player_state": 0
+          },
+          {
+            "frame": 920,
+            "page": 9,
+            "correct": false,
+            "y": 64,
+            "player_state": 0
+          },
+          {
+            "frame": 1434,
+            "page": 9,
+            "correct": true,
+            "y": 176,
+            "player_state": 0
+          }
+        ],
+        "expected_maze_decisions": [
+          {
+            "page": 5,
+            "correct": true
+          },
+          {
+            "page": 9,
+            "correct": false
+          },
+          {
+            "page": 9,
+            "correct": true
+          }
+        ],
+        "death_or_life_loss_frames": [],
+        "restored_5_1_control_frame": 2583,
+        "final_x": 64,
+        "strict_six_gates_claimed": false
+      },
+      "case_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-second-upper-01",
+      "artifact_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-second-upper-01\\capture",
+      "actual_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-second-upper-01\\capture\\actual\\world-4-4-second-upper-recover",
+      "reference_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-second-upper-01\\capture\\reference\\world-4-4-second-upper-recover"
+    },
+    "second-middle-recover": {
+      "passed": true,
+      "frames": 2573,
+      "report_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-second-middle-strict-final-03\\capture\\reports\\world-4-4-second-middle-recover",
+      "six_gates_passed": true,
+      "exact_full_frames": true,
+      "maze_predicates_passed": true,
+      "movie_sha256": "75a1dceefa426d30b88a2d68bd67323f190b2532963edd842398da0d4161b61e",
+      "frozen_files_sha256": "33134af773386dd452797a76b970a277ab0af2b5a94a47bc167a9c343ce8159f",
+      "reports": {
+        "apu-report.json": "c6ad971b14c04b74fb2dac736e6589554483fa909864cccb63f2db69fcb7a02a",
+        "artifact-report.json": "9754de58b582fe976657fdf60cbe6d9718a6ee42d10aeea35b8849cb69d484c0",
+        "audio-report.json": "efcd41748189d3b08d26507bbb8b1122e638d8dd73d6e5a72a2a5c2dbc1787ba",
+        "event-report.json": "9968e9e65d603f1f32f5da0081de36b1c6b1eded6b14180f6efc9628ef400ad8",
+        "report.json": "2a2d008fafa4fee537a8221075d10a154ce2d0426881368fc45dd3de4e4ef770",
+        "state-report.json": "10f2a5fba4176268fcc3e57ac52a1ba9c6d3cb20ab11313ad91e895988e24604",
+        "summary.json": "e228b9000f31c0417341e74184d4db07914ecb65aff60380989bd73f607cb05a"
+      },
+      "route_verification": {
+        "schema": "world44-original-route-v1",
+        "passed": true,
+        "movie_sha256": "75a1dceefa426d30b88a2d68bd67323f190b2532963edd842398da0d4161b61e",
+        "frames": 2573,
+        "maze_decisions": [
+          {
+            "frame": 424,
+            "page": 5,
+            "correct": true,
+            "y": 64,
+            "player_state": 0
+          },
+          {
+            "frame": 885,
+            "page": 9,
+            "correct": false,
+            "y": 128,
+            "player_state": 0
+          },
+          {
+            "frame": 1387,
+            "page": 9,
+            "correct": true,
+            "y": 176,
+            "player_state": 0
+          }
+        ],
+        "expected_maze_decisions": [
+          {
+            "page": 5,
+            "correct": true
+          },
+          {
+            "page": 9,
+            "correct": false
+          },
+          {
+            "page": 9,
+            "correct": true
+          }
+        ],
+        "death_or_life_loss_frames": [],
+        "restored_5_1_control_frame": 2541,
+        "final_x": 58,
+        "strict_six_gates_claimed": false
+      },
+      "case_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-second-middle-strict-final-03",
+      "artifact_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-second-middle-strict-final-03\\capture",
+      "actual_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-second-middle-strict-final-03\\capture\\actual\\world-4-4-second-middle-recover",
+      "reference_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-second-middle-strict-final-03\\capture\\reference\\world-4-4-second-middle-recover"
+    },
+    "repeated-loops-recover": {
+      "passed": true,
+      "frames": 2947,
+      "report_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-repeated-loops-01\\capture\\reports\\world-4-4-repeated-loops-recover",
+      "six_gates_passed": true,
+      "exact_full_frames": true,
+      "maze_predicates_passed": true,
+      "movie_sha256": "eceb33f29d32f15cced52ea60ecad348e6545a34a0913266388bb3877b64a4ea",
+      "frozen_files_sha256": "33134af773386dd452797a76b970a277ab0af2b5a94a47bc167a9c343ce8159f",
+      "reports": {
+        "apu-report.json": "752dc9d5c1af28be6b40a0405df48a16632c906582d7d5cea4522f955c061aa8",
+        "artifact-report.json": "147a233b098fd9836d9591e6d47c1c5ab4a8aad044b65ce06eb9cfd964e2310f",
+        "audio-report.json": "5e12b21f161af934b94f446c50b61de8fe1326577e410c94d6aa73cacd07db7d",
+        "event-report.json": "d04369deee9d79955d1e8f1ff6c6cf84f0daec1744c54aa0dae7f3666fc833bc",
+        "report.json": "1607344764170917822877338256aa5080e66d6c6023b27eb3a942c5935b0ea1",
+        "state-report.json": "9994d4c4e5ad205bf7f5d53f9e6448bce814b18dad0ff36f24f6a6d137a48c58",
+        "summary.json": "b39444e293e48a4cc4f423ddd9078a844df5acccc158d1b92d07485bfa6a4431"
+      },
+      "route_verification": {
+        "schema": "world44-original-route-v1",
+        "passed": true,
+        "movie_sha256": "eceb33f29d32f15cced52ea60ecad348e6545a34a0913266388bb3877b64a4ea",
+        "frames": 2947,
+        "maze_decisions": [
+          {
+            "frame": 424,
+            "page": 5,
+            "correct": false,
+            "y": 54,
+            "player_state": 1
+          },
+          {
+            "frame": 838,
+            "page": 5,
+            "correct": false,
+            "y": 54,
+            "player_state": 1
+          },
+          {
+            "frame": 1252,
+            "page": 5,
+            "correct": true,
+            "y": 64,
+            "player_state": 0
+          },
+          {
+            "frame": 1755,
+            "page": 9,
+            "correct": true,
+            "y": 176,
+            "player_state": 0
+          }
+        ],
+        "expected_maze_decisions": [
+          {
+            "page": 5,
+            "correct": false
+          },
+          {
+            "page": 5,
+            "correct": false
+          },
+          {
+            "page": 5,
+            "correct": true
+          },
+          {
+            "page": 9,
+            "correct": true
+          }
+        ],
+        "death_or_life_loss_frames": [],
+        "restored_5_1_control_frame": 2898,
+        "final_x": 64,
+        "strict_six_gates_claimed": false
+      },
+      "case_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-repeated-loops-01",
+      "artifact_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-repeated-loops-01\\capture",
+      "actual_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-repeated-loops-01\\capture\\actual\\world-4-4-repeated-loops-recover",
+      "reference_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-palette-final-repeated-loops-01\\capture\\reference\\world-4-4-repeated-loops-recover"
     }
-  }
+  },
+  "runtime_consistency": {
+    "passed": true,
+    "file_count": 4556,
+    "scope": [
+      "main.nut",
+      "config.nut",
+      "scripts/",
+      "assets/",
+      "native/bin/"
+    ],
+    "sha256_encoding": "SHA-256 of UTF-8 json.dumps(path_to_sha256, sort_keys=True)",
+    "runtime_sha256": "e6f4089874dfdf2955e6c3c2843df05fda5a53486fd3993f3e774a0c6181c5a2",
+    "routes": {
+      "correct-clear": "e6f4089874dfdf2955e6c3c2843df05fda5a53486fd3993f3e774a0c6181c5a2",
+      "first-loop-recover": "e6f4089874dfdf2955e6c3c2843df05fda5a53486fd3993f3e774a0c6181c5a2",
+      "first-lower-recover": "e6f4089874dfdf2955e6c3c2843df05fda5a53486fd3993f3e774a0c6181c5a2",
+      "second-loop-recover": "e6f4089874dfdf2955e6c3c2843df05fda5a53486fd3993f3e774a0c6181c5a2",
+      "second-upper-recover": "e6f4089874dfdf2955e6c3c2843df05fda5a53486fd3993f3e774a0c6181c5a2",
+      "second-middle-recover": "e6f4089874dfdf2955e6c3c2843df05fda5a53486fd3993f3e774a0c6181c5a2",
+      "repeated-loops-recover": "e6f4089874dfdf2955e6c3c2843df05fda5a53486fd3993f3e774a0c6181c5a2"
+    }
+  },
+  "total_compared_frames": 17969
 }
