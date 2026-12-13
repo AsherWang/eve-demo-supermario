@@ -171,7 +171,7 @@ function updateWorld42Transition(g) {
         world42UpdatePipeActors(g);
         local y=p.y-(p.big?0:16);
         if(y>=48) {t.phase="done";t.engineTask=8;g.state="playing";g.gameTimerControl=24;g.time-=1;}
-        else if(p.grounded) {p.grounded=false;p.entranceFalling=true;}
+        else if(p.grounded) {p.playerAnimTimerSet=7;p.grounded=false;p.entranceFalling=true;}
         else {p.y+=nesVerticalDelta(p,false);p.vy=p.nesYSpeed*NES_FRAME_RATE;}
     } else if(t.phase=="vine") {
         local vine=g.world42.vines[0],ready=vine.height>=96;
