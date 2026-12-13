@@ -763,7 +763,8 @@ function movePlayerY(g, p, dt, fallingOrStationary = false) {
             // not the hand-authored 16 px boundary at 144.
             p.vy = 0.0;
             p.headCollision = true;
-            if(g.romBackgroundCollision && (tile==TILE_SOLID || tile==TILE_GROUND)) {
+            if(g.romBackgroundCollision && (tile==TILE_SOLID || tile==TILE_GROUND ||
+                (isWorld43(g) && tile==TILE_USED))) {
                 // SolidOrClimb sets +1 rather than PlayerHeadCollision's 0.
                 p.headCollisionSpeed=1;
                 parityRecordEvent(g,"gameplay","block_hit",
@@ -1601,8 +1602,11 @@ function updatePowerUps(g, dt) {
             bumpPowerUpAbove(g, item, g.bump.tx, g.bump.ty))
             g.bump.powerupPending = false;
         if(isWorld43(g) && item.visible && !p.dead) {
-            if((g.nesFrameCounter&1)==0 && overlaps(p.x+2,p.y+(p.big?8:4),12,p.big?24:12,
-                        item.x+3,item.romY+8,10,16)) collectPowerUp(g,item);
+            local left=p.x+3,top=p.y+(p.big?8:4);
+            // ROM bounding boxes include both endpoints, including edge contact.
+            if((g.nesFrameCounter&1)==0 && left<=item.x+14 && left+10>=item.x+2 &&
+                top<=item.romY+21 && top+(p.big?24:12)>=item.romY+9)
+                collectPowerUp(g,item);
         } else if (!item.emerging && !p.dead &&
             overlaps(p.x, p.y, p.width, p.height,
                      item.x, item.y, item.width, item.height))
@@ -3297,6 +3301,13 @@ function updateNextStageLoad(g) {
         g.player.previousY = 16.0;
         g.player.preparedRelX = 0.0;
         g.player.preparedRelY = 0.0;
+        if(isWorld44(g)) {
+            // Area loading clears motion RAM, not the retained player ability.
+            g.player.big=g.loadingPlayerBig;g.player.fire=g.loadingPlayerFire;
+            g.player.height=g.player.big?32.0:16.0;
+            g.player.y=g.player.big?0.0:16.0;
+            g.player.previousY=g.player.y;
+        }
         // parityRecordState exposes the pre-increment FrameCounter as
         // (nesFrameCounter - 1) & $ff. One therefore reports zero here.
         g.nesFrameCounter = 1;
