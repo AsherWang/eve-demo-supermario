@@ -165,3 +165,24 @@ uncovered. `drawTiles` clamps to areaWidth-1. Frame 2104 retains the old
 scene through loadingRenderLevel; startWorld42 runs later. Evidence:
 `local-parity/world42-from41-floor-boundary.json`. Parent owns extending
 4-1's ROM-derived terminal map; no loader timing change is justified.
+
+## Main006 and single-task GPU queue
+
+`local-parity/world42-main-six-006/capture/reports/world42-main-candidate`
+passes artifacts, all 3152 standard states, events, 17207 APU writes, and
+audio. Frames alone fails (1058 mismatching frames, first 744). This is not
+whole-route acceptance. Original main005 capture is reused byte-identically.
+
+`f98c24b` + shared `80a6008` implement the normal side-pipe running-timer
+friction, scroll-lock object/warp controller, rise-to-control timer tick,
+and 4-3 interlevel clock/palette. `a0bf9ae` + shared `0ba7c2c` add native
+World 4-2 sprite cells and preserve retired lift Y dummy registers. The
+latter leaves all 3152 standard states matching and all active reference
+lift Y samples matching in `world42-main-platform-diagnostic-002`.
+
+Main007 freezes these changes plus parent's HUD fix, and is the only worker
+GPU task. No queue is nested. The six fixed candidate inputs are now listed
+in `tests/fixtures/world42_branch_matrix.json`; none is accepted yet. Warp
+movies include extra controller time for original destination loading, whose
+normal transition still requires reference validation and repair. Old failed
+references/movies are retained. No additional coin coverage is required.
