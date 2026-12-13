@@ -558,7 +558,8 @@ function updateWorld44Actors(g) {
             hurtPlayer(g, {kind="bowser_flame", x=shot.x});
             if(p.dead) return;
         }
-        if(shot.x + shot.width < g.cameraX - 32.0) shot.active = false;
+        // OffscreenBoundsCheck compares the origin with ScreenLeft - $48.
+        if(floor(shot.x) < actorCamera - 72.0) shot.active = false;
         if(!shot.active) {w.firebarSlots[shot.slot]=null;w.projectiles.remove(index);}
     }
 
