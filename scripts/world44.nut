@@ -826,8 +826,9 @@ function drawWorld44Actors(g, behind) {
         local pose=((b.drawControls & 0x80)!=0?2:0)+(b.drawControls & 1);
         // b.x is the front object. The rear is +16 when facing left,
         // -16 when facing right, and always eight pixels below the front.
-        local texture=right?world44Assets.bowserRight[pose]:world44Assets.bowserLeft[pose];
-        local facing=right?"right":"left";
+        // DrawSpriteObject tests direction bit 1 for tile flipping, while
+        // Bowser's rear placement tests bit 0. Initial $df sets both bits.
+        local facing=(b.drawMovingDir&2)!=0?"left":"right";
         oamBase=world44OamOffset(g,b.slot);
         screenOamTexture(world44Assets.bowserHalves["front"+facing][pose],b.drawX-visualCameraX(g),b.drawY+1,16,24);
         oamBase=world44OamOffset(g,b.rearSlot);
