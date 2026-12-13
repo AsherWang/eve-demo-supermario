@@ -238,13 +238,15 @@ function world42SlotOccupied(g,slot) {
 
 function world42EnemyPass(g,camera) {
     local s=g.world42,right=floor(camera).tointeger()+255,boundary=(right+48)&~15;
+    local retiredSlots=array(5,false);
     foreach(p in g.platforms) if(p.awake && !p.retired && p.x<camera-72) {
         if(!("slotYRegisters" in s)) s.slotYRegisters <- array(5,null);
         s.slotYRegisters[p.slot]={speed=p.direction<0?-1:0,force=p.direction<0?16:240,
             dummy=(p.verticalDummy+(p.direction<0?16:240))&255};
-        p.retired=true;p.slot=-1;
+        retiredSlots[p.slot]=true;p.retired=true;p.slot=-1;
     }
     for(local slot=0;slot<5;slot+=1) {
+        if(retiredSlots[slot]) continue;
         if(s.warpController!=null && s.warpController.slot==slot) {
             local y=g.player.y-(g.player.big && !g.player.crouching?0:16);
             if(s.scrollLocked && ((y.tointeger()&255)&((floor(y/256.0).tointeger()+1)&255))==0) {
