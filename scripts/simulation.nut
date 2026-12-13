@@ -3352,7 +3352,9 @@ function updateNextStageLoad(g) {
     else if (g.stageLoadFrames == 160)
         g.vramBufferAddrCtrl = g.level==4?4:2;
     if(g.stageLoadFrames==162 && isWorld43(g)) g.vramBufferAddrCtrl=11;
-    if (g.stageLoadFrames == 161 && (isWorld31(g) || isWorld32(g) || isWorld51(g))) g.vramBufferAddrCtrl=isWorld51(g)?9:10; // Snow palette packet.
+    if (g.stageLoadFrames == 161 && (isWorld31(g) || isWorld32(g) || isWorld51(g) ||
+        (isWarpDestinationEntry(g) && g.world==7)))
+        g.vramBufferAddrCtrl=(isWorld51(g) || g.world==7)?9:10; // Alternate entrance palette packet.
     if (g.stageLoadFrames == 164) {
         parityRecordEvent(g, "music", isWorld42(g)?"pipe_intro":(g.level==4?"castle":"overworld"));
         g.soundEvents.append("resume_music");
