@@ -1845,7 +1845,7 @@ function moveEnemyBody(g, e, dt) {
     // RunNormalEnemies checks background at the current actor position and
     // only then dispatches movement.  Side samples are x+$00 and x+$10.
     local probeX = e.vx > 0.0 ? e.x + 16.0 : e.x;
-    if (g.level == 2 && g.area == "underground") probeX += e.vx * dt;
+    if (g.level == 2 && g.area == "underground" && !isWorld42(g)) probeX += e.vx * dt;
     local tx = floor(probeX / TILE_SIZE).tointeger();
     local top = floor((e.y + 1.0) / TILE_SIZE).tointeger();
     local bottom = floor((e.y + e.height - 1.0) / TILE_SIZE).tointeger();
@@ -1859,7 +1859,7 @@ function moveEnemyBody(g, e, dt) {
     for (local ty = top; ty <= bottom; ty += 1)
         if (isSolidAt(g, tx, ty)) {hitWall = true;wallRow = ty;}
     if (hitWall && !landedGroundWalker) {
-        if (g.level == 2 && g.area == "underground") {
+        if (g.level == 2 && g.area == "underground" && !isWorld42(g)) {
             // Group spawns can start inside a two-column pipe. A direction
             // flip alone leaves the probe embedded and flips it back next
             // frame. Resolve against the entire solid span before turning.
