@@ -42,6 +42,10 @@ function makeLakituEnemy(g,kind,x,y,slot) {
     if(!allocateEnemySlot(g,e,slot)) return null;
     e.xForce=floor((e.x-floor(e.x))*256).tointeger();e.x=floor(e.x);
     e.previousX=e.x;e.preparedX=e.x;e.displayX=e.x;
+    local previousBox=null;
+    if(usesGroundObjectRuntime(g) && "slotLakituBoxes" in groundObjectState(g))
+        previousBox=groundObjectState(g).slotLakituBoxes[slot];
+    e.fireCollision <- previousBox!=null?previousBox:{box=[0,0,1,1],visible=true};
     e.awake=true;e.vx=0.0;g.goombas.append(e);return e;
 }
 
@@ -207,6 +211,18 @@ function lakituCollisionVisible(e,camera) {
     if(relative>=32768) relative-=65536;
     return relative>-8 && relative<256 && e.y>=-8 && e.y<240;
 }
+function cacheLakituCollision(g,e,camera) {
+    local box=lakituEnemyBox(e);
+    local left=box[0]-camera,right=left+box[2]-1;
+    if(left<0) left=0;if(right<0) right=0;
+    if(left>255) left=255;if(right>255) right=255;
+    box[0]=left;box[2]=right-left+1;
+    e.fireCollision={box=box,visible=lakituCollisionVisible(e,camera)};
+    if(usesGroundObjectRuntime(g) && e.slot>=0) {
+        if(!("slotLakituBoxes" in groundObjectState(g))) groundObjectState(g).slotLakituBoxes <- array(5,null);
+        groundObjectState(g).slotLakituBoxes[e.slot]=e.fireCollision;
+    }
+}
 function collideLakituPlayer(g,e,camera) {
     if((e.rawState&32) || (g.nesFrameCounter&1)!=0 || g.state!="playing" || g.player.dead) return;
     if(!lakituCollisionVisible(e,camera)) return;
@@ -228,8 +244,10 @@ function collideLakituPlayer(g,e,camera) {
 function collideLakituFireball(g,e,f) {
     if(!e.alive || !e.awake || (e.rawState&32) || (g.nesFrameCounter&1)!=0) return false;
     local camera=projectedEnemyCameraX(g);
-    if(!lakituCollisionVisible(e,camera)) return false;
-    if(!lakituBoxOverlap(lakituEnemyBox(e),[floor(f.x),floor(f.y),9,9])) return false;
+    // ProcessFireballs precedes RunNormalEnemies. Its comparison uses the
+    // preceding enemy pass's RELATIVE bounding box, including prior scroll.
+    if(!e.fireCollision.visible) return false;
+    if(!lakituBoxOverlap(e.fireCollision.box,[floor(f.x)-camera,floor(f.y),9,9])) return false;
     defeatLakituEnemy(g,e,"fireball");explodeFireball(f);return true;
 }
 
@@ -256,6 +274,7 @@ function stepLakituEnemy(g,e,camera=null) {
     e.queuedState=e.rawState==5?"egg":e.state;
     // Renderer erases actors below page 1 before the physics dispatch.
     if(e.y>=256) {retireLakituEnemy(g,e);return;}
+    cacheLakituCollision(g,e,camera);
     if(!stopped) {
         if(e.kind=="spiny") spinyBackground(g,e);
         if(e.kind=="spiny") updateNormalEnemyCollisions(g,e);

@@ -62,6 +62,7 @@ function startWorld41(g) {
     resetPlayerForArea(g,descriptor.entry.x,descriptor.entry.y);g.player.grounded=true;g.player.entranceFalling=false;
     g.state="playing";g.stateTimer=0.0;g.checkpointPage=0;
     g.time=descriptor.time;g.displayTime=descriptor.time;g.gameTimerControl=23;g.hurryActive=false;
+    initializeWorld21Checkpoint(g,0,(g.nesFrameCounter+255)&255);
     g.soundEvents.append("resume_music");
 }
 
@@ -114,6 +115,18 @@ function initializeWorld41EnemySchedule(g) {
 
 function deactivateWorld41Enemies(g) {
     if("lakitu" in g) g.lakitu.enabled=false;
+}
+
+function resetWorld41EnemyArea(g) {
+    initializeWorld41EnemySchedule(g);
+    g.world41.slotXFractions=[0.0,0.0,0.0,0.0,0.0];g.world41.slotYRegisters <- array(5,null);
+    g.world41.slotLakituBoxes <- array(5,null);
+    foreach(p in g.plants) {
+        p.y=p.baseY;p.direction=1;p.moving=false;p.timer=0;
+        p.active=false;p.awake=false;p.retired=false;p.slot=-1;p.enemyCollisionMask=0;
+        foreach(key in ["previousY","displayY","preparedGfxFrame","displayGfxFrame"])
+            if(key in p) delete p[key];
+    }
 }
 
 function world41AdvanceEnemyStream(s,count) {
