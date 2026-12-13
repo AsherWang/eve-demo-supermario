@@ -7,6 +7,8 @@ from pathlib import Path
 
 def replace(path, before, after):
     source=path.read_text(encoding='utf-8')
+    if after in source:
+        return # Parent may already have integrated this exact runtime hook.
     if before not in source:
         raise ValueError(f'Integration anchor missing: {path}: {before}')
     path.write_text(source.replace(before,after,1),encoding='utf-8',newline='\n')
@@ -31,8 +33,13 @@ def apply(folder):
         'if(g.stageLoadFrames>=162) {if(isWarpDestinationEntry(g)) drawWarpDestinationBackground(g);else screenRect(0,0,256,240,146.0/255,144.0/255,1.0);}')
     replace(root/'scripts/simulation.nut','function simulateFixed(g, dt) {',
         'function simulateFixed(g, dt) {\n    if(isWarpDestinationEntry(g) && "warpEntryRandom" in g) hammerBrosAdvanceRandom(g.warpEntryRandom);')
-    replace(root/'scripts/simulation.nut','if(enemy.kind=="hammerBro") continue;',
-        'if(enemy.kind=="hammerBro" || isWarpEntryBeetle(enemy)) continue;')
+    simulation=root/'scripts/simulation.nut'
+    source=simulation.read_text(encoding='utf-8')
+    obsolete='if(enemy.kind=="hammerBro" || isWarpEntryBeetle(enemy)) continue;'
+    if obsolete in source:
+        simulation.write_text(source.replace(obsolete,'if(enemy.kind=="hammerBro") continue;'),encoding='utf-8',newline='\n')
+    replace(simulation,'            launchDefeatedEnemy(g, enemy);',
+        '            if(isWarpEntryBeetle(enemy)) {explodeFireball(fireball);break;}\n            launchDefeatedEnemy(g, enemy);')
 
 def parity(folder):
     root=Path(folder)
@@ -42,6 +49,26 @@ def parity(folder):
             '    initializeWorld21Parity(g);\n'
             '    initializeWorld21Checkpoint(g,0,(g.nesFrameCounter+255)&255);\n'
             '}\n')
+        file.write('''
+// Dedicated entrance evidence includes EVERY live normal enemy slot, including
+// the Buzzy Beetle which the generic enemy0/Goomba state gate does not cover.
+local warpEntryBaseStateJson=parityStateJson;
+parityStateJson=function(g,frame) {
+    local stateJson=warpEntryBaseStateJson(g,frame);
+    if(!isWarpDestinationEntry(g)) return stateJson;
+    local rows="[",sep="";
+    for(local slot=0;slot<5;slot+=1) foreach(e in g.goombas) {
+        if(!e.alive || !e.awake || e.slot!=slot) continue;
+        local id=isWarpEntryBeetle(e)?2:(e.kind=="goomba"?6:("greenJump" in e && e.greenJump?14:0));
+        local y=e.kind=="goomba"?e.y-10:e.y+e.height-24;
+        local state=e.state=="walking"?0:(e.state=="falling"?1:(e.state=="shellMoving"?0x80:4));
+        local speed=floor(e.vx/NES_FRAME_RATE*16).tointeger();
+        if(isLakituEnemy(e)) {id=e.kind=="lakitu"?17:18;y=e.y;state=e.rawState;speed=e.xSpeed;}
+        rows+=sep+"["+slot+","+id+","+floor(e.x).tointeger()+","+floor(y).tointeger()+","+speed+","+state+"]";sep=",";
+    }
+    return stateJson.slice(0,stateJson.len()-1)+",\\"entry_enemy_ram\\":"+rows+"]}";
+};
+''')
     replace(root/'tools/parity/common.py','world==4 and (stage in (1,3,4)',
         'world in (6,7,8) and stage==1 or world==4 and (stage in (1,3,4)')
     replace(root/'tools/parity/run_reference.py','def build_movie_origin_lua(movie: dict) -> str:',
