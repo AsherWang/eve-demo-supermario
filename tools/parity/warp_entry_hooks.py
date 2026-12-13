@@ -62,7 +62,7 @@ parityStateJson=function(g,frame) {
         if(!e.alive || !e.awake || e.slot!=slot) continue;
         local id=isWarpEntryBeetle(e)?2:(e.kind=="goomba"?6:("greenJump" in e && e.greenJump?14:0));
         local y=e.kind=="goomba"?e.y-10:e.y+e.height-24;
-        local state=e.state=="walking"?0:(e.state=="falling"?1:(e.state=="shellMoving"?0x80:4));
+        local state=e.state=="walking"?0:(e.state=="falling"?1:(e.state=="flipped"?0x22:(e.state=="shellMoving"?0x84:4)));
         local speed=floor(e.vx/NES_FRAME_RATE*16).tointeger();
         if(isLakituEnemy(e)) {id=e.kind=="lakitu"?17:18;y=e.y;state=e.rawState;speed=e.xSpeed;}
         rows+=sep+"["+slot+","+id+","+floor(e.x).tointeger()+","+floor(y).tointeger()+","+speed+","+state+"]";sep=",";

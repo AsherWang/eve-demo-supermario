@@ -9,6 +9,7 @@ import sys
 from common import sha256_file, tool_path
 from world23_capture_lock import lock_directory
 from warp_entry_hooks import apply, parity, replace
+from warp_entry_enemy_evidence import compare as compare_enemy_slots
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -67,6 +68,12 @@ def main():
             '--rom',str(args.rom.resolve()),'--movie',str(path),'--artifacts',str(out/'case')],
             cwd=frozen,env=env,stdout=log,stderr=subprocess.STDOUT)
     print(f'Case exit {result.returncode}: {out / "case.log"}',flush=True)
+    if result.returncode==0:
+        name=movie['name'];case=out/'case'
+        report=compare_enemy_slots(case/'reference'/name/'state.jsonl',case/'actual'/name/'state.jsonl')
+        (case/'reports'/name/'all-enemy-slots.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
+        print(f'All normal enemy slots: {report["passed"]}',flush=True)
+        if not report['passed']:return 1
     return result.returncode
 
 if __name__=='__main__':raise SystemExit(main())

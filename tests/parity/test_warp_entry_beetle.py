@@ -4,6 +4,8 @@ import json
 import os
 from pathlib import Path
 import sys
+import shutil
+import tempfile
 import unittest
 from PIL import Image
 
@@ -29,6 +31,19 @@ class BeetleOam(unittest.TestCase):
                 with Image.open(ROOT/source['path']) as asset:self.assertEqual(asset.convert('RGBA').tobytes(),composed.tobytes())
                 if area=='underground' and name.startswith('walk'):
                     self.assertTrue(source['path'].startswith('assets/world42/'))
+
+    def test_snapshot_preserves_integrated_fireball_hook(self):
+        sys.path.insert(0,str(ROOT/'tools/parity'))
+        from warp_entry_hooks import apply
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory);(root/'scripts').mkdir()
+            files=['main.nut','scripts/level_data.nut','scripts/render.nut','scripts/simulation.nut']
+            for name in files:shutil.copy2(ROOT/name,root/name)
+            apply(root);first={name:(root/name).read_bytes() for name in files}
+            apply(root);self.assertEqual(first,{name:(root/name).read_bytes() for name in files})
+            source=(root/'scripts/simulation.nut').read_text(encoding='utf-8')
+            self.assertEqual(source.count('if(isWarpEntryBeetle(enemy)'),1)
+            self.assertIn('explodeFireball(fireball);break;}',source)
 
     @unittest.skipUnless(os.environ.get('SMB_ROM'),'Set SMB_ROM to execute original CPU code')
     def test_original_oam_and_chr(self):

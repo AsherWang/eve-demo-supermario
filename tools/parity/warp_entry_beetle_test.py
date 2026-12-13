@@ -82,12 +82,15 @@ eve_render=function(){
                         time.sleep(.1)
                 finally:
                     if process.poll() is None:process.terminate();process.wait(timeout=10)
-        actual=Image.open(frozen/'beetle-sheet.png').convert('RGB')
-        expected=Image.open(out/'expected.png').convert('RGB')
-        diff=ImageChops.difference(actual,expected);diff.save(out/'diff.png')
-        count=sum(pixel!=(0,0,0) for pixel in diff.getdata())
-        report.update(gpu_mismatched_pixels=count,gpu_poses=20,passed=count==0,
-            expected_sha256=sha256_file(out/'expected.png'),actual_sha256=sha256_file(frozen/'beetle-sheet.png'))
+        if not (frozen/'beetle-sheet.png').exists():
+            report.update(passed=False,gpu_error='No screenshot produced; inspect preserved gpu.log')
+        else:
+            actual=Image.open(frozen/'beetle-sheet.png').convert('RGB')
+            expected=Image.open(out/'expected.png').convert('RGB')
+            diff=ImageChops.difference(actual,expected);diff.save(out/'diff.png')
+            count=sum(pixel!=(0,0,0) for pixel in diff.getdata())
+            report.update(gpu_mismatched_pixels=count,gpu_poses=20,passed=count==0,
+                expected_sha256=sha256_file(out/'expected.png'),actual_sha256=sha256_file(frozen/'beetle-sheet.png'))
     (out/'summary.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report));return 0 if report['passed'] else 1
 
