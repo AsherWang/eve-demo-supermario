@@ -65,8 +65,8 @@ class LakituTests(unittest.TestCase):
         if not eve.is_file():self.skipTest("set EVE_EXE for native regression")
         for name,markers in (("lakitu_route",["LAKITU_NORMAL_ENTRY_RAM_OK frames=240",
                                              "LAKITU_NORMAL_ENTRY_OAM_OK frames=240"]),
-                             ("lakitu_main_prefix",["LAKITU_NORMAL_ENTRY_RAM_OK frames=789",
-                                                    "LAKITU_NORMAL_ENTRY_OAM_OK frames=789"]),
+                             ("lakitu_main_prefix",["LAKITU_NORMAL_ENTRY_RAM_OK frames=1500",
+                                                    "LAKITU_NORMAL_ENTRY_OAM_OK frames=1500"]),
                              ("lakitu_integration",["LAKITU_INTEGRATION_OK"])):
             run=subprocess.run([str(eve),"run","--no-window","-r",f"tools/regression/{name}.nut"],
                                cwd=ROOT,capture_output=True,text=True,timeout=60)

@@ -118,6 +118,15 @@ function initializeWorld41EnemySchedule(g) {
     // Memoized deepcopy preserves the RNG alias and needs no closure rebinding.
     g.lakitu.enemyPass=world41EnemyPass;
     g.world41.enemyOffset <- 0;g.world41.enemyPage <- 0;g.world41.enemyPageSelected <- false;
+    local page=0,commands=[],data=ROM_WORLD_4_1_AREA;
+    for(local i=2;i+1<data.len() && data[i]!=253;i+=2) {
+        local a=data[i],b=data[i+1],v=b&127;
+        if(b&128) page+=1;
+        if((a&15)==13 && !(v&64)) {page=v&31;continue;}
+        if((a&15)==13 && v==0x4a) commands.append(page*16+(a>>4));
+    }
+    g.world41.stopFrenzyColumns <- commands;
+    g.world41.stopFrenzyCursor <- 0;g.world41.stopFrenzyQueued <- false;
 }
 
 function deactivateWorld41Enemies(g) {
@@ -178,11 +187,24 @@ function world41ParseEnemySlot(g,slot,camera) {
 }
 
 function world41EnemyPass(g,camera) {
+    local s=g.world41;
+    if(g.vramAreaParserTask==6) {
+        local column=floor(g.cameraX/32).tointeger()*2+22;
+        while(s.stopFrenzyCursor<s.stopFrenzyColumns.len() &&
+              s.stopFrenzyColumns[s.stopFrenzyCursor]<=column) {
+            s.stopFrenzyQueued=true;s.stopFrenzyCursor+=1;
+        }
+    }
     for(local slot=0;slot<5;slot+=1) {
         local actor=lakituSlotActor(g,slot);
         if(actor!=null) {yield actor;continue;}
         if(lakituSlotOccupied(g,slot) || (g.vramAreaParserTask&7)==7 ||
            g.player.dead || g.player.transformFrames>0) continue;
+        // Area-object frenzy commands are consumed by the next empty enemy
+        // slot, after any earlier slots have completed their movement.
+        if(s.stopFrenzyQueued) {
+            endLakituFrenzy(g);s.stopFrenzyQueued=false;continue;
+        }
         world41ParseEnemySlot(g,slot,camera);
     }
 }
