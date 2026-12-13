@@ -44,7 +44,11 @@ def main():
         with capture_lock('world44-native-retry',wait_seconds=1800):
             result=subprocess.run(command,cwd=runtime,env=env)
         if result.returncode:return result.returncode
-        command=[sys.executable,str(runtime/'tools/parity/run_case.py'),'--rom',str(args.rom.resolve()),'--movie',str(movie),'--artifacts',str(out/'artifacts'),'--skip-runs']
+        # Report reconstruction also renders PCM through Mesen. Reacquire the
+        # shared lock with the full queue window, without the CLI's 120s limit
+        # and without nesting locks around run_case's __main__ wrapper.
+        runner="import sys;sys.path.insert(0,'tools/parity');import run_case;from world23_capture_lock import capture_lock\nwith capture_lock('world44-six-gate-reports',wait_seconds=1800):\n raise SystemExit(run_case.main())"
+        command=[sys.executable,'-c',runner,'--rom',str(args.rom.resolve()),'--movie',str(movie),'--artifacts',str(out/'artifacts'),'--skip-runs']
         result=subprocess.run(command,cwd=runtime,env=env)
     elif args.mode=='reference':
         # Direct producer needs an outer lock; run_case already owns its lock.
