@@ -1,0 +1,106 @@
+{
+  "schema": "world42-underground-warp5-evidence-v1",
+  "scope": "underground-5 route only",
+  "case": "world-4-2-warp-5",
+  "movie": "tests/parity/movies/world-4-2-warp-5.json",
+  "frames": 2354,
+  "runtime_commit": "9b7f5d93bc275145d58e6bbd8ac5facf0eb31c85",
+  "frozen_files_verified": 5368,
+  "strict_six_gate_passed": true,
+  "frame_comparison": {
+    "schema": "smb-parity-report-v1",
+    "passed": true,
+    "channel_tolerance": 0,
+    "max_mismatched_pixels": 0,
+    "compared_frames": 2354,
+    "failed_frames": 0,
+    "missing_frames": 0
+  },
+  "control_tail": {
+    "reference": {
+      "first_frame": 2314,
+      "last_frame": 2353,
+      "world": 5,
+      "level": 1,
+      "first_x": 75,
+      "last_x": 133,
+      "lives": 3
+    },
+    "actual": {
+      "first_frame": 2314,
+      "last_frame": 2353,
+      "world": 5,
+      "level": 1,
+      "first_x": 75,
+      "last_x": 133,
+      "lives": 3
+    }
+  },
+  "reference_reused_from": "local-parity/world42-warp5-canonical-003/capture/reference/world-4-2-warp-5",
+  "environment": {
+    "VK_LOADER_LAYERS_DISABLE": "~implicit~",
+    "SDL_VULKAN_LIBRARY": "unset",
+    "gpu_lock_wait_seconds": 1800
+  },
+  "audit": {
+    "passed": true,
+    "normal_origin": true,
+    "canonical_identity": true,
+    "loaded_area_sequence": [
+      "0xa834",
+      "0xacda",
+      "0xa83d"
+    ],
+    "route_topology": true,
+    "traces": {
+      "reference": {
+        "passed": true,
+        "control_tail_frames": 40,
+        "death_or_life_loss_frames": []
+      },
+      "actual": {
+        "passed": true,
+        "control_tail_frames": 40,
+        "death_or_life_loss_frames": []
+      }
+    },
+    "six_gates": {
+      "artifacts": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "frames": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "states": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "events": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "apu": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "audio": {
+        "passed": true,
+        "exit_code": 0
+      }
+    },
+    "evidence_directory": "C:\\Users\\ash\\.codex\\worktrees\\world33-development\\super-mario\\local-parity\\world42-warp5-canonical-010",
+    "movie_sha256": "03222053c710fac1f77a4f754fd65243edf3a136a37ffe77f7fe0ba350e1706f",
+    "frozen_manifest_sha256": "bb3a0779cba99f5e50c8a4958f082177daf716a03b8d2a1f17c4ad797b231747",
+    "report_sha256": {
+      "apu-report.json": "e7f5acc41b05eb583479e9c40bf0e6ec94b6cf89c74bea42df99a9e3ae8289bd",
+      "artifact-report.json": "673f9ce3dc7ebb045b1155d6415a7d0c25ca10ab3ca0235228bfef7404d47e73",
+      "audio-report.json": "e2549e46fc19ed62e8a12f27af2cfd3ff183848d89b5db1520f49ae8a5fef46d",
+      "event-report.json": "fec9f221bd4ca7de56ecb523509caa86422c3c228809a1135d5a511809772e8e",
+      "report.json": "1d98add958c0d553b156058611f37934265f3a3220ac4c7071545dd49bf69e5a",
+      "state-report.json": "1067a4719d5351b1198960a06a5dd4c7a92540225b936686925301c6996930e3",
+      "summary.json": "fadf880bdbee0b323defdcd358ee96012e433330bc091678485e1ecba71c4694"
+    }
+  }
+}
