@@ -1,0 +1,140 @@
+{
+  "schema": "world42-source-compatibility-v1",
+  "scope": "Final area-switch palette guard does not execute a palette tick on any previously accepted route; World7 alternate palette is destination-specific. Strict full captures remain the acceptance evidence.",
+  "routes": {
+    "world-4-2-main-complete": {
+      "state_sha256": "1b9ce32d4f6e7021dd425ef70b46b4d68aed1d2a3faee46b13c199581e360ff1",
+      "area_switch_passes": [
+        {
+          "frame": 333,
+          "frame_counter": 102,
+          "rotation_boundary": false
+        },
+        {
+          "frame": 1907,
+          "frame_counter": 36,
+          "rotation_boundary": false
+        }
+      ],
+      "coin_score_transitions": [
+        {
+          "frame": 1676,
+          "pre_update_phase": 0,
+          "carry_y": 1
+        },
+        {
+          "frame": 1713,
+          "pre_update_phase": 1,
+          "carry_y": 1
+        }
+      ]
+    },
+    "world-4-2-branch-coin-room": {
+      "state_sha256": "0de3636858e01e00df13f97822e24ddc937d3ecebb19c617ac39ca75e63b8a8e",
+      "area_switch_passes": [
+        {
+          "frame": 333,
+          "frame_counter": 102,
+          "rotation_boundary": false
+        },
+        {
+          "frame": 1075,
+          "frame_counter": 228,
+          "rotation_boundary": false
+        },
+        {
+          "frame": 1270,
+          "frame_counter": 193,
+          "rotation_boundary": false
+        },
+        {
+          "frame": 1999,
+          "frame_counter": 215,
+          "rotation_boundary": false
+        }
+      ],
+      "coin_score_transitions": [
+        {
+          "frame": 1767,
+          "pre_update_phase": 0,
+          "carry_y": 1
+        },
+        {
+          "frame": 1814,
+          "pre_update_phase": 1,
+          "carry_y": 1
+        }
+      ]
+    },
+    "world-4-2-warp-5": {
+      "state_sha256": "48eb9887eb13fd645d6b52bfd46ed241cdb21e9ca7ead4eb0aaa7a23b85190ff",
+      "area_switch_passes": [
+        {
+          "frame": 333,
+          "frame_counter": 102,
+          "rotation_boundary": false
+        },
+        {
+          "frame": 2112,
+          "frame_counter": 241,
+          "rotation_boundary": false
+        }
+      ],
+      "coin_score_transitions": []
+    },
+    "world-4-2-warp-6": {
+      "state_sha256": "d8938cfd65e542cd377c073ce467264d6298254a7b902846131b3b19ea1db31c",
+      "area_switch_passes": [
+        {
+          "frame": 333,
+          "frame_counter": 102,
+          "rotation_boundary": false
+        },
+        {
+          "frame": 2551,
+          "frame_counter": 194,
+          "rotation_boundary": false
+        }
+      ],
+      "coin_score_transitions": [
+        {
+          "frame": 980,
+          "pre_update_phase": 0,
+          "carry_y": 0
+        },
+        {
+          "frame": 1164,
+          "pre_update_phase": 0,
+          "carry_y": 0
+        }
+      ]
+    },
+    "world-4-2-warp-8": {
+      "state_sha256": "b5bf914215d90ec4cd665699730af3056f95e743fb2842d10c17b1d8daf19a76",
+      "area_switch_passes": [
+        {
+          "frame": 333,
+          "frame_counter": 102,
+          "rotation_boundary": false
+        },
+        {
+          "frame": 2630,
+          "frame_counter": 17,
+          "rotation_boundary": false
+        }
+      ],
+      "coin_score_transitions": [
+        {
+          "frame": 980,
+          "pre_update_phase": 0,
+          "carry_y": 0
+        },
+        {
+          "frame": 1164,
+          "pre_update_phase": 0,
+          "carry_y": 0
+        }
+      ]
+    }
+  }
+}
