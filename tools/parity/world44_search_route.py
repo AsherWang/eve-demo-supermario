@@ -17,7 +17,7 @@ def main():
 function copyState(value) {
     local t=typeof value;
     if(t=="table") {local out={};foreach(k,v in value) {
-        if(k=="metatiles" || k=="baseMetatiles") out[k]<-v;
+        if(k=="baseMetatiles") out[k]<-v;
         else out[k]<-copyState(v);
     }return out;}
     if(t=="array") {local out=[];foreach(v in value) out.append(copyState(v));return out;}
