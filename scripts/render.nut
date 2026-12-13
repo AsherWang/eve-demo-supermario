@@ -1233,7 +1233,7 @@ function drawHud(g) {
     screenTexture(assets.hudFont[0x29], 96.0, 24.0, 8.0, 8.0);
     drawHudNumber(g.displayCoins, 2, 104.0, 24.0);
     drawHudGlyphs([0x20, 0x18, 0x1B, 0x15, 0x0D], 144.0, 16.0); // WORLD
-    drawHudGlyphs([g.world, 0x28, g.level], 152.0, 24.0);
+    drawHudGlyphs([isWorld42(g)?4:g.world, 0x28, isWorld42(g)?2:g.level], 152.0, 24.0);
     drawHudGlyphs([0x1D, 0x12, 0x16, 0x0E], 200.0, 16.0); // TIME
     if (!(parityIsEnabled() && g.parity.originPending) &&
         g.state != "nextStageLoad" && g.stageLoadFrames != 166 &&
@@ -1266,7 +1266,7 @@ function drawIntermediateLives(g) {
     screenTexture(assets.hudFont[0x29], 96.0, 24.0, 8.0, 8.0);
     drawHudNumber(g.coins, 2, 104.0, 24.0);
     drawHudGlyphs([0x20, 0x18, 0x1B, 0x15, 0x0D], 144.0, 16.0);
-    drawHudGlyphs([g.world, 0x28, g.level], 152.0, 24.0);
+    drawHudGlyphs([isWorld42(g)?4:g.world, 0x28, isWorld42(g)?2:g.level], 152.0, 24.0);
     drawHudGlyphs([0x1D, 0x12, 0x16, 0x0E], 200.0, 16.0);
 
     drawHudGlyphs([0x20, 0x18, 0x1B, 0x15, 0x0D, 0x24,
@@ -1355,6 +1355,7 @@ function renderGameScene(g) {
         }
         return;
     }
+    if(drawWorld42WarpLoad(g)) return;
     if(g.state=="nextStageLoad" && "loadingWorldTransition" in g && g.loadingWorldTransition && g.stageLoadFrames<=2) {
         local scene=g.loadingScene;
         if(g.stageLoadFrames>=1) {
