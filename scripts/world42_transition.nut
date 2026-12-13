@@ -253,6 +253,11 @@ function finishWorld42NextStageLoad(g,frameCounter) {
 // The enemy dispatcher and OAM queue continue during side/down pipe motion.
 function world42UpdatePipeActors(g,moveActors=true) {
     if(moveActors) {updateGoombas(g,FIXED_DT);updateWorld21Actors(g);}
+    else foreach(plant in g.plants) if(plant.active) {
+        // The final pipe pass transfers prepared OAM without another move.
+        plant.displayY <- "previousY" in plant?plant.previousY:plant.y;
+        if("preparedGfxFrame" in plant) plant.displayGfxFrame <- plant.preparedGfxFrame;
+    }
     foreach (enemy in g.goombas) {
         enemy.displayState = enemy.preparedState;
         enemy.preparedState = enemy.queuedState;

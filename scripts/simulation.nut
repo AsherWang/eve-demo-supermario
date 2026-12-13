@@ -2588,7 +2588,8 @@ function updateCoinEffect(g, effect, dt) {
             effect.scoreFrame = 1;
             // DrawFloateyNumber_Coin decrements on even global frames, not
             // every second frame relative to this particular coin spawn.
-            effect.scorePhaseOffset <- g.nesFrameCounter&1;
+            // World 4-2 prepares misc OAM before advancing its frame counter.
+            effect.scorePhaseOffset <- (g.nesFrameCounter&1)-(isWorld42(g)?1:0);
         }
     } else {
         // ProcJumpCoin keeps floatey-number objects screen-relative by adding
@@ -3036,7 +3037,7 @@ function updateTimer(g) {
     }
 }
 
-function updatePlayerAnimationState(g, allowInput=true) {
+function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
     local p = g.player;
     if(isWorld43(g) && world43GrowthAnimation(g)) return;
 
@@ -3108,7 +3109,7 @@ function updatePlayerAnimationState(g, allowInput=true) {
     // EnterSidePipe selects the walking graphics path even on its first frame,
     // where Player_X_Speed is still zero; the subroutine starts writing $08
     // on the following frame.
-    local moving = p.nesXSpeed != 0 || g.state == "pipeSide" ||
+    local moving = forcedWalk || p.nesXSpeed != 0 || g.state == "pipeSide" ||
         g.state == "autoWalk" ||
         (allowInput && g.state == "playing" && (g.input.left || g.input.right));
     if (!moving) {
@@ -3702,7 +3703,10 @@ function simulateFixed(g, dt) {
             g.player.playerAnimTimerSet = speed >= 0x1C ? 2 :
                 (speed >= 0x0E ? 4 : 7);
         }
-        updatePlayerAnimationState(g);
+        // PlayerEndLevel still supplies Right on the collision pass that
+        // starts settlement, even though background collision zeroes speed.
+        local completedCastleWalk=isWorld42(g) && animationState=="endLevel" && g.state=="timeBonus";
+        updatePlayerAnimationState(g,true,completedCastleWalk);
     }
     // The ROM builds enemy OAM before PlayerEnemyCollision mutates state.
     // Together with the capture adapter's one-frame presentation latency, the

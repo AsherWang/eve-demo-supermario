@@ -126,6 +126,8 @@ function buildWorld42Area(g,stage) {
     g.area=(stage=="underground" || stage=="bonus")?"underground":"main";
     g.areaWidth=descriptor.firstPage*16+descriptor.width;
     world12ResetObjects(g);g.romBackgroundCollision=true;
+    // InitializeArea clears both block slots, including retained Y fractions.
+    g.bump.slotYDummies <- [0,0];
     local state={descriptor=descriptor,baseTiles=[],springs=[],vines=[],
         slotXFractions=[0.0,0.0,0.0,0.0,0.0],enemyCommands=[],enemyCursor=0,warpActive=false,scrollLocked=false,scrollLockedForFrame=false,warpController=null};
     if("world42" in g) g.world42=state;else g.world42 <- state;
