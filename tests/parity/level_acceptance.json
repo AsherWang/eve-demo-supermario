@@ -339,7 +339,7 @@
         "endpoint_kind": "transition",
         "reviewed_by": "Codex",
         "reviewed_at": "2026-12-13",
-        "evidence": "Reviewed entrance, mushroom platforms, scale lifts, flag949, castle settlement and real 4-4 control1681 with 35 directional frames. All1725 frames and six gates pass in world43-main-10. Required mushroom collection route remains pending."
+        "evidence": "Reviewed main entrance, mushroom platforms, scale lifts, flag949, castle settlement and real 4-4 control1681 with 35 directional frames. Main1725 and mushroom2057 full frames and six gates pass in world43-main-11 and world43-powerup-11. Mushroom collection378, flag1125, 4-4 control2013, big Mario preserved; both routes have no deaths. Evidence: tests/fixtures/world43_main_evidence.json and world43_powerup_evidence.json."
       },
       "required_branches": [],
       "branch_review": {
