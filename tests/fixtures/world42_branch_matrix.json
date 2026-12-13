@@ -20,9 +20,11 @@
       "frames": 3217,
       "origin": "normal-entrance",
       "destination": "4-3",
-      "status": "pending-strict-six-gates",
+      "status": "accepted-strict-six-gates",
       "case": "world-4-2-branch-coin-room",
-      "diagnostic_movie": "tests/parity/movies/world42-coin-room-fixed-candidate.json"
+      "diagnostic_movie": "tests/parity/movies/world42-coin-room-fixed-candidate.json",
+      "evidence": "tests/fixtures/world42_coinroom_evidence.json",
+      "evidence_directory": "local-parity/world42-coinroom-integrated-10-20261213"
     },
     {
       "route": "vine-8",
@@ -68,9 +70,11 @@
       "frames": 2354,
       "origin": "normal-entrance",
       "destination": "5-1",
-      "status": "pending-strict-six-gates",
+      "status": "accepted-strict-six-gates",
       "case": "world-4-2-warp-5",
-      "diagnostic_movie": "tests/parity/movies/world42-underground-5-fixed-candidate.json"
+      "diagnostic_movie": "tests/parity/movies/world42-underground-5-fixed-candidate.json",
+      "evidence": "tests/fixtures/world42_warp5_evidence.json",
+      "evidence_directory": "C:/Users/ash/.codex/worktrees/world33-development/super-mario/local-parity/world42-warp5-canonical-010"
     }
   ]
 }

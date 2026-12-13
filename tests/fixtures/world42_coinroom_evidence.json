@@ -1,0 +1,76 @@
+{
+  "passed": true,
+  "normal_origin": true,
+  "canonical_identity": true,
+  "loaded_area_sequence": [
+    "0xa834",
+    "0xacda",
+    "0xad7b",
+    "0xacda",
+    "0xa690",
+    "0xa891"
+  ],
+  "route_topology": true,
+  "traces": {
+    "reference": {
+      "passed": true,
+      "control_tail_frames": 40,
+      "death_or_life_loss_frames": []
+    },
+    "actual": {
+      "passed": true,
+      "control_tail_frames": 40,
+      "death_or_life_loss_frames": []
+    }
+  },
+  "six_gates": {
+    "artifacts": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "frames": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "states": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "events": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "apu": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "audio": {
+      "passed": true,
+      "exit_code": 0
+    }
+  },
+  "evidence_directory": "D:\\workspace\\eve-demos\\super-mario\\local-parity\\world42-coinroom-integrated-10-20261213",
+  "movie_sha256": "82fd593d55a88c134fac2cdec31d9efa805ccfa1043c0e7fc3388568849f2c30",
+  "frozen_manifest_sha256": "002673964cadc33b9f746dcf6447414ecaefe1ffb34cc06f916efb07ccb876f0",
+  "report_sha256": {
+    "apu-report.json": "7cbdf6319b4131bfb557b0c83b5297b2b33fa1eb2a03ffa72d84b16a6a3809f0",
+    "artifact-report.json": "923ff95d056a034376f80988dee3f60dcdb916b5743ef20879abf6cc11a22912",
+    "audio-report.json": "340b7b9ad1210228378e4f15e89386c409f05a41ed66ce73083c6d17a3fa0351",
+    "event-report.json": "358a6f299cbaeeb685fb9bf2b0b1e45e03f3b0cf63557c9d69a59bd4de2d133a",
+    "report.json": "6542269d337bb0308258ff562bfc352e046a223946f9914bf7937a7b5d6ce6c5",
+    "state-report.json": "2bc938d8614a13b013fd8e65701e98c33201d5c6025e2b8d188ed33ba4d5de15",
+    "summary.json": "8f86b287c2766ff8ec88a7b21207b2883d903686440e25337d88f8dc7a53326e"
+  },
+  "visual_review": {
+    "reviewed_by": "Codex",
+    "reviewed_at": "2026-12-13",
+    "frames": [
+      1130,
+      1450,
+      1787,
+      3216
+    ],
+    "evidence": "local-parity/world42-coinroom-final-review.png",
+    "scope": "Bonus room, returned pipe actors, block/score priority and real 4-3 control tail compared to original"
+  }
+}
