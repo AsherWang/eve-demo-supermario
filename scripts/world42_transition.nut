@@ -315,6 +315,12 @@ function updateWorld42WarpLoading(g) {
         return true;
     }
     updateNextStageLoad(g);
+    // InitializeGame/PlayerEntrance run ColorRotation with the same global
+    // counter as normal control, even when entry lands on its eighth tick.
+    if(g.stageLoadFrames>=165 && ((g.nesFrameCounter+255)&7)==0) {
+        g.pendingColorPhase=g.colorRotateOffset;g.colorPhasePending=true;
+        g.colorRotateOffset=(g.colorRotateOffset+1)%6;
+    }
     g.intervalTimerControl=t.interval;
     if(g.stageLoadFrames==8) t.screenTimer=7;
     t.firstLifeScreen <- g.stageLoadFrames==8 && t.screenTimer==7 && !("lifeScreenStarted" in t);
