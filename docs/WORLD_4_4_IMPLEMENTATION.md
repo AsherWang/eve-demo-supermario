@@ -54,3 +54,37 @@ Reference `world44-strict-03` proves the full 2117-frame original controller rou
 `3e298a3` / `a283a56` correct ROM timer headers (castle 400, 5-1 300), entrance acceleration and day-snow packet 9. `9f1a665` / `b4ad15a` add the pipe plant, slot behavior, retained maze nametable buffers, wrapped camera page, castle reversal animation and 5-1 enemy startup. Full integrated CPU replay and mechanics pass after these updates. Visual rerun remains required.
 
 First failed-decision controller diagnostic: `world44-first-wrong-host-02`, 425 frames, no death, decision 424 at Y54 airborne; this prefix is explicitly NOT full branch acceptance. Both maze height/ground predicates also have isolated mechanics tests. Wrong-path camera/nametable behavior awaits full original/host branch comparison.
+
+`world44-strict-05`: all five non-image gates PASS again; exactly four image failures (1173:18px, 1175:49px, 1176:36px, 1178:8px). Original OAM RAM shows the transparent `$fc,$fc` top row of Podoboo still occupying scanline sprite slots. Commit `d368dd1` counts that row without drawing pixels or keying on frames; adds a dedicated unit assertion. `world44-strict-06` queues the normal full native recheck with the exact same reference/movie.
+
+First full wrong-path host route: `world44-first-wrong-host-full-01`, 2525 frames, no deaths. First failure 424 (Y54 airborne), corrected first decision 838, correct second 1333, axe 1620, next-world control 2478. `tests/parity/movies/world-4-4-first-loop-recover.json` includes final 5-1 movement. Full ROM/six-gate proof is still pending. Branch matrix now distinguishes the first upper/lower lanes and second upper/middle/lower lanes; isolated airborne-at-exact-height unit inputs are not claimed controller-reachable.
+
+## Correct-route strict acceptance
+
+`local-parity/world44-strict-06/artifacts/reports/world-4-4-correct-clear/summary.json`: all six gates **PASS** at unchanged zero tolerance. All 2117 frames are present and pixel-identical; selected states, semantic events, ordered APU writes and PCM comparison pass. Original controller proof confirms both correct decisions 424/924 and 5-1 restored control 2079, final X64. Snapshot runtime source includes `d368dd1`; file/report hashes are in `tests/fixtures/world44_evidence.json`.
+This accepts only the correct-route case. Overall 4-4 remains development until wrong-lane/airborne/repeated-loop full-route coverage passes; 5-1 remains entry-only.
+
+```powershell
+./.venv/Scripts/python.exe tools/parity/world44_run_case.py --rom 'D:/workspace/eve-demos/super-mario/roms/Super Mario Bros. (World).nes' --movie tests/parity/movies/world-4-4-correct-clear.json --output local-parity/world44-strict-06 --reuse-reference local-parity/world44-strict-03/artifacts/reference/world-4-4-correct-clear
+./.venv/Scripts/python.exe tools/parity/world44_verify_route.py --movie tests/parity/movies/world-4-4-correct-clear.json --reference local-parity/world44-strict-06/artifacts/reference/world-4-4-correct-clear
+```
+
+## Continued maze recovery work (2026-12-13)
+
+Main `7c3a3df` merged without conflicts as `b9e39ef`; all pre-existing local commits were retained. Parent subsequently integrated `1a6c8a1` and `2a81ce2` into main `dd80b4b`.
+
+- `2a81ce2`: restarted enemy stream skips entries before the visible right edge; the frenzy timer continues while its generator is outside the rewound parser boundary; the flame sequence counter survives the rewind; Bowser collision respects the ROM even-frame phase.
+- `fa831d5`: separate shared simulation hook, restricted to World 4-4. Vertical collision selects the post-gravity speed, including the frame whose upward displacement ends at speed zero. The original first-lower candidate now matches all 2765 state frames; that candidate itself does NOT clear in the ROM and is retained only as a failing diagnostic.
+- Current owned-module follow-up: preserve the preceding OAM page for the single rewind presentation and treat the axe as solid to side probes while retaining its foot action. An earlier second-loop candidate reached the axe from the side in the host but was correctly blocked in the ROM. New input tails are required; failed traces remain intact.
+- Correct-route state regression: `world44-apex-correct-cpu-01` PASS, 2117 frames. First-airborne-loop state regression: `world44-first-loop-regression-cpu-01` PASS, 2525 frames. CPU results do not replace strict six gates.
+- Fixed-input candidates now cover first lower, first airborne, second upper, second middle, second airborne and repeated first-loop failures. All include the actual 5-1 loader and right-input control tail. Final strict acceptance is still pending.
+
+GPU capture attempts are serialized using the shared lock with a 1800-second wait, after freezing the runtime. Waiting-only captures were exited on parent request to allow 4-1 native captures to acquire the non-FIFO lock; their frozen directories are retained. The active first-lower capture was allowed to finish. Subsequent recovery captures are queued sequentially, not as a large concurrent wait group.
+
+`tools/parity/world44_acceptance.py` audits the unchanged six reports, every zero-tolerance frame, original route trace, exact ground-lane/airborne predicates, and real 5-1 control. It will not accept a partial route matrix.
+
+### Second-airborne recovery, strict-03
+
+`local-parity/world44-second-loop-strict-03` independently verifies the 2605-frame ROM route: correct first decision 424, airborne second failure 924, corrected second decision 1418, restored 5-1 control 2562, no life loss. Artifacts, states, events, APU and audio PASS. Frames FAIL: 122 differences starting at 1580, confined to the final-room actors. This is not strict acceptance.
+
+`786e278` fixes the observed cause: a flame's offscreen cleanup must compare its origin with `ScreenLeft - $48`; using its width plus a host-specific margin released slot 0 early and made the final firebar inherit slot 0's angle instead of slot 1's. ROM slot/angle diagnostics and all 2605 CPU state frames match after correction. Correct-route and first-airborne-recovery CPU regressions also pass. Fresh native checks are pending; the seven-route acceptance audit remains fail-closed.
