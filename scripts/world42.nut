@@ -84,7 +84,16 @@ function loadWorld42Assets() {
     local ground={};
     foreach(stage in ["intro","vineWarp","exit"]) foreach(column in world42Map(stage)[0]) foreach(meta in column)
         if(meta!=0 && !(meta in ground)) ground[meta] <- loadTexture("assets/world13/metatile-"+meta+".png");
-    assets.world42 <- {ground=ground};
+    local actors={};
+    foreach(kind in ["beetle","koopa"]) {
+        local frames=[];
+        for(local frame=0;frame<2;frame+=1) frames.append({
+            right=loadTexture("assets/world42/"+kind+"-"+frame+"-right.png"),
+            left=loadTexture("assets/world42/"+kind+"-"+frame+"-left.png"),
+            shell=loadTexture("assets/world42/"+kind+"-shell-"+frame+".png")});
+        actors[kind] <- frames;
+    }
+    assets.world42 <- {ground=ground,actors=actors};
 }
 
 function buildWorld42Area(g,stage) {
@@ -172,4 +181,23 @@ function world42TileTexture(g,tx,ty,tile) {
     if(meta==0xc0 || meta==0xc1) return g.area=="underground"?assets.world12.questions[g.displayColorPhase]:assets.tiles.questions[g.displayColorPhase];
     local textures=g.area=="underground"?assets.world12.metatiles:assets.world42.ground;
     return meta in textures?textures[meta]:null;
+}
+
+function world42EnemyTexture(g,e,state) {
+    if(e.kind!="koopa" || g.area!="underground") return null;
+    local kind="beetle" in e && e.beetle?"beetle":"koopa";
+    local frames=assets.world42.actors[kind];
+    if(state=="shell" || state=="shellMoving")
+        return frames[state=="shellMoving"?0:e.displayShellFrame].shell;
+    return e.displayFacing<0?frames[e.displayGfxFrame].left:frames[e.displayGfxFrame].right;
+}
+
+function drawWorld42Actors(g) {
+    foreach(platform in g.platforms) if(platform.awake)
+        worldTexture(g,assets.world12.platform,floor(platform.x),floor(platform.y)+1,48,8);
+    if(!g.world42.warpActive) return;
+    drawHudGlyphs([0x20,0x0e,0x15,0x0c,0x18,0x16,0x0e,0x24,0x1d,0x18,0x24,
+        0x20,0x0a,0x1b,0x19,0x24,0x23,0x18,0x17,0x0e,0x2b],40,64);
+    local entries=g.stage=="underground"?[[214,5]]:[[50,8],[54,7],[58,6]];
+    foreach(entry in entries) worldTexture(g,assets.hudFont[entry[1]],entry[0]*16+12,128,8,8);
 }

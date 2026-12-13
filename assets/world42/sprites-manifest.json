@@ -1,0 +1,127 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "graphics_cpu_address": "0xe73e",
+  "palette_cpu_address": "0x8cec",
+  "outputs": {
+    "beetle-0-right.png": {
+      "graphics_index": 0,
+      "palette": [
+        15,
+        12,
+        60,
+        28
+      ],
+      "sha256": "c5f1aae4ceef2a790cc51acc803e8b8f3793c1ca421e89a1cf4ea0025f7f6628"
+    },
+    "beetle-0-left.png": {
+      "graphics_index": 0,
+      "palette": [
+        15,
+        12,
+        60,
+        28
+      ],
+      "sha256": "087842b85c303848d3cfc512e0c3bf1af7cee0f797956eb48386fc173722411d"
+    },
+    "beetle-1-right.png": {
+      "graphics_index": 1,
+      "palette": [
+        15,
+        12,
+        60,
+        28
+      ],
+      "sha256": "13dcd92069287abf331dc9e121f71ee94f83076438029b8bd8fa63a17fe947e6"
+    },
+    "beetle-1-left.png": {
+      "graphics_index": 1,
+      "palette": [
+        15,
+        12,
+        60,
+        28
+      ],
+      "sha256": "45d375990adf0860ffe1f8929fe3cba4b0342a9aa8e5531e99a07e105888a55e"
+    },
+    "beetle-shell-0.png": {
+      "graphics_index": 19,
+      "palette": [
+        15,
+        12,
+        60,
+        28
+      ],
+      "sha256": "a5e31949da6680d65e3b8f239884d606e5335524171a63856b183351b43f971e"
+    },
+    "beetle-shell-1.png": {
+      "graphics_index": 20,
+      "palette": [
+        15,
+        12,
+        60,
+        28
+      ],
+      "sha256": "a5e31949da6680d65e3b8f239884d606e5335524171a63856b183351b43f971e"
+    },
+    "koopa-0-right.png": {
+      "graphics_index": 2,
+      "palette": [
+        15,
+        28,
+        54,
+        23
+      ],
+      "sha256": "56e11c417496a963d038983e740a63b3ac7ee441d3f87f5cbc2ab8266e2e6141"
+    },
+    "koopa-0-left.png": {
+      "graphics_index": 2,
+      "palette": [
+        15,
+        28,
+        54,
+        23
+      ],
+      "sha256": "3e69fcb90d34a7732b7b415b49deaa4db95f46fabb6b1da7cab2376825700a65"
+    },
+    "koopa-1-right.png": {
+      "graphics_index": 3,
+      "palette": [
+        15,
+        28,
+        54,
+        23
+      ],
+      "sha256": "1f37b580d48c5f752de3d5b8ed593c33e2f34a744c9fbe436fe7985f495dd704"
+    },
+    "koopa-1-left.png": {
+      "graphics_index": 3,
+      "palette": [
+        15,
+        28,
+        54,
+        23
+      ],
+      "sha256": "8ae36e2e8b769cb9836f99b22c2d937f54d28f64cdd52a474a45e7861e0f229e"
+    },
+    "koopa-shell-0.png": {
+      "graphics_index": 17,
+      "palette": [
+        15,
+        28,
+        54,
+        23
+      ],
+      "sha256": "c473135687b5c9bd5ba9889adfb7c16a641f6fe53493ddac62c02ff42cd42c4a"
+    },
+    "koopa-shell-1.png": {
+      "graphics_index": 18,
+      "palette": [
+        15,
+        28,
+        54,
+        23
+      ],
+      "sha256": "e54d4b02f725502f5224a8dd2044c2521e1bbb4dbce8a974664d9ec6025b1a9a"
+    }
+  }
+}
