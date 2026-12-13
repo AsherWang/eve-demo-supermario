@@ -20,12 +20,14 @@ function loadWorld43Assets() {
         coins.append(loadTexture("assets/world43/coin-"+i+".png"));
     }
     assets.world43 <- {metatiles=metatiles,questions=questions,coins=coins,
-        growth=[],score1000=loadTexture("assets/world43/score-1000.png"),
+        growth=[],spriteZeroMasks=[],score1000=loadTexture("assets/world43/score-1000.png"),
         platform=assets.world33.platform,
         ropes=[metatiles[0x44],loadTexture("assets/world43/rope-top.png"),
                loadTexture("assets/world43/rope-bottom.png"),metatiles[0x40]]};
     for(local i=0;i<3;i+=1) assets.world43.growth.append([
         loadTexture("assets/world43/grow-"+i+"-right.png"),loadTexture("assets/world43/grow-"+i+"-left.png")]);
+    for(local i=0;i<6;i+=1) assets.world43.spriteZeroMasks.append(
+        loadTexture("assets/world21/hud-sprite0-"+i+".png"));
 }
 function applyWorld43Map(g) {
     g.world13Metatiles=array(TILE_STRIDE*LEVEL_HEIGHT,0);
@@ -347,6 +349,13 @@ function updateWorld43Actors(g) {
 
 
 function drawWorld43Actors(g,behind) {drawWorld33Actors(g,behind);}
+function drawWorld43MovingBlock(g) {
+    if(!g.bump.active || g.bump.frame<=1) return;
+    local offsets=[-1,-3,-5,-6,-6,-7,-7,-7,-6,-5,-4,-3,-1,1,0];
+    local index=g.bump.frame-2;if(index>=offsets.len()) index=offsets.len()-1;
+    local texture=world43TileTexture(g,g.bump.tx,g.bump.ty,getTile(g,g.bump.tx,g.bump.ty));
+    if(texture!=null) worldTexture(g,texture,g.bump.tx*16.0,g.bump.ty*16.0+offsets[index],16,16);
+}
 function drawWorld43Background(g) {drawWorld13Background(g);}
 function world43LevelDescriptor() {
     return {world=4,level=3,stage="world43",areaPointer=0x2c,
@@ -390,6 +399,7 @@ function collectWorld43Mushroom(g,item) {
     local owner={kind="powerup",state="walking",x=item.x,y=item.romY+11,
                  alive=true,slot=5,erasedSlot=5};
     awardStomp(g,owner,6);
+    g.floatingScores.top().x=floor(item.x-projectedEnemyCameraX(g)).tofloat();
 }
 
 function updateWorld43Growth(g) {
