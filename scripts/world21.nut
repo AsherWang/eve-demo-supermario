@@ -68,6 +68,7 @@ function initializeWorld21Parity(g) {
 }
 
 function initializeWorld21Checkpoint(g,page,entryCounter=null) {
+    if(isWorld41(g)) resetWorld41EnemyArea(g);
     g.cameraX=page*256.0;g.displayCameraX=g.cameraX;
     resetPlayerForArea(g,page*256+40,176);g.player.grounded=true;
     g.player.movingDir=0;g.checkpointPage=page;

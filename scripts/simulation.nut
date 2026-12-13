@@ -1706,10 +1706,16 @@ function updateFireballs(g, dt) {
         }
         fireball.y = nextY;
 
-        foreach (enemy in g.goombas) {
+        local projectileTargets=g.goombas;
+        if("lakitu" in g && isLakituArea(g)) {
+            projectileTargets=clone g.goombas;
+            projectileTargets.sort(function(a,b) {return b.slot-a.slot;});
+        }
+        foreach (enemy in projectileTargets) {
             if(enemy.kind=="hammerBro") continue;
             if(enemy.kind=="lakitu" || enemy.kind=="spiny") {
-                if(collideLakituFireball(g,enemy,fireball)) break;
+                // ROM checks all five slots even after setting explosion d7.
+                collideLakituFireball(g,enemy,fireball);
                 continue;
             }
             if (!enemy.alive || enemy.state == "defeated" || enemy.state == "flipped") continue;
