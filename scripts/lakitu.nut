@@ -193,7 +193,7 @@ function defeatLakituEnemy(g,e,cause="fireball",scoreControl=-1) {
 
 function lakituEnemyBox(e,previous=false) {
     local x=floor(previous?e.previousX:e.x),y=floor(previous?e.previousY:e.y);
-    return e.kind=="lakitu"?[x+2,y+8,13,25]:[x+3,y+14,11,7];
+    return e.kind=="lakitu"?[x+2,y+9,13,13]:[x+3,y+14,11,7];
 }
 function lakituBoxOverlap(a,b) {return overlaps(a[0],a[1],a[2],a[3],b[0],b[1],b[2],b[3]);}
 function lakituCombatBox(e,previous=false) {
@@ -202,9 +202,14 @@ function lakituCombatBox(e,previous=false) {
     local koopa=e.kind=="koopa",shell=koopa && (e.state=="shell" || e.state=="shellMoving");
     return [x+(koopa?2:3),y-(shell?10:0)+(koopa?8:4),koopa?13:11,koopa?25:7];
 }
+function lakituCollisionVisible(e,camera) {
+    local relative=(e.x.tointeger()-camera.tointeger())&65535;
+    if(relative>=32768) relative-=65536;
+    return relative>-8 && relative<256 && e.y>=-8 && e.y<240;
+}
 function collideLakituPlayer(g,e,camera) {
     if((e.rawState&32) || (g.nesFrameCounter&1)!=0 || g.state!="playing" || g.player.dead) return;
-    if(e.x<camera || e.x>=camera+256 || e.y<0 || e.y>=240) return;
+    if(!lakituCollisionVisible(e,camera)) return;
     local p=g.player,tall=p.big && !p.crouching;
     local box=[floor(p.x)+(tall?2:3),floor(p.y)+(tall?8:4),tall?13:11,tall?25:13];
     local contact=lakituBoxOverlap(box,lakituEnemyBox(e));
@@ -212,8 +217,8 @@ function collideLakituPlayer(g,e,camera) {
     if(p.starTimer>0) {defeatLakituEnemy(g,e,"star");return;}
     if(e.playerContact) return;
     e.playerContact=true;
-    if(e.kind=="lakitu" && (p.nesYSpeed>0 || p.y-(p.big?0:16)+12<e.y))
-        defeatLakituEnemy(g,e,"stomp");
+    local stomp=p.nesYSpeed>0 || p.y-(p.big?0:16)+12<e.y;
+    if(stomp) defeatLakituEnemy(g,e,"stomp");
     else {
         if(e.kind=="spiny" && p.nesYSpeed<=0 && p.invulnerable<=0 &&
            (p.x>=e.x?e.facing==2:e.facing==1)) turnSpiny(e);
@@ -222,7 +227,9 @@ function collideLakituPlayer(g,e,camera) {
 }
 function collideLakituFireball(g,e,f) {
     if(!e.alive || !e.awake || (e.rawState&32) || (g.nesFrameCounter&1)!=0) return false;
-    if(!lakituBoxOverlap(lakituEnemyBox(e),[f.x,f.y,f.width,f.height])) return false;
+    local camera=projectedEnemyCameraX(g);
+    if(!lakituCollisionVisible(e,camera)) return false;
+    if(!lakituBoxOverlap(lakituEnemyBox(e),[floor(f.x),floor(f.y),9,9])) return false;
     defeatLakituEnemy(g,e,"fireball");explodeFireball(f);return true;
 }
 
