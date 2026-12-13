@@ -47,21 +47,29 @@ Load both `scripts/world42.nut` and `scripts/world42_transition.nut`.
 Normal ROM adapter: `tools/parity/world42_reference.py`,
 `build_world42_origin_lua()` (no checkpoint argument).
 
-`world42_harness.py` and `world42_run_case.py` record the temporary hooks in
-explicit local frozen snapshots. They do not edit parent-owned dispatch or
-registration. Parent must integrate equivalent hooks after review. Transition
-serialization/render currently reuses a local alias of the established 2-2
-task fields; the snapshot manifests retain these adaptations.
+The real shared dispatch was committed separately in `da098c3` and integrated
+by the parent into `ae0e853`. Runners freeze actual integrated sources without
+dispatch overrides. `pipeAreaTaskState` exposes each world's own task object.
 
-Known unfinished mechanics: beetles are tagged with original ID 2 but still
-use the shell actor foundation; dedicated graphics/fire immunity and exact
-collision shape are pending. Lift enemy-slot allocation and warp activation
-must be checked against ROM traces. Entrance timing has CPU smoke evidence
-only, not parity. No whole-route, bonus roundtrip or warp destination route is
-accepted. Warp scope ends only after real 5-1/6-1/7-1/8-1 control resumes;
-5-1 loader is assigned to the 4-4 worker, the other destination loaders belong
-to parent coordination. Missing loaders expose an unavailable state and never
-report completion.
+- `541775d`: original underground Beetle/Koopa sprites and actor drawing API.
+- `1aafe62`: actor render/fireball hooks and staged pipe OAM priority. Beetles
+  retain the original TallBBox; fireballs explode without defeating them.
+  Parent is taking over their focused ROM regression and precision fixes.
+- `world42-idle-six-006`: 420 entrance frames; artifacts/states/events/APU/audio
+  pass, one frame differs by five pixels (pipe priority). `007` retains an
+  additional HUD rendering failure. Both failed attempts are preserved.
+- `world42-idle-six-008`: corrected priority; direct zero-tolerance comparison
+  matches all 420 frames. Standard six-gate summary is pending the shared lock.
+- `world42-route-001`: controller-only CPU candidate reaches x978 and dies at
+  the first lift gap. `002` with earlier jumps dies at x263. Neither is
+  acceptance evidence. Only controller input changes after normal origin.
+
+Known unfinished mechanics: lift slot allocation/OAM, warp activation,
+bonus/vine transitions and complete destination loading timing need original
+trace comparison. No whole-route, bonus roundtrip or warp destination route is
+accepted. Warp scope ends only after real 5-1/6-1/7-1/8-1 control resumes.
+Destination entries are coordinated externally (`dd07863`, `1943cbe`); their
+CPU handoff and independent entrance tests do not prove the complete warp.
 
 ## Reproduction
 
@@ -84,3 +92,18 @@ provenance. Freeze each runtime before waiting for the shared capture lock;
 `run_case` owns its lock, whereas raw actual/reference captures need an outer
 `world23_capture_lock.capture_lock`. Retry VK_INCOMPLETE in a fresh output
 directory while preserving the failed attempt.
+
+## Current commands
+
+Run in the absolute worker checkout above. Reference reuse checks ROM/movie
+hashes and unchanged generator source, copies into an independent output, and
+runs all validators. Queue wait changes no tolerance.
+
+```powershell
+$env:EVE_EXE='D:/workspace/eve-demos/super-mario/.tools/evengine/eve-sdk/win32/bin/eve.exe'
+$env:MESEN_AGENT='D:/workspace/eve-demos/super-mario/.tools/mesen/mesen-agent.exe'
+./.venv/Scripts/python.exe tools/extract_world42_sprites.py --rom 'D:/workspace/eve-demos/super-mario/roms/Super Mario Bros. (World).nes'
+./.venv/Scripts/python.exe tools/parity/world42_run_case.py --movie tests/parity/movies/world42-normal-entrance-idle.json --rom 'D:/workspace/eve-demos/super-mario/roms/Super Mario Bros. (World).nes' --output local-parity/world42-idle-six-008 --reference local-parity/world42-idle-six-006/artifacts/reference/world42-normal-entrance-idle
+./.venv/Scripts/python.exe tools/parity/world42_route_probe.py --output local-parity/world42-route-001
+./.venv/Scripts/python.exe tools/parity/world42_route_probe.py --output local-parity/world42-route-002 --lookahead 64
+```

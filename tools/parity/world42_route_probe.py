@@ -12,21 +12,22 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--movie',type=Path)
+    parser.add_argument('--prefix',type=Path,help='Replay controller prefix, then continue the policy')
     parser.add_argument('--frames',type=int,default=5000)
     parser.add_argument('--lookahead',type=int,default=36)
     parser.add_argument('--jump-hold',type=int,default=24)
     args=parser.parse_args();out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
     project=freeze(out)
-    movie=load_movie(args.movie) if args.movie else None
+    movie=load_movie(args.movie or args.prefix) if args.movie or args.prefix else None
     masks=expand_input_masks(movie) if movie else []
-    frames=len(masks) if masks else args.frames
+    frames=len(masks) if args.movie else args.frames
     source=PRELUDE+'''
 local g=createGame();initializeWorld42Parity(g);parityInitialize(g);
 local supplied='''+json.dumps(masks)+''';
 local jumpLeft=0;
 for(local frame=0;frame<'''+str(frames)+''';frame+=1) {
     local mask=0,p=g.player;
-    if(supplied.len()>0) mask=supplied[frame];
+    if(frame<supplied.len()) mask=supplied[frame];
     else if(g.state=="playing") {
         mask=130;
         if(jumpLeft>0) {mask=131;jumpLeft-=1;}
@@ -43,7 +44,8 @@ for(local frame=0;frame<'''+str(frames)+''';frame+=1) {
             }
         }
     }
-    if(frame>0) {parityApplyMask(g,mask);simulateFixed(g,FIXED_DT);}
+    if(frame==0) g.nesFrameCounter=(g.nesFrameCounter+1)&255;
+    else {parityApplyMask(g,mask);simulateFixed(g,FIXED_DT);}
     g.input.jumpQueued=false;g.input.fireQueued=false;g.input.resetQueued=false;
     print("ROUTE "+frame+" "+mask+" "+g.world+" "+g.level+" "+g.stage+" "+g.state+" "+g.lives+" "+g.player.x+" "+g.player.y+" "+(g.player.grounded?1:0)+"\\n");
     if(g.player.dead || g.state=="levelComplete" || g.level!=2 || g.world!=4) break;
