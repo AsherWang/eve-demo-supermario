@@ -1,11 +1,13 @@
 # Super Mario Bros. — EVEngine
 
 Personal-study, ROM-data-driven reconstruction in EVEngine. Worlds 1–3 are
-playable through their stage transitions. World 4-1 currently provides only the
-next-world entrance; its full enemies and bonus routes are not implemented.
+playable through their stage transitions. World 4 gameplay is implemented and
+under strict whole-route verification. World 4-1 has passed its main and
+underground bonus routes; World 4-2 through 4-4 still have required routes pending.
 Playable coverage and strict original-ROM acceptance are tracked separately in
 [`docs/ROADMAP.md`](docs/ROADMAP.md) and
-[`docs/WORLD_3_INTEGRATION.md`](docs/WORLD_3_INTEGRATION.md).
+[`docs/WORLD_3_INTEGRATION.md`](docs/WORLD_3_INTEGRATION.md), and
+[`docs/WORLD_4_INTEGRATION.md`](docs/WORLD_4_INTEGRATION.md).
 The packaged game does not include a ROM. Runtime assets were extracted locally
 from a user-provided ROM for this study build.
 
@@ -63,8 +65,8 @@ Whole-level acceptance evidence for all 32 stages is tracked using
 - Start World 1-3 / World 1-4: F3 / F4
 - Start World 2-1: F5
 
-For development, add `startWorld = 3` and set `startLevel = 1` in `config.nut`
-to start World 3-1 directly. For World 1-2, set `startLevel = 2` in `config.nut`; `startArea` accepts
+For development, add `startWorld = 4` and set `startLevel = 1` in `config.nut`
+to start World 4-1 directly. Set `startWorld = 3` for World 3-1. For World 1-2, set `startLevel = 2` in `config.nut`; `startArea` accepts
 `intro`, `underground`, `bonus`, or `exit` to inspect that World 1-2 area.
 
 ## Run from source
