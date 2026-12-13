@@ -16,8 +16,8 @@
     {
       "route": "coin-room",
       "movie": "tests/parity/movies/world-4-2-branch-coin-room.json",
-      "movie_sha256": "653481160afea487cdb11697b3024bae08f4b4d9f09471c15da452b2a313df04",
-      "frames": 3280,
+      "movie_sha256": "82fd593d55a88c134fac2cdec31d9efa805ccfa1043c0e7fc3388568849f2c30",
+      "frames": 3217,
       "origin": "normal-entrance",
       "destination": "4-3",
       "status": "pending-strict-six-gates",

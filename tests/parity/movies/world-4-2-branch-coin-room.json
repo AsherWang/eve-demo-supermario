@@ -5,8 +5,8 @@
   "level": 2,
   "level_id": "4-2",
   "origin": "normal-entrance",
-  "frames": 3280,
-  "description": "Controller-only CPU candidate; not verified against ROM or whole-route gates",
+  "frames": 3217,
+  "description": "Normal 4-2 entrance, coin-room traversal and return, course clear, and 40 controllable frames in 4-3. Full original validation required.",
   "reference_bootstrap": {
     "frames": 180,
     "inputs": [
@@ -240,7 +240,7 @@
     {
       "port": 0,
       "start": 1386,
-      "end": 1410,
+      "end": 1425,
       "buttons": [
         "a",
         "b",
@@ -249,8 +249,8 @@
     },
     {
       "port": 0,
-      "start": 1411,
-      "end": 1441,
+      "start": 1426,
+      "end": 1453,
       "buttons": [
         "b",
         "right"
@@ -258,27 +258,8 @@
     },
     {
       "port": 0,
-      "start": 1442,
-      "end": 1449,
-      "buttons": [
-        "a",
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 1450,
-      "end": 1466,
-      "buttons": [
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 1467,
-      "end": 1502,
+      "start": 1454,
+      "end": 1486,
       "buttons": [
         "a",
         "b",
@@ -287,8 +268,8 @@
     },
     {
       "port": 0,
-      "start": 1503,
-      "end": 1532,
+      "start": 1487,
+      "end": 1498,
       "buttons": [
         "b",
         "right"
@@ -296,27 +277,8 @@
     },
     {
       "port": 0,
-      "start": 1533,
-      "end": 1568,
-      "buttons": [
-        "a",
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 1569,
-      "end": 1569,
-      "buttons": [
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 1570,
-      "end": 1605,
+      "start": 1499,
+      "end": 1531,
       "buttons": [
         "a",
         "b",
@@ -325,8 +287,8 @@
     },
     {
       "port": 0,
-      "start": 1606,
-      "end": 1642,
+      "start": 1532,
+      "end": 1589,
       "buttons": [
         "b",
         "right"
@@ -334,27 +296,8 @@
     },
     {
       "port": 0,
-      "start": 1643,
-      "end": 1678,
-      "buttons": [
-        "a",
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 1679,
-      "end": 1690,
-      "buttons": [
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 1691,
-      "end": 1726,
+      "start": 1590,
+      "end": 1622,
       "buttons": [
         "a",
         "b",
@@ -363,8 +306,8 @@
     },
     {
       "port": 0,
-      "start": 1727,
-      "end": 1794,
+      "start": 1623,
+      "end": 1638,
       "buttons": [
         "b",
         "right"
@@ -372,27 +315,8 @@
     },
     {
       "port": 0,
-      "start": 1795,
-      "end": 1830,
-      "buttons": [
-        "a",
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 1831,
-      "end": 1831,
-      "buttons": [
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 1832,
-      "end": 1867,
+      "start": 1639,
+      "end": 1671,
       "buttons": [
         "a",
         "b",
@@ -401,8 +325,8 @@
     },
     {
       "port": 0,
-      "start": 1868,
-      "end": 1868,
+      "start": 1672,
+      "end": 1728,
       "buttons": [
         "b",
         "right"
@@ -410,27 +334,8 @@
     },
     {
       "port": 0,
-      "start": 1869,
-      "end": 1904,
-      "buttons": [
-        "a",
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 1905,
-      "end": 1914,
-      "buttons": [
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 1915,
-      "end": 1950,
+      "start": 1729,
+      "end": 1761,
       "buttons": [
         "a",
         "b",
@@ -439,8 +344,8 @@
     },
     {
       "port": 0,
-      "start": 1951,
-      "end": 1951,
+      "start": 1762,
+      "end": 1775,
       "buttons": [
         "b",
         "right"
@@ -448,27 +353,8 @@
     },
     {
       "port": 0,
-      "start": 1952,
-      "end": 1987,
-      "buttons": [
-        "a",
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 1988,
-      "end": 1998,
-      "buttons": [
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 1999,
-      "end": 2034,
+      "start": 1776,
+      "end": 1808,
       "buttons": [
         "a",
         "b",
@@ -477,8 +363,8 @@
     },
     {
       "port": 0,
-      "start": 2035,
-      "end": 2050,
+      "start": 1809,
+      "end": 1809,
       "buttons": [
         "b",
         "right"
@@ -486,27 +372,8 @@
     },
     {
       "port": 0,
-      "start": 2225,
-      "end": 2260,
-      "buttons": [
-        "a",
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 2261,
-      "end": 2274,
-      "buttons": [
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 2275,
-      "end": 2310,
+      "start": 1810,
+      "end": 1842,
       "buttons": [
         "a",
         "b",
@@ -515,8 +382,8 @@
     },
     {
       "port": 0,
-      "start": 2311,
-      "end": 2316,
+      "start": 1843,
+      "end": 1851,
       "buttons": [
         "b",
         "right"
@@ -524,27 +391,8 @@
     },
     {
       "port": 0,
-      "start": 2317,
-      "end": 2352,
-      "buttons": [
-        "a",
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 2353,
-      "end": 2401,
-      "buttons": [
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 2402,
-      "end": 2435,
+      "start": 1852,
+      "end": 1884,
       "buttons": [
         "a",
         "b",
@@ -553,8 +401,17 @@
     },
     {
       "port": 0,
-      "start": 3241,
-      "end": 3242,
+      "start": 1885,
+      "end": 1909,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 1910,
+      "end": 1941,
       "buttons": [
         "a",
         "b",
@@ -563,8 +420,113 @@
     },
     {
       "port": 0,
-      "start": 3243,
-      "end": 3279,
+      "start": 1942,
+      "end": 1947,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 2122,
+      "end": 2154,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 2155,
+      "end": 2171,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 2172,
+      "end": 2204,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 2205,
+      "end": 2216,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 2217,
+      "end": 2249,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 2250,
+      "end": 2262,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 2263,
+      "end": 2295,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 2296,
+      "end": 2349,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 2350,
+      "end": 2355,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 3178,
+      "end": 3204,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 3205,
+      "end": 3216,
       "buttons": [
         "b",
         "right"
@@ -3788,69 +3750,6 @@
     3213,
     3214,
     3215,
-    3216,
-    3217,
-    3218,
-    3219,
-    3220,
-    3221,
-    3222,
-    3223,
-    3224,
-    3225,
-    3226,
-    3227,
-    3228,
-    3229,
-    3230,
-    3231,
-    3232,
-    3233,
-    3234,
-    3235,
-    3236,
-    3237,
-    3238,
-    3239,
-    3240,
-    3241,
-    3242,
-    3243,
-    3244,
-    3245,
-    3246,
-    3247,
-    3248,
-    3249,
-    3250,
-    3251,
-    3252,
-    3253,
-    3254,
-    3255,
-    3256,
-    3257,
-    3258,
-    3259,
-    3260,
-    3261,
-    3262,
-    3263,
-    3264,
-    3265,
-    3266,
-    3267,
-    3268,
-    3269,
-    3270,
-    3271,
-    3272,
-    3273,
-    3274,
-    3275,
-    3276,
-    3277,
-    3278,
-    3279
+    3216
   ]
 }
