@@ -126,6 +126,7 @@ function updateWorld42Transition(g) {
         g.soundEvents.append("resume_music");
     } else if(t.phase=="setup") {
         local rising=t.target=="return" || t.target=="exit";
+        if(t.target=="underground" && g.time==0) {g.time=401;g.displayTime=401;}
         resetPlayerForArea(g,g.cameraX+(rising?56:(t.target=="vineWarp"?64:40)),rising?240:32);
         t.playerYHigh=1;p=g.player;p.grounded=true;p.movingDir=0;p.preparedVisible <- false;
         p.fallForce=40;t.engineTask=7;t.phase=rising?"rise":"drop";g.state="world42Entrance";
@@ -184,8 +185,18 @@ function world42UpdateWarpActivation(g) {
 // Shared consumers can inspect either underground/water entrance task without
 // aliasing one world's mutable state under another world's key.
 function pipeAreaTaskState(g) {
-    if(isWorld42(g) && "world42Transition" in g) return g.world42Transition;
+    if(isWorld42(g) && g.state!="nextStageLoad" && "world42Transition" in g) return g.world42Transition;
     if(isWorld22(g) && "world22Transition" in g) return g.world22Transition;
     return null;
 }
 function hasPipeAreaTasks(g) {return pipeAreaTaskState(g)!=null;}
+
+// InitializeGame for the inter-level intro differs from the direct parity
+// origin: the life screen has already advanced NMI and time stays zero until
+// the underground InitializeGameTimer pass.
+function finishWorld42NextStageLoad(g,frameCounter) {
+    g.state="world12Intro";g.stageLoadFrames=167;
+    g.nesFrameCounter=(frameCounter+255)&255;
+    g.time=0;g.displayTime=0;
+    g.world42Transition.hudTimeReady=false;
+}
