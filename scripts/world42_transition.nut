@@ -48,7 +48,8 @@ function world42EntranceControl(g,pipe) {
     local p=g.player,t=g.world42Transition,direction=1;
     if(pipe) {p.nesXSpeed=(p.x.tointeger()&15)?8:0;direction=p.nesXSpeed?1:0;}
     if(direction) {
-        local force=p.movingDir==1?0x98:0x130;p.movingDir=1;p.facing=1;
+        local force=p.movingDir==1 && p.runningTimer>0?0xe4:0x98;
+        if(p.facing!=(p.movingDir==1?1:-1)) force*=2;p.movingDir=1;p.facing=1;
         applyNesXAcceleration(p,1,force);if(p.nesXSpeed>12) p.nesXSpeed=12;
     }
     p.nesXSpeedAbsolute=abs(p.nesXSpeed);p.nesXScroll=nesHorizontalDelta(p);
@@ -77,12 +78,20 @@ function updateWorld42Transition(g) {
         world22AdvanceRandom(t.random);
     }
     p.previousX=p.x;p.previousY=p.y;
+    if(p.runningTimer>0) p.runningTimer-=1;
+    if(p.sideCollisionFrames>0) p.sideCollisionFrames-=1;
+    p.scrollSideCollisionTimer=p.sideCollisionFrames>0;
     local actorPass=["intro","side","down","setup","rise","drop","vine"].find(t.phase)!=null;
     if(t.phase=="intro" || t.phase=="side" || t.phase=="down") {
         if(t.phase=="down") {p.y+=1;t.areaTimer-=1;}
         else world42EntranceControl(g,t.behindPipe || t.phase=="side");
+        if(t.phase=="side" && g.stage=="underground") {
+            local saved=g.state;g.state="playing";
+            g.world42.scrollLockedForFrame=g.world42.scrollLocked;
+            updateCamera(g);updateVramAreaParserScheduler(g);g.state=saved;
+        }
         if(t.areaTimer==0 && (t.behindPipe || t.phase=="down")) {
-            parityRecordEvent(g,"music","silence");
+            if(t.phase=="intro") parityRecordEvent(g,"music","silence");
             t.phase="header";t.operTask=0;t.screenDisabled=true;g.state="world42Load";
         }
     } else if(t.phase=="header") {
@@ -137,7 +146,7 @@ function updateWorld42Transition(g) {
         }
     } else if(t.phase=="rise") {
         p.y-=1;
-        if(p.y-(p.big?0:16)<145) {t.phase="done";t.engineTask=8;g.state="playing";}
+        if(p.y-(p.big?0:16)<145) {t.phase="done";t.engineTask=8;g.state="playing";updateTimer(g);}
     } else if(t.phase=="drop") {
         local y=p.y-(p.big?0:16);
         if(y>=48) {t.phase="done";t.engineTask=8;g.state="playing";g.gameTimerControl=24;g.time-=1;}
@@ -181,7 +190,9 @@ function world42ParseAreaColumn(g,task) {
     if(!("warpParserColumn" in g.world42)) return;
     local column=g.world42.warpParserColumn+(task==3?1:0);
     local target=g.stage=="underground"?230:(g.stage=="vineWarp"?70:-1);
+    if(g.stage=="underground" && column==196) g.world42.scrollLocked=!g.world42.scrollLocked;
     if(column==target) {
+        g.world42.scrollLocked=!g.world42.scrollLocked;
         g.world42.warpActive=true;
         foreach(plant in g.plants) {plant.active=false;plant.retired=true;}
     }

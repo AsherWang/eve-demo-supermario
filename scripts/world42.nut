@@ -113,7 +113,7 @@ function buildWorld42Area(g,stage) {
     g.areaWidth=descriptor.firstPage*16+descriptor.width;
     world12ResetObjects(g);g.romBackgroundCollision=true;
     local state={descriptor=descriptor,baseTiles=[],springs=[],vines=[],
-        slotXFractions=[0.0,0.0,0.0,0.0,0.0],enemyCommands=[],enemyCursor=0,warpActive=false};
+        slotXFractions=[0.0,0.0,0.0,0.0,0.0],enemyCommands=[],enemyCursor=0,warpActive=false,scrollLocked=false,scrollLockedForFrame=false,warpController=null};
     if("world42" in g) g.world42=state;else g.world42 <- state;
     local mapping={};
     foreach(pair in [[0x24,TILE_EMPTY],[0x25,TILE_EMPTY],
@@ -161,7 +161,7 @@ function buildWorld42Area(g,stage) {
                 direction=id==0x26?-1:1,speed=id==0x26?-240.0/256:240.0/256,
                 width=48.0,awake=false,retired=false,slot=-1});
         }
-        local command={x=x,walkers=[],platform=null};
+        local command={x=x,walkers=[],platform=null,id=id};
         for(local i=first;i<g.goombas.len();i+=1) command.walkers.append(g.goombas[i]);
         if(g.platforms.len()>firstPlatform) command.platform=g.platforms.top();
         state.enemyCommands.append(command);
@@ -221,6 +221,7 @@ function world42BlockSpriteTexture(g,tile) {
 }
 
 function world42SlotOccupied(g,slot) {
+    if(g.world42.warpController!=null && g.world42.warpController.slot==slot) return true;
     foreach(e in g.goombas) if(e.alive && e.awake && e.slot==slot) return true;
     foreach(p in g.plants) if(p.active && p.slot==slot) return true;
     foreach(p in g.platforms) if(p.awake && !p.retired && p.slot==slot) return true;
@@ -231,6 +232,13 @@ function world42EnemyPass(g,camera) {
     local s=g.world42,right=floor(camera).tointeger()+255,boundary=(right+48)&~15;
     foreach(p in g.platforms) if(p.awake && !p.retired && p.x<camera-64) {p.retired=true;p.slot=-1;}
     for(local slot=0;slot<5;slot+=1) {
+        if(s.warpController!=null && s.warpController.slot==slot) {
+            local y=g.player.y-(g.player.big && !g.player.crouching?0:16);
+            if(s.scrollLocked && ((y.tointeger()&255)&((floor(y/256.0).tointeger()+1)&255))==0) {
+                s.scrollLocked=false;s.warpController=null;
+            }
+            continue;
+        }
         local active=null;
         foreach(e in g.goombas) if(e.alive && e.awake && e.slot==slot) {active=e;break;}
         if(active!=null) {yield active;continue;}
@@ -244,6 +252,7 @@ function world42EnemyPass(g,camera) {
             if(c.platform!=null) c.platform.retired=true;
             continue;
         }
+        if(c.id==0x34) {s.warpController={slot=slot};continue;}
         if(c.platform!=null) {c.platform.awake=true;c.platform.slot=slot;c.platform.justSpawned <- true;
             c.platform.verticalDummy <- ("slotYRegisters" in s && s.slotYRegisters[slot]!=null)?s.slotYRegisters[slot].dummy:0;
             continue;}
@@ -294,6 +303,7 @@ function drawWorld42MovingBlock(g) {
 // PlayerCtrlRoutine clears both directional groups for down+horizontal
 // while grounded, before movement and HandlePipeEntry consume them.
 function world42FilterController(g) {
+    g.world42.scrollLockedForFrame=g.world42.scrollLocked;
     if(g.player.grounded && g.input.down && (g.input.left || g.input.right)) {
         g.input.left=false;g.input.right=false;g.input.down=false;g.input.up=false;
     }
