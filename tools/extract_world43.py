@@ -120,6 +120,12 @@ def main() -> None:
         compose_metatile(chr_data, prg[coin_start:coin_start + 4], palette).save(
             out / f"coin-{frame}.png"
         )
+    # Scale ropes update one CHR row (eight pixels) per VRAM packet.
+    rope = Image.open(out / "metatile-64.png").convert("RGBA")
+    for name, box in (("rope-top", (0, 0, 16, 8)), ("rope-bottom", (0, 8, 16, 16))):
+        partial = Image.new("RGBA", (16, 16))
+        partial.paste(rope.crop(box), (0, box[1]))
+        partial.save(out / (name + ".png"))
     # DrawLargePlatform uses background tile $5b; the three sections form the
     # 48-pixel ROM platform with the shared sprite palette.
     platform = Image.new("RGBA", (48, 8))

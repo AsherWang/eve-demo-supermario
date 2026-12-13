@@ -14,7 +14,9 @@ function loadWorld43Assets() {
         coins.append(loadTexture("assets/world43/coin-"+i+".png"));
     }
     assets.world43 <- {metatiles=metatiles,questions=questions,coins=coins,
-        platform=assets.world33.platform};
+        platform=assets.world33.platform,
+        ropes=[metatiles[0x44],loadTexture("assets/world43/rope-top.png"),
+               loadTexture("assets/world43/rope-bottom.png"),metatiles[0x40]]};
 }
 function applyWorld43Map(g) {
     g.world13Metatiles=array(TILE_STRIDE*LEVEL_HEIGHT,0);
@@ -121,6 +123,15 @@ function startWorld43(g,page=0) {
     g.world43SlotYDummy <- array(5,0);
     applyWorld43Map(g);
     decodeWorld43Enemies(g);world33LinkPlatforms(g);
+    g.world43RopeRows <- {};
+    g.world43RopeQueued <- [];g.world43RopePrepared <- [];
+    foreach(p in g.platforms) if(p.motion=="balance") {
+        local col=floor((p.x+24)/16).tointeger(),rows=array(30,false);
+        for(local row=2;row<15;row+=1) if(ROM_WORLD_4_3_METATILES[col][row-2]==0x40) {
+            rows[row*2]=true;rows[row*2+1]=true;
+        }
+        g.world43RopeRows[col] <- rows;
+    }
     foreach(e in g.goombas) if(e.x<g.cameraX) e.alive=false;
     foreach(p in g.platforms) if(p.x+48<g.cameraX) p.retired=true;
     resetPlayerForArea(g,page*256+40,176);
@@ -144,11 +155,10 @@ function startWorld43(g,page=0) {
 function world43TileTexture(g,tx,ty,tile) {
     if(ty<2 || ty>=15 || tx<0 || tx>=g.areaWidth) return null;
     local meta=ROM_WORLD_4_3_METATILES[tx][ty-2];
-    // Replace static rope body by the current pair's displayed rope length.
-    if(meta==0x40 || meta==0x44) foreach(p in g.platforms)
-        if(p.motion=="balance" && tx==floor((p.x+24)/16).tointeger() && ty>=3)
-            return p.awake && !p.falling && ty*16<p.previousY?assets.world43.metatiles[0x40]:
-                (!p.awake && meta==0x40?assets.world43.metatiles[0x40]:null);
+    if((meta==0x40 || meta==0x44) && tx in g.world43RopeRows) {
+        local rows=g.world43RopeRows[tx];
+        return assets.world43.ropes[(rows[ty*2]?1:0)|(rows[ty*2+1]?2:0)];
+    }
     if(meta==0 || meta==0x24 || meta==0x25 || meta==0xc2 || meta==0xc3) return null;
     if(tile!=g.world13BaseTiles[tileIndex(tx,ty)]) return tileTexture(g,tile);
     if(meta==0xc0 || meta==0xc1) return assets.world43.questions[g.displayColorPhase%6];
@@ -160,10 +170,9 @@ function updateWorld43Platforms(g) {
     foreach(platform in g.platforms) {
         if(platform.retired) continue;
         local retireAfterMove=platform.awake && platform.x<=projectedCameraX-73.0;
-        if(platform.motion=="balance" && platform.partner!=null)
-            retireAfterMove=retireAfterMove && platform.partner.x<=projectedCameraX-73.0;
         local newlyAwake=false;
         if(!platform.awake) {
+            if((g.vramAreaParserTask & 7)==7) continue;
             local boundary=floor((projectedCameraX+LOGICAL_WIDTH-1.0+48.0)/16.0)*16.0;
             if(platform.x>boundary) continue;
             platform.awake=true;
@@ -192,6 +201,13 @@ function updateWorld43Platforms(g) {
         if(newlyAwake && platform.motion=="vertical") continue;
         world33PlatformContact(g,platform);
         platform.previousX=platform.x;platform.previousY=platform.y;
+        // Slots render in ascending order. The first scale is drawn before
+        // its higher-slot owner moves the pair; retain that pre-move sample.
+        if(platform.motion=="balance" && platform.partner!=null &&
+           platform.x<platform.partner.x && platform.slot<platform.partner.slot) {
+            platform.previousY=("world43PreMoveY" in platform)?platform.world43PreMoveY:platform.y;
+            platform.world43PreMoveY <- platform.y;
+        }
         local oldX=platform.x,oldY=platform.y,newX=oldX,newY=oldY;
         if(platform.motion=="vertical") {
             local center=platform.initialY+64.0;
@@ -264,6 +280,15 @@ function updateWorld43Platforms(g) {
         }
     }
     updateWorld33Scales(g);
+    foreach(p in g.platforms) if(p.motion=="balance" && p.awake && !p.retired && !p.falling) {
+        local q=p.partner;
+        if(q==null || p.x<q.x || !q.awake || q.retired ||
+           (p.verticalSpeed|p.verticalForce)==0 || g.vramPrimaryBytes>=0x20) continue;
+        local up=world13SignedByte(p.verticalSpeed)<0;
+        world43QueueRope(g,p,up,!up);
+        world43QueueRope(g,q,!up,up);
+        g.vramPrimaryBytes+=10;
+    }
     foreach(platform in g.platforms) if(platform.awake && platform.slot>=0)
         g.world43SlotYDummy[platform.slot]=platform.verticalDummy;
 }
@@ -321,4 +346,21 @@ function updateWorld43DeathReload(g) {
         if(g.lives<=0) {g.lives=0;g.state="gameOver";emitSound(g,"game_over");return;}
     }
     if(g.deathReloadFrames>=166) {g.player=createPlayer();startWorld43(g,g.checkpointPage);}
+}
+
+// SetupPlatformRope writes a two-character row. NMI chooses one buffer; the
+// video frame observes the previous NMI, matching the shared HUD staging.
+function world43QueueRope(g,p,up,filled) {
+    local row=floor((p.y+(up?8:0))/8).tointeger();
+    if(row<0 || row>=30) return;
+    g.world43RopeQueued.append({column=floor((p.x+24)/16).tointeger(),row=row,filled=filled});
+}
+function consumeWorld43Ropes(g,secondaryBufferWasSelected) {
+    foreach(update in g.world43RopePrepared)
+        g.world43RopeRows[update.column][update.row]=update.filled;
+    g.world43RopePrepared.clear();
+    if(!secondaryBufferWasSelected) {
+        g.world43RopePrepared=g.world43RopeQueued;
+        g.world43RopeQueued=[];
+    }
 }
