@@ -199,4 +199,5 @@ function finishWorld42NextStageLoad(g,frameCounter) {
     g.nesFrameCounter=(frameCounter+255)&255;
     g.time=0;g.displayTime=0;
     g.world42Transition.hudTimeReady=false;
+    g.player.displayVisible <- false;g.player.preparedVisible <- true;
 }
