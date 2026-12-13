@@ -100,6 +100,7 @@ function updateWorld42Transition(g) {
         g.vramScrollThirtyTwo=0;g.vramAreaParserTask=0;g.colorRotateOffset=0;
         g.colorPhasePending=false;g.pendingColorPhase=0;
         p.nesXForce=0;p.nesXMoveForce=0;p.nesYDummy=0;t.behindPipe=false;
+        if(t.target=="vineWarp") p.nesYMoveForce=0;
     } else if(t.phase=="initialize") {
         if(t.target=="warp") {
             // Real destination loader required. No completion marker can stand
@@ -116,6 +117,7 @@ function updateWorld42Transition(g) {
         p=g.player;g.time=remaining;g.displayTime=remaining;g.gameTimerControl=0;
         p.x=0;p.y=p.big?0:16;p.facing=0;p.grounded=true;p.movingDir=0;
         p.nesYSpeed=0;p.nesYMoveForce=0;p.nesYDummy=0;t.playerYHigh=0;
+        p.vineClimbing <- false;p.vineAuto <- false;
         g.nesFrameCounter=0;g.colorRotateOffset=0;g.displayColorPhase=0;
         t.hudTimeReady=false;t.operTask=1;t.engineTask=0;t.phase="screen";
         t.screenTask=0;t.columns=11;g.state="world42Load";
@@ -123,6 +125,7 @@ function updateWorld42Transition(g) {
         if(t.screenTask==0) g.vramBufferAddrCtrl=3;
         else if(t.screenTask==8) g.vramBufferAddrCtrl=6;
         else if(t.screenTask==9) g.vramBufferAddrCtrl=g.area=="underground"?3:2;
+        else if(t.screenTask==11 && t.target=="vineWarp") g.vramBufferAddrCtrl=11;
         switch(t.screenTask) {
         case 4:t.screenTask=6;break;
         case 6:t.screenTask=8;break;
@@ -142,7 +145,8 @@ function updateWorld42Transition(g) {
         p.fallForce=40;t.engineTask=7;t.phase=rising?"rise":"drop";g.state="world42Entrance";
         if(t.target=="vineWarp") {
             g.world42.vines=[{x=64.0,y=240.0,height=0.0,maximum=96}];
-            p.y=240;t.phase="vine";g.areaEntranceFrames=0;
+            p.x=56;p.y=p.big?240:256;p.vineClimbing <- true;
+            t.phase="vine";g.areaEntranceFrames=0;
             p.vineX <- 64.0;p.vineAuto <- false;emitWorld21VineSound(g);
         }
     } else if(t.phase=="rise") {
@@ -154,8 +158,10 @@ function updateWorld42Transition(g) {
         else if(p.grounded) {p.grounded=false;p.entranceFalling=true;}
         else {p.y+=nesVerticalDelta(p,false);p.vy=p.nesYSpeed*NES_FRAME_RATE;}
     } else if(t.phase=="vine") {
-        updateWorld21Actors(g);updateWorld21SkyEntrance(g);
-        if(g.state=="playing") {t.phase="done";t.engineTask=8;}
+        local vine=g.world42.vines[0],ready=vine.height>=96;
+        updateWorld21Actors(g);
+        if(ready) updateWorld21SkyEntrance(g);
+        if(g.state=="playing") {t.phase="done";t.engineTask=8;updateTimer(g);}
     }
     if(actorPass && ((g.nesFrameCounter+1)&7)==0) {
         g.pendingColorPhase=g.colorRotateOffset;g.colorPhasePending=true;
@@ -176,9 +182,15 @@ function updateWorld42Climbing(g,sharedClimbing) {
     local area=g.area;
     // Shared vine-contact logic tests 'main' for the producing course.
     if(g.stage=="underground") g.area="main";
+    // PutPlayerOnVine forces left-facing alignment near the screen edge.
+    if("vineClimbing" in g.player && g.player.vineClimbing &&
+       g.player.x-g.cameraX<16) {
+        g.player.facing=-1;g.player.x=g.player.vineX+7;
+    }
     local result=sharedClimbing(g);g.area=area;
     if(g.state=="areaReload" && g.areaReloadTarget=="sky") {
-        initializeWorld42Transition(g,"vineWarp","header");g.state="world42Load";
+        initializeWorld42Transition(g,"vineWarp","header");
+        g.world42Transition.operTask=0;g.world42Transition.engineTask=1;g.state="world42Load";
     }
     return result;
 }
