@@ -1,13 +1,20 @@
 {
-  "schema": "world44-route-evidence-v1",
+  "schema": "world44-route-evidence-v2",
   "whole_level_accepted": false,
-  "remaining": "maze failure lanes and repeated-rewind full six-gate coverage",
+  "missing_routes": [
+    "repeated-loops-recover",
+    "second-loop-recover",
+    "second-middle-recover",
+    "second-upper-recover"
+  ],
   "routes": {
-    "world-4-4-correct-clear": {
+    "correct-clear": {
+      "passed": true,
       "frames": 2117,
-      "six_gates_passed": true,
-      "source_commit": "d368dd1",
       "report_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-strict-06\\artifacts\\reports\\world-4-4-correct-clear",
+      "six_gates_passed": true,
+      "exact_full_frames": true,
+      "maze_predicates_passed": true,
       "movie_sha256": "3824c740a02982f0321d8dc97d856e2a9bdf3be07b55251bc084ae3dae215762",
       "frozen_files_sha256": "b4409bb1089c2ed6a8962619d8efffc48dc8fed70b88d9233f3eadf807ccfae2",
       "reports": {
@@ -52,6 +59,138 @@
         ],
         "death_or_life_loss_frames": [],
         "restored_5_1_control_frame": 2079,
+        "final_x": 64,
+        "strict_six_gates_claimed": false
+      }
+    },
+    "first-loop-recover": {
+      "passed": true,
+      "frames": 2525,
+      "report_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-first-loop-strict-04\\artifacts\\reports\\world-4-4-first-loop-recover",
+      "six_gates_passed": true,
+      "exact_full_frames": true,
+      "maze_predicates_passed": true,
+      "movie_sha256": "d5e9d0524c38d718f91e1d54e5ee7266e929956addeaf1e2b3d55b6364efab85",
+      "frozen_files_sha256": "8649490883b8a5cd6611783e0bd860e7957d2d05095f99f6e7cc55e99c58ea20",
+      "reports": {
+        "apu-report.json": "4418bcf3fabcb78f1c446fb5abea4d9110fc8ca31f0ec82d3d0be34e90c2803c",
+        "artifact-report.json": "6868aed8962d63c9d10e63a48a6ca4f43da34642fb50b08f807541eeb441981a",
+        "audio-report.json": "bbc673941428459bbc4f543da42818617eaf637ab014a00ee1f770fcc91b44a8",
+        "event-report.json": "a0ace284800d64e0649a1cdc0468e71e37d6d66aacc51944f29dfd39bbed1f18",
+        "report.json": "9c8251d156a434a69d388701f7042ea5bd1c9491c91d6523b4fc77d3c5a67a6b",
+        "state-report.json": "8aebe30084a2697ec263fd5573fb964d38d6865d8c755755c0c05b7195a5be2d",
+        "summary.json": "13201507ed0f4f6c08b15bf8033e232e37db05f1f162a9e093b472657e5ed097"
+      },
+      "route_verification": {
+        "schema": "world44-original-route-v1",
+        "passed": true,
+        "movie_sha256": "d5e9d0524c38d718f91e1d54e5ee7266e929956addeaf1e2b3d55b6364efab85",
+        "frames": 2525,
+        "maze_decisions": [
+          {
+            "frame": 424,
+            "page": 5,
+            "correct": false,
+            "y": 54,
+            "player_state": 1
+          },
+          {
+            "frame": 838,
+            "page": 5,
+            "correct": true,
+            "y": 64,
+            "player_state": 0
+          },
+          {
+            "frame": 1333,
+            "page": 9,
+            "correct": true,
+            "y": 176,
+            "player_state": 0
+          }
+        ],
+        "expected_maze_decisions": [
+          {
+            "page": 5,
+            "correct": false
+          },
+          {
+            "page": 5,
+            "correct": true
+          },
+          {
+            "page": 9,
+            "correct": true
+          }
+        ],
+        "death_or_life_loss_frames": [],
+        "restored_5_1_control_frame": 2478,
+        "final_x": 78,
+        "strict_six_gates_claimed": false
+      }
+    },
+    "first-lower-recover": {
+      "passed": true,
+      "frames": 2581,
+      "report_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-first-lower-strict-03\\capture\\reports\\world-4-4-first-lower-recover",
+      "six_gates_passed": true,
+      "exact_full_frames": true,
+      "maze_predicates_passed": true,
+      "movie_sha256": "689f0083948aff5f1f56610639e369a13d8c30d1236af9a30d4db51a4a6ba420",
+      "frozen_files_sha256": "8649490883b8a5cd6611783e0bd860e7957d2d05095f99f6e7cc55e99c58ea20",
+      "reports": {
+        "apu-report.json": "34d19a132099b5d27f0791a0bd823111542b4d3a43ec8423a8f19434930855b4",
+        "artifact-report.json": "cd2bf1e9ac4f4e60d8af2c3054c1c5812ef5423f031c14c8c2a2ee4e999b8f57",
+        "audio-report.json": "cf516a847683f9e396a350333a7ca37da4da0940ef8b3e5f6f276e343277675f",
+        "event-report.json": "78228d08cfede64e3de16ee75e31afc1bf110144c601377e9f7223df69243c91",
+        "report.json": "1fdcdc76a07a53e48c763e2a1e6265869b03cb5a3fe700cf065500c6a2868e6f",
+        "state-report.json": "dbd64cd81c635b8a953467f0463c9b58ef90c9ab63cfd287cc6cde0bb3b3383c",
+        "summary.json": "1131cc23522de29a758b016ad15efe147ac1b24e3dfb1d8c3e5c2e0833f5bf93"
+      },
+      "route_verification": {
+        "schema": "world44-original-route-v1",
+        "passed": true,
+        "movie_sha256": "689f0083948aff5f1f56610639e369a13d8c30d1236af9a30d4db51a4a6ba420",
+        "frames": 2581,
+        "maze_decisions": [
+          {
+            "frame": 463,
+            "page": 5,
+            "correct": false,
+            "y": 176,
+            "player_state": 0
+          },
+          {
+            "frame": 891,
+            "page": 5,
+            "correct": true,
+            "y": 64,
+            "player_state": 0
+          },
+          {
+            "frame": 1395,
+            "page": 9,
+            "correct": true,
+            "y": 176,
+            "player_state": 0
+          }
+        ],
+        "expected_maze_decisions": [
+          {
+            "page": 5,
+            "correct": false
+          },
+          {
+            "page": 5,
+            "correct": true
+          },
+          {
+            "page": 9,
+            "correct": true
+          }
+        ],
+        "death_or_life_loss_frames": [],
+        "restored_5_1_control_frame": 2541,
         "final_x": 64,
         "strict_six_gates_claimed": false
       }

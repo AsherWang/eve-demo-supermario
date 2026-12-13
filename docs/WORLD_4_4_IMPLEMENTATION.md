@@ -88,3 +88,11 @@ GPU capture attempts are serialized using the shared lock with a 1800-second wai
 `local-parity/world44-second-loop-strict-03` independently verifies the 2605-frame ROM route: correct first decision 424, airborne second failure 924, corrected second decision 1418, restored 5-1 control 2562, no life loss. Artifacts, states, events, APU and audio PASS. Frames FAIL: 122 differences starting at 1580, confined to the final-room actors. This is not strict acceptance.
 
 `786e278` fixes the observed cause: a flame's offscreen cleanup must compare its origin with `ScreenLeft - $48`; using its width plus a host-specific margin released slot 0 early and made the final firebar inherit slot 0's angle instead of slot 1's. ROM slot/angle diagnostics and all 2605 CPU state frames match after correction. Correct-route and first-airborne-recovery CPU regressions also pass. Fresh native checks are pending; the seven-route acceptance audit remains fail-closed.
+
+### First-maze recovery acceptance
+
+- `world44-first-loop-strict-04`: all six gates PASS over all 2525 frames at zero tolerance. Original decisions: airborne failure 424, corrected first 838, correct second 1333; normal 5-1 control 2478, final X78, no life loss.
+- `world44-first-lower-strict-03`: all six gates PASS over all 2581 frames at zero tolerance. Original lower-grounded failure 463, corrected first 891, correct second 1395; normal 5-1 control 2541, no life loss.
+- `world44-second-loop-strict-04`: five non-image gates PASS; remaining 47 image failures are the Podoboo's inherited vertical fraction. Commit `2d99dd8` preserves the flame lane in the aliased Enemy_YMF_Dummy slot byte; native verification pending.
+
+The v2 evidence index records report hashes and original route predicates. Three of seven required routes are accepted; no whole-level claim yet. Correct strict-08 preserves a VK_INCOMPLETE initialization failure and does not invalidate the prior accepted correct-route evidence.

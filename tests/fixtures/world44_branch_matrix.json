@@ -34,12 +34,12 @@
     {
       "id": "first-lower-recover",
       "description": "First lower grounded lane fails; recover and clear",
-      "strict_six_gates": "pending"
+      "strict_six_gates": "passed: world44-first-lower-strict-03, 2581 frames"
     },
     {
       "id": "first-loop-recover",
       "description": "Airborne first decision fails; recover and clear",
-      "strict_six_gates": "pending"
+      "strict_six_gates": "passed: world44-first-loop-strict-04, 2525 frames"
     },
     {
       "id": "second-upper-recover",
@@ -62,7 +62,7 @@
       "strict_six_gates": "pending"
     }
   ],
-  "acceptance": "pending; matrix is a requirement, not evidence",
+  "acceptance": "pending: correct route and both first-maze recovery routes accepted; second-maze and repeated-loop strict coverage remains",
   "reachable_ground_lanes": {
     "first": {
       "upper": {
