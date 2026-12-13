@@ -7,7 +7,7 @@ function isWorld51(g) {return g.world==5 && g.level==1;}
 function world51LevelDescriptor() {
     return {world=5,level=1,stage="world51",metatiles=ROM_WORLD_5_1_METATILES,
         blocks=ROM_WORLD_5_1_BLOCKS,enemies=ROM_WORLD_5_1_ENEMIES,
-        entry={x=40,y=176},goal={flagColumn=10000,castleColumn=10004},time=400};
+        entry={x=40,y=176},goal={flagColumn=10000,castleColumn=10004},time=300};
 }
 function loadWorld51Assets() {
     if("world51" in assets) return;
@@ -53,6 +53,8 @@ function startWorld51(g) {
     g.preparedFlagY=48.0;g.displayFlagY=48.0;g.castleFlagVisible=false;
     g.preparedCastleFlagY=144.0;g.displayCastleFlagY=144.0;
     resetPlayerForArea(g,descriptor.entry.x,descriptor.entry.y);g.player.grounded=true;g.player.entranceFalling=false;
+    // InitializeGame leaves the entrance horizontal profile active until movement.
+    g.player.parityOriginFriction=true;
     g.state="playing";g.stateTimer=0.0;g.checkpointPage=0;
     g.time=descriptor.time;g.displayTime=descriptor.time;g.gameTimerControl=23;g.hurryActive=false;
     g.soundEvents.append("resume_music");

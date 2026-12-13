@@ -12,7 +12,7 @@ def main():
  assert hashlib.sha256(raw).hexdigest()=='f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de'
  prg,chr_data=raw[16:32784],raw[32784:40976]
  ground=find_once(prg,bytes.fromhex('3f00200f291a0f0f36170f0f30210f0f27170f'),'ground palette')
- snow=find_once(prg,bytes.fromhex('3f00040f30001000'),'snow palette')
+ snow=find_once(prg,bytes.fromhex('3f00042230001000'),'snow palette')
  palette=list(prg[ground+3:ground+35]);palette[:4]=prg[snow+3:snow+7]
  graphics=find_once(prg,bytes.fromhex('242424242727272724242435'),'MetatileGraphics')
  out=ROOT/'assets/world44/entry51';out.mkdir(parents=True,exist_ok=True)

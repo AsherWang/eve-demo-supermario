@@ -244,7 +244,7 @@ function startWorld44(g) {
     g.player.fallForce = 0x28;
     g.cameraX = 0.0; g.displayCameraX = 0.0; g.previousScrollAmount = 0.0;
     g.checkpointPage = 0;
-    g.time = 300; g.displayTime = 300; g.gameTimerControl = 23; g.hurryActive = false;
+    g.time = 400; g.displayTime = 400; g.gameTimerControl = 23; g.hurryActive = false;
     g.state = "playing"; g.stateTimer = 0.0;
     g.soundEvents.append("resume_music");
     return g;
