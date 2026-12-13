@@ -711,7 +711,11 @@ function movePlayerY(g, p, dt, fallingOrStationary = false) {
     p.headCollisionSpeed = 0;
     p.deepFootCollision = false;
 
-    if (p.vy > 0.0 || (p.vy == 0.0 && fallingOrStationary)) {
+    // Castle maze jumps can reach a ceiling on the exact gravity apex.
+    // ROM collision uses the updated speed, not the preceding displacement.
+    local world44VerticalDirection=isWorld44(g);
+    if (world44VerticalDirection ? fallingOrStationary :
+        (p.vy > 0.0 || (p.vy == 0.0 && fallingOrStationary))) {
         local ty = floor((nextY + p.height) / TILE_SIZE).tointeger();
         // Small-player block-buffer offsets are $03 and $0c.  The right sample
         // is inclusive at +12 rather than the host AABB's +11 edge.
@@ -739,7 +743,7 @@ function movePlayerY(g, p, dt, fallingOrStationary = false) {
                 break;
             }
         }
-    } else if (p.vy < 0.0) {
+    } else if (world44VerticalDirection ? p.nesYSpeed<0 : p.vy<0.0) {
         // BlockBuffer_Y_Adder is $12 for small/crouching Mario.  The host body
         // is already shifted down by $10, leaving a +2 sample offset; standing
         // big Mario uses the table's +4 directly.
