@@ -45,8 +45,7 @@ for(local frame=0;frame<'''+str(frames)+''';frame+=1) {
                 if(!isSolidAt(g,x,row) || isSolidAt(g,x,row-1)) danger=true;
             }
             foreach(e in g.goombas) if(e.alive && e.awake && e.x-p.x>0 && e.x-p.x<48) danger=true;
-            foreach(q in g.platforms) if(q.awake && !q.retired) print("PLATFORM "+frame+" "+q.slot+" "+q.x+" "+q.y+" "+q.previousY+" "+q.verticalDummy+"\\n");
-    foreach(plant in g.plants) if(!plant.retired && plant.x-p.x>0 && plant.x-p.x<80) danger=true;
+            foreach(plant in g.plants) if(!plant.retired && plant.x-p.x>0 && plant.x-p.x<80) danger=true;
             if(danger && !((g.stage=="underground" || g.stage=="bonus") && p.x>g.sidePipeX*16-64)) {
                 mask=131;jumpLeft='''+str(args.jump_hold)+''';
             }
