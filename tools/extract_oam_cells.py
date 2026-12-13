@@ -8,6 +8,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main():
     sources = sorted((ROOT / 'assets/mario').glob('*.png'))
+    sources += sorted((ROOT / 'assets/mario-big').glob('*.png'))
+    sources += sorted(path for path in (ROOT / 'assets/mario-fire').glob('*.png')
+                      if not path.stem.endswith('-4x'))
     sources += sorted((ROOT / 'assets/world13').glob('red-*.png'))
     sources += [ROOT / 'assets/world13/platform.png']
     sources += sorted((ROOT / 'assets/world21').glob('plant-*.png'))
