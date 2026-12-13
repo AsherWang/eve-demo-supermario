@@ -158,7 +158,7 @@
     "normal_entrance": true,
     "next_stage": "4-4",
     "cpu_next_stage_control_frame": 1681,
-    "six_gate_status": "PASS: main-07, all 1725 frames, zero tolerance",
+    "six_gate_status": "PASS: main-10, all 1725 frames, zero tolerance; includes latest parent timer changes",
     "evidence": "tests/fixtures/world43_main_evidence.json"
   }
 }

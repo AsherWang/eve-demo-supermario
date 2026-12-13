@@ -188,3 +188,16 @@ and score/HUD composition (13be2c1 + b014b2f). Powerup-05 still has183
 mismatching frames before the latter repairs. Powerup-06 freezes all of them
 and waits under the shared 1800-second lock, reusing the original v2 capture.
 Main acceptance is separate from the still-incomplete item route.
+
+
+## Main-10 integrated regression
+
+All six gates PASS again on all1725 frames, with channel and pixel tolerance
+zero, after merging parent World44 timer dispatch (ffc15d8 lineage).
+Frozen manifests of main-10 and powerup-10 are identical (5205 files).
+An earlier speculative clipping change failed main-08 and was withdrawn;
+its report remains. The replacement buffers the pre-movement enemy clip
+coordinate together with prepared OAM, rather than mixing presentation and
+live movement samples. Main-10 passes every pixel with this replacement.
+Queued superseded powerup-07/08/09 and main-09 were cancelled before actual
+capture, with cancellation records retained. Powerup-10 is in progress.
