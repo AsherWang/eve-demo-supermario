@@ -1,0 +1,190 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "cases": [
+    {
+      "world": 6,
+      "scope": "Normal entrance + 40 right-input frames, not a complete course or 4-2 traversal",
+      "frames": 41,
+      "summary": {
+        "schema": "smb-parity-case-summary-v1",
+        "case": "warp-entry-61-right40",
+        "passed": true,
+        "checks": {
+          "artifacts": {
+            "passed": true,
+            "exit_code": 0
+          },
+          "frames": {
+            "passed": true,
+            "exit_code": 0
+          },
+          "states": {
+            "passed": true,
+            "exit_code": 0
+          },
+          "events": {
+            "passed": true,
+            "exit_code": 0
+          },
+          "apu": {
+            "passed": true,
+            "exit_code": 0
+          },
+          "audio": {
+            "passed": true,
+            "exit_code": 0
+          }
+        },
+        "reports": {
+          "artifacts": "artifact-report.html",
+          "frames": "report.html",
+          "states": "state-report.html",
+          "events": "event-report.html",
+          "apu": "apu-report.html",
+          "audio": "audio-report.html"
+        }
+      },
+      "evidence": {
+        "local-parity/warp-entries/strict61-b/case/reports/warp-entry-61-right40/summary.json": {
+          "sha256": "eb25555e59bb2dbe115601650198ca99485bb875f27043919ec6cfdaaf425cb7"
+        },
+        "local-parity/warp-entries/strict61-b/freeze.json": {
+          "sha256": "d0972b33ad19e6c7d576ae1f63c76f40f1906cf7670c9e355a3a8d2a894db4fd"
+        },
+        "local-parity/warp-entries/strict61-b/movie.json": {
+          "sha256": "256edf5e89ceb8629effc02aa7085dc5b8900d3b49f2ed9b6694be8efce6287b"
+        }
+      },
+      "source_commit": "dd078632beaf7e7d458560ffebfaa9f8e28976f9"
+    },
+    {
+      "world": 7,
+      "scope": "Normal entrance + 40 right-input frames, not a complete course or 4-2 traversal",
+      "frames": 41,
+      "summary": {
+        "schema": "smb-parity-case-summary-v1",
+        "case": "warp-entry-71-right40",
+        "passed": true,
+        "checks": {
+          "artifacts": {
+            "passed": true,
+            "exit_code": 0
+          },
+          "frames": {
+            "passed": true,
+            "exit_code": 0
+          },
+          "states": {
+            "passed": true,
+            "exit_code": 0
+          },
+          "events": {
+            "passed": true,
+            "exit_code": 0
+          },
+          "apu": {
+            "passed": true,
+            "exit_code": 0
+          },
+          "audio": {
+            "passed": true,
+            "exit_code": 0
+          }
+        },
+        "reports": {
+          "artifacts": "artifact-report.html",
+          "frames": "report.html",
+          "states": "state-report.html",
+          "events": "event-report.html",
+          "apu": "apu-report.html",
+          "audio": "audio-report.html"
+        }
+      },
+      "evidence": {
+        "local-parity/warp-entries/strict71-b/case/reports/warp-entry-71-right40/summary.json": {
+          "sha256": "603493a75bb193a7ef7eade64c3324f45b8d1a40e6f038c1be374cdd8189f7f2"
+        },
+        "local-parity/warp-entries/strict71-b/freeze.json": {
+          "sha256": "7332f9817129b632b655342ad4d9567374be668050bcac8882fbc1bc1f27ab1a"
+        },
+        "local-parity/warp-entries/strict71-b/movie.json": {
+          "sha256": "915be25579dfba1ff8dd4f52630903749656a69b3ce8ebfea89185c417567f2a"
+        }
+      },
+      "source_commit": "b830378af9ce8ff7d25042b8235ba1016131a989"
+    },
+    {
+      "world": 8,
+      "scope": "Normal entrance + 40 right-input frames, not a complete course or 4-2 traversal",
+      "frames": 41,
+      "summary": {
+        "schema": "smb-parity-case-summary-v1",
+        "case": "warp-entry-81-right40",
+        "passed": true,
+        "checks": {
+          "artifacts": {
+            "passed": true,
+            "exit_code": 0
+          },
+          "frames": {
+            "passed": true,
+            "exit_code": 0
+          },
+          "states": {
+            "passed": true,
+            "exit_code": 0
+          },
+          "events": {
+            "passed": true,
+            "exit_code": 0
+          },
+          "apu": {
+            "passed": true,
+            "exit_code": 0
+          },
+          "audio": {
+            "passed": true,
+            "exit_code": 0
+          }
+        },
+        "reports": {
+          "artifacts": "artifact-report.html",
+          "frames": "report.html",
+          "states": "state-report.html",
+          "events": "event-report.html",
+          "apu": "apu-report.html",
+          "audio": "audio-report.html"
+        }
+      },
+      "evidence": {
+        "local-parity/warp-entries/strict81-b/case/reports/warp-entry-81-right40/summary.json": {
+          "sha256": "6a82e7a5f33bea76717e72461e744e2a9b696a18de1f66fc80b959e44817a22c"
+        },
+        "local-parity/warp-entries/strict81-b/freeze.json": {
+          "sha256": "474ed1e0f4bc82d497d011a65e4715c871e0c8e192e2d1e380fa9c0d6bd1b272"
+        },
+        "local-parity/warp-entries/strict81-b/movie.json": {
+          "sha256": "8437b2adb5802f922aaac5da844da59a545699fc20db644a33e6b0713adfbf5c"
+        },
+        "local-parity/warp-entries/strict81-b/case/reports/warp-entry-81-right40/all-enemy-slots.json": {
+          "sha256": "3f176d7c32918f8f4f81866db159e3e7f0f9510542d9504731d1a72bac163e9d"
+        }
+      },
+      "source_commit": "8e7c82d02f8acd047538c75b68e19b8c223bf338",
+      "all_normal_enemy_slots": {
+        "passed": true,
+        "frames": 41,
+        "fields": [
+          "slot",
+          "id",
+          "x",
+          "y",
+          "x_speed",
+          "state"
+        ],
+        "scope": "All normal enemy slots; pipe plants retain separate shared actor path",
+        "mismatches": []
+      }
+    }
+  ]
+}

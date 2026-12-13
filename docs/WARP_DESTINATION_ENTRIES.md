@@ -76,10 +76,34 @@ handoffs verify the shared random-register alias. These fixtures place Mario
 on the actual warp pipes; they do **not** prove full 4-2 branch traversal.
 Reproduce with `warp_entry_test.py --output <fresh output>`.
 
-7-1 first strict attempt `strict71-a` passed states/events/APU/audio/artifacts
-but failed images (562 pixels each frame): missing snow scenery palette.
-Corrected extraction now applies the ROM's AreaStyle 2 snow packet. Retest and
-8-1 strict results are pending; failed evidence remains preserved.
+7-1 and 8-1 normal entrance + 40 right frames: **all six gates passed**, at
+`local-parity/warp-entries/strict71-b/case/reports/warp-entry-71-right40` and
+`local-parity/warp-entries/strict81-b/case/reports/warp-entry-81-right40`.
+Each case covers 41 observations at zero image tolerance. These three cases
+are distinct frozen baselines; their exact source/file hashes are retained
+in each `freeze.json`, with a compact index in
+`tests/fixtures/warp_entry_strict_evidence.json`.
+
+7-1 first attempt `strict71-a` failed images (562 pixels each frame) while
+the other gates passed. Applying the original AreaStyle 2 snow palette fixed
+the image mismatch. The failed records remain preserved. The first 8-1
+attempt captured its reference successfully but failed SDK Vulkan startup;
+the retry reuses that reference only after identical movie SHA and continuous
+video proof checks.
+
+The generic state gate tracks a Goomba slot and alone cannot certify the
+8-1 beetle. `warp_entry_enemy_evidence.py` separately checks every normal
+enemy slot across all 41 observations: `strict81-b`'s
+`all-enemy-slots.json` passes with zero mismatches. This caught an offscreen
+admission bug invisible to the frame gate. Commit `1befc9e` runs the original
+entrance enemy-dispatch passes, so the beetle already occupies slot 0 at
+x=287 on the first controllable observation and reaches x=267 at frame 40.
+It remains present and active; no hidden-enemy exception is used.
+
+Latest 18-case CPU evidence after the shared Buzzy graphics change is
+`local-parity/warp-entries/beetle-integrated-handoff/summary.json`. Buzzy
+walking/shell/flip/revival OAM checks and underground reuse are documented
+separately in `WARP_ENTRY_BEETLE_OAM.md`.
 
 `warp_entry_case.py` freezes all runtime/assets/tools before the shared GPU
 wait and runs the standard comparison case with 41 observations (origin plus
