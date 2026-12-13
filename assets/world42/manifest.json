@@ -1,0 +1,1797 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "world": 4,
+  "stage": 2,
+  "accepted": false,
+  "areas": {
+    "intro": {
+      "area_pointer": 41,
+      "area": {
+        "cpu_address": "0xa832",
+        "length": 9,
+        "sha256": "c054d62d829fcdecd8322e1f9c0e8c04cbc460c06b6ef26ca2fb21571c24272f",
+        "records": [
+          {
+            "offset": 2,
+            "column": 0,
+            "row": 15,
+            "value": 38
+          },
+          {
+            "offset": 4,
+            "column": 10,
+            "row": 13,
+            "value": 64
+          },
+          {
+            "offset": 6,
+            "column": 19,
+            "row": 13,
+            "value": 71
+          }
+        ]
+      },
+      "enemies": {
+        "cpu_address": "0x9f7b",
+        "length": 1,
+        "sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89",
+        "records": []
+      }
+    },
+    "underground": {
+      "area_pointer": 65,
+      "area": {
+        "cpu_address": "0xacd8",
+        "length": 161,
+        "sha256": "ace0c2f5510b12217be2a14707bd30a9b06adffc4e64c2a16e1014c10a7f4ac0",
+        "records": [
+          {
+            "offset": 2,
+            "column": 0,
+            "row": 14,
+            "value": 1
+          },
+          {
+            "offset": 4,
+            "column": 5,
+            "row": 14,
+            "value": 2
+          },
+          {
+            "offset": 6,
+            "column": 11,
+            "row": 12,
+            "value": 1
+          },
+          {
+            "offset": 8,
+            "column": 15,
+            "row": 12,
+            "value": 1
+          },
+          {
+            "offset": 10,
+            "column": 18,
+            "row": 12,
+            "value": 2
+          },
+          {
+            "offset": 12,
+            "column": 20,
+            "row": 1,
+            "value": 82
+          },
+          {
+            "offset": 14,
+            "column": 20,
+            "row": 14,
+            "value": 4
+          },
+          {
+            "offset": 16,
+            "column": 22,
+            "row": 7,
+            "value": 37
+          },
+          {
+            "offset": 18,
+            "column": 22,
+            "row": 8,
+            "value": 36
+          },
+          {
+            "offset": 20,
+            "column": 22,
+            "row": 9,
+            "value": 36
+          },
+          {
+            "offset": 22,
+            "column": 27,
+            "row": 10,
+            "value": 66
+          },
+          {
+            "offset": 24,
+            "column": 28,
+            "row": 7,
+            "value": 4
+          },
+          {
+            "offset": 26,
+            "column": 29,
+            "row": 14,
+            "value": 11
+          },
+          {
+            "offset": 28,
+            "column": 43,
+            "row": 2,
+            "value": 7
+          },
+          {
+            "offset": 30,
+            "column": 47,
+            "row": 14,
+            "value": 2
+          },
+          {
+            "offset": 32,
+            "column": 50,
+            "row": 12,
+            "value": 97
+          },
+          {
+            "offset": 34,
+            "column": 50,
+            "row": 12,
+            "value": 113
+          },
+          {
+            "offset": 36,
+            "column": 54,
+            "row": 7,
+            "value": 1
+          },
+          {
+            "offset": 38,
+            "column": 55,
+            "row": 7,
+            "value": 0
+          },
+          {
+            "offset": 40,
+            "column": 56,
+            "row": 7,
+            "value": 1
+          },
+          {
+            "offset": 42,
+            "column": 56,
+            "row": 14,
+            "value": 0
+          },
+          {
+            "offset": 44,
+            "column": 62,
+            "row": 14,
+            "value": 1
+          },
+          {
+            "offset": 46,
+            "column": 63,
+            "row": 6,
+            "value": 2
+          },
+          {
+            "offset": 48,
+            "column": 64,
+            "row": 3,
+            "value": 5
+          },
+          {
+            "offset": 50,
+            "column": 64,
+            "row": 5,
+            "value": 2
+          },
+          {
+            "offset": 52,
+            "column": 65,
+            "row": 3,
+            "value": 33
+          },
+          {
+            "offset": 54,
+            "column": 65,
+            "row": 6,
+            "value": 2
+          },
+          {
+            "offset": 56,
+            "column": 66,
+            "row": 7,
+            "value": 2
+          },
+          {
+            "offset": 58,
+            "column": 66,
+            "row": 14,
+            "value": 2
+          },
+          {
+            "offset": 60,
+            "column": 72,
+            "row": 8,
+            "value": 114
+          },
+          {
+            "offset": 62,
+            "column": 76,
+            "row": 7,
+            "value": 32
+          },
+          {
+            "offset": 64,
+            "column": 77,
+            "row": 7,
+            "value": 7
+          },
+          {
+            "offset": 66,
+            "column": 78,
+            "row": 4,
+            "value": 118
+          },
+          {
+            "offset": 68,
+            "column": 80,
+            "row": 7,
+            "value": 32
+          },
+          {
+            "offset": 70,
+            "column": 81,
+            "row": 7,
+            "value": 6
+          },
+          {
+            "offset": 72,
+            "column": 84,
+            "row": 8,
+            "value": 122
+          },
+          {
+            "offset": 74,
+            "column": 87,
+            "row": 6,
+            "value": 32
+          },
+          {
+            "offset": 76,
+            "column": 89,
+            "row": 8,
+            "value": 114
+          },
+          {
+            "offset": 78,
+            "column": 103,
+            "row": 9,
+            "value": 97
+          },
+          {
+            "offset": 80,
+            "column": 104,
+            "row": 8,
+            "value": 98
+          },
+          {
+            "offset": 82,
+            "column": 105,
+            "row": 12,
+            "value": 1
+          },
+          {
+            "offset": 84,
+            "column": 107,
+            "row": 7,
+            "value": 115
+          },
+          {
+            "offset": 86,
+            "column": 109,
+            "row": 12,
+            "value": 1
+          },
+          {
+            "offset": 88,
+            "column": 111,
+            "row": 8,
+            "value": 98
+          },
+          {
+            "offset": 90,
+            "column": 111,
+            "row": 14,
+            "value": 1
+          },
+          {
+            "offset": 92,
+            "column": 112,
+            "row": 8,
+            "value": 98
+          },
+          {
+            "offset": 94,
+            "column": 112,
+            "row": 14,
+            "value": 0
+          },
+          {
+            "offset": 96,
+            "column": 118,
+            "row": 14,
+            "value": 2
+          },
+          {
+            "offset": 98,
+            "column": 119,
+            "row": 3,
+            "value": 32
+          },
+          {
+            "offset": 100,
+            "column": 119,
+            "row": 7,
+            "value": 35
+          },
+          {
+            "offset": 102,
+            "column": 120,
+            "row": 3,
+            "value": 4
+          },
+          {
+            "offset": 104,
+            "column": 121,
+            "row": 3,
+            "value": 32
+          },
+          {
+            "offset": 106,
+            "column": 122,
+            "row": 14,
+            "value": 0
+          },
+          {
+            "offset": 108,
+            "column": 127,
+            "row": 14,
+            "value": 10
+          },
+          {
+            "offset": 110,
+            "column": 128,
+            "row": 14,
+            "value": 2
+          },
+          {
+            "offset": 112,
+            "column": 131,
+            "row": 9,
+            "value": 113
+          },
+          {
+            "offset": 114,
+            "column": 138,
+            "row": 8,
+            "value": 114
+          },
+          {
+            "offset": 116,
+            "column": 142,
+            "row": 7,
+            "value": 115
+          },
+          {
+            "offset": 118,
+            "column": 144,
+            "row": 12,
+            "value": 1
+          },
+          {
+            "offset": 120,
+            "column": 152,
+            "row": 15,
+            "value": 50
+          },
+          {
+            "offset": 122,
+            "column": 154,
+            "row": 14,
+            "value": 0
+          },
+          {
+            "offset": 124,
+            "column": 159,
+            "row": 14,
+            "value": 4
+          },
+          {
+            "offset": 126,
+            "column": 160,
+            "row": 4,
+            "value": 81
+          },
+          {
+            "offset": 128,
+            "column": 161,
+            "row": 7,
+            "value": 4
+          },
+          {
+            "offset": 130,
+            "column": 162,
+            "row": 6,
+            "value": 73
+          },
+          {
+            "offset": 132,
+            "column": 162,
+            "row": 7,
+            "value": 41
+          },
+          {
+            "offset": 134,
+            "column": 173,
+            "row": 15,
+            "value": 51
+          },
+          {
+            "offset": 136,
+            "column": 175,
+            "row": 14,
+            "value": 2
+          },
+          {
+            "offset": 138,
+            "column": 180,
+            "row": 4,
+            "value": 118
+          },
+          {
+            "offset": 140,
+            "column": 183,
+            "row": 12,
+            "value": 1
+          },
+          {
+            "offset": 142,
+            "column": 184,
+            "row": 14,
+            "value": 6
+          },
+          {
+            "offset": 144,
+            "column": 187,
+            "row": 15,
+            "value": 71
+          },
+          {
+            "offset": 146,
+            "column": 190,
+            "row": 14,
+            "value": 15
+          },
+          {
+            "offset": 148,
+            "column": 196,
+            "row": 13,
+            "value": 71
+          },
+          {
+            "offset": 150,
+            "column": 208,
+            "row": 14,
+            "value": 2
+          },
+          {
+            "offset": 152,
+            "column": 214,
+            "row": 8,
+            "value": 122
+          },
+          {
+            "offset": 154,
+            "column": 218,
+            "row": 14,
+            "value": 1
+          },
+          {
+            "offset": 156,
+            "column": 221,
+            "row": 14,
+            "value": 15
+          },
+          {
+            "offset": 158,
+            "column": 230,
+            "row": 13,
+            "value": 69
+          }
+        ]
+      },
+      "enemies": {
+        "cpu_address": "0xa105",
+        "length": 46,
+        "sha256": "b4d8c22998cf8bf738446d747ae03f1293eb8d6c45c268b7463c696da985fc49",
+        "records": [
+          {
+            "offset": 2,
+            "column": 33,
+            "row": 14,
+            "kind": "area_link",
+            "area_pointer": 47,
+            "world": 4,
+            "entry_page": 0
+          },
+          {
+            "offset": 5,
+            "column": 46,
+            "row": 0,
+            "kind": "enemy",
+            "enemy_id": 58,
+            "hard_only": false
+          },
+          {
+            "offset": 7,
+            "column": 58,
+            "row": 5,
+            "kind": "enemy",
+            "enemy_id": 39,
+            "hard_only": false
+          },
+          {
+            "offset": 9,
+            "column": 77,
+            "row": 11,
+            "kind": "enemy",
+            "enemy_id": 0,
+            "hard_only": false
+          },
+          {
+            "offset": 11,
+            "column": 83,
+            "row": 11,
+            "kind": "enemy",
+            "enemy_id": 2,
+            "hard_only": false
+          },
+          {
+            "offset": 13,
+            "column": 88,
+            "row": 11,
+            "kind": "enemy",
+            "enemy_id": 2,
+            "hard_only": false
+          },
+          {
+            "offset": 15,
+            "column": 95,
+            "row": 14,
+            "kind": "area_link",
+            "area_pointer": 66,
+            "world": 4,
+            "entry_page": 8
+          },
+          {
+            "offset": 18,
+            "column": 103,
+            "row": 0,
+            "kind": "enemy",
+            "enemy_id": 59,
+            "hard_only": false
+          },
+          {
+            "offset": 20,
+            "column": 114,
+            "row": 5,
+            "kind": "enemy",
+            "enemy_id": 39,
+            "hard_only": false
+          },
+          {
+            "offset": 22,
+            "column": 114,
+            "row": 12,
+            "kind": "enemy",
+            "enemy_id": 39,
+            "hard_only": false
+          },
+          {
+            "offset": 24,
+            "column": 123,
+            "row": 2,
+            "kind": "enemy",
+            "enemy_id": 38,
+            "hard_only": false
+          },
+          {
+            "offset": 26,
+            "column": 123,
+            "row": 9,
+            "kind": "enemy",
+            "enemy_id": 38,
+            "hard_only": false
+          },
+          {
+            "offset": 28,
+            "column": 137,
+            "row": 11,
+            "kind": "enemy",
+            "enemy_id": 0,
+            "hard_only": false
+          },
+          {
+            "offset": 30,
+            "column": 154,
+            "row": 8,
+            "kind": "enemy",
+            "enemy_id": 2,
+            "hard_only": false
+          },
+          {
+            "offset": 32,
+            "column": 155,
+            "row": 5,
+            "kind": "enemy",
+            "enemy_id": 39,
+            "hard_only": false
+          },
+          {
+            "offset": 34,
+            "column": 155,
+            "row": 12,
+            "kind": "enemy",
+            "enemy_id": 39,
+            "hard_only": false
+          },
+          {
+            "offset": 36,
+            "column": 171,
+            "row": 0,
+            "kind": "enemy",
+            "enemy_id": 59,
+            "hard_only": false
+          },
+          {
+            "offset": 38,
+            "column": 179,
+            "row": 11,
+            "kind": "enemy",
+            "enemy_id": 2,
+            "hard_only": false
+          },
+          {
+            "offset": 40,
+            "column": 184,
+            "row": 7,
+            "kind": "enemy",
+            "enemy_id": 52,
+            "hard_only": false
+          },
+          {
+            "offset": 42,
+            "column": 190,
+            "row": 14,
+            "kind": "area_link",
+            "area_pointer": 37,
+            "world": 4,
+            "entry_page": 11
+          }
+        ]
+      }
+    },
+    "bonus": {
+      "area_pointer": 66,
+      "area": {
+        "cpu_address": "0xad79",
+        "length": 141,
+        "sha256": "95a65bbdc2351f0cfc630edf4a551f32fec91a19d83b9ffa5a9a9eec94e1cc39",
+        "records": [
+          {
+            "offset": 2,
+            "column": 0,
+            "row": 14,
+            "value": 1
+          },
+          {
+            "offset": 4,
+            "column": 0,
+            "row": 0,
+            "value": 90
+          },
+          {
+            "offset": 6,
+            "column": 3,
+            "row": 14,
+            "value": 6
+          },
+          {
+            "offset": 8,
+            "column": 4,
+            "row": 5,
+            "value": 70
+          },
+          {
+            "offset": 10,
+            "column": 4,
+            "row": 7,
+            "value": 70
+          },
+          {
+            "offset": 12,
+            "column": 5,
+            "row": 3,
+            "value": 68
+          },
+          {
+            "offset": 14,
+            "column": 10,
+            "row": 14,
+            "value": 1
+          },
+          {
+            "offset": 16,
+            "column": 13,
+            "row": 15,
+            "value": 74
+          },
+          {
+            "offset": 18,
+            "column": 20,
+            "row": 13,
+            "value": 71
+          },
+          {
+            "offset": 20,
+            "column": 32,
+            "row": 14,
+            "value": 1
+          },
+          {
+            "offset": 22,
+            "column": 32,
+            "row": 0,
+            "value": 90
+          },
+          {
+            "offset": 24,
+            "column": 34,
+            "row": 14,
+            "value": 4
+          },
+          {
+            "offset": 26,
+            "column": 35,
+            "row": 7,
+            "value": 40
+          },
+          {
+            "offset": 28,
+            "column": 35,
+            "row": 10,
+            "value": 72
+          },
+          {
+            "offset": 30,
+            "column": 36,
+            "row": 6,
+            "value": 71
+          },
+          {
+            "offset": 32,
+            "column": 44,
+            "row": 7,
+            "value": 7
+          },
+          {
+            "offset": 34,
+            "column": 44,
+            "row": 14,
+            "value": 15
+          },
+          {
+            "offset": 36,
+            "column": 45,
+            "row": 15,
+            "value": 74
+          },
+          {
+            "offset": 38,
+            "column": 52,
+            "row": 13,
+            "value": 71
+          },
+          {
+            "offset": 40,
+            "column": 64,
+            "row": 14,
+            "value": 1
+          },
+          {
+            "offset": 42,
+            "column": 64,
+            "row": 0,
+            "value": 90
+          },
+          {
+            "offset": 44,
+            "column": 67,
+            "row": 3,
+            "value": 83
+          },
+          {
+            "offset": 46,
+            "column": 68,
+            "row": 3,
+            "value": 81
+          },
+          {
+            "offset": 48,
+            "column": 68,
+            "row": 6,
+            "value": 64
+          },
+          {
+            "offset": 50,
+            "column": 68,
+            "row": 7,
+            "value": 80
+          },
+          {
+            "offset": 52,
+            "column": 69,
+            "row": 3,
+            "value": 4
+          },
+          {
+            "offset": 54,
+            "column": 69,
+            "row": 5,
+            "value": 64
+          },
+          {
+            "offset": 56,
+            "column": 69,
+            "row": 6,
+            "value": 80
+          },
+          {
+            "offset": 58,
+            "column": 70,
+            "row": 2,
+            "value": 67
+          },
+          {
+            "offset": 60,
+            "column": 70,
+            "row": 4,
+            "value": 64
+          },
+          {
+            "offset": 62,
+            "column": 70,
+            "row": 5,
+            "value": 80
+          },
+          {
+            "offset": 64,
+            "column": 71,
+            "row": 1,
+            "value": 65
+          },
+          {
+            "offset": 66,
+            "column": 71,
+            "row": 3,
+            "value": 81
+          },
+          {
+            "offset": 68,
+            "column": 72,
+            "row": 3,
+            "value": 81
+          },
+          {
+            "offset": 70,
+            "column": 73,
+            "row": 4,
+            "value": 64
+          },
+          {
+            "offset": 72,
+            "column": 73,
+            "row": 5,
+            "value": 80
+          },
+          {
+            "offset": 74,
+            "column": 74,
+            "row": 3,
+            "value": 80
+          },
+          {
+            "offset": 76,
+            "column": 74,
+            "row": 5,
+            "value": 64
+          },
+          {
+            "offset": 78,
+            "column": 74,
+            "row": 6,
+            "value": 80
+          },
+          {
+            "offset": 80,
+            "column": 75,
+            "row": 3,
+            "value": 81
+          },
+          {
+            "offset": 82,
+            "column": 75,
+            "row": 6,
+            "value": 64
+          },
+          {
+            "offset": 84,
+            "column": 75,
+            "row": 7,
+            "value": 80
+          },
+          {
+            "offset": 86,
+            "column": 76,
+            "row": 3,
+            "value": 83
+          },
+          {
+            "offset": 88,
+            "column": 77,
+            "row": 15,
+            "value": 74
+          },
+          {
+            "offset": 90,
+            "column": 84,
+            "row": 13,
+            "value": 71
+          },
+          {
+            "offset": 92,
+            "column": 96,
+            "row": 14,
+            "value": 1
+          },
+          {
+            "offset": 94,
+            "column": 96,
+            "row": 0,
+            "value": 90
+          },
+          {
+            "offset": 96,
+            "column": 98,
+            "row": 14,
+            "value": 2
+          },
+          {
+            "offset": 98,
+            "column": 99,
+            "row": 6,
+            "value": 71
+          },
+          {
+            "offset": 100,
+            "column": 99,
+            "row": 7,
+            "value": 82
+          },
+          {
+            "offset": 102,
+            "column": 99,
+            "row": 10,
+            "value": 73
+          },
+          {
+            "offset": 104,
+            "column": 100,
+            "row": 7,
+            "value": 37
+          },
+          {
+            "offset": 106,
+            "column": 106,
+            "row": 7,
+            "value": 82
+          },
+          {
+            "offset": 108,
+            "column": 109,
+            "row": 7,
+            "value": 4
+          },
+          {
+            "offset": 110,
+            "column": 109,
+            "row": 15,
+            "value": 74
+          },
+          {
+            "offset": 112,
+            "column": 116,
+            "row": 13,
+            "value": 71
+          },
+          {
+            "offset": 114,
+            "column": 128,
+            "row": 14,
+            "value": 1
+          },
+          {
+            "offset": 116,
+            "column": 128,
+            "row": 0,
+            "value": 90
+          },
+          {
+            "offset": 118,
+            "column": 131,
+            "row": 14,
+            "value": 2
+          },
+          {
+            "offset": 120,
+            "column": 132,
+            "row": 4,
+            "value": 81
+          },
+          {
+            "offset": 122,
+            "column": 133,
+            "row": 3,
+            "value": 68
+          },
+          {
+            "offset": 124,
+            "column": 133,
+            "row": 4,
+            "value": 68
+          },
+          {
+            "offset": 126,
+            "column": 133,
+            "row": 5,
+            "value": 36
+          },
+          {
+            "offset": 128,
+            "column": 138,
+            "row": 1,
+            "value": 84
+          },
+          {
+            "offset": 130,
+            "column": 138,
+            "row": 14,
+            "value": 1
+          },
+          {
+            "offset": 132,
+            "column": 139,
+            "row": 4,
+            "value": 33
+          },
+          {
+            "offset": 134,
+            "column": 141,
+            "row": 15,
+            "value": 74
+          },
+          {
+            "offset": 136,
+            "column": 142,
+            "row": 5,
+            "value": 7
+          },
+          {
+            "offset": 138,
+            "column": 148,
+            "row": 13,
+            "value": 71
+          }
+        ]
+      },
+      "enemies": {
+        "cpu_address": "0xa133",
+        "length": 45,
+        "sha256": "715cb8c2a50e8e686c0d4619234a647c406078f6787a59a4104f2706125e056f",
+        "records": [
+          {
+            "offset": 0,
+            "column": 17,
+            "row": 14,
+            "kind": "area_link",
+            "area_pointer": 37,
+            "world": 1,
+            "entry_page": 10
+          },
+          {
+            "offset": 3,
+            "column": 18,
+            "row": 14,
+            "kind": "area_link",
+            "area_pointer": 40,
+            "world": 2,
+            "entry_page": 7
+          },
+          {
+            "offset": 6,
+            "column": 18,
+            "row": 14,
+            "kind": "area_link",
+            "area_pointer": 51,
+            "world": 7,
+            "entry_page": 7
+          },
+          {
+            "offset": 11,
+            "column": 49,
+            "row": 14,
+            "kind": "area_link",
+            "area_pointer": 64,
+            "world": 1,
+            "entry_page": 7
+          },
+          {
+            "offset": 14,
+            "column": 50,
+            "row": 14,
+            "kind": "area_link",
+            "area_pointer": 48,
+            "world": 8,
+            "entry_page": 7
+          },
+          {
+            "offset": 19,
+            "column": 81,
+            "row": 14,
+            "kind": "area_link",
+            "area_pointer": 36,
+            "world": 3,
+            "entry_page": 4
+          },
+          {
+            "offset": 24,
+            "column": 113,
+            "row": 14,
+            "kind": "area_link",
+            "area_pointer": 34,
+            "world": 4,
+            "entry_page": 10
+          },
+          {
+            "offset": 27,
+            "column": 114,
+            "row": 14,
+            "kind": "area_link",
+            "area_pointer": 35,
+            "world": 6,
+            "entry_page": 11
+          },
+          {
+            "offset": 32,
+            "column": 145,
+            "row": 14,
+            "kind": "area_link",
+            "area_pointer": 65,
+            "world": 4,
+            "entry_page": 8
+          },
+          {
+            "offset": 35,
+            "column": 145,
+            "row": 14,
+            "kind": "area_link",
+            "area_pointer": 42,
+            "world": 5,
+            "entry_page": 10
+          },
+          {
+            "offset": 38,
+            "column": 146,
+            "row": 14,
+            "kind": "area_link",
+            "area_pointer": 35,
+            "world": 6,
+            "entry_page": 2
+          },
+          {
+            "offset": 41,
+            "column": 146,
+            "row": 14,
+            "kind": "area_link",
+            "area_pointer": 50,
+            "world": 8,
+            "entry_page": 10
+          }
+        ]
+      }
+    },
+    "vine_warp": {
+      "area_pointer": 47,
+      "area": {
+        "cpu_address": "0xa9ce",
+        "length": 49,
+        "sha256": "1888b2dd3cca8e227162acc9909264452ac4fc399f09153272e5bf95a7db919e",
+        "records": [
+          {
+            "offset": 2,
+            "column": 4,
+            "row": 12,
+            "value": 0
+          },
+          {
+            "offset": 4,
+            "column": 12,
+            "row": 7,
+            "value": 18
+          },
+          {
+            "offset": 6,
+            "column": 12,
+            "row": 6,
+            "value": 66
+          },
+          {
+            "offset": 8,
+            "column": 16,
+            "row": 3,
+            "value": 18
+          },
+          {
+            "offset": 10,
+            "column": 16,
+            "row": 2,
+            "value": 66
+          },
+          {
+            "offset": 12,
+            "column": 18,
+            "row": 9,
+            "value": 18
+          },
+          {
+            "offset": 14,
+            "column": 22,
+            "row": 3,
+            "value": 18
+          },
+          {
+            "offset": 16,
+            "column": 22,
+            "row": 2,
+            "value": 66
+          },
+          {
+            "offset": 18,
+            "column": 22,
+            "row": 9,
+            "value": 20
+          },
+          {
+            "offset": 20,
+            "column": 26,
+            "row": 5,
+            "value": 18
+          },
+          {
+            "offset": 22,
+            "column": 26,
+            "row": 4,
+            "value": 66
+          },
+          {
+            "offset": 24,
+            "column": 30,
+            "row": 2,
+            "value": 20
+          },
+          {
+            "offset": 26,
+            "column": 30,
+            "row": 1,
+            "value": 68
+          },
+          {
+            "offset": 28,
+            "column": 31,
+            "row": 8,
+            "value": 22
+          },
+          {
+            "offset": 30,
+            "column": 35,
+            "row": 7,
+            "value": 65
+          },
+          {
+            "offset": 32,
+            "column": 40,
+            "row": 15,
+            "value": 56
+          },
+          {
+            "offset": 34,
+            "column": 48,
+            "row": 2,
+            "value": 59
+          },
+          {
+            "offset": 36,
+            "column": 50,
+            "row": 8,
+            "value": 122
+          },
+          {
+            "offset": 38,
+            "column": 54,
+            "row": 8,
+            "value": 122
+          },
+          {
+            "offset": 40,
+            "column": 58,
+            "row": 8,
+            "value": 122
+          },
+          {
+            "offset": 42,
+            "column": 62,
+            "row": 0,
+            "value": 106
+          },
+          {
+            "offset": 44,
+            "column": 63,
+            "row": 0,
+            "value": 106
+          },
+          {
+            "offset": 46,
+            "column": 70,
+            "row": 13,
+            "value": 69
+          }
+        ]
+      },
+      "enemies": {
+        "cpu_address": "0x9ffa",
+        "length": 1,
+        "sha256": "a8100ae6aa1940d0b663bb31cd466142ebbdbd5187131b92d93818987832eb89",
+        "records": []
+      }
+    },
+    "exit": {
+      "area_pointer": 37,
+      "area": {
+        "cpu_address": "0xa68e",
+        "length": 101,
+        "sha256": "162fc0bf0e2e7bd2ecda0ac1bf3551ee5f45a3f116fa6343badda72005c0b4ec",
+        "records": [
+          {
+            "offset": 2,
+            "column": 16,
+            "row": 7,
+            "value": 1
+          },
+          {
+            "offset": 4,
+            "column": 20,
+            "row": 7,
+            "value": 36
+          },
+          {
+            "offset": 6,
+            "column": 21,
+            "row": 7,
+            "value": 0
+          },
+          {
+            "offset": 8,
+            "column": 22,
+            "row": 3,
+            "value": 1
+          },
+          {
+            "offset": 10,
+            "column": 23,
+            "row": 7,
+            "value": 1
+          },
+          {
+            "offset": 12,
+            "column": 28,
+            "row": 9,
+            "value": 113
+          },
+          {
+            "offset": 14,
+            "column": 38,
+            "row": 8,
+            "value": 114
+          },
+          {
+            "offset": 16,
+            "column": 46,
+            "row": 7,
+            "value": 115
+          },
+          {
+            "offset": 18,
+            "column": 57,
+            "row": 7,
+            "value": 123
+          },
+          {
+            "offset": 20,
+            "column": 64,
+            "row": 6,
+            "value": 3
+          },
+          {
+            "offset": 22,
+            "column": 69,
+            "row": 12,
+            "value": 1
+          },
+          {
+            "offset": 24,
+            "column": 77,
+            "row": 7,
+            "value": 34
+          },
+          {
+            "offset": 26,
+            "column": 78,
+            "row": 7,
+            "value": 0
+          },
+          {
+            "offset": 28,
+            "column": 80,
+            "row": 3,
+            "value": 39
+          },
+          {
+            "offset": 30,
+            "column": 86,
+            "row": 12,
+            "value": 2
+          },
+          {
+            "offset": 32,
+            "column": 91,
+            "row": 3,
+            "value": 34
+          },
+          {
+            "offset": 34,
+            "column": 94,
+            "row": 3,
+            "value": 1
+          },
+          {
+            "offset": 36,
+            "column": 94,
+            "row": 7,
+            "value": 7
+          },
+          {
+            "offset": 38,
+            "column": 100,
+            "row": 7,
+            "value": 32
+          },
+          {
+            "offset": 40,
+            "column": 101,
+            "row": 7,
+            "value": 6
+          },
+          {
+            "offset": 42,
+            "column": 106,
+            "row": 7,
+            "value": 1
+          },
+          {
+            "offset": 44,
+            "column": 109,
+            "row": 3,
+            "value": 0
+          },
+          {
+            "offset": 46,
+            "column": 109,
+            "row": 7,
+            "value": 1
+          },
+          {
+            "offset": 48,
+            "column": 112,
+            "row": 7,
+            "value": 1
+          },
+          {
+            "offset": 50,
+            "column": 118,
+            "row": 7,
+            "value": 32
+          },
+          {
+            "offset": 52,
+            "column": 121,
+            "row": 3,
+            "value": 34
+          },
+          {
+            "offset": 54,
+            "column": 128,
+            "row": 3,
+            "value": 35
+          },
+          {
+            "offset": 56,
+            "column": 129,
+            "row": 12,
+            "value": 97
+          },
+          {
+            "offset": 58,
+            "column": 129,
+            "row": 7,
+            "value": 33
+          },
+          {
+            "offset": 60,
+            "column": 134,
+            "row": 15,
+            "value": 51
+          },
+          {
+            "offset": 62,
+            "column": 140,
+            "row": 7,
+            "value": 99
+          },
+          {
+            "offset": 64,
+            "column": 141,
+            "row": 8,
+            "value": 98
+          },
+          {
+            "offset": 66,
+            "column": 142,
+            "row": 9,
+            "value": 97
+          },
+          {
+            "offset": 68,
+            "column": 143,
+            "row": 10,
+            "value": 96
+          },
+          {
+            "offset": 70,
+            "column": 148,
+            "row": 15,
+            "value": 51
+          },
+          {
+            "offset": 72,
+            "column": 152,
+            "row": 7,
+            "value": 99
+          },
+          {
+            "offset": 74,
+            "column": 153,
+            "row": 12,
+            "value": 1
+          },
+          {
+            "offset": 76,
+            "column": 155,
+            "row": 7,
+            "value": 99
+          },
+          {
+            "offset": 78,
+            "column": 156,
+            "row": 8,
+            "value": 98
+          },
+          {
+            "offset": 80,
+            "column": 157,
+            "row": 9,
+            "value": 97
+          },
+          {
+            "offset": 82,
+            "column": 158,
+            "row": 10,
+            "value": 96
+          },
+          {
+            "offset": 84,
+            "column": 163,
+            "row": 9,
+            "value": 113
+          },
+          {
+            "offset": 86,
+            "column": 168,
+            "row": 7,
+            "value": 33
+          },
+          {
+            "offset": 88,
+            "column": 170,
+            "row": 7,
+            "value": 1
+          },
+          {
+            "offset": 90,
+            "column": 171,
+            "row": 7,
+            "value": 32
+          },
+          {
+            "offset": 92,
+            "column": 179,
+            "row": 9,
+            "value": 113
+          },
+          {
+            "offset": 94,
+            "column": 181,
+            "row": 15,
+            "value": 56
+          },
+          {
+            "offset": 96,
+            "column": 198,
+            "row": 13,
+            "value": 65
+          },
+          {
+            "offset": 98,
+            "column": 202,
+            "row": 15,
+            "value": 38
+          }
+        ]
+      },
+      "enemies": {
+        "cpu_address": "0x9f01",
+        "length": 30,
+        "sha256": "f091a27d7278196232a796c0fab0f7e44cfea0181b8d0bf69f827655463891da",
+        "records": [
+          {
+            "offset": 0,
+            "column": 17,
+            "row": 14,
+            "kind": "area_link",
+            "area_pointer": 66,
+            "world": 1,
+            "entry_page": 0
+          },
+          {
+            "offset": 3,
+            "column": 22,
+            "row": 11,
+            "kind": "enemy",
+            "enemy_id": 6,
+            "hard_only": false
+          },
+          {
+            "offset": 5,
+            "column": 40,
+            "row": 11,
+            "kind": "enemy",
+            "enemy_id": 6,
+            "hard_only": false
+          },
+          {
+            "offset": 7,
+            "column": 54,
+            "row": 3,
+            "kind": "enemy",
+            "enemy_id": 55,
+            "hard_only": false
+          },
+          {
+            "offset": 11,
+            "column": 80,
+            "row": 3,
+            "kind": "enemy",
+            "enemy_id": 6,
+            "hard_only": false
+          },
+          {
+            "offset": 13,
+            "column": 82,
+            "row": 3,
+            "kind": "enemy",
+            "enemy_id": 6,
+            "hard_only": false
+          },
+          {
+            "offset": 15,
+            "column": 100,
+            "row": 11,
+            "kind": "enemy",
+            "enemy_id": 55,
+            "hard_only": false
+          },
+          {
+            "offset": 17,
+            "column": 107,
+            "row": 11,
+            "kind": "enemy",
+            "enemy_id": 0,
+            "hard_only": false
+          },
+          {
+            "offset": 19,
+            "column": 117,
+            "row": 11,
+            "kind": "enemy",
+            "enemy_id": 55,
+            "hard_only": false
+          },
+          {
+            "offset": 21,
+            "column": 127,
+            "row": 11,
+            "kind": "enemy",
+            "enemy_id": 55,
+            "hard_only": false
+          },
+          {
+            "offset": 23,
+            "column": 131,
+            "row": 11,
+            "kind": "enemy",
+            "enemy_id": 55,
+            "hard_only": false
+          },
+          {
+            "offset": 27,
+            "column": 177,
+            "row": 11,
+            "kind": "enemy",
+            "enemy_id": 55,
+            "hard_only": false
+          }
+        ]
+      }
+    }
+  }
+}
