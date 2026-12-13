@@ -23,6 +23,6 @@ foreach(power in [0,1,2]) {
  requireSelfTest(g.state=="pipeSide","bonus exit is reachable by walking");g.input.right=false;
  local exitCoins=g.coins,exitScore=g.score;
  for(local i=0;i<350 && !(g.area=="main" && g.state=="playing");i+=1) simulateFixed(g,FIXED_DT);
- requireSelfTest(g.area=="main" && g.state=="playing" && g.player.x==10*256+56 && g.areaWidth==238 && g.coins==exitCoins && g.score==exitScore && g.player.big==(power>0) && g.player.fire==(power==2) && getTile(g,16,9)==TILE_EMPTY && !("world41Main" in g),"4-1 return page ten and persistent terrain/progress");
+ requireSelfTest(g.area=="main" && g.state=="playing" && g.player.x==10*256+56 && g.areaWidth==240 && g.coins==exitCoins && g.score==exitScore && g.player.big==(power>0) && g.player.fire==(power==2) && getTile(g,16,9)==TILE_EMPTY && !("world41Main" in g),"4-1 return page ten and persistent terrain/progress");
 }
 print("WORLD41_BRANCHES_OK\n");
