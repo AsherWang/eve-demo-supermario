@@ -158,6 +158,7 @@ function restoreMainArea(g) {
 }
 
 function tryStartAreaTransition(g) {
+    if(isWorld42(g)) return tryWorld42Pipe(g);
     if(usesGroundObjectRuntime(g)) return tryWorld21BonusPipe(g);
     if(g.level>=3) return false;
     if(isWorld22(g)) return tryWorld22Exit(g);
@@ -2891,7 +2892,7 @@ function updateCourseClear(g, dt) {
         // AwardGameTimerPoints subtracts one timer unit and adds 50 every frame.
         if (g.time > 0) {
             // AwardGameTimerPoints requests the timer sound on FrameCounter bit 2.
-            if (((g.nesFrameCounter+(isWorld22(g)?1:0)) & 0x04) != 0) emitSound(g, "timer_tick");
+            if (((g.nesFrameCounter+(hasPipeAreaTasks(g)?1:0)) & 0x04) != 0) emitSound(g, "timer_tick");
             g.time -= 1;
             g.score += 50;
             g.queuedScore = g.score;
@@ -3321,7 +3322,7 @@ function preparePlayerPresentation(g) {
     local canonicalPlayerY = g.player.big && !g.player.crouching ?
         g.player.y : g.player.y - 16.0;
     g.player.preparedRelY = floor(canonicalPlayerY).tofloat();
-    if(usesGroundObjectRuntime(g)) {
+    if(usesGroundObjectRuntime(g) && !hasPipeAreaTasks(g)) {
         local behind=g.state=="pipeDown" || g.state=="pipeSide" || g.state=="areaExitEntrance" || g.state=="skyEntrance";
         // ExitPipe retains priority for its final pass even when it selects
         // normal control. OAM priority follows the same staged page as X/Y.
@@ -3331,8 +3332,8 @@ function preparePlayerPresentation(g) {
         g.player.preparedBehindBackground <- behind;
         if("pipeExitPresentationPending" in g.player) delete g.player.pipeExitPresentationPending;
     }
-    if(isWorld22(g) && "world22Transition" in g) {
-        local t=g.world22Transition;
+    if(hasPipeAreaTasks(g)) {
+        local t=pipeAreaTaskState(g);
         local behind=t.behindPipe || t.phase=="rise" || ("risePass" in t && t.risePass);
         g.player.displayBehindBackground <- "preparedBehindBackground" in g.player?g.player.preparedBehindBackground:behind;
         g.player.preparedBehindBackground <- behind;
@@ -3385,6 +3386,7 @@ function simulateFixed(g, dt) {
         }
         return;
     }
+    if(isWorld42(g) && updateWorld42Transition(g)) return;
     if (g.level == 2 && updateWorld12Transition(g)) {
         if(isWorld22(g)) {
             if(g.player.playerAnimTimer>0) g.player.playerAnimTimer-=1;
@@ -3517,7 +3519,7 @@ function simulateFixed(g, dt) {
     }
 
     if (g.state == "playing") {
-        if(isWorld22(g) && "world22Transition" in g) g.world22Transition.hudTimeReady=true;
+        if(hasPipeAreaTasks(g)) pipeAreaTaskState(g).hudTimeReady=true;
         if(usesGroundObjectRuntime(g)) groundObjectState(g).hudTimeHidden <- false;
         if (g.respawnPrimeDirection != 0) {
             local currentRun = g.input.run;
@@ -3679,7 +3681,7 @@ function simulateFixed(g, dt) {
         if(g.time!=timeBeforeVram) g.vramPrimaryBytes+=6;
     }
     if (ranGameEngine && !(usesGroundObjectRuntime(g) && g.state=="areaReload" && g.areaReloadFrames==0) &&
-        ((g.nesFrameCounter+(isWorld22(g)?1:0)) & 0x07) == 0 &&
+        ((g.nesFrameCounter+(hasPipeAreaTasks(g)?1:0)) & 0x07) == 0 &&
         (g.level!=3 || g.vramPrimaryBytes<0x31)) {
         if(g.level==3) g.vramPrimaryBytes+=7;
         g.pendingColorPhase = g.colorRotateOffset;

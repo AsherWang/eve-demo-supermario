@@ -51,6 +51,10 @@ function world21ClimbStep(g,up,down) {
 }
 
 function updateWorld21Climbing(g) {
+    return isWorld42(g)?updateWorld42Climbing(g,updateWorld21ClimbingBase):updateWorld21ClimbingBase(g);
+}
+
+function updateWorld21ClimbingBase(g) {
     local p=g.player;
     if(!("vineClimbing" in p) || !p.vineClimbing) return false;
     if(!("vineAuto" in p)) p.vineAuto <- false;

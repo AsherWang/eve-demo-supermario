@@ -470,6 +470,7 @@ function positiveModulo(value, divisor) {
 }
 
 function drawBackground(g) {
+    if(isWorld42(g)) return;
     if(isWorld22Water(g) || (isWorld22(g) && g.stage=="intro")) return;
     if(usesGroundObjectRuntime(g)) {if(g.world==3) screenRect(0,0,256,240,0,0,0);else if(g.area=="main") drawWorld13Background(g);return;}
     if(isWorld23(g)) {drawWorld23Background(g);return;}
@@ -571,6 +572,11 @@ function drawTiles(g) {
                 }
                 continue;
             }
+            if(isWorld42(g) && g.stage=="intro") {
+                local texture=world42TileTexture(g,tx,ty,tile);
+                if(texture!=null) worldTexture(g,texture,tx*16.0,ty*16.0,16,16);
+                continue;
+            }
             if(isWorld22Water(g)) {
                 local texture=world22TileTexture(g,tx,ty);
                 if(texture!=null) worldTexture(g,texture,tx*16.0,ty*16.0,16,16);
@@ -584,7 +590,7 @@ function drawTiles(g) {
             if(usesGroundObjectRuntime(g)) {
                 if(world21BlockRestorationPending(g,tx,ty) &&
                    !(g.bump.active && g.bump.tx==tx && g.bump.ty==ty)) continue;
-                local texture=isWorld41(g)?world41TileTexture(g,tx,ty,tile):isWorld31(g)?world31TileTexture(g,tx,ty,tile):(isWorld32(g)?world32TileTexture(g,tx,ty,tile):world21TileTexture(g,tx,ty,tile));
+                local texture=isWorld42(g)?world42TileTexture(g,tx,ty,tile):isWorld41(g)?world41TileTexture(g,tx,ty,tile):isWorld31(g)?world31TileTexture(g,tx,ty,tile):(isWorld32(g)?world32TileTexture(g,tx,ty,tile):world21TileTexture(g,tx,ty,tile));
                 local vineBump=g.bump.active && g.bump.tile==TILE_BRICK_VINE &&
                     g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1;
                 local offsetY=0.0;
@@ -595,7 +601,7 @@ function drawTiles(g) {
                 if(!vineBump && g.bump.active && g.bump.tx==tx && g.bump.ty==ty &&
                    g.bump.frame>1 && "backgroundErasePending" in g.bump &&
                    g.bump.backgroundErasePending) {
-                    local original=isWorld41(g)?world41TileTexture(g,tx,ty,g.bump.tile):isWorld31(g)?world31TileTexture(g,tx,ty,g.bump.tile):
+                    local original=isWorld42(g)?world42TileTexture(g,tx,ty,g.bump.tile):isWorld41(g)?world41TileTexture(g,tx,ty,g.bump.tile):isWorld31(g)?world31TileTexture(g,tx,ty,g.bump.tile):
                         world21TileTexture(g,tx,ty,g.bump.tile);
                     if(original!=null) worldTexture(g,original,tx*16.0,ty*16.0,16,16);
                 }
@@ -733,7 +739,7 @@ function drawPlayer(g) {
     local p = g.player;
     if (g.state == "nextStageLoad" && g.stageLoadFrames == 165) return;
     if(usesGroundObjectRuntime(g) && g.state=="areaEntrance" && g.areaEntranceFrames==0) return;
-    if (parityIsEnabled() && g.parity.originPending && ((g.world==1 && g.level==1) || (isWorld22(g) && g.stage=="intro"))) return;
+    if (parityIsEnabled() && g.parity.originPending && ((g.world==1 && g.level==1) || ((isWorld22(g) || isWorld42(g)) && g.stage=="intro"))) return;
     if ((g.state == "timeBonus" && p.courseClearHidden) || g.state == "raiseFlag" ||
         g.state == "fireworks" || g.state == "postClearDelay" ||
         g.state == "levelComplete" || g.state == "gameOver" || g.state == "warpComplete") return;
@@ -973,7 +979,7 @@ function drawFireworks(g) {
 }
 
 function drawCastle(g) {
-    if(isWorld22(g) && g.stage=="intro") return;
+    if((isWorld22(g) || isWorld42(g)) && g.stage=="intro") return;
     if(usesGroundObjectRuntime(g)) {
         if(g.castleFlagVisible) worldTexture(g,assets.scenery.castleFlag,
             g.castleX+32,g.displayCastleFlagY+1,16,16);
@@ -1218,7 +1224,7 @@ function drawHud(g) {
     drawHudGlyphs([0x1D, 0x12, 0x16, 0x0E], 200.0, 16.0); // TIME
     if (!(parityIsEnabled() && g.parity.originPending) &&
         g.state != "nextStageLoad" && g.stageLoadFrames != 166 &&
-        !(isWorld22(g) && "world22Transition" in g && !g.world22Transition.hudTimeReady) &&
+        !(hasPipeAreaTasks(g) && !pipeAreaTaskState(g).hudTimeReady) &&
         g.state != "areaExitEntrance" && !(usesGroundObjectRuntime(g) &&
             (g.state=="areaEntrance" || ("hudTimeHidden" in groundObjectState(g) && groundObjectState(g).hudTimeHidden))) && g.state != "gameOverScreen" && g.state != "titleScreen")
         drawHudNumber(g.displayTime, 3, 208.0, 24.0,
@@ -1309,10 +1315,11 @@ function renderGameScene(g) {
     if(!oamCollecting) gfx.clear();
     renderOffsetY=0.0;
     if(g.state=="titleLoad" || g.state=="titleScreen" || g.state=="newGameLoad") {drawTitleFlow(g);return;}
-    if(isWorld22(g) && "world22Transition" in g) {
-        local t=g.world22Transition;
+    if(hasPipeAreaTasks(g)) {
+        local t=pipeAreaTaskState(g);
         if(t.phase=="initialize" || t.phase=="screen" || t.phase=="secondary" || t.phase=="setup") {
             local sky=t.phase!="screen" || g.nesFrameCounter<=1 || t.screenTask>=(t.target=="water"?11:12);
+            if(isWorld42(g) && g.area=="underground" && t.screenTask>=9) sky=false;
             screenRect(0,0,256,240,sky?146.0/255:0,sky?144.0/255:0,sky?1.0:0);return;
         }
     }
@@ -1469,8 +1476,8 @@ function renderGameScene(g) {
     local playerBehindBackground = g.state == "pipeDown" ||
         g.state == "pipeSide" || g.state == "areaExitEntrance" ||
         (g.level == 2 && g.state == "world12Pipe") ||
-        (isWorld22(g) && "world22Transition" in g &&
-            (g.world22Transition.behindPipe || g.world22Transition.phase=="rise"));
+        (hasPipeAreaTasks(g) &&
+            (pipeAreaTaskState(g).behindPipe || pipeAreaTaskState(g).phase=="rise"));
     if((usesGroundObjectRuntime(g) || isWorld22(g)) && "displayBehindBackground" in g.player)
         playerBehindBackground=g.player.displayBehindBackground;
     local playerHidden = g.state == "areaReload" || (usesGroundObjectRuntime(g) && g.state=="deathEntrance") || ("displayVisible" in g.player && !g.player.displayVisible) || (isWorld44(g) && g.world44.drawAllHidden) || (isWorld34(g) && g.world34.drawAllHidden) || (isWorld24(g) && g.world24.drawAllHidden);

@@ -438,6 +438,7 @@ function retireWorld21Springs(g) {
 }
 
 function updateWorld21Actors(g) {
+    if(isWorld42(g)) world42UpdateWarpActivation(g);
     retireWorld21Plants(g);
     retireWorld21Springs(g);
     // Shared piranha behavior; this course has no World 1-2 lift objects.
@@ -492,7 +493,7 @@ function updateWorld21Actors(g) {
 }
 
 function parseWorld21PlantColumn(g,task) {
-    if(g.area!="main") return;
+    if(g.area!="main" && !isWorld42(g)) return;
     // AreaParser tasks 7 and 3 process the next two columns, 22 metatiles
     // ahead of the camera's 32-pixel boundary. Pipe objects allocate from
     // the same five enemy slots as walkers; a full buffer skips the plant.

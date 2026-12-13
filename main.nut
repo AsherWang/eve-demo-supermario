@@ -39,6 +39,8 @@ dofile("scripts/world33.nut");
 dofile("scripts/world34.nut");
 dofile("scripts/lakitu.nut");
 dofile("scripts/world41.nut");
+dofile("scripts/world42.nut");
+dofile("scripts/world42_transition.nut");
 dofile("scripts/world43.nut");
 dofile("scripts/world44.nut");
 dofile("scripts/world44_entry51.nut");
@@ -114,6 +116,7 @@ eve_init = function() {
     }
     if(parityIsEnabled() && "PARITY_START_WORLD" in getroottable() && PARITY_START_WORLD==4) {
         startLevel(game,4,PARITY_START_LEVEL);
+        if(PARITY_START_LEVEL==2) initializeWorld42Parity(game);
         if(PARITY_START_LEVEL==1) {
             initializeWorld41Parity(game);
             if("PARITY_CHECKPOINT_PAGE" in getroottable() && PARITY_CHECKPOINT_PAGE>0)

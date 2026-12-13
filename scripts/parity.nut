@@ -24,7 +24,7 @@ function parityInitialize(g) {
     };
     if (parityIsEnabled()) {
         print("PARITY_BEGIN " + PARITY_MOVIE_NAME + " frames=" + PARITY_FRAME_MASKS.len() + "\n");
-        parityRecordEvent(g, "music", isWorld22(g) && g.state=="world12Intro"?"pipe_intro":g.area == "castle" ? "castle" :
+        parityRecordEvent(g, "music", hasPipeAreaTasks(g) && g.state=="world12Intro"?"pipe_intro":g.area == "castle" ? "castle" :
             (g.area == "underground" ? "underground" : (g.area=="water"?"water":"overworld")),
             ",\"action\":\"start\",\"phase\":\"intro\"");
     }
@@ -77,7 +77,7 @@ function parityAdvanceOneFrame(g) {
     if (g.parity.frame == 0 && !isWorld33(g) && !isWorld43(g) && !("PARITY_NORMAL_ENTRY" in getroottable() && PARITY_NORMAL_ENTRY)) {
         // Mesen's saved origin frame is an observable pre-control state.  Do
         // not consume the first comparison input until the following frame.
-        if(!(isWorld22(g) && "world22Transition" in g)) {
+        if(!(hasPipeAreaTasks(g))) {
             g.player.parityOriginFriction = true;
             g.nesFrameCounter = (g.nesFrameCounter + 1) & 0xFF;
         }
@@ -253,10 +253,10 @@ function parityStateJson(g, frame) {
         local mode=isWorld44(g)?world44RomMode(g):isWorld34(g)?world34RomMode(g):world24RomMode(g);
         if(mode!=null) {operMode=mode.oper_mode;operModeTask=mode.oper_mode_task;engineSubroutine=mode.game_engine_subroutine;}
     }
-    local world22Tasks=isWorld22(g) && "world22Transition" in g;
-    if(world22Tasks && g.world22Transition.phase!="done") {
-        operModeTask=g.world22Transition.operTask;
-        engineSubroutine=g.world22Transition.engineTask;
+    local world22Tasks=hasPipeAreaTasks(g);
+    if(world22Tasks && pipeAreaTaskState(g).phase!="done") {
+        operModeTask=pipeAreaTaskState(g).operTask;
+        engineSubroutine=pipeAreaTaskState(g).engineTask;
     }
     local playerStateRaw = 0;
     if(g.state=="areaReload" && g.area=="sky" && g.areaReloadFrames<=1) {
