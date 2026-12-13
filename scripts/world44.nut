@@ -1053,6 +1053,22 @@ function parseWorld44AreaColumn(g,task) {
         g.world44.scrollLocked=!g.world44.scrollLocked;
 }
 
+function world44ConsumeTimerPresentation(g, secondarySelected, discardPrimary) {
+    local w=g.world44;
+    if(!("timerPacketValue" in w)) {
+        w.timerPacketValue <- null;w.timerLastValue <- g.displayTime;
+    }
+    if(g.time!=w.timerLastValue) {
+        w.timerLastValue=g.time;w.timerPacketValue=g.time;
+    }
+    // NMI's fixed axe-palette packet clears buffer 1 without displaying its
+    // queued timer digits. Only a later RunGameTimer write can replace them.
+    if(discardPrimary) w.timerPacketValue=null;
+    else if(!secondarySelected && w.timerPacketValue!=null) {
+        g.displayTime=w.timerPacketValue;w.timerPacketValue=null;
+    }
+}
+
 function world44PrepareActorGraphics(g) {
     local w=g.world44,b=w.bowser;
     // EraseCoinMetatile changes collision immediately, but the queued primary
