@@ -2452,7 +2452,7 @@ function updateGoombasFrame(g, dt) {
         }
         local touching=overlaps(playerBoxX,playerBoxY,playerBoxWidth,playerBoxHeight,
                                 enemyBoxX,enemyBoxY,enemyBoxWidth,enemyBoxHeight);
-        local collisionPass=(g.nesFrameCounter&1)==0;
+        local collisionPass=(g.nesFrameCounter&1)==0 && !(isWorld42(g) && g.state!="playing");
         if(e.kind=="koopa" && collisionPass && !touching) e.playerContact=false;
         local stompedThisFrame = false;
         if (collisionPass && !p.dead && touching &&
