@@ -363,9 +363,23 @@
         "world-4-4-repeated-loops-recover"
       ],
       "supplemental_cases": [],
-      "route_review": null,
+      "route_review": {
+        "case": "world-4-4-correct-clear",
+        "movie_sha256": "3824c740a02982f0321d8dc97d856e2a9bdf3be07b55251bc084ae3dae215762",
+        "entrance_frame": 0,
+        "exit_frame": 2079,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-13",
+        "evidence": "Reviewed normal castle entrance, both correct maze lanes, firebars, Bowser/axe bridge removal, retainer rescue and real 5-1 control2079 with subsequent directional movement. All seven fixed controller routes pass six zero-tolerance gates over17969 frames on identical4556-file runtime/asset snapshots; no deaths or life loss. Final proof: tests/fixtures/world44_evidence.json. Parent additionally reviewed second-middle frames300/1000/1640/1800/2130/2572 against the original; local-parity/world44-middle-final-review.png. 5-1 is entry/control coverage only."
+      },
       "required_branches": [],
-      "branch_review": null
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-13",
+        "evidence": "CastleArea2 area/enemy streams contain no optional reward area or warp destination; see tests/fixtures/world44_branch_matrix.json. The six wrong-maze/repeated-loop recoveries are mandatory required cases alongside the correct route: first lower and airborne, second upper/middle/airborne, and two repeated first-maze failures. Each starts at the normal entrance with fixed input and continues through actual rescue/loading to 5-1 control and directional movement. Full original decisions, input hashes and all six gate reports are recorded in tests/fixtures/world44_evidence.json. No checkpoint/test-state injection or component/map-only acceptance.",
+        "branches": []
+      }
     },
     {
       "id": "5-1",
