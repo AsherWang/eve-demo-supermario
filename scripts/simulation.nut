@@ -2130,6 +2130,8 @@ function allocateEnemySlot(g, enemy, requestedSlot=-1) {
                 }
             }
         }
+        if(isWorld42(g)) foreach(platform in g.platforms)
+            if(platform.awake && !platform.retired && platform.slot==slot) occupied=true;
         if (!occupied) {
             if (g.level == 3 && "platforms" in g) {
                 foreach (platform in g.platforms) {
@@ -2242,6 +2244,7 @@ function projectedEnemyCameraX(g) {
     local p=g.player;
     local projectedCameraX = g.cameraX;
     if (p.nesXScroll > 0 && !p.scrollSideCollisionTimer &&
+        !(isWorld42(g) && g.world42.warpActive) &&
         !(usesGroundObjectRuntime(g) && g.area=="sky" &&
           (groundObjectState(g).skyScrollLocked || p.previousY-(p.big?0:16)>=256))) {
         local positionForScroll = p.previousX - g.cameraX;
@@ -2280,7 +2283,7 @@ function updateGoombasFrame(g, dt) {
     if(usesGroundObjectRuntime(g)) groundObjectState(g).gfxDeathSlot <- p.dead?-1:5;
     if(!usesGroundObjectRuntime(g)) updateNormalEnemyCollisions(g);
     local scheduledWorld31=isWorld31(g) && g.area=="main" && "enemyCommands" in g.world31;
-    local enemyPass=scheduledWorld31?world31EnemyPass(g,projectedCameraX):g.goombas;
+    local enemyPass=isWorld42(g)?world42EnemyPass(g,projectedCameraX):(scheduledWorld31?world31EnemyPass(g,projectedCameraX):g.goombas);
     if("lakitu" in g && isLakituArea(g) && g.lakitu.enemyPass!=null)
         enemyPass=g.lakitu.enemyPass(g,projectedCameraX);
     foreach (e in enemyPass) {
@@ -2621,6 +2624,7 @@ function updateCamera(g) {
          (g.state == "endLevel" && !g.endLevelScrollLocked)) &&
         (!p.dead || p.deadTimer == 0.0) &&
         p.nesXScroll > 0 && !p.scrollSideCollisionTimer &&
+        !(isWorld42(g) && g.world42.warpActive) &&
         !((isWorld24(g) && g.world24.scrollLocked) || (isWorld34(g) && g.world34.scrollLocked) || (isWorld44(g) && g.world44.scrollLocked)) &&
         !(usesGroundObjectRuntime(g) && g.area=="sky" &&
           (groundObjectState(g).skyScrollLocked || p.previousY-(p.big?0:16)>=256))) {
@@ -2692,6 +2696,7 @@ function updateVramAreaParserScheduler(g) {
     g.vramAreaParserTask -= 1;
     local completedTask = g.vramAreaParserTask;
     if(isWorld22Water(g)) parseWorld22AreaColumn(g,completedTask);
+    if(isWorld42(g)) world42ParseAreaColumn(g,completedTask);
     if(isWorld44(g)) parseWorld44AreaColumn(g,completedTask);
     else if(isWorld34(g)) parseWorld34AreaColumn(g,completedTask);
     else if(isWorld24(g)) parseWorld24AreaColumn(g,completedTask);
