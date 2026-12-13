@@ -182,6 +182,24 @@ def main() -> None:
     for x,tile in ((0,0xf6),(8,0x50)):
         score.alpha_composite(tile_image(chr_data,tile,sprite_palettes[2],0,True),(x,0))
     score.save(out/"score-1000.png")
+    entries=[]
+    for pattern in ('grow-*.png','score-1000.png'):
+        for path in sorted(out.glob(pattern)):
+            sprite=Image.open(path).convert('RGBA')
+            columns,rows=sprite.width//8,sprite.height//8
+            directory=out/'oam-cells'/path.stem
+            directory.mkdir(parents=True,exist_ok=True)
+            cells=[]
+            for row in range(rows):
+                for column in range(columns):
+                    target=directory/f'{row}-{column}.png'
+                    sprite.crop((column*8,row*8,column*8+8,row*8+8)).save(target)
+                    cells.append(target.relative_to(ROOT).as_posix())
+            entries.append([path.relative_to(ROOT).as_posix(),columns,rows,cells])
+    (ROOT/'scripts/generated/world43_oam.nut').write_text(
+        '// Generated native 8x8 sprite cells.\nWORLD43_OAM_CELLS <- '+json.dumps(entries,indent=2)+';\n',
+        encoding='utf-8',newline='\n')
+    metadata['oam_registry']='scripts/generated/world43_oam.nut'
     metadata["graphics"] = {
         "growth_graphics_cpu_address":hex(0x8000+player_offset+184),
         "score_1000_tiles":[0xf6,0x50],

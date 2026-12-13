@@ -151,5 +151,6 @@
       48,
       39
     ]
-  }
+  },
+  "oam_registry": "scripts/generated/world43_oam.nut"
 }

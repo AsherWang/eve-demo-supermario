@@ -1,10 +1,16 @@
 // World 4-3: ROM mushroom course; World 3-3 supplies shared platform mechanics.
 dofile("scripts/generated/world43_data.nut");
 dofile("scripts/generated/world43_map.nut");
+dofile("scripts/generated/world43_oam.nut");
 function isWorld43(g) {return g.world==4 && g.level==3;}
 function loadWorld43Assets() {
     loadWorld33Assets();
     if("world43" in assets) return;
+    foreach(entry in WORLD43_OAM_CELLS) {
+        local found=false;
+        foreach(existing in OAM_TEXTURE_CELLS) if(existing[0]==entry[0]) {found=true;break;}
+        if(!found) OAM_TEXTURE_CELLS.append(entry);
+    }
     local metatiles={},questions=[],coins=[];
     foreach(col in ROM_WORLD_4_3_METATILES) foreach(meta in col)
         if(meta!=0 && !(meta in metatiles))
