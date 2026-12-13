@@ -293,7 +293,7 @@ function world42UpdatePlatforms(g) {
   local canonical=y-(small?16:0),left=floor(x)+(small?3:2),right=floor(x)+(small?13:14);
   local top=floor(y)+(small?4:8),bottom=floor(y)+p.height,py=floor(q.y),px=floor(q.x);
   local riding=false;
-  if(!p.dead && canonical>-32 && canonical<208 && right>=px && left<=px+48 && bottom>=py && top<=py+13) {
+  if(g.state=="playing" && !p.dead && canonical>-32 && canonical<208 && right>=px && left<=px+48 && bottom>=py && top<=py+13) {
    if(py+13-top<4 && p.nesYSpeed<0) {p.nesYSpeed=1;p.vy=60;}
    if(bottom-py<6 && p.nesYSpeed>=0) riding=true;
    else if(right-px<8) impedePlayerMove(g,p,1);

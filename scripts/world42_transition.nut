@@ -85,6 +85,7 @@ function updateWorld42Transition(g) {
     if(t.phase=="intro" || t.phase=="side" || t.phase=="down") {
         if(t.phase=="down") {p.y+=1;t.areaTimer-=1;}
         else world42EntranceControl(g,t.behindPipe || t.phase=="side");
+        if(t.phase=="side" || t.phase=="down") world42UpdatePipeActors(g);
         if(t.phase=="side" && g.stage=="underground") {
             local saved=g.state;g.state="playing";
             g.world42.scrollLockedForFrame=g.world42.scrollLocked;
@@ -216,4 +217,33 @@ function finishWorld42NextStageLoad(g,frameCounter) {
     g.time=0;g.displayTime=0;
     g.world42Transition.hudTimeReady=false;
     g.player.displayVisible <- false;g.player.preparedVisible <- true;
+}
+
+// The enemy dispatcher and OAM queue continue during side/down pipe motion.
+function world42UpdatePipeActors(g) {
+    updateGoombas(g,FIXED_DT);updateWorld21Actors(g);
+    foreach (enemy in g.goombas) {
+        enemy.displayState = enemy.preparedState;
+        enemy.preparedState = enemy.queuedState;
+        enemy.queuedState = enemy.state;
+        enemy.displayY = enemy.preparedY;
+        enemy.preparedY = enemy.previousY;
+        enemy.displayHeight = enemy.preparedHeight;
+        enemy.preparedHeight = enemy.previousHeight;
+        enemy.displayX = enemy.preparedX;
+        enemy.preparedX = enemy.previousX;
+        enemy.displayFacing=enemy.preparedFacing;
+        enemy.preparedFacing=enemy.previousFacing;
+        enemy.displayGfxFrame=enemy.preparedGfxFrame;
+        enemy.preparedGfxFrame=enemy.previousGfxFrame;
+        enemy.displayGraphicsVisible=enemy.preparedGraphicsVisible;
+        enemy.preparedGraphicsVisible=enemy.previousGraphicsVisible;
+        enemy.displayParatroopa=enemy.preparedParatroopa;
+        enemy.preparedParatroopa=enemy.previousParatroopa;
+        enemy.displayShellFrame = enemy.preparedShellFrame;
+        enemy.preparedShellFrame = enemy.queuedShellFrame;
+    }
+    local s=g.world42,phase="oamPhase" in s?s.oamPhase:0;
+    s.displayOamPhase <- "preparedOamPhase" in s?s.preparedOamPhase:0;
+    s.oamPhase <- (phase+1)%3;s.preparedOamPhase <- s.oamPhase;
 }
