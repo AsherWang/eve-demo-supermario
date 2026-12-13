@@ -1053,7 +1053,8 @@ function coinEffectDrawY(effect) {
     }
     // DrawFloateyNumber_Coin retains the coin's Y, then raises the number.
     local scoreIndex = effect.scoreFrame-("scorePhaseOffset" in effect?effect.scorePhaseOffset:0);
-    if (scoreIndex < 0) scoreIndex = 0;
+    // A transition on an odd ROM frame retains the initial Y for one
+    // extra presentation pass; its negative half-step must not be clamped.
     return effect.y - 5.0 - floor(scoreIndex / 2.0) + ("scoreOriginOffset" in effect?effect.scoreOriginOffset:0);
 }
 
@@ -1177,7 +1178,7 @@ function drawEffects(g) {
                         dx=floor(g.bump.tx*16.0-visualCameraX(g)-score.x).tointeger();
                         dy=floor(g.bump.ty*16.0+world21BlockBumpOffset(g)-y).tointeger();
                         local tile=getTile(g,g.bump.tx,g.bump.ty);
-                        cover=isWorld31(g)?world31TileTexture(g,g.bump.tx,g.bump.ty,tile):
+                        cover=isWorld42(g)?world42BlockSpriteTexture(g,tile):isWorld31(g)?world31TileTexture(g,g.bump.tx,g.bump.ty,tile):
                             world21TileTexture(g,g.bump.tx,g.bump.ty,tile);
                     }
                     texture=isWorld31(g) && oamMasking?
