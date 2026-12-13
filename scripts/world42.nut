@@ -1,5 +1,10 @@
 // World 4-2 data/interface foundation. No strict acceptance is claimed here.
 dofile("scripts/generated/world42_data.nut");
+dofile("scripts/generated/world42_intro_map.nut");
+dofile("scripts/generated/world42_underground_map.nut");
+dofile("scripts/generated/world42_bonus_map.nut");
+dofile("scripts/generated/world42_vine_warp_map.nut");
+dofile("scripts/generated/world42_exit_map.nut");
 
 function isWorld42(g) {return g.world==4 && g.level==2;}
 
@@ -60,4 +65,111 @@ function world42DestinationAvailable(world,stage) {
     foreach(definition in LEVEL_DATA)
         if(definition.world==world && definition.stage==stage) return true;
     return false;
+}
+
+function world42Map(stage) {
+    switch(stage) {
+    case "intro":return [ROM_WORLD_4_2_INTRO_METATILES,ROM_WORLD_4_2_INTRO_BLOCKS];
+    case "underground":return [ROM_WORLD_4_2_UNDERGROUND_METATILES,ROM_WORLD_4_2_UNDERGROUND_BLOCKS];
+    case "bonus":return [ROM_WORLD_4_2_BONUS_METATILES,ROM_WORLD_4_2_BONUS_BLOCKS];
+    case "vineWarp":return [ROM_WORLD_4_2_VINE_WARP_METATILES,ROM_WORLD_4_2_VINE_WARP_BLOCKS];
+    case "exit":return [ROM_WORLD_4_2_EXIT_METATILES,ROM_WORLD_4_2_EXIT_BLOCKS];
+    }
+    throw "Unknown World 4-2 map";
+}
+
+function loadWorld42Assets() {
+    loadWorld21Assets();
+    if("world42" in assets) return;
+    local ground={};
+    foreach(stage in ["intro","vineWarp","exit"]) foreach(column in world42Map(stage)[0]) foreach(meta in column)
+        if(meta!=0 && !(meta in ground)) ground[meta] <- loadTexture("assets/world13/metatile-"+meta+".png");
+    assets.world42 <- {ground=ground};
+}
+
+function buildWorld42Area(g,stage) {
+    local descriptor=world42AreaDescriptor(stage),maps=world42Map(stage);
+    descriptor.metatiles <- maps[0];descriptor.blocks <- maps[1];
+    descriptor.groundObjectRuntime <- true;
+    descriptor.checkpoint <- {cameraThreshold=1536,page=6};
+    g.world=4;g.level=2;g.stage=stage;
+    g.area=(stage=="underground" || stage=="bonus")?"underground":"main";
+    g.areaWidth=descriptor.firstPage*16+descriptor.width;
+    world12ResetObjects(g);g.romBackgroundCollision=true;
+    local state={descriptor=descriptor,baseTiles=[],springs=[],vines=[],
+        slotXFractions=[0.0,0.0,0.0,0.0,0.0],warpActive=false};
+    if("world42" in g) g.world42=state;else g.world42 <- state;
+    local mapping={};
+    foreach(pair in [[0x24,TILE_EMPTY],[0x25,TILE_EMPTY],
+        [0x51,TILE_BRICK],[0x52,TILE_BRICK],[0x54,TILE_GROUND],
+        [0x55,TILE_BRICK_POWERUP],[0x56,TILE_BRICK_VINE],[0x57,TILE_BRICK_STAR],
+        [0x58,TILE_BRICK_COIN],[0x59,TILE_BRICK_ONEUP],[0x5a,TILE_BRICK_POWERUP],
+        [0x5b,TILE_BRICK_VINE],[0x5c,TILE_BRICK_STAR],[0x5d,TILE_BRICK_COIN],
+        [0x5e,TILE_BRICK_ONEUP],[0x5f,TILE_HIDDEN_COIN],[0x60,TILE_HIDDEN_ONEUP],
+        [0xc0,TILE_QUESTION],[0xc1,TILE_POWERUP_BLOCK],[0xc4,TILE_USED],
+        [0x10,TILE_PIPE_TOP_LEFT],[0x11,TILE_PIPE_TOP_RIGHT],
+        [0x12,TILE_PIPE_TOP_LEFT],[0x13,TILE_PIPE_TOP_RIGHT],
+        [0x14,TILE_PIPE_SHAFT_LEFT],[0x15,TILE_PIPE_SHAFT_RIGHT],
+        [0x1c,TILE_SIDE_PIPE_TOP_END],[0x1d,TILE_SIDE_PIPE_TOP_SHAFT],
+        [0x1e,TILE_SIDE_PIPE_TOP_JOINT],[0x1f,TILE_SIDE_PIPE_BOTTOM_END],
+        [0x20,TILE_SIDE_PIPE_BOTTOM_SHAFT],[0x21,TILE_SIDE_PIPE_BOTTOM_JOINT]]) mapping[pair[0]]<-pair[1];
+    g.world12Metatiles=array(TILE_STRIDE*LEVEL_HEIGHT,0);
+    for(local localX=0;localX<maps[0].len();localX+=1) for(local r=0;r<13;r+=1) {
+        local x=localX+descriptor.firstPage*16,meta=maps[0][localX][r];
+        local tile=meta in mapping?mapping[meta]:(maps[1][localX][r]!=0?TILE_SOLID:TILE_EMPTY);
+        if(meta==0xc2 || meta==0xc3) {
+            tile=TILE_EMPTY;g.levelCoins.append({x=x*16.0,y=(r+2)*16.0,width=16.0,height=16.0,active=true});
+        }
+        setTile(g,x,r+2,tile);g.world12Metatiles[tileIndex(x,r+2)]=meta;
+        if(meta==0x10 || meta==0x12) {
+            if(meta==0x10) g.enterablePipes.append({x=x,row=r+2});
+            if(stage!="intro") g.plants.append({x=x*16.0+8,y=(r+2)*16.0,baseY=(r+2)*16.0,
+                direction=1,moving=false,timer=0,active=false,awake=false,
+                retired=false,slot=-1,enemyCollisionMask=0});
+        }
+        if(meta==0x1c) {g.sidePipeX=x;g.world12SidePipeBottomRow <- r+3;}
+    }
+    state.baseTiles=clone g.tiles;g.world12BaseTiles=clone g.tiles;
+    foreach(record in world42EnemyStream(stage)) {
+        if(record.kind!="enemy" || record.hardOnly) continue;
+        local id=record.id,x=record.column*16.0;
+        if(id>=0x37 && id<0x3f) appendEnemyGroup(g,record.column,id);
+        else if(id==0 || id==2 || id==6) {
+            local e=makeEnemyAt(x,record.row+1,id==6?"goomba":"koopa");
+            e.romEnemyId <- id;e.beetle <- id==2;
+            g.goombas.append(e);
+        } else if(id==0x26 || id==0x27) {
+            local y=record.row*16.0;
+            g.platforms.append({x=x+12,y=y,initialY=y,previousY=y,id=id,
+                direction=id==0x26?-1:1,speed=id==0x26?-240.0/256:240.0/256,
+                width=48.0,awake=false});
+        }
+    }
+    if(stage=="exit") {g.flagX=198*16.0;g.castleX=202*16.0;}
+    g.cameraX=descriptor.firstPage*256.0;g.displayCameraX=g.cameraX;
+    foreach(e in g.goombas) if(e.x<g.cameraX+255) e.alive=false;
+    foreach(plant in g.plants) if(plant.x<g.cameraX) plant.retired=true;
+}
+
+function startWorld42(g) {
+    loadWorld42Assets();buildWorld42Area(g,"intro");
+    resetPlayerForArea(g,40,176);g.player.grounded=true;g.player.movingDir=0;
+    g.player.parityOriginFriction=false;g.state="world12Intro";
+    g.checkpointPage=0;g.time=401;g.displayTime=401;g.gameTimerControl=0;
+    g.hurryActive=false;g.nesFrameCounter=24;
+    initializeWorld42Transition(g,"underground","intro");
+    g.soundEvents.append("resume_music");
+}
+
+function world42TileTexture(g,tx,ty,tile) {
+    local d=g.world42.descriptor,x=tx-d.firstPage*16;
+    if(ty<2 || ty>=15 || x<0 || x>=d.metatiles.len()) return null;
+    local meta=d.metatiles[x][ty-2];
+    if(meta==0 || meta==0x24 || meta==0x25 || meta==0x5f || meta==0x60)
+        return tile==TILE_USED?assets.tiles.used:null;
+    if(tile!=g.world42.baseTiles[tileIndex(tx,ty)]) return tileTexture(g,tile);
+    if(meta==0xc2 || meta==0xc3) return null;
+    if(meta==0xc0 || meta==0xc1) return g.area=="underground"?assets.world12.questions[g.displayColorPhase]:assets.tiles.questions[g.displayColorPhase];
+    local textures=g.area=="underground"?assets.world12.metatiles:assets.world42.ground;
+    return meta in textures?textures[meta]:null;
 }

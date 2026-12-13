@@ -1,0 +1,163 @@
+// Source task state machine: area entry, pipe loading, vine exit and warp handoff.
+// Counters are the ROM's task timers; no controller movie/frame conditions.
+function initializeWorld42Transition(g,target,phase) {
+    local random="world42Transition" in g?g.world42Transition.random:[165,0,0,0,0,0,0];
+    local t={phase=phase,target=target,behindPipe=phase=="side",areaTimer=0,
+        screenTask=12,columns=0,operTask=3,engineTask=7,screenDisabled=false,
+        playerYHigh=1,hudTimeReady=phase!="intro",random=random};
+    if(phase=="side") {t.areaTimer=g.cameraX>=256?0x34:0xa0;t.engineTask=2;}
+    if(phase=="down") {t.areaTimer=0x30;t.engineTask=3;}
+    if("world42Transition" in g) g.world42Transition=t;else g.world42Transition <- t;
+}
+
+function beginWorld42Pipe(g,target,mode) {
+    initializeWorld42Transition(g,target,mode);
+    g.world12Target=target;g.world12PipeMode=mode;g.state="world12Pipe";
+    emitSound(g,"pipe");
+}
+
+function tryWorld42Pipe(g) {
+    local p=g.player;
+    if(g.input.down && p.grounded) foreach(pipe in g.enterablePipes) {
+        if(floor((p.x+3)/16)!=pipe.x || floor((p.x+12)/16)!=pipe.x+1 ||
+            abs(p.y+p.height-pipe.row*16)>=1) continue;
+        if(g.stage=="underground" && pipe.x==84) {beginWorld42Pipe(g,"bonus","down");return true;}
+        local destination=0;
+        if(g.stage=="underground" && pipe.x==214 && g.world42.warpActive) destination=5;
+        if(g.stage=="vineWarp" && g.world42.warpActive)
+            destination=pipe.x==50?8:(pipe.x==54?7:(pipe.x==58?6:0));
+        if(destination) {
+            g.warpWorld=destination;beginWorld42Pipe(g,"warp","down");return true;
+        }
+    }
+    if((g.stage=="underground" || g.stage=="bonus") && g.sidePipeX>=0 &&
+        p.grounded && g.input.right && p.facing>0 && floor(p.x)+13>=g.sidePipeX*16 &&
+        p.y+p.height>=(g.world12SidePipeBottomRow-1)*16 && p.y<(g.world12SidePipeBottomRow+1)*16) {
+        beginWorld42Pipe(g,g.stage=="bonus"?"return":"exit","side");return true;
+    }
+    return false;
+}
+
+function world42EntranceControl(g,pipe) {
+    local p=g.player,t=g.world42Transition,direction=1;
+    if(pipe) {p.nesXSpeed=(p.x.tointeger()&15)?8:0;direction=p.nesXSpeed?1:0;}
+    if(direction) {
+        local force=p.movingDir==1?0x98:0x130;p.movingDir=1;p.facing=1;
+        applyNesXAcceleration(p,1,force);if(p.nesXSpeed>12) p.nesXSpeed=12;
+    }
+    p.nesXSpeedAbsolute=abs(p.nesXSpeed);p.nesXScroll=nesHorizontalDelta(p);
+    p.x+=p.nesXScroll;p.vx=p.nesXSpeed*3.75;
+    if(t.phase=="intro" && p.x>=g.sidePipeX*16-13 && (p.x.tointeger()&15)!=0) {
+        if(!t.behindPipe) {emitSound(g,"pipe");t.behindPipe=true;}
+        t.areaTimer=g.cameraX>=256?0x34:0xa0;
+    }
+    if(pipe) t.areaTimer-=1;
+}
+
+function updateWorld42Transition(g) {
+    if(!("world42Transition" in g)) return false;
+    local t=g.world42Transition,p=g.player;
+    if(t.phase=="done") return false;
+    if(t.phase=="blockedDestination") return true;
+    if(g.colorPhasePending && g.vramBufferAddrCtrl!=6) {
+        g.displayColorPhase=g.pendingColorPhase;g.colorPhasePending=false;
+    }
+    g.vramBufferAddrCtrl=0;
+    if(g.input.resetQueued) {startWorld42(g);return true;}
+    local initialize=t.phase=="initialize";
+    if(!initialize) {
+        g.intervalTimerControl-=1;if(g.intervalTimerControl<0) g.intervalTimerControl=20;
+        world22AdvanceRandom(t.random);
+    }
+    p.previousX=p.x;p.previousY=p.y;
+    local actorPass=["intro","side","down","setup","rise","drop","vine"].find(t.phase)!=null;
+    if(t.phase=="intro" || t.phase=="side" || t.phase=="down") {
+        if(t.phase=="down") {p.y+=1;t.areaTimer-=1;}
+        else world42EntranceControl(g,t.behindPipe || t.phase=="side");
+        if(t.areaTimer==0 && (t.behindPipe || t.phase=="down")) {
+            t.phase="header";t.operTask=0;t.screenDisabled=true;g.state="world42Load";
+        }
+    } else if(t.phase=="header") {
+        t.phase="initialize";t.screenTask=0;g.cameraX=0;g.displayCameraX=0;
+        g.vramScrollThirtyTwo=0;g.vramAreaParserTask=0;g.colorRotateOffset=0;
+        g.colorPhasePending=false;g.pendingColorPhase=0;
+        p.nesXForce=0;p.nesXMoveForce=0;p.nesYDummy=0;t.behindPipe=false;
+    } else if(t.phase=="initialize") {
+        if(t.target=="warp") {
+            // Real destination loader required. No completion marker can stand
+            // in for the destination's own loading and controllable entrance.
+            if(!world42DestinationAvailable(g.warpWorld,1)) {
+                t.phase="blockedDestination";g.state="world42DestinationUnavailable";return true;
+            }
+            startLevel(g,g.warpWorld,1);return true;
+        }
+        local remaining=g.time;
+        buildWorld42Area(g,t.target=="return"?"underground":t.target);
+        if(t.target=="return") {g.cameraX=8*256.0;g.displayCameraX=g.cameraX;}
+        g.soundEvents.clear();parityRecordEvent(g,"music","silence");
+        p=g.player;g.time=remaining;g.displayTime=remaining;g.gameTimerControl=0;
+        p.x=0;p.y=p.big?0:16;p.facing=0;p.grounded=true;p.movingDir=0;
+        p.nesYSpeed=0;p.nesYMoveForce=0;p.nesYDummy=0;t.playerYHigh=0;
+        g.nesFrameCounter=0;g.colorRotateOffset=0;g.displayColorPhase=0;
+        t.hudTimeReady=false;t.operTask=1;t.engineTask=0;t.phase="screen";
+        t.screenTask=0;t.columns=11;g.state="world42Load";
+    } else if(t.phase=="screen") {
+        if(t.screenTask==0) g.vramBufferAddrCtrl=3;
+        else if(t.screenTask==8) g.vramBufferAddrCtrl=6;
+        else if(t.screenTask==9) g.vramBufferAddrCtrl=g.area=="underground"?3:2;
+        switch(t.screenTask) {
+        case 4:t.screenTask=6;break;
+        case 6:t.screenTask=8;break;
+        case 8:t.columns-=1;if(t.columns<0) t.screenTask=9;break;
+        case 12:t.operTask=2;t.phase="secondary";break;
+        default:t.screenTask+=1;break;
+        }
+    } else if(t.phase=="secondary") {
+        t.operTask=3;t.screenDisabled=false;t.phase="setup";
+        parityRecordEvent(g,"music",g.area=="underground"?"underground":"overworld");
+        g.soundEvents.append("resume_music");
+    } else if(t.phase=="setup") {
+        local rising=t.target=="return" || t.target=="exit";
+        resetPlayerForArea(g,g.cameraX+(rising?56:(t.target=="vineWarp"?64:40)),rising?240:0);
+        t.playerYHigh=1;p=g.player;p.grounded=true;p.movingDir=0;p.preparedVisible <- false;
+        p.fallForce=40;t.engineTask=7;t.phase=rising?"rise":"drop";g.state="world42Entrance";
+        if(t.target=="vineWarp") {
+            g.world42.vines=[{x=64.0,y=240.0,height=0.0,maximum=96}];
+            p.y=240;t.phase="vine";g.areaEntranceFrames=0;
+            p.vineX <- 64.0;p.vineAuto <- false;emitWorld21VineSound(g);
+        }
+    } else if(t.phase=="rise") {
+        p.y-=1;
+        if(p.y-(p.big?0:16)<145) {t.phase="done";t.engineTask=8;g.state="playing";}
+    } else if(t.phase=="drop") {
+        local y=p.y-(p.big?0:16);
+        if(y>=48) {t.phase="done";t.engineTask=8;g.state="playing";}
+        else if(p.grounded) {p.grounded=false;p.entranceFalling=true;}
+        else {p.y+=nesVerticalDelta(p,false);p.vy=p.nesYSpeed*NES_FRAME_RATE;}
+    } else if(t.phase=="vine") {
+        updateWorld21Actors(g);updateWorld21SkyEntrance(g);
+        if(g.state=="playing") {t.phase="done";t.engineTask=8;}
+    }
+    if(actorPass && ((g.nesFrameCounter+1)&7)==0) {
+        g.pendingColorPhase=g.colorRotateOffset;g.colorPhasePending=true;
+        g.colorRotateOffset=(g.colorRotateOffset+1)%6;
+    }
+    if(!initialize) g.nesFrameCounter=(g.nesFrameCounter+1)&255;
+    return true;
+}
+
+function initializeWorld42Parity(g) {
+    startWorld42(g);g.intervalTimerControl=3;
+    updateWorld42Transition(g);updatePlayerAnimationState(g);preparePlayerPresentation(g);
+}
+
+function updateWorld42Climbing(g,sharedClimbing) {
+    local area=g.area;
+    // Shared vine-contact logic tests 'main' for the producing course.
+    if(g.stage=="underground") g.area="main";
+    local result=sharedClimbing(g);g.area=area;
+    if(g.state=="areaReload" && g.areaReloadTarget=="sky") {
+        initializeWorld42Transition(g,"vineWarp","header");g.state="world42Load";
+    }
+    return result;
+}

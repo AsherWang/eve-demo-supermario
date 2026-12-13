@@ -1,0 +1,15 @@
+{
+  "schema": "smb-parity-movie-v1",
+  "name": "world42-normal-entrance-idle",
+  "world": 4,
+  "level": 2,
+  "level_id": "4-2",
+  "origin": "normal-entrance",
+  "description": "Normal surface entry, automatic pipe, underground control. Prefix diagnostic only; not whole-route acceptance.",
+  "frames": 420,
+  "reference_bootstrap": {
+    "frames": 180,
+    "inputs": [{"port": 0, "start": 40, "end": 46, "buttons": ["start"]}]
+  },
+  "inputs": []
+}
