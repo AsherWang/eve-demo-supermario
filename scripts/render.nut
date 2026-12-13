@@ -613,6 +613,8 @@ function drawTiles(g) {
                 continue;
             }
             if(g.level>=3) {
+                if(isWorld43(g) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1)
+                    continue; // Moving block OAM is composed after HUD background.
                 local texture=isWorld43(g)?world43TileTexture(g,tx,ty,tile):isWorld33(g)?world33TileTexture(g,tx,ty,tile):isWorld44(g)?world44TileTexture(g,tx,ty,tile):isWorld34(g)?world34TileTexture(g,tx,ty,tile):isWorld23(g)?world23TileTexture(g,tx,ty,tile):
                     (isWorld24(g)?world24TileTexture(g,tx,ty,tile):
                     (g.level==3?world13TileTexture(g,tx,ty,tile):world14TileTexture(g,tx,ty,tile)));
@@ -1515,6 +1517,7 @@ function renderGameScene(g) {
         renderOffsetY=0.0;
     }
     if(isWorld42(g)) drawWorld42MovingBlock(g);
+    if(isWorld43(g)) drawWorld43MovingBlock(g);
     // Foreground star sprites cover the HUD background, like other OAM actors.
     if(usesGroundObjectRuntime(g)) drawPowerUps(g,false,true);
     // Lower OAM indexes win sprite-over-sprite priority on the PPU.  Draw
@@ -1552,5 +1555,6 @@ function renderGameScene(g) {
     if(usesGroundObjectRuntime(g) && g.area!="underground")
         screenTexture(assets.world21.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld22Water(g)) screenTexture(assets.world22.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
+    if(isWorld43(g)) screenTexture(assets.world43.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(!hudBeforeSprites) drawHud(g);
 }
