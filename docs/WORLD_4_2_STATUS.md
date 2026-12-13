@@ -122,3 +122,30 @@ incorrectly allowed entry after landing on the pipe shaft. The old frozen
 candidate is retained unchanged. `world42-route-009` reached real 4-3 and 40
 control frames without death before the enemy phase correction; it also needs
 rerouting and original-ROM validation, and is not accepted.
+
+## Resume on 2026-12-13: campaign handoff and route diagnostics
+
+Merged parent main `7c3a3df` in `5e3ae08`, retaining existing 4-2 commits
+and uncommitted input-authoring files. Parent integrated `d8eb41c` (owned
+transition) and `86f8907` (shared hook), and reports main `3079809`.
+
+`local-parity/world42-from41-cpu-001/reports/state-report.json` passes every
+standard state field for the unchanged 2686-frame parent 4-1 movie (SHA256
+`a041f89a9cdff1b56bb6d70388b2b0b28666926bc6a16deebb2041d285e22dff`).
+Underground control resumes at frame 2645, with three lives and no death.
+Parent owns native six-gate confirmation. The worker's duplicate queued
+`world42-from41-six-001` was stopped; it is not acceptance evidence.
+
+`world42-main-six-003` fails all gates: original plant collision at frame
+1223 was absent in the runtime because eager walkers occupied slots needed
+by lifts. The slot-ordered scheduler reproduces that collision with every
+standard state field matching through frame 1223. The original recording in
+`world42-main-six-004` identifies later platform-side contact; its actual
+capture failed with VK_INCOMPLETE and is retained. `cab98da` owns the stream,
+lift collision and scroll-lock fixes; `1a744d1` contains only shared hooks.
+Neither is a claim of strict whole-route acceptance.
+
+`world42-route-017` is the current main CPU candidate (3152 frames to 4-3).
+Coin-room and warp input candidates also reach real destinations with control
+tails, but they require fresh original comparison after lift corrections.
+No whole 4-2 route is accepted yet; all failed directories remain intact.
