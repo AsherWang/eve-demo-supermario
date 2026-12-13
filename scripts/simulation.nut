@@ -1047,7 +1047,8 @@ function updateNesHorizontalPhysics(g, p, direction) {
         // its collision-bit mask turns that input into deceleration.
         if (!p.grounded && !inputPresent) return;
         if (oldSign != 0) {
-            applyNesXAcceleration(p, -oldSign, force);
+            applyNesXAcceleration(p, -oldSign,
+                isWorld43(g) && facingAgainstMotion ? force*2 : force);
             if ((oldSign > 0 && p.nesXSpeed < 0) ||
                 (oldSign < 0 && p.nesXSpeed > 0)) {
                 p.nesXSpeed = 0;
@@ -1174,6 +1175,10 @@ function updatePlayer(g, dt) {
         if (p.throwingTimer < 0.0) p.throwingTimer = 0.0;
     }
     if (p.transformFrames > 0) {
+        if(isWorld43(g) && p.transformKind=="grow") {
+            updateWorld43Growth(g);
+            return;
+        }
         p.transformFrames -= 1;
         p.transformTimer = p.transformFrames * FIXED_DT;
         if (p.transformFrames == 0) p.transformKind = "none";
@@ -1352,6 +1357,9 @@ function updateLevelCoins(g) {
 }
 
 function collectPowerUp(g, item) {
+    if(isWorld43(g) && !g.player.big && item.kind=="mushroom") {
+        collectWorld43Mushroom(g,item);return;
+    }
     local p = g.player;
     item.active = false;
     parityRecordEvent(g, "gameplay", "powerup_collect",
@@ -1475,7 +1483,7 @@ function movePowerUp(g, item, dt) {
         // GrowThePowerUp uses the global four-frame phase in World 2-1.
         // Keep established World 1 timing until its other phases are verified.
         item.emergeFrame += 1;
-        if (((usesGroundObjectRuntime(g) ? g.nesFrameCounter : item.emergeFrame) & 3) == 0) {
+        if ((((usesGroundObjectRuntime(g) || isWorld43(g)) ? g.nesFrameCounter : item.emergeFrame) & 3) == 0) {
             item.y -= 1.0;
             item.romY -= 1.0;
             item.emergePixels += 1;
@@ -1588,7 +1596,10 @@ function updatePowerUps(g, dt) {
         if (g.bump.active && g.bump.powerupPending &&
             bumpPowerUpAbove(g, item, g.bump.tx, g.bump.ty))
             g.bump.powerupPending = false;
-        if (!item.emerging && !p.dead &&
+        if(isWorld43(g) && item.visible && !p.dead) {
+            if((g.nesFrameCounter&1)==0 && overlaps(p.x+2,p.y+(p.big?8:4),12,p.big?24:12,
+                        item.x+3,item.romY+8,10,16)) collectPowerUp(g,item);
+        } else if (!item.emerging && !p.dead &&
             overlaps(p.x, p.y, p.width, p.height,
                      item.x, item.y, item.width, item.height))
             collectPowerUp(g, item);
@@ -2310,7 +2321,7 @@ function updateGoombasFrame(g, dt) {
             // prepares the current origin for the next OAM page.
             e.previousX=e.x;e.previousY=e.y;e.previousHeight=e.height;
         }
-        if (p.dead) continue;
+        if (p.dead || isWorld43(g) && p.transformFrames>0) continue;
         e.previousX=e.x;e.previousY=e.y;e.previousHeight=e.height;
         if(!usesGroundObjectRuntime(g)) e.previousFacing=e.vx<0?-1:(e.vx>0?1:
             (("world13Facing" in e)?e.world13Facing:-1));
@@ -3008,6 +3019,7 @@ function updateTimer(g) {
 
 function updatePlayerAnimationState(g, allowInput=true) {
     local p = g.player;
+    if(isWorld43(g) && world43GrowthAnimation(g)) return;
 
     if (p.dead) return;
     if(isWorld22Water(g) && !p.grounded) {
@@ -3355,6 +3367,11 @@ function updateNextStageLoad(g) {
 }
 
 function preparePlayerPresentation(g) {
+    if(isWorld43(g)) {
+        local p=g.player;
+        p.world43DisplaySize <- "world43PreparedSize" in p?p.world43PreparedSize:(p.big?0:1);
+        p.world43PreparedSize <- "romSizeRaw" in p?p.romSizeRaw:(p.big?0:1);
+    }
     // Player OAM is prepared after gameplay and transferred on the following
     // NMI.  The captured PPU frame therefore displays the relative position
     // and graphics selection from two simulation stages earlier.
@@ -3510,7 +3527,7 @@ function simulateFixed(g, dt) {
          animationState == "pipeSide" || animationState == "areaEntrance" ||
           animationState == "areaExitEntrance" || animationState == "skyEntrance" || animationState == "endLevel" ||
           animationState == "flagSlide" || animationState == "autoWalk");
-    if (processPlayerAnimation && g.player.playerAnimTimer > 0)
+    if (processPlayerAnimation && !(isWorld43(g) && g.player.transformFrames>0) && g.player.playerAnimTimer > 0)
         g.player.playerAnimTimer -= 1;
     if (g.input.resetQueued) {
         if (g.state == "gameOver") {
@@ -3538,12 +3555,12 @@ function simulateFixed(g, dt) {
         ((g.state=="playing" && g.player.dead) ||
          (g.state=="deathReload" && (g.deathReloadFrames==0 || g.deathReloadFrames==2)) ||
          (g.state=="gameOver" && "masterTimer" in groundObjectState(g) && groundObjectState(g).masterTimer>0));
-    if (!freezeWorld21Death && g.gameTimerControl > 0) g.gameTimerControl -= 1;
+    if (!freezeWorld21Death && !(isWorld43(g) && g.player.transformFrames>0) && g.gameTimerControl > 0) g.gameTimerControl -= 1;
     // IntervalTimerControl is a 21-frame divider shared by the enemy interval
     // timers. ScreenRoutineTask leaves TimerControl at one for the first area
     // loading pass, freezing both timer banks for exactly that frame.
-    local freezeIntervalTimers = g.state == "areaReload" &&
-        g.areaReloadFrames == 1;
+    local freezeIntervalTimers = (g.state == "areaReload" &&
+        g.areaReloadFrames == 1) || (isWorld43(g) && g.player.transformFrames>0);
     // RunningTimer ($0783) belongs to NMI's frame-timer bank, not horizontal
     // movement. In particular it expires while FlagpoleSlide/ClimbingMovement
     // bypass PlayerPhysicsSub, before the forced-right walk resumes.
@@ -3580,12 +3597,12 @@ function simulateFixed(g, dt) {
         }
         updatePlayer(g, dt);
         if (g.state == "playing" && !tryStartAreaTransition(g)) {
-            updatePowerUps(g, dt);
+            if(!isWorld43(g)) updatePowerUps(g, dt);
             updateFireballs(g, dt);
             updateGoombas(g, dt);
             updateLevelCoins(g);
             if ((g.world==1 || (isWorld22(g) && g.area=="main")) && g.level == 2) updateWorld12Actors(g);
-            if (isWorld43(g)) updateWorld43Actors(g);
+            if (isWorld43(g)) {updateWorld43Actors(g);updatePowerUps(g,dt);}
             else if (isWorld33(g)) updateWorld33Actors(g);
             else if (isWorld23(g)) updateWorld23Actors(g);
             else if (g.level == 3) updateWorld13Actors(g);
@@ -3642,7 +3659,7 @@ function simulateFixed(g, dt) {
     // Entrance handlers may select normal control during this same frame.
     // RunGameTimer therefore observes the expired control slot immediately,
     // as seen at underground-entry, pipe-exit, and death-respawn boundaries.
-    if (g.state == "playing" && !g.player.dead &&
+    if (g.state == "playing" && !g.player.dead && !(isWorld43(g) && g.player.transformFrames>0) &&
         !(usesGroundObjectRuntime(g) && (("vineAuto" in g.player && g.player.vineAuto) ||
           (g.area=="sky" && g.player.y-(g.player.big?0:16)>=256)))) updateTimer(g);
     if (processPlayerAnimation) {

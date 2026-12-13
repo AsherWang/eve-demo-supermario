@@ -721,6 +721,11 @@ function marioTextureFromSet(g, set) {
 
 function marioTexture(g) {
     local p = g.player;
+    if(isWorld43(g) && "romSizeRaw" in p) {
+        if(p.displayAnimationFrame<=-30 && p.displayAnimationFrame>=-32)
+            return assets.world43.growth[-30-p.displayAnimationFrame][p.displayFacing>0?0:1];
+        return marioTextureFromSet(g,p.world43DisplaySize==1?assets.mario:assets.marioBig);
+    }
     if(isWorld22Water(g) && !p.dead && p.displayAnimationFrame<=-10)
         return (((g.nesFrameCounter+255)&4)==0?assets.world22.swimKick:assets.world22.swim)[p.big?"big":"small"][p.displayAnimationFrame<=-10?(-10-p.displayAnimationFrame)%3:0][p.displayFacing>0?0:1];
     if (usesGroundObjectRuntime(g)?p.displayAnimationFrame==-7:p.dead)
@@ -753,7 +758,7 @@ function drawPlayer(g) {
     local spriteWorldY = p.previousY;
     local drawY = p.big && !p.crouching ? spriteWorldY : spriteWorldY - 16.0;
     local texture = marioTexture(g);
-    if (p.transformFrames > 0 && p.transformKind != "fire") {
+    if (p.transformFrames > 0 && p.transformKind != "fire" && !isWorld43(g)) {
         local frame = floor(p.transformFrames / 4).tointeger() % 2;
         if (p.transformKind == "grow" && frame == 0) {
             texture = p.facing > 0 ? assets.mario.standRight : assets.mario.standLeft;
@@ -1147,7 +1152,8 @@ function drawEffects(g) {
         if (score.age <= 0) continue;
         local texture = score.control == 1 ? assets.items.score100 :
                         (score.control == 2 ? assets.items.score200 :
-                         (score.control == 3 ? assets.items.flagScores[3] : null));
+                         (score.control == 3 ? assets.items.flagScores[3] :
+                          (isWorld43(g) && score.control==6?assets.world43.score1000:null)));
         if (texture != null) {
             // The first enemy OAM row is replaced, not an additional pair.
             local y=floatingScoreDrawY(g,score);
