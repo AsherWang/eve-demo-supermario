@@ -542,7 +542,7 @@ function drawWorld21Actors(g,behind) {
             local frame="displayGfxFrame" in plant?plant.displayGfxFrame:
                 (g.player.dead?0:((counter&8)==0?1:0));
             local y="displayY" in plant?plant.displayY:plant.y;
-            local textures=isWorld42(g) && g.area=="underground"?assets.world12.plants:assets.world21.plants;
+            local textures=isWorld42(g) && g.area=="underground"?assets.world42.plants:assets.world21.plants;
             screenOamTexture(textures[frame],plant.x-visualCameraX(g),y+1,16,24);
         }
         foreach(vine in groundObjectState(g).vines) if(("displayHeight" in vine?vine.displayHeight:vine.height)>=8 &&

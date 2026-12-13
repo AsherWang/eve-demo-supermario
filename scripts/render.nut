@@ -862,7 +862,7 @@ function drawEnemy(g, e) {
         return;
     } else if (e.kind == "goomba" && visualState == "defeated") {
         texture = g.level == 2 && g.area == "underground" ?
-            assets.world12.goombaDefeated : assets.enemies.goombaDefeated;
+            (isWorld42(g)?assets.world42.goombaDefeated:assets.world12.goombaDefeated) : assets.enemies.goombaDefeated;
     } else if (e.kind == "koopa" &&
                (visualState == "shell" || visualState == "shellMoving")) {
         // The first image is the fully closed shell. The exposed-feet image
@@ -895,7 +895,7 @@ function drawEnemy(g, e) {
             frame = counterBitSet == movingLeft ? 1 : 0;
         }
         texture = g.level == 2 && g.area == "underground" ?
-            assets.world12.goombas[frame] : assets.enemies.goombas[frame];
+            (isWorld42(g)?assets.world42.goombas[frame]:assets.world12.goombas[frame]) : assets.enemies.goombas[frame];
     }
     // RelativeEnemyPosition is prepared before EnemyMovementSubs.  With the
     // host-side post-movement coordinate, left-moving Goombas need a one-pixel
@@ -1304,7 +1304,7 @@ function areaTransitionOverlay(g) {
 }
 
 function renderGame(g) {
-    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld33(g) || isWorld43(g)) && g.area=="main" && g.state=="playing" || isWorld22Water(g) || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
+    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld33(g) || isWorld43(g)) && g.area=="main" && g.state=="playing" || isWorld22Water(g) || isWorld42(g) && g.state=="playing" || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
         try {
             oamEntries={};oamEntries[0] <- {y=25}; // fixed HUD sprite zero
             oamCollecting=true;
