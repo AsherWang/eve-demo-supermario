@@ -134,5 +134,29 @@
     "all reachable item blocks and coins",
     "scale pairs and vertical platforms"
   ],
-  "strict_accepted": false
+  "strict_accepted": false,
+  "item_routes": [
+    {
+      "id": "powerup-43-2",
+      "kind": "powerup-question-block",
+      "column": 43,
+      "row": 2,
+      "normal_entrance": true,
+      "requires_collection": true,
+      "requires_flag_and_next_stage": true,
+      "status": "CPU complete; six gates pending",
+      "movie": "tests/parity/movies/world-4-3-powerup-complete.json",
+      "cpu_collection_frame": 408,
+      "cpu_flag_frame": 1143,
+      "cpu_next_stage_control_frame": 1933
+    }
+  ],
+  "map_coin_count": 27,
+  "main_route": {
+    "movie": "tests/parity/movies/world-4-3-main-complete.json",
+    "normal_entrance": true,
+    "next_stage": "4-4",
+    "cpu_next_stage_control_frame": 1681,
+    "six_gate_status": "pending"
+  }
 }
