@@ -35,6 +35,8 @@ for(local f=0;f<masks.len();f+=1) {
     foreach(i,bar in g.world44.firebars) actorJson+=(i?",":"")+"["+bar.slot+","+bar.x+","+bar.spinLow+","+bar.spinHigh+","+bar.drawSpinHigh+","+(bar.awake?1:0)+","+(bar.retired?1:0)+"]";
     actorJson+="],\"plants\":[";
     foreach(i,plant in g.plants) actorJson+=(i?",":"")+"["+plant.slot+","+plant.x+","+plant.y+","+(plant.active?1:0)+","+plant.timer+"]";
+    actorJson+="],\"projectiles\":[";
+    foreach(i,shot in g.world44.projectiles) actorJson+=(i?",":"")+"["+shot.slot+","+shot.x+","+shot.y+"]";
     print(actorJson+"]}\n");
 
     print("CASTLE {\"frame\":"+f+",\"world\":"+g.world+",\"stage\":"+g.level+

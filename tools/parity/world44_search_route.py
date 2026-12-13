@@ -7,7 +7,7 @@ from common import tool_path
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True)
     p.add_argument('--beam',type=int,default=40);p.add_argument('--steps',type=int,default=200)
-    p.add_argument('--stop-after-loop',type=int,default=0);p.add_argument('--tail',type=int,default=900);p.add_argument('--waypoints',default='[]');p.add_argument('--prefix',type=Path);p.add_argument('--normal-start',action='store_true');args=p.parse_args()
+    p.add_argument('--loop-y',type=int);p.add_argument('--loop-grounded',action='store_true');p.add_argument('--stop-after-loop',type=int,default=0);p.add_argument('--tail',type=int,default=900);p.add_argument('--waypoints',default='[]');p.add_argument('--prefix',type=Path);p.add_argument('--normal-start',action='store_true');args=p.parse_args()
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     prefix=[]
     if args.prefix:
@@ -40,6 +40,11 @@ for(local step=0;step<STEPS;step+=1) {
         local g=copyState(node.g),path=clone node.path;
         for(local f=0;f<8;f+=1) {advance(g,mask);path.append(mask);if(g.player.dead) break;}
         if(g.player.dead || g.lives!=3 || g.player.y>240.0) continue;
+        if(STOP_AFTER_LOOP>0 && g.world44.loopDecisions.len()>=STOP_AFTER_LOOP) {
+            local decision=g.world44.loopDecisions[STOP_AFTER_LOOP-1];
+            if(LOOP_Y>=0 && decision.y!=LOOP_Y) continue;
+            if(LOOP_GROUNDED && !decision.grounded) continue;
+        }
         if(g.state!="playing" || (STOP_AFTER_LOOP>0 && g.world44.loopDecisions.len()>=STOP_AFTER_LOOP && !g.world44.loopDecisions[g.world44.loopDecisions.len()-1].correct)) {found={g=g,path=path};break;}
         local p=g.player;local phase=node.phase;
         if(phase<waypoints.len() && abs(p.x-waypoints[phase][0])<12 && abs(p.y-waypoints[phase][1])<8) phase+=1;
@@ -67,7 +72,7 @@ if(best!=null) {
 '''
     if args.normal_start:
         code=code.replace('origin.player.parityOriginFriction=true;','').replace('origin.nesFrameCounter=(origin.nesFrameCounter+1)&255;','').replace('MASKS [0,','MASKS [')
-    code=code.replace('STOP_AFTER_LOOP',str(args.stop_after_loop))
+    code=code.replace('STOP_AFTER_LOOP',str(args.stop_after_loop)).replace('LOOP_Y',str(args.loop_y if args.loop_y is not None else -1)).replace('LOOP_GROUNDED','true' if args.loop_grounded else 'false')
     code=code.replace('STEPS',str(args.steps)).replace('BEAM',str(args.beam))
     script=out/'search.nut';script.write_text(code, newline="\n")
     with (out/'engine.log').open('w',encoding='utf-8') as log:

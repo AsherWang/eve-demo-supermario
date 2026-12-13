@@ -454,9 +454,10 @@ function updateWorld44Actors(g) {
         }
     }
 
-    if(w.flameSourceX>=0.0 && w.flameSourceX<=parserBoundary &&
-       !w.bowser.awake) {
-        if(w.ambientFlameTimer>0) w.ambientFlameTimer-=1;
+    // The global frenzy timer continues even while the rewound stream's
+    // flame generator is outside the current parser boundary.
+    if(w.ambientFlameTimer>0) w.ambientFlameTimer-=1;
+    if(w.flameSourceX>=0.0 && w.flameSourceX<=parserBoundary && !w.bowser.awake) {
         if(w.ambientFlameTimer<=0 && world44SpawnBowserFlame(g,true)) {
             w.ambientFlameTimer=world44NextFlameTimer(w.bowser)+32;
             w.projectiles[w.projectiles.len()-1].x=actorCamera+287.0;
@@ -946,6 +947,7 @@ function world44FlameHitsPlayer(g,shot) {
 }
 
 function world44BowserHitsPlayer(g,b) {
+    if((g.nesFrameCounter&1)!=0) return false;
     local p=g.player,big=p.big&&!p.crouching,canonicalY=big?p.y:p.y-16.0;
     local left=p.x+(big?2.0:3.0),right=p.x+(big?14.0:13.0);
     local top=canonicalY+(big?8.0:20.0),bottom=canonicalY+32.0;
@@ -1100,10 +1102,12 @@ function world44ProcessLoopCommand(g) {
     w.currentColumn-=64;w.parserColumn-=64;
     w.areaDataOffset=page==5?0x12:0x36;
     w.firebarSlots=array(5,null);w.projectiles=[];w.flames=[];
+    local flameTimerCtrl=w.bowser.flameTimerCtrl;
     g.platforms=[];world44ParseCastleObjects(g);world44InitializePlants(g);
-    // A restarted enemy stream skips entries left of the extended boundary.
-    foreach(bar in w.firebars) if(bar.x-4<g.cameraX) bar.retired=true;
-    foreach(pod in w.podoboos) if(pod.x<g.cameraX) pod.retired=true;
+    w.bowser.flameTimerCtrl=flameTimerCtrl;
+    // A restarted enemy stream skips entries left of the visible right boundary.
+    foreach(bar in w.firebars) if(bar.x-4<g.cameraX+255.0) bar.retired=true;
+    foreach(pod in w.podoboos) if(pod.x<g.cameraX+255.0) pod.retired=true;
     return true;
 }
 
