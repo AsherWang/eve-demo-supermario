@@ -2638,7 +2638,7 @@ function updateCamera(g) {
     if(isWorld22Water(g) && g.world22.scrollLocked) {
         g.displayCameraX=g.cameraX;g.previousScrollAmount=0;return;
     }
-    if (g.area == "underground" && !(g.level == 2 && g.stage == "underground")) {
+    if (g.area == "underground" && !isWorld42(g) && !(g.level == 2 && g.stage == "underground")) {
         local page=usesGroundObjectRuntime(g) && "undergroundEntrancePage" in groundObjectState(g).descriptor?
             groundObjectState(g).descriptor.undergroundEntrancePage:0;
         g.cameraX = g.state=="areaReload" && g.areaReloadFrames==1?0.0:page*256.0;
@@ -3453,6 +3453,7 @@ function simulateFixed(g, dt) {
     g.simTime += dt;
     if(g.state=="titleLoad" || g.state=="titleScreen" || g.state=="newGameLoad") {updateTitleFlow(g);return;}
     if (g.state == "nextStageLoad") {
+        if(updateWorld42WarpLoading(g)) return;
         updateNextStageLoad(g);
         return;
     }
