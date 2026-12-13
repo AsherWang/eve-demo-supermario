@@ -1,3 +1,7 @@
+# 最终状态：4-2已严格验收（2026-12-14）
+
+全部六条正常入口路线、17347帧六项通过，含金币房往返并通关4-3、地下warp5、藤蔓warp6/7/8及真实目的地控制尾。证据：`tests/fixtures/world42_evidence.json`。以下是保留的开发历史，旧pending和失败记录不代表当前状态。
+
 # World 4-2 — development, not accepted
 
 Base: `bc24b4a`. Branch: `codex/world42-development`.

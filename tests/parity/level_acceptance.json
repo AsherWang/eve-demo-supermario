@@ -312,7 +312,16 @@
         "world-4-2-warp-8"
       ],
       "supplemental_cases": [],
-      "route_review": null,
+      "route_review": {
+        "case": "world-4-2-main-complete",
+        "movie_sha256": "185c414fe749f0220054d3e772eb89c35291d4385ef237ae77d6e82a593a9db5",
+        "entrance_frame": 0,
+        "exit_frame": 3112,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-14",
+        "evidence": "All six normal-entry routes, 17347 frames, pass all six strict zero-tolerance gates. Reviewed underground geometry/enemies/lifts, side-pipe exit/flag, coin-room return, vine warp choice and real destination control tails. See tests/fixtures/world42_evidence.json, local-parity/world42-main-final-review.png, world42-coinroom-final-review.png and world42-warp7-final-review.png. Destination entries do not constitute acceptance of worlds5-8."
+      },
       "required_branches": [
         "coin-room",
         "underground-5",
@@ -320,7 +329,48 @@
         "vine-7",
         "vine-8"
       ],
-      "branch_review": null
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-14",
+        "evidence": "Original source area links and warp alternatives fully covered: coin room returns to main and finishes4-3; underground warp5 and vine6/7/8 each reach real next-world control.",
+        "branches": [
+          {
+            "id": "coin-room",
+            "case": "world-4-2-branch-coin-room",
+            "frame": 1392,
+            "movie_sha256": "82fd593d55a88c134fac2cdec31d9efa805ccfa1043c0e7fc3388568849f2c30",
+            "evidence": "Normal-entrance original and actual area topology verified; all frames, states, events, ordered APU writes and audio pass. Three lives, no deaths; real destination control tail40. See tests/fixtures/world42_evidence.json."
+          },
+          {
+            "id": "vine-8",
+            "case": "world-4-2-warp-8",
+            "frame": 2797,
+            "movie_sha256": "0a4863feeecd7a791e4142b9af92bf510e26a7c40e6f36ca2d87a9b403c78ea3",
+            "evidence": "Normal-entrance original and actual area topology verified; all frames, states, events, ordered APU writes and audio pass. Three lives, no deaths; real destination control tail40. See tests/fixtures/world42_evidence.json."
+          },
+          {
+            "id": "vine-7",
+            "case": "world-4-2-warp-7",
+            "frame": 2755,
+            "movie_sha256": "06516833ae0be3f5487d4504e6567edf25613781fd8b300d7d1f85ce3a85f346",
+            "evidence": "Normal-entrance original and actual area topology verified; all frames, states, events, ordered APU writes and audio pass. Three lives, no deaths; real destination control tail40. See tests/fixtures/world42_evidence.json."
+          },
+          {
+            "id": "vine-6",
+            "case": "world-4-2-warp-6",
+            "frame": 2713,
+            "movie_sha256": "bc03a8762256df9c8429da2218af4fd3c3d48f8a68f4348b2af15ad6669f4d66",
+            "evidence": "Normal-entrance original and actual area topology verified; all frames, states, events, ordered APU writes and audio pass. Three lives, no deaths; real destination control tail40. See tests/fixtures/world42_evidence.json."
+          },
+          {
+            "id": "underground-5",
+            "case": "world-4-2-warp-5",
+            "frame": 2271,
+            "movie_sha256": "03222053c710fac1f77a4f754fd65243edf3a136a37ffe77f7fe0ba350e1706f",
+            "evidence": "Normal-entrance original and actual area topology verified; all frames, states, events, ordered APU writes and audio pass. Three lives, no deaths; real destination control tail40. See tests/fixtures/world42_evidence.json."
+          }
+        ]
+      }
     },
     {
       "id": "4-3",

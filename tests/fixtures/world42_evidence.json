@@ -1,0 +1,379 @@
+{
+  "schema": "world42-whole-route-evidence-v1",
+  "whole_level_accepted": true,
+  "routes": {
+    "main": {
+      "passed": true,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa834",
+        "0xacda",
+        "0xa690",
+        "0xa891"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world42-main-parent-final-003",
+      "movie_sha256": "185c414fe749f0220054d3e772eb89c35291d4385ef237ae77d6e82a593a9db5",
+      "frozen_manifest_sha256": "899fda66f4c7d2cab89ca741b7815dcf2aa39c845ba53e021f781bf52ba1b103",
+      "report_sha256": {
+        "apu-report.json": "b347c9d2699fe972cbaf5353021358017113688c04f0d423fc6b1d238a960c30",
+        "artifact-report.json": "d5d83e807bf23a19e850f8a64f18a658c3ed81af8a13fcf703a48f9ccf602137",
+        "audio-report.json": "c332cb92f9fa440cbb4d9b5ed16a656dd2436445c14630fae7387dfbef0bce4c",
+        "event-report.json": "2c192a782e9eb8996ccdea8d0e6661103d205499f3037e84968f2897f175b6a4",
+        "report.json": "c39cc38e7f3227a4ed5bec239bdc042747683509b1fd0ad7bed94d8578b61b04",
+        "state-report.json": "fb7ca8d1b908507844eb1e51641abf8bc7954079fb47768e453a09588f0a5791",
+        "summary.json": "5eaf8fa1036db59dc7b3ac709e80be1a7a1f88568c2400415a8770eb3a03a8cb"
+      }
+    },
+    "coin-room": {
+      "passed": true,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa834",
+        "0xacda",
+        "0xad7b",
+        "0xacda",
+        "0xa690",
+        "0xa891"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "D:\\workspace\\eve-demos\\super-mario\\local-parity\\world42-coinroom-integrated-10-20261213",
+      "movie_sha256": "82fd593d55a88c134fac2cdec31d9efa805ccfa1043c0e7fc3388568849f2c30",
+      "frozen_manifest_sha256": "002673964cadc33b9f746dcf6447414ecaefe1ffb34cc06f916efb07ccb876f0",
+      "report_sha256": {
+        "apu-report.json": "7cbdf6319b4131bfb557b0c83b5297b2b33fa1eb2a03ffa72d84b16a6a3809f0",
+        "artifact-report.json": "923ff95d056a034376f80988dee3f60dcdb916b5743ef20879abf6cc11a22912",
+        "audio-report.json": "340b7b9ad1210228378e4f15e89386c409f05a41ed66ce73083c6d17a3fa0351",
+        "event-report.json": "358a6f299cbaeeb685fb9bf2b0b1e45e03f3b0cf63557c9d69a59bd4de2d133a",
+        "report.json": "6542269d337bb0308258ff562bfc352e046a223946f9914bf7937a7b5d6ce6c5",
+        "state-report.json": "2bc938d8614a13b013fd8e65701e98c33201d5c6025e2b8d188ed33ba4d5de15",
+        "summary.json": "8f86b287c2766ff8ec88a7b21207b2883d903686440e25337d88f8dc7a53326e"
+      }
+    },
+    "vine-8": {
+      "passed": true,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa834",
+        "0xacda",
+        "0xa9d0",
+        "0xaa01"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.codex\\worktrees\\world32-development\\super-mario\\local-parity\\world42-warp8-canonical-006",
+      "movie_sha256": "0a4863feeecd7a791e4142b9af92bf510e26a7c40e6f36ca2d87a9b403c78ea3",
+      "frozen_manifest_sha256": "5e66e87a109ce2c65791831d98fae97c2ff485c01700dfea0b0022cf77dfeb96",
+      "report_sha256": {
+        "apu-report.json": "e612590bd8adf83d33782cc3a1b65b5284792df1bd7b6b5984f3fa29f90f16e0",
+        "artifact-report.json": "3488f672846d7d4ba2f76228d36ddd5f87cbd01e94b5f573f0bb4bc39c5c1a2d",
+        "audio-report.json": "58cbe12a6f693c6b21646029849959fc164bdb59364004d13cf4e660c496a765",
+        "event-report.json": "f36b1574460455906e9b993792ee7dde27ef780bad9c2e210892aeca550d0ae1",
+        "report.json": "74d8af80b6cf5baa77123bcace23e3edfff4bff16179078d4fc0df2fe8c5901b",
+        "state-report.json": "c2f510fd9d4a58f23213224f1c2f1f473458d0cc88196ac508b340218e82b39a",
+        "summary.json": "15d707197d7c51a67d1403fc3f93babf5b8d6cf8423e80353701bfab438d7fba"
+      }
+    },
+    "vine-6": {
+      "passed": true,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa834",
+        "0xacda",
+        "0xa9d0",
+        "0xa95d"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.codex\\worktrees\\world32-development\\super-mario\\local-parity\\world42-warp6-canonical-002",
+      "movie_sha256": "bc03a8762256df9c8429da2218af4fd3c3d48f8a68f4348b2af15ad6669f4d66",
+      "frozen_manifest_sha256": "ed093caf8f0e9c0079096e65831567afeac684b69d51b9a698aa7cae8666f069",
+      "report_sha256": {
+        "apu-report.json": "808bf24758cffb1eceaf26fc351ff17c7ca7fb4905a44088bef0141abcab7076",
+        "artifact-report.json": "393c9a38af283ab84aac21ce801c883e838d4169f15a6eca8d44015803e31de0",
+        "audio-report.json": "b9c9d21de00e2ac7a75b95dadc6e9a907b01fdcb2f5be5b2bdba581cf67bd8b7",
+        "event-report.json": "2dd2f0a6e92e25f1cf896cec6d232ce2e9b38e95086e1b5a762c010875b4052a",
+        "report.json": "587f05d021dfaebf3d518a1c79736f74a7f728f5a6748a1096759fcafc3ef316",
+        "state-report.json": "ce07d7ead7f1efc77eaa42fd46138cc2d4c0244def69a30954a5cac301558a2f",
+        "summary.json": "179a174bf33ce15999ee4ef20f2d22fef58bc3ddf649b90c5fdb5aada62c693d"
+      }
+    },
+    "vine-7": {
+      "passed": true,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa834",
+        "0xacda",
+        "0xa9d0",
+        "0xab80"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.codex\\worktrees\\world33-development\\super-mario\\local-parity\\warp7-final-002",
+      "movie_sha256": "06516833ae0be3f5487d4504e6567edf25613781fd8b300d7d1f85ce3a85f346",
+      "frozen_manifest_sha256": "32c2d8021906f5252dac4c5276ba56280e3f552471980abef107b2e064ba72d9",
+      "report_sha256": {
+        "apu-report.json": "8e487954952475774cc1566379be57f85486fc8132bf41565fabcb908afdcbc1",
+        "artifact-report.json": "ee5c1f3dcb77e141dc4dda3922bce8e12a8d2c9e28716c572e3114b0c59df87c",
+        "audio-report.json": "5119b3cda301acc456f5cd5b744f21eacff216fc48aead6c9a3b89a210db5b74",
+        "event-report.json": "83c2fee5a5cdc41b76eb50efb35cc75c10ee9e46f3e5f7158be4d82d5eb07993",
+        "report.json": "c97a0f8f0778e1fcc2a5698b192c1aaaddddbbbd8d9ab539d0672ce6bed91146",
+        "state-report.json": "7a06ee14a954107b73218538958834466666d66d1063e6d46e3610ac175d4b2a",
+        "summary.json": "4d3dd329708ac0bc48a89c8058fecf19edeadd76e2a8bfbaeb0d971263cfcaae"
+      }
+    },
+    "underground-5": {
+      "passed": true,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa834",
+        "0xacda",
+        "0xa83d"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.codex\\worktrees\\world33-development\\super-mario\\local-parity\\world42-warp5-canonical-010",
+      "movie_sha256": "03222053c710fac1f77a4f754fd65243edf3a136a37ffe77f7fe0ba350e1706f",
+      "frozen_manifest_sha256": "bb3a0779cba99f5e50c8a4958f082177daf716a03b8d2a1f17c4ad797b231747",
+      "report_sha256": {
+        "apu-report.json": "e7f5acc41b05eb583479e9c40bf0e6ec94b6cf89c74bea42df99a9e3ae8289bd",
+        "artifact-report.json": "673f9ce3dc7ebb045b1155d6415a7d0c25ca10ab3ca0235228bfef7404d47e73",
+        "audio-report.json": "e2549e46fc19ed62e8a12f27af2cfd3ff183848d89b5db1520f49ae8a5fef46d",
+        "event-report.json": "fec9f221bd4ca7de56ecb523509caa86422c3c228809a1135d5a511809772e8e",
+        "report.json": "1d98add958c0d553b156058611f37934265f3a3220ac4c7071545dd49bf69e5a",
+        "state-report.json": "1067a4719d5351b1198960a06a5dd4c7a92540225b936686925301c6996930e3",
+        "summary.json": "fadf880bdbee0b323defdcd358ee96012e433330bc091678485e1ecba71c4694"
+      }
+    }
+  }
+}

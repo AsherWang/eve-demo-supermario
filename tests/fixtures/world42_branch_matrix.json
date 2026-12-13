@@ -1,6 +1,6 @@
 {
   "schema": "world42-normal-route-matrix-v1",
-  "whole_level_accepted": false,
+  "whole_level_accepted": true,
   "routes": [
     {
       "route": "main",
@@ -9,9 +9,11 @@
       "frames": 3152,
       "origin": "normal-entrance",
       "destination": "4-3",
-      "status": "pending-strict-six-gates",
+      "status": "accepted-strict-six-gates",
       "case": "world-4-2-main-complete",
-      "diagnostic_movie": "tests/parity/movies/world42-main-fixed-candidate.json"
+      "diagnostic_movie": "tests/parity/movies/world42-main-fixed-candidate.json",
+      "evidence": "tests/fixtures/world42_evidence.json",
+      "evidence_directory": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world42-main-parent-final-003"
     },
     {
       "route": "coin-room",
@@ -23,8 +25,8 @@
       "status": "accepted-strict-six-gates",
       "case": "world-4-2-branch-coin-room",
       "diagnostic_movie": "tests/parity/movies/world42-coin-room-fixed-candidate.json",
-      "evidence": "tests/fixtures/world42_coinroom_evidence.json",
-      "evidence_directory": "local-parity/world42-coinroom-integrated-10-20261213"
+      "evidence": "tests/fixtures/world42_evidence.json",
+      "evidence_directory": "D:\\workspace\\eve-demos\\super-mario\\local-parity\\world42-coinroom-integrated-10-20261213"
     },
     {
       "route": "vine-8",
@@ -36,8 +38,8 @@
       "status": "accepted-strict-six-gates",
       "case": "world-4-2-warp-8",
       "diagnostic_movie": "tests/parity/movies/world42-vine-8-fixed-candidate.json",
-      "evidence": "tests/fixtures/world42_vine8_evidence.json",
-      "evidence_directory": "local-parity/world42-warp8-canonical-006"
+      "evidence": "tests/fixtures/world42_evidence.json",
+      "evidence_directory": "C:\\Users\\ash\\.codex\\worktrees\\world32-development\\super-mario\\local-parity\\world42-warp8-canonical-006"
     },
     {
       "route": "vine-7",
@@ -46,9 +48,11 @@
       "frames": 2879,
       "origin": "normal-entrance",
       "destination": "7-1",
-      "status": "pending-strict-six-gates",
+      "status": "accepted-strict-six-gates",
       "case": "world-4-2-warp-7",
-      "diagnostic_movie": "tests/parity/movies/world42-vine-7-fixed-candidate.json"
+      "diagnostic_movie": "tests/parity/movies/world42-vine-7-fixed-candidate.json",
+      "evidence": "tests/fixtures/world42_evidence.json",
+      "evidence_directory": "C:\\Users\\ash\\.codex\\worktrees\\world33-development\\super-mario\\local-parity\\warp7-final-002"
     },
     {
       "route": "vine-6",
@@ -60,8 +64,8 @@
       "status": "accepted-strict-six-gates",
       "case": "world-4-2-warp-6",
       "diagnostic_movie": "tests/parity/movies/world42-vine-6-fixed-candidate.json",
-      "evidence": "tests/fixtures/world42_vines_evidence.json",
-      "evidence_directory": "local-parity/world42-warp6-canonical-002"
+      "evidence": "tests/fixtures/world42_evidence.json",
+      "evidence_directory": "C:\\Users\\ash\\.codex\\worktrees\\world32-development\\super-mario\\local-parity\\world42-warp6-canonical-002"
     },
     {
       "route": "underground-5",
@@ -73,8 +77,8 @@
       "status": "accepted-strict-six-gates",
       "case": "world-4-2-warp-5",
       "diagnostic_movie": "tests/parity/movies/world42-underground-5-fixed-candidate.json",
-      "evidence": "tests/fixtures/world42_warp5_evidence.json",
-      "evidence_directory": "C:/Users/ash/.codex/worktrees/world33-development/super-mario/local-parity/world42-warp5-canonical-010"
+      "evidence": "tests/fixtures/world42_evidence.json",
+      "evidence_directory": "C:\\Users\\ash\\.codex\\worktrees\\world33-development\\super-mario\\local-parity\\world42-warp5-canonical-010"
     }
   ]
 }

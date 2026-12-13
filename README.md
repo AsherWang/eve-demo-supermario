@@ -1,11 +1,10 @@
 # Super Mario Bros. — EVEngine
 
-Personal-study, ROM-data-driven reconstruction in EVEngine. Worlds 1–3 are
-playable through their stage transitions. World 4 gameplay is implemented and
-under strict whole-route verification. World 4-1 has passed its main and
-underground bonus routes; World 4-3 has passed its main and mushroom routes.
-World 4-4 has passed all seven maze and recovery routes. World 4-2 still has
-required routes pending.
+Personal-study, ROM-data-driven reconstruction in EVEngine. Worlds 1–4 are
+playable through their stage transitions. World 4 has passed all 17 required
+main, bonus, power-up and maze/warp recovery routes: 43,116 frames with all six
+strict original-ROM comparison gates passing. Later-world warp destinations
+cover entrance/control only; they are not complete courses.
 Playable coverage and strict original-ROM acceptance are tracked separately in
 [`docs/ROADMAP.md`](docs/ROADMAP.md) and
 [`docs/WORLD_3_INTEGRATION.md`](docs/WORLD_3_INTEGRATION.md), and
