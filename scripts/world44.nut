@@ -368,6 +368,8 @@ function world44SpawnBowserFlame(g, ambient=false) {
     for(local i=0;i<5;i+=1) if(w.firebarSlots[i]==null) {slot=i;break;}
     if(slot<0) return false;
     local lane=w.random[slot]&3,target=WORLD44_FLAME_Y[lane].tofloat();
+    // Flame_PRandomOfs aliases Enemy_YMF_Dummy in the shared slot RAM.
+    w.slotVerticalDummy[slot]=lane;
     local shot={x=ambient?g.cameraX+287.0:b.x-14.0,y=ambient?target:b.y+8.0,
         width=24.0,height=8.0,vx=-1.25,vy=0.0,targetY=target,active=true,slot=slot,fresh=true};
     shot.drawX <- shot.x;shot.drawY <- shot.y;
