@@ -85,7 +85,7 @@ function updateWorld42Transition(g) {
     if(t.phase=="intro" || t.phase=="side" || t.phase=="down") {
         if(t.phase=="down") {p.y+=1;t.areaTimer-=1;}
         else world42EntranceControl(g,t.behindPipe || t.phase=="side");
-        if(t.phase=="side" || t.phase=="down") world42UpdatePipeActors(g);
+        if((t.phase=="side" || t.phase=="down") && t.areaTimer>0) world42UpdatePipeActors(g);
         if(t.phase=="side" && g.stage=="underground") {
             local saved=g.state;g.state="playing";
             g.world42.scrollLockedForFrame=g.world42.scrollLocked;
