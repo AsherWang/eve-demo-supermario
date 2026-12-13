@@ -27,7 +27,9 @@ function tryWorld42Pipe(g) {
         if(g.stage=="vineWarp" && g.world42.warpActive)
             destination=pipe.x==50?8:(pipe.x==54?7:(pipe.x==58?6:0));
         if(destination) {
-            g.warpWorld=destination;beginWorld42Pipe(g,"warp","down");return true;
+            g.warpWorld=destination;beginWorld42Pipe(g,"warp","down");
+            g.world42WarpPending <- true;g.world=destination;g.level=1;
+            parityRecordEvent(g,"music","silence");return true;
         }
     }
     local canonicalY=p.big && !p.crouching?p.y:p.y-16.0;
@@ -108,7 +110,14 @@ function updateWorld42Transition(g) {
             if(!world42DestinationAvailable(g.warpWorld,1)) {
                 t.phase="blockedDestination";g.state="world42DestinationUnavailable";return true;
             }
-            startLevel(g,g.warpWorld,1);return true;
+            // InitializeArea follows the same life-screen and entrance tasks as
+            // other normal world transitions, retaining the old timer until setup.
+            g.loadingWorldTransition <- true;g.loadingWaited <- false;
+            g.loadingRenderWorld <- 4;g.loadingRenderLevel <- 2;
+            g.loadingPlayerBig <- p.big;g.loadingPlayerFire <- p.fire;
+            g.loadingRemainingTime <- g.time;
+            g.world42WarpPending=false;g.state="nextStageLoad";g.stageLoadFrames=1;
+            updateNextStageLoad(g);return true;
         }
         local remaining=g.time;
         buildWorld42Area(g,t.target=="return"?"underground":t.target);

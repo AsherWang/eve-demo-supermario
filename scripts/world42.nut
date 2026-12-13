@@ -6,7 +6,7 @@ dofile("scripts/generated/world42_bonus_map.nut");
 dofile("scripts/generated/world42_vine_warp_map.nut");
 dofile("scripts/generated/world42_exit_map.nut");
 
-function isWorld42(g) {return g.world==4 && g.level==2;}
+function isWorld42(g) {return (g.world==4 && g.level==2) || ("world42WarpPending" in g && g.world42WarpPending);}
 
 function world42AreaDescriptor(stage) {
     local descriptors={
