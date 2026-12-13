@@ -55,9 +55,11 @@
       "frames": 2833,
       "origin": "normal-entrance",
       "destination": "6-1",
-      "status": "pending-strict-six-gates",
+      "status": "accepted-strict-six-gates",
       "case": "world-4-2-warp-6",
-      "diagnostic_movie": "tests/parity/movies/world42-vine-6-fixed-candidate.json"
+      "diagnostic_movie": "tests/parity/movies/world42-vine-6-fixed-candidate.json",
+      "evidence": "tests/fixtures/world42_vines_evidence.json",
+      "evidence_directory": "local-parity/world42-warp6-canonical-002"
     },
     {
       "route": "underground-5",

@@ -310,3 +310,26 @@ Only vine8 is accepted in this worker's matrix update; parent owns the overall
 level decision and other delegated routes. Vine6 canonical001 now starts its
 first complete original/actual capture, with vine7 next. Both use parent unified
 plant retirement and score implementation in71ebca6.
+
+## Vine6 and vine8 final handoff
+
+Vine6 canonical002:2833/2833 frames, all six gates PASS, zero tolerance.
+Vine8 canonical006:2912/2912 frames, all six gates PASS, zero tolerance.
+tests/fixtures/world42_vines_evidence.json combines both immutable proof
+sets, hashes and original loaded-area/control-tail audits. Both reference
+and actual have three lives, no deaths and40 real destination control frames.
+The parent movie bytes match exactly. Canonical reference/actual/reports
+for both cases are copied to parent local-parity; existing targets are
+preserved as timestamped backups before replacement. Source captures remain.
+
+Vine6 canonical001's sole state defect was omitted ColorRotation at the
+entry cycle divisible by8, with64 HUD coin palette image failures.
+Owned9aea905 fixes this real entrance pass;002 confirms the complete route.
+Sharedfa5f167 retains producer carry in the score origin: carry1 preserves
+parent coin10's candidate output, carry0 preserves the proven vine pixels.
+Parent has incorporated both changes. No new GPU jobs remain in this worker.
+
+Final ownership: main=Nash; coin-room=parent; warp5/vine7=Nietzsche;
+vine6/vine8=this worker. Whole-level acceptance stays false until parent
+collects every required route. Proof handoff order:06aa751 (vine8), then
+this combined vine6/vine8 evidence commit. No push was performed.
