@@ -37,6 +37,7 @@ dofile("scripts/hammer_bros.nut");
 dofile("scripts/world32.nut");
 dofile("scripts/world33.nut");
 dofile("scripts/world34.nut");
+dofile("scripts/lakitu.nut");
 dofile("scripts/world41.nut");
 dofile("scripts/world43.nut");
 dofile("scripts/title.nut");

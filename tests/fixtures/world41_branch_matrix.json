@@ -1,0 +1,37 @@
+{
+  "schema": "smb-world41-branch-matrix-v1",
+  "world": 4,
+  "level": 1,
+  "source_enemy_address": "0x9e9b",
+  "source_enemy_sha256": "3b58d25832379d1b1190eeb15ddd87c4c744e49cac897d021d059abf9ca5fd7f",
+  "source_links": [
+    {
+      "offset": 0,
+      "column": 18,
+      "destination": 194,
+      "entrance_page": 6
+    }
+  ],
+  "branches": [
+    {
+      "id": "underground-roundtrip",
+      "entry": {
+        "column": 132,
+        "row": 9,
+        "metatile": 16
+      },
+      "area_pointer": 66,
+      "entrance_page": 6,
+      "exit_pipe_column": 109,
+      "return_link": {
+        "offset": 24,
+        "column": 113,
+        "destination": 34,
+        "entrance_page": 10
+      },
+      "return_page": 10
+    }
+  ],
+  "sky_branches": [],
+  "scope": "ROM branch inventory; strict normal-input roundtrip acceptance pending"
+}
