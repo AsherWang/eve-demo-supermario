@@ -91,7 +91,10 @@ function updateWorld42Transition(g) {
     if(t.phase=="intro" || t.phase=="side" || t.phase=="down") {
         if(t.phase=="down") {p.y+=1;t.areaTimer-=1;}
         else world42EntranceControl(g,t.behindPipe || t.phase=="side");
-        if((t.phase=="side" || t.phase=="down") && t.areaTimer>0) world42UpdatePipeActors(g);
+        if(t.phase=="side" || t.phase=="down") {
+            if(t.areaTimer>0) world42UpdatePipeActors(g);
+            else world42PresentPipeActors(g);
+        }
         if((t.phase=="side" || t.phase=="down") && g.stage=="underground") {
             local saved=g.state;g.state="playing";
             g.world42.scrollLockedForFrame=g.world42.scrollLocked;
@@ -245,6 +248,18 @@ function finishWorld42NextStageLoad(g,frameCounter) {
     g.time=0;g.displayTime=0;
     g.world42Transition.hudTimeReady=false;
     g.player.displayVisible <- false;g.player.preparedVisible <- true;
+}
+
+// The mode-switch pass stops enemy logic, but DMA still presents the last
+// prepared OAM page before the area is blanked on the following pass.
+function world42PresentPipeActors(g) {
+    local fields=[["displayState","preparedState"],["displayY","preparedY"],
+        ["displayHeight","preparedHeight"],["displayX","preparedX"],
+        ["displayFacing","preparedFacing"],["displayGfxFrame","preparedGfxFrame"],
+        ["displayGraphicsVisible","preparedGraphicsVisible"],
+        ["displayParatroopa","preparedParatroopa"],["displayShellFrame","preparedShellFrame"]];
+    foreach(e in g.goombas) foreach(pair in fields) e[pair[0]]=e[pair[1]];
+    g.world42.displayOamPhase <- "preparedOamPhase" in g.world42?g.world42.preparedOamPhase:0;
 }
 
 // The enemy dispatcher and OAM queue continue during side/down pipe motion.
