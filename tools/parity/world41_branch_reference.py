@@ -26,6 +26,8 @@ def verify_roundtrip(output,movie):
     report=dict(traversed=traversed,maximum_branch_x=maximum_x,frames=len(states),branch=target,entered_control=entered,returned_control=returned,
         first_death=death,final=states[-1],passed=len(states)==movie['frames'] and returned is not None and death is None and traversed,
         scope='Original controller-only roundtrip; separate from six comparison gates')
+    report['post_return_frames']=len(states)-1-returned if returned is not None else 0
+    report['post_return_displacement']=states[-1]['x']-states[returned]['x'] if returned is not None else None
     (output/'branch-verification.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
     return report

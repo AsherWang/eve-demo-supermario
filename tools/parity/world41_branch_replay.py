@@ -48,6 +48,8 @@ print("BRANCH_REPLAY_COMPLETE\\n");
     traversed=maximum_x is not None and maximum_x >= (branch_rows[0]['x']+171 if target=='underground' else 1328)
     report=dict(traversed=traversed,maximum_branch_x=maximum_x,movie_sha256=sha256_file(args.movie),frames=len(rows),target=target,entered_control=entered,returned_control=returned,
                 minimum_lives=min(x['lives'] for x in rows),death_frames=sum(x['dead'] for x in rows),final=rows[-1],six_gates_passed=False)
+    report['post_return_frames']=len(rows)-1-returned if returned is not None else 0
+    report['post_return_displacement']=rows[-1]['x']-rows[returned]['x'] if returned is not None else None
     report['controller_roundtrip_passed']=returned is not None and report['minimum_lives']==3 and report['death_frames']==0 and traversed
     (out/'summary.json').write_text(json.dumps(report,indent=2)+'\n')
     print(json.dumps(report,indent=2))
