@@ -1429,6 +1429,9 @@ function renderGameScene(g) {
         return;
     }
     if (g.state == "nextStageLoad" && g.stageLoadFrames < 165) {
+        if(isWorld42(g) && g.stageLoadFrames>=162) {
+            screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;
+        }
         // Castle-to-daylight loading first blanks with the old black palette;
         // the destination universal color transfers before entrance sprites.
         if((isWorld41(g) || isWorld51(g) || isWarpDestinationEntry(g)) && "loadingWorldTransition" in g && g.loadingWorldTransition) {
