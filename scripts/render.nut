@@ -617,7 +617,7 @@ function drawTiles(g) {
                     (isWorld24(g)?world24TileTexture(g,tx,ty,tile):
                     (g.level==3?world13TileTexture(g,tx,ty,tile):world14TileTexture(g,tx,ty,tile)));
                 local offsetY=0.0;
-                if((isWorld24(g) || isWorld34(g) || isWorld44(g)) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1) {
+                if((isWorld24(g) || isWorld34(g) || isWorld44(g) || isWorld43(g)) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1) {
                     local offsets=[-1,-3,-5,-6,-6,-7,-7,-7,-6,-5,-4,-3,-1,1,0];
                     local index=g.bump.frame-2;if(index>=offsets.len()) index=offsets.len()-1;
                     offsetY=offsets[index].tofloat();
