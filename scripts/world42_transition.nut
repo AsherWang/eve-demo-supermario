@@ -117,7 +117,7 @@ function updateWorld42Transition(g) {
             // InitializeArea follows the same life-screen and entrance tasks as
             // other normal world transitions, retaining the old timer until setup.
             g.loadingWorldTransition <- true;g.loadingWaited <- true;
-            g.world42WarpLoading <- {interval=g.intervalTimerControl,screenTimer=0};
+            g.world42WarpLoading <- {interval=g.intervalTimerControl,screenTimer=0,sourceUnderground=t.sourceUnderground};
             g.loadingRenderWorld <- 4;g.loadingRenderLevel <- 2;
             g.loadingPlayerBig <- p.big;g.loadingPlayerFire <- p.fire;
             g.loadingRemainingTime <- g.time;
@@ -329,7 +329,10 @@ function drawWorld42WarpLoad(g) {
        !("loadingWorldTransition" in g) || !g.loadingWorldTransition ||
        g.stageLoadFrames>=165) return false;
     local frame=g.stageLoadFrames;
-    if(frame<=3) screenRect(0,0,256,240,0,0,0);
+    if(frame<=3) {
+        local sky="world42WarpLoading" in g && !g.world42WarpLoading.sourceUnderground;
+        screenRect(0,0,256,240,sky?146.0/255:0,sky?144.0/255:0,sky?1.0:0);
+    }
     else if(frame>=162) {
         if(isWarpDestinationEntry(g)) drawWarpDestinationBackground(g);
         else screenRect(0,0,256,240,146.0/255,144.0/255,1.0);
