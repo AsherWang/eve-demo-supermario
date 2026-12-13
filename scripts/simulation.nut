@@ -2591,7 +2591,8 @@ function updateCoinEffect(g, effect, dt) {
             // World 4-2 prepares misc OAM before advancing its frame counter.
             // Both coin producers share the same number origin; the carry
             // adjustment belongs only to the preceding ballistic coin.
-            effect.scorePhaseOffset <- (g.nesFrameCounter&1)+(isWorld42(g)?1:0);
+            local phase=g.nesFrameCounter&1;
+            effect.scorePhaseOffset <- isWorld42(g)?3-phase:phase;
         }
     } else {
         // ProcJumpCoin keeps floatey-number objects screen-relative by adding
