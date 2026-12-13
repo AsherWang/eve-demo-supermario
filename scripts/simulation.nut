@@ -3312,6 +3312,12 @@ function updateNextStageLoad(g) {
         g.player.big = g.loadingPlayerBig;
         g.player.fire = g.loadingPlayerFire;
         startLevel(g, g.world, stage);
+        if(isWorld44(g)) {
+            // InitializeGame retains the entrance acceleration until the
+            // first directional input after the normal 4-3 -> 4-4 load.
+            g.player.movingDir=0;
+            g.player.parityOriginFriction=true;
+        }
         g.soundEvents.clear();
         g.nesFrameCounter = frameCounter;
         g.colorRotateOffset = 0;
