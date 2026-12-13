@@ -552,8 +552,9 @@ function drawWorld21Actors(g,behind) {
                 local y=vine.y-height+i*8;
                 if(y>vine.y || y<0 || y>=239) continue;
                 local flipped=(i&1)!=0;
-                local texture=i==0?assets.world21.vineTop:
-                    (flipped?assets.world21.vineBodyFlipped:assets.world21.vineBody);
+                local vineAssets=isWorld42(g) && g.area=="underground"?assets.world42:assets.world21;
+                local texture=i==0?vineAssets.vineTop:
+                    (flipped?vineAssets.vineBodyFlipped:vineAssets.vineBody);
                 local x=(floor(vine.x-visualCameraX(g)).tointeger()+(flipped?6:0))&255;
                 screenTexture(texture,x,y+1,8,8);
             }
