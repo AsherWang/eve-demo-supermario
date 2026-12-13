@@ -829,7 +829,8 @@ function handlePlayerBackgroundSides(g, p) {
                 // The +13 side probe reaches it one pixel before movePlayerX
                 // sets sidePipeCollision. Let tryWorld12Pipe consume that
                 // contact instead of nudging Mario out of its entry range.
-                if(side==1 && tx==g.sidePipeX && p.grounded && g.input.right &&
+                if(side==1 && tx==g.sidePipeX && p.grounded &&
+                   (isWorld42(g)?p.facing>0:g.input.right) &&
                    ty>=g.world12SidePipeBottomRow-1 &&
                    ty<=g.world12SidePipeBottomRow) return;
                 if(world21AnimatedSpringTile(g,tx,ty)) continue;
@@ -2641,6 +2642,7 @@ function updateCamera(g) {
     local p = g.player;
     local scrollAmount = 0;
     if ((g.state == "playing" || g.state == "pipeDown" ||
+         (isWorld42(g) && g.state=="world12Pipe" && g.world42Transition.phase=="down") ||
          g.flagContactScrollPending ||
          (g.state == "endLevel" && !g.endLevelScrollLocked)) &&
         (!p.dead || p.deadTimer == 0.0) &&

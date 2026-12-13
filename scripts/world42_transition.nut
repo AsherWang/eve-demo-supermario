@@ -37,7 +37,7 @@ function tryWorld42Pipe(g) {
     // PlayerBGCollision selects the pipe only on a side probe of metatile
     // $1f. Landing on its shaft or passing beyond it is not an entrance.
     if((g.stage=="underground" || g.stage=="bonus") && g.sidePipeX>=0 &&
-        p.grounded && g.input.right && p.facing>0 &&
+        p.grounded && p.facing>0 &&
         floor((p.x+13)/16)==g.sidePipeX && mouthContact) {
         beginWorld42Pipe(g,g.stage=="bonus"?"return":"exit","side");return true;
     }
@@ -86,7 +86,7 @@ function updateWorld42Transition(g) {
         if(t.phase=="down") {p.y+=1;t.areaTimer-=1;}
         else world42EntranceControl(g,t.behindPipe || t.phase=="side");
         if((t.phase=="side" || t.phase=="down") && t.areaTimer>0) world42UpdatePipeActors(g);
-        if(t.phase=="side" && g.stage=="underground") {
+        if((t.phase=="side" || t.phase=="down") && g.stage=="underground") {
             local saved=g.state;g.state="playing";
             g.world42.scrollLockedForFrame=g.world42.scrollLocked;
             updateCamera(g);updateVramAreaParserScheduler(g);g.state=saved;
@@ -116,7 +116,7 @@ function updateWorld42Transition(g) {
         g.soundEvents.clear();parityRecordEvent(g,"music","silence");
         p=g.player;g.time=remaining;g.displayTime=remaining;g.gameTimerControl=0;
         p.x=0;p.y=p.big?0:16;p.facing=0;p.grounded=true;p.movingDir=0;
-        p.nesYSpeed=0;p.nesYMoveForce=0;p.nesYDummy=0;t.playerYHigh=0;
+        p.nesXSpeed=0;p.nesYSpeed=0;p.nesYMoveForce=0;p.nesYDummy=0;t.playerYHigh=0;
         p.vineClimbing <- false;p.vineAuto <- false;
         g.nesFrameCounter=0;g.colorRotateOffset=0;g.displayColorPhase=0;
         t.hudTimeReady=false;t.operTask=1;t.engineTask=0;t.phase="screen";
@@ -140,7 +140,7 @@ function updateWorld42Transition(g) {
     } else if(t.phase=="setup") {
         local rising=t.target=="return" || t.target=="exit";
         if(t.target=="underground" && g.time==0) {g.time=401;g.displayTime=401;}
-        resetPlayerForArea(g,g.cameraX+(rising?56:(t.target=="vineWarp"?64:40)),rising?240:32);
+        resetPlayerForArea(g,g.cameraX+(rising?56:(t.target=="vineWarp"?64:(t.target=="bonus"?24:40))),rising?240:32);
         t.playerYHigh=1;p=g.player;p.grounded=true;p.movingDir=0;p.preparedVisible <- false;
         p.fallForce=40;t.engineTask=7;t.phase=rising?"rise":"drop";g.state="world42Entrance";
         if(t.target=="vineWarp") {
@@ -170,6 +170,9 @@ function updateWorld42Transition(g) {
     if(!initialize) g.nesFrameCounter=(g.nesFrameCounter+1)&255;
     if(p.playerAnimTimer>0) p.playerAnimTimer-=1;
     updatePlayerAnimationState(g,false);preparePlayerPresentation(g);
+    // Auto-entry does not latch player A/B. Held buttons become a fresh
+    // control press on the first normal gameplay frame after the pipe.
+    if(t.phase=="done") {g.input.jumpDown=false;g.input.runDown=false;}
     return true;
 }
 
