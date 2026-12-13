@@ -70,9 +70,9 @@ function world42EntranceControl(g,pipe) {
 function updateWorld42Transition(g) {
     if(!("world42Transition" in g)) return false;
     local t=g.world42Transition,p=g.player;
+    t.risePass <- t.phase=="rise";
     if(t.phase=="done") return false;
     if(t.phase=="blockedDestination") return true;
-    t.risePass <- t.phase=="rise";
     if(g.colorPhasePending && g.vramBufferAddrCtrl!=6) {
         g.displayColorPhase=g.pendingColorPhase;g.colorPhasePending=false;
     }
