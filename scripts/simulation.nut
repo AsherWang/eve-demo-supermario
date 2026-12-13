@@ -336,7 +336,7 @@ function updateAreaExitEntrance(g) {
 function updateAreaEntrance(g) {
     g.areaEntranceFrames += 1;
     local frame = g.areaEntranceFrames;
-    if(usesGroundObjectRuntime(g) && g.area=="main" && "returnPage" in groundObjectState(g) && groundObjectState(g).returnPage==10) {
+    if(usesGroundObjectRuntime(g) && g.area=="main" && world21ReturningFromSky(g)) {
         local p=g.player, canonicalY=p.y-(p.big?0:16);
         if(frame==1) {p.grounded=false;p.entranceFalling=true;}
         else if(canonicalY>=48) g.state="playing";

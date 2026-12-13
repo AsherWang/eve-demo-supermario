@@ -282,9 +282,11 @@ function updateWorld21BonusReload(g) {
         if(g.areaReloadTarget=="underground") loadWorld21Underground(g);
         else if(g.areaReloadTarget=="sky") loadWorld21Sky(g);
         else {
-            local page=g.area=="sky"?groundObjectState(g).descriptor.skyReturnPage:groundObjectState(g).descriptor.bonusReturnPage;
+            local fromSky=g.area=="sky";
+            local page=fromSky?groundObjectState(g).descriptor.skyReturnPage:groundObjectState(g).descriptor.bonusReturnPage;
             restoreWorld21Main(g,page);
             g[groundObjectStateKey(g)].returnPage <- page;
+            g[groundObjectStateKey(g)].returnFromSky <- fromSky;
         }
         g[groundObjectStateKey(g)].hudTimeHidden <- true;
         resetWorld21SpriteShuffle(g);
@@ -303,8 +305,8 @@ function updateWorld21BonusReload(g) {
             g.player.vineClimbing <- true;g.player.vineAuto <- false;
             g.player.vineX <- 64.0;g.player.grounded=false;g.state="skyEntrance";
             emitWorld21VineSound(g);
-        } else if("returnPage" in g[groundObjectStateKey(g)] && g[groundObjectStateKey(g)].returnPage==10) {
-            resetPlayerForArea(g,10*256+40,0);g.player.entranceFalling=true;
+        } else if(world21ReturningFromSky(g)) {
+            resetPlayerForArea(g,returnPage*256+40,0);g.player.entranceFalling=true;
             g.player.fallForce=0x28;g.player.parityOriginFriction=true;
             g.state="areaEntrance";
         } else g.state=g.area=="underground"?"areaEntrance":"areaExitEntrance";
@@ -1189,4 +1191,11 @@ function runWorld21SelfTest() {
         "Enter on the title must start a clean three-life World 1-1 game and retain only the top score");
     runWorld21SkySelfTest();
     print("World 2-1 main-route self-test passed.\n");
+}
+
+// A return page identifies a location, not an entrance mode: 4-1 pipe and
+// 2-1/3-1 sky exits all target page ten. Retain the source area explicitly.
+function world21ReturningFromSky(g) {
+    local state=groundObjectState(g);
+    return state!=null && "returnFromSky" in state && state.returnFromSky;
 }

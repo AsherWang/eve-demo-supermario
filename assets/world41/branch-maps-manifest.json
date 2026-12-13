@@ -1,0 +1,23 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "parser_cpu_address": "0x88ae",
+  "captures": [
+    {
+      "name": "underground",
+      "area_pointer": 66,
+      "area_data_address": "0xad7b",
+      "width": 16,
+      "height": 13,
+      "entrance_page": 6,
+      "observed_columns": 24,
+      "cloud_override": 0,
+      "columns_sha256": "18a8fc4a3ac319daa863ad24b67d8d70a55249c55e218b3abbf57563a8bbb068",
+      "stdout_sha256": "18365e8c4291e0d7098ada0851c4de929d4780b34efd15a4b6df24874b9619e5",
+      "script_sha256": "a040a725e99c524c53f9832eac0f15606b6f8eabe3e774e1cb764731e2290914",
+      "scope": "bonus-entry window; not whole shared area"
+    }
+  ],
+  "fixture_player_above_terrain": true,
+  "runtime_connected": false,
+  "output_sha256": "1c8e2e8e4a0b2dc22c9c2161020865bda093372983f1de26badd5f90a8d0cf21"
+}

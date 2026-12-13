@@ -16,7 +16,7 @@ LEVEL_DATA <- [
     {world=3, stage=2, checkpointPage=6, load=function(g) {startWorld32(g);}},
     {world=3, stage=3, checkpointPage=4, load=function(g) {startWorld33(g);}},
     {world=3, stage=4, checkpointPage=0, load=function(g) {startWorld34(g);}},
-    {world=4, stage=1, checkpointPage=0, load=function(g) {startWorld41(g);}}
+    {world=4, stage=1, checkpointPage=6, load=function(g) {startWorld41(g);}}
 ];
 
 function getLevelData(world, stage) {

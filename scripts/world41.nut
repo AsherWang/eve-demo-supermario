@@ -1,15 +1,20 @@
-// Authentic World 4-1 entrance dependency for the World 3-4 ending.
-// Lakitu/Spiny and bonus routes are not implemented here; this is only
-// the authentic entrance dependency for a completed World 3-4 transition.
+// World 4-1 course and ROM-derived underground bonus room.
+// Whole-course acceptance remains pending while Lakitu/Spiny is integrated.
 dofile("scripts/generated/world41_data.nut");
 dofile("scripts/generated/world41_map.nut");
+dofile("scripts/generated/world41_branch_maps.nut");
 function isWorld41(g) {return g.world==4 && g.level==1;}
 function world41LevelDescriptor() {
     return {world=4,level=1,stage="world41",metatiles=ROM_WORLD_4_1_METATILES,
         blocks=ROM_WORLD_4_1_BLOCKS,enemies=ROM_WORLD_4_1_ENEMIES,
-        entry={x=40,y=176},goal={flagColumn=225,castleColumn=229},time=400};
+        entry={x=40,y=176},goal={flagColumn=225,castleColumn=229},time=400,
+        groundObjectRuntime=true,checkpoint={cameraThreshold=1536,page=6},
+        undergroundMetatiles=ROM_WORLD_4_1_UNDERGROUND_METATILES,
+        undergroundBlocks=ROM_WORLD_4_1_UNDERGROUND_BLOCKS,
+        undergroundEntrancePage=6,bonusPipeColumn=132,bonusPipeRow=9,bonusReturnPage=10};
 }
 function loadWorld41Assets() {
+    loadWorld21Assets();
     if("world41" in assets) return;
     local metatiles={};
     foreach(column in ROM_WORLD_4_1_METATILES) foreach(meta in column)
@@ -60,6 +65,13 @@ function startWorld41(g) {
 
 function world41TileTexture(g,tx,ty,tile) {
     if(ty<2 || ty>=15 || tx<0 || tx>=g.areaWidth) return null;
+    if(g.area=="underground") {
+        local localX=tx-g.world41.descriptor.undergroundEntrancePage*16;
+        if(localX<0 || localX>=ROM_WORLD_4_1_UNDERGROUND_METATILES.len()) return null;
+        local meta=ROM_WORLD_4_1_UNDERGROUND_METATILES[localX][ty-2];
+        if(meta==0 || meta==0xc2) return null;
+        return meta in assets.world12.metatiles?assets.world12.metatiles[meta]:tileTexture(g,tile);
+    }
     local meta=ROM_WORLD_4_1_METATILES[tx][ty-2];
     if(meta==0 || meta==0x24 || meta==0x25 || meta==0x5f || meta==0x60) return null;
     if(tile!=g.world41.baseTiles[tileIndex(tx,ty)]) return tileTexture(g,tile);
@@ -67,3 +79,10 @@ function world41TileTexture(g,tx,ty,tile) {
     return meta in assets.world41.metatiles?assets.world41.metatiles[meta]:null;
 }
 
+
+// Offline origin fields checked against World 4-1's first controllable ROM
+// frame. Normal campaign entry uses the loader rather than this test adapter.
+function initializeWorld41Parity(g) {
+    initializeWorld21Parity(g);
+    initializeWorld21Checkpoint(g,0,(g.nesFrameCounter+255)&255);
+}

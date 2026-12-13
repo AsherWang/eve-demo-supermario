@@ -108,6 +108,14 @@ eve_init = function() {
                 initializeWorld21Checkpoint(game,PARITY_CHECKPOINT_PAGE,(game.nesFrameCounter+255)&255);
         }
     }
+    if(parityIsEnabled() && "PARITY_START_WORLD" in getroottable() && PARITY_START_WORLD==4) {
+        startLevel(game,4,PARITY_START_LEVEL);
+        if(PARITY_START_LEVEL==1) {
+            initializeWorld41Parity(game);
+            if("PARITY_CHECKPOINT_PAGE" in getroottable() && PARITY_CHECKPOINT_PAGE>0)
+                initializeWorld21Checkpoint(game,PARITY_CHECKPOINT_PAGE,(game.nesFrameCounter+255)&255);
+        }
+    }
     if(config.previewScenario=="world23-route") startLevel(game,2,3);
     if(config.previewScenario=="world24-route") startLevel(game,2,4);
     if(config.previewScenario=="world22-route") startLevel(game,2,2);
