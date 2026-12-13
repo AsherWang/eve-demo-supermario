@@ -13,6 +13,7 @@ def main():
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--movie',type=Path)
     parser.add_argument('--prefix',type=Path,help='Replay controller prefix, then continue the policy')
+    parser.add_argument('--controller',type=Path,help='Controller-only Squirrel policy exposing world42RouteControl(g)')
     parser.add_argument('--frames',type=int,default=5000)
     parser.add_argument('--lookahead',type=int,default=36)
     parser.add_argument('--jump-hold',type=int,default=24)
@@ -21,13 +22,17 @@ def main():
     movie=load_movie(args.movie or args.prefix) if args.movie or args.prefix else None
     masks=expand_input_masks(movie) if movie else []
     frames=len(masks) if args.movie else args.frames
-    source=PRELUDE+'''
+    controller=args.controller.read_text(encoding='utf-8') if args.controller else 'function world42RouteControl(g) {return -1;}'
+    (out/'controller.nut').write_text(controller,encoding='utf-8')
+    source=PRELUDE+controller+'''
 local g=createGame();initializeWorld42Parity(g);parityInitialize(g);
 local supplied='''+json.dumps(masks)+''';
 local jumpLeft=0,destinationControlFrames=0;
 for(local frame=0;frame<'''+str(frames)+''';frame+=1) {
     local mask=0,p=g.player;
+    local custom=frame<supplied.len()?-1:world42RouteControl(g);
     if(frame<supplied.len()) mask=supplied[frame];
+    else if(custom>=0) mask=custom;
     else if(g.state=="playing") {
         mask=130;
         if(jumpLeft>0) {mask=131;jumpLeft-=1;}
@@ -45,9 +50,10 @@ for(local frame=0;frame<'''+str(frames)+''';frame+=1) {
             }
         }
     }
-    if(frame==0) g.nesFrameCounter=(g.nesFrameCounter+1)&255;
-    else {parityApplyMask(g,mask);simulateFixed(g,FIXED_DT);}
+    if(frame>0) {parityApplyMask(g,mask);simulateFixed(g,FIXED_DT);}
     g.input.jumpQueued=false;g.input.fireQueued=false;g.input.resetQueued=false;
+    print("STATE "+parityStateJson(g,frame)+"\\n");
+    foreach(plant in g.plants) if(plant.active) print("PLANT "+frame+" "+plant.x+" "+plant.y+" "+plant.slot+" "+plant.timer+" "+(plant.moving?1:0)+"\\n");
     print("ROUTE "+frame+" "+mask+" "+g.world+" "+g.level+" "+g.stage+" "+g.state+" "+g.lives+" "+g.player.x+" "+g.player.y+" "+(g.player.grounded?1:0)+"\\n");
     if((g.level!=2 || g.world!=4) && g.state=="playing") destinationControlFrames+=1;
     if(g.player.dead || destinationControlFrames>=40) break;
@@ -58,6 +64,7 @@ print("WORLD42_ROUTE_COMPLETE\\n");
     result=subprocess.run([str(tool_path('eve')),'run','--no-window','-r',str(script)],
         cwd=project,capture_output=True,text=True,timeout=120)
     (out/'engine.log').write_text(result.stdout+'\n'+result.stderr,encoding='utf-8')
+    (out/'state.jsonl').write_text(''.join(line[6:]+'\n' for line in result.stdout.splitlines() if line.startswith('STATE ')),encoding='utf-8')
     rows=[]
     for line in result.stdout.splitlines():
         if not line.startswith('ROUTE '):continue
