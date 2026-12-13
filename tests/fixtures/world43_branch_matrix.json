@@ -1,0 +1,138 @@
+{
+  "schema": "smb-world43-branch-matrix-v1",
+  "world": 4,
+  "level": 3,
+  "area_pointer": 44,
+  "area_number": 3,
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "area_stream_cpu_address": "0xa88f",
+  "enemy_stream_cpu_address": "0x9fa9",
+  "bonus_area_links": [],
+  "enemy_objects": [
+    {
+      "offset": 0,
+      "x": 448,
+      "row": 7,
+      "id": "0x3",
+      "secondary_hard": false
+    },
+    {
+      "offset": 2,
+      "x": 464,
+      "row": 7,
+      "id": "0x3",
+      "secondary_hard": false
+    },
+    {
+      "offset": 4,
+      "x": 576,
+      "row": 2,
+      "id": "0xf",
+      "secondary_hard": false
+    },
+    {
+      "offset": 6,
+      "x": 624,
+      "row": 10,
+      "id": "0x3",
+      "secondary_hard": false
+    },
+    {
+      "offset": 8,
+      "x": 768,
+      "row": 5,
+      "id": "0x24",
+      "secondary_hard": false
+    },
+    {
+      "offset": 10,
+      "x": 880,
+      "row": 8,
+      "id": "0x24",
+      "secondary_hard": false
+    },
+    {
+      "offset": 12,
+      "x": 928,
+      "row": 6,
+      "id": "0x25",
+      "secondary_hard": false
+    },
+    {
+      "offset": 14,
+      "x": 992,
+      "row": 4,
+      "id": "0x25",
+      "secondary_hard": false
+    },
+    {
+      "offset": 16,
+      "x": 1088,
+      "row": 11,
+      "id": "0x3",
+      "secondary_hard": false
+    },
+    {
+      "offset": 18,
+      "x": 1248,
+      "row": 3,
+      "id": "0x3",
+      "secondary_hard": false
+    },
+    {
+      "offset": 20,
+      "x": 1280,
+      "row": 5,
+      "id": "0x24",
+      "secondary_hard": false
+    },
+    {
+      "offset": 22,
+      "x": 1408,
+      "row": 9,
+      "id": "0x24",
+      "secondary_hard": false
+    },
+    {
+      "offset": 24,
+      "x": 1456,
+      "row": 5,
+      "id": "0x24",
+      "secondary_hard": false
+    },
+    {
+      "offset": 26,
+      "x": 1536,
+      "row": 9,
+      "id": "0x24",
+      "secondary_hard": false
+    },
+    {
+      "offset": 28,
+      "x": 1632,
+      "row": 5,
+      "id": "0x24",
+      "secondary_hard": false
+    },
+    {
+      "offset": 30,
+      "x": 1728,
+      "row": 9,
+      "id": "0x24",
+      "secondary_hard": false
+    },
+    {
+      "offset": 34,
+      "x": 2176,
+      "row": 5,
+      "id": "0x25",
+      "secondary_hard": false
+    }
+  ],
+  "route_requirements": [
+    "normal entrance to flagpole, settlement and controllable World 4-4",
+    "all reachable item blocks and coins",
+    "scale pairs and vertical platforms"
+  ],
+  "strict_accepted": false
+}

@@ -1,0 +1,22 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "parser_cpu_address": "0x88ae",
+  "world": 4,
+  "stage": 3,
+  "area_pointer": 44,
+  "area_data_address": "0xa891",
+  "width": 164,
+  "height": 13,
+  "columns": 164,
+  "capture_mode": "continuous-forward-with-verified-tail",
+  "tail_overlap_columns": [],
+  "fixture_player_above_terrain": true,
+  "runtime_implemented": false,
+  "output": "scripts/generated/world43_map.nut",
+  "output_sha256": "e0b124cb1528814331485adc275522950660aa965d2677543105875a75589a95",
+  "capture_script_sha256": "6db247b4ac3bfea047d83e62648688d1a43a2963a25ad9d75d015183426986df",
+  "columns_sha256": "9c0239dd323a4dc6b3a81e6721c2b561ed059cb0c59fd87b89bdd24221e84f82",
+  "tail_columns_sha256": null,
+  "tail_capture_script_sha256": null,
+  "generator_sha256": "7a734209172f3866af28830986acf822de11fcb6b7f047c6448320b66ec911c7"
+}
