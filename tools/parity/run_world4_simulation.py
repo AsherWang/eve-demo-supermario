@@ -2,7 +2,7 @@
 This diagnoses fixed controller routes, not image or audio parity.
 """
 from pathlib import Path
-import argparse,json,subprocess
+import argparse,json,subprocess,shutil
 from common import load_movie,expand_input_masks,sha256_file,tool_path
 ROOT=Path(__file__).resolve().parents[2]
 def main():
@@ -12,10 +12,14 @@ def main():
  args=p.parse_args();movie=load_movie(args.movie)
  if movie.get('world')!=4 or movie.get('level') not in (1,2,3,4):p.error('World 4 movie required')
  out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
+ runtime=out/'runtime';runtime.mkdir()
+ shutil.copy2(ROOT/'main.nut',runtime/'main.nut');shutil.copytree(ROOT/'scripts',runtime/'scripts')
  stage=movie['level'];setup=f'local g=createGame();startLevel(g,4,{stage});\n'
  if not args.normal_start:
   if stage==1:setup+='initializeWorld41Parity(g);\n'
-  if stage==2:raise ValueError('4-2 CPU origin adapter must be explicitly integrated before replay')
+  if stage==2:
+   if movie.get('origin')!='normal-entrance':raise ValueError('4-2 requires normal entrance')
+   setup+='initializeWorld42Parity(g);\n'
   setup+='g.player.parityOriginFriction=true;\n'
  source="""eve_init <- function() {};eve_update <- function(dt) {};eve_render <- function() {};eve_quit <- function() {};
 dofile("main.nut");loadTexture=function(path){return path;};loadAssets();PARITY_MOVIE_ENABLED=false;
@@ -31,7 +35,7 @@ print("SIMULATION_COMPLETE\\n");
 """
  source=source.replace('ADVANCE','simulateFixed(g,FIXED_DT);' if args.normal_start else 'if(f==0) g.nesFrameCounter=(g.nesFrameCounter+1)&255;else simulateFixed(g,FIXED_DT);')
  script=out/'replay.nut';script.write_text(source,encoding='utf-8',newline='\n')
- r=subprocess.run([str(tool_path('eve')),'run','--no-window','-r',str(script)],cwd=ROOT,capture_output=True,text=True,timeout=120)
+ r=subprocess.run([str(tool_path('eve')),'run','--no-window','-r',str(script)],cwd=runtime,capture_output=True,text=True,timeout=120)
  (out/'engine.log').write_text(r.stdout+'\n'+r.stderr,encoding='utf-8')
  states=[json.loads(line[6:]) for line in r.stdout.splitlines() if line.startswith('STATE ')]
  routes=[line.split()[1:] for line in r.stdout.splitlines() if line.startswith('ROUTE ')]
