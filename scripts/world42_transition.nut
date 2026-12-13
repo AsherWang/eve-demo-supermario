@@ -217,7 +217,11 @@ function updateWorld42Climbing(g,sharedClimbing) {
     return result;
 }
 
-function world42UpdateWarpActivation(g) {g.world42.warpDisplay=g.world42.warpActive;}
+function world42UpdateWarpActivation(g) {
+    g.world42.warpDisplay=g.world42.warpActive;
+    foreach(plant in g.plants)
+        if("warpRetiredFrames" in plant && plant.warpRetiredFrames>0) plant.warpRetiredFrames-=1;
+}
 
 function world42ParseAreaColumn(g,task) {
     if(task!=7 && task!=3) return;
@@ -230,7 +234,8 @@ function world42ParseAreaColumn(g,task) {
         g.world42.scrollLocked=!g.world42.scrollLocked;
         g.world42.warpActive=true;
         foreach(plant in g.plants) {
-            plant.warpRetired <- plant.active;plant.active=false;plant.retired=true;
+            // Both the prepared page and the DMA page retain the last pose.
+            plant.warpRetiredFrames <- plant.active?2:0;plant.active=false;plant.retired=true;
         }
     }
 }
