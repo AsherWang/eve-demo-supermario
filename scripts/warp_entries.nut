@@ -69,6 +69,20 @@ function startWarpDestination(g,world) {
     g.state="playing";g.stateTimer=0.0;g.checkpointPage=0;
     g.time=descriptor.time;g.displayTime=descriptor.time;g.gameTimerControl=23;g.hurryActive=false;
     g.soundEvents.append("resume_music");
+    primeWarpDestinationEnemyEntry(g);
+}
+
+function primeWarpDestinationEnemyEntry(g) {
+    // InitializeGame, PlayerEntrance, then the first control observation each
+    // run the ordinary enemy-slot dispatcher. Admit the ROM's x=288 beetle and
+    // let its real two movement passes happen before presenting the entrance.
+    // This is loader behavior for every destination, not a movie-time patch.
+    local counter=g.nesFrameCounter;
+    for(local pass=0;pass<3;pass+=1) {
+        g.nesFrameCounter=(counter+254+pass)&255;
+        updateGoombas(g,FIXED_DT);
+    }
+    g.nesFrameCounter=counter;
 }
 
 function warpDestinationTileTexture(g,tx,ty,tile) {

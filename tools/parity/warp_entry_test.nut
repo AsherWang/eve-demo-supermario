@@ -6,6 +6,8 @@ foreach(world in [6,7,8]) foreach(power in [0,1,2]) {
     requireSelfTest(isWarpDestinationEntry(g) && g.areaWidth==48 && g.warpEntry.descriptor.entryOnly &&
         g.player.big==(power>0) && g.player.fire==(power==2) && g.score==12300 && g.coins==21 && g.lives==3,
         "warp entrance preserves powers/progress and declares only 48 columns");
+    if(world==8) requireSelfTest(g.goombas[0].awake && g.goombas[0].slot==0 && g.goombas[0].x==287,
+        "original first-control origin has already admitted and moved its Buzzy Beetle");
     local x=g.player.x;g.input.right=true;
     for(local f=0;f<40;f+=1) simulateFixed(g,FIXED_DT);
     requireSelfTest(g.state=="playing" && !g.player.dead && g.player.x>x && g.world==world,
