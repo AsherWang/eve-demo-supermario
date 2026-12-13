@@ -440,6 +440,13 @@ function retireWorld21Springs(g) {
 }
 
 function updateWorld21Actors(g) {
+    local counter=g.nesFrameCounter;
+    if(isWorld42(g)) g.nesFrameCounter=(counter+1)&255;
+    updateWorld21ActorsFrame(g);
+    g.nesFrameCounter=counter;
+}
+
+function updateWorld21ActorsFrame(g) {
     if(isWorld42(g)) world42UpdateWarpActivation(g);
     retireWorld21Plants(g);
     retireWorld21Springs(g);
@@ -527,7 +534,7 @@ function drawWorld21Actors(g,behind) {
         // win its sprite priority until the replacement metatile is written.
         if(g.bump.active && g.bump.tile==TILE_BRICK_VINE && g.bump.frame>1) {
             local offset=world21BlockBumpOffset(g);
-            worldTexture(g,assets.tiles.used,g.bump.tx*16.0,g.bump.ty*16.0+offset,16,16);
+            worldTexture(g,isWorld42(g)?world42BlockSpriteTexture(g,TILE_USED):assets.tiles.used,g.bump.tx*16.0,g.bump.ty*16.0+offset,16,16);
         }
         foreach(plant in g.plants) if(plant.active) {
             oamBase=world21OamOffset(g,plant.slot);
@@ -535,7 +542,8 @@ function drawWorld21Actors(g,behind) {
             local frame="displayGfxFrame" in plant?plant.displayGfxFrame:
                 (g.player.dead?0:((counter&8)==0?1:0));
             local y="displayY" in plant?plant.displayY:plant.y;
-            screenOamTexture(assets.world21.plants[frame],plant.x-visualCameraX(g),y+1,16,24);
+            local textures=isWorld42(g) && g.area=="underground"?assets.world12.plants:assets.world21.plants;
+            screenOamTexture(textures[frame],plant.x-visualCameraX(g),y+1,16,24);
         }
         foreach(vine in groundObjectState(g).vines) if(("displayHeight" in vine?vine.displayHeight:vine.height)>=8 &&
             (!("displayActive" in vine) || vine.displayActive))

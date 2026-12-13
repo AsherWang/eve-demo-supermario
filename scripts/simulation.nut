@@ -705,6 +705,7 @@ function movePlayerX(g, p, dt) {
 
 function movePlayerY(g, p, dt, fallingOrStationary = false) {
     local nextY = p.y + p.vy * dt;
+    if(isWorld42(g)) p.world42CollisionY <- nextY;
     p.grounded = false;
     p.headCollision = false;
     p.headCollisionSpeed = 0;
@@ -1255,6 +1256,10 @@ function updatePlayer(g, dt) {
     p.nesXScroll = (springActive?world21SpringControl(g):deltaX) + pendingPlatformXScroll;
     p.vx = deltaX / dt;
     movePlayerX(g, p, dt);
+    if(isWorld42(g)) {
+        // BoundingBoxCore precedes PlayerBGCollision in PlayerCtrlRoutine.
+        p.world42CollisionX <- p.x;p.world42CollisionY <- p.y;
+    }
     if (p.vx == 0.0 && deltaX != 0) {
         p.nesXSpeed = 0;
         if (!("sidePipeCollision" in p) || !p.sidePipeCollision) {
@@ -2400,12 +2405,14 @@ function updateGoombasFrame(g, dt) {
         }
         // ROM edges are inclusive: small Mario [$03,$14,$0d,$20]
         // and Goomba [$03,$0e,$0d,$14], relative to their ROM origins.
+        local collisionX=isWorld42(g) && "world42CollisionX" in p?p.world42CollisionX:p.x;
+        local collisionY=isWorld42(g) && "world42CollisionY" in p?p.world42CollisionY:p.y;
         local tallPlayer=p.big && !p.crouching;
-        local playerBoxY = floor(p.y) + (tallPlayer ? 8.0 : 4.0);
+        local playerBoxY = floor(collisionY) + (tallPlayer ? 8.0 : 4.0);
         local playerBoxHeight = tallPlayer ? 25.0 : 13.0;
         local enemyBoxY = e.kind == "goomba" ? floor(e.y) + 4.0 : floor(e.y) + 9.0;
         local enemyBoxHeight = e.kind == "goomba" ? 7.0 : 13.0;
-        local playerBoxX=floor(p.x)+(tallPlayer?2.0:3.0),playerBoxWidth=tallPlayer?13.0:11.0;
+        local playerBoxX=floor(collisionX)+(tallPlayer?2.0:3.0),playerBoxWidth=tallPlayer?13.0:11.0;
         local enemyBoxX=floor(e.x)+3.0,enemyBoxWidth=11.0;
         if(e.kind=="koopa") {
             // TallBBox ($03) is relative to the ROM origin, which stays at
@@ -2417,8 +2424,8 @@ function updateGoombasFrame(g, dt) {
             enemyBoxY=floor(e.y)-(shell?10.0:0.0)+9.0;
             enemyBoxHeight=13.0;enemyBoxX=floor(e.x)+2.0;enemyBoxWidth=13.0;
             local tall=p.big && !p.crouching;
-            playerBoxX=floor(p.x)+(tall?2.0:3.0);playerBoxWidth=tall?13.0:11.0;
-            playerBoxY=floor(p.y)+(tall?8.0:4.0);
+            playerBoxX=floor(collisionX)+(tall?2.0:3.0);playerBoxWidth=tall?13.0:11.0;
+            playerBoxY=floor(collisionY)+(tall?8.0:4.0);
             playerBoxHeight=tall?25.0:13.0;
         }
         local touching=overlaps(playerBoxX,playerBoxY,playerBoxWidth,playerBoxHeight,

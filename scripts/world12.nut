@@ -433,8 +433,10 @@ function updateWorld12Actors(g) {
             // Piranhas use bounding-box control 9: inclusive [$03,$0e,$0d,$14].
             // PlayerEnemyCollision only runs on even FrameCounter passes.
             local tall=p.big && !p.crouching;
+            local collisionX=isWorld42(g) && "world42CollisionX" in p?p.world42CollisionX:p.x;
+            local collisionY=isWorld42(g) && "world42CollisionY" in p?p.world42CollisionY:p.y;
             touchingPlant=g.state=="playing" && (g.nesFrameCounter&1)==0 && overlaps(
-                floor(p.x)+(tall?2:3),floor(p.y)+(tall?8:4),tall?13:11,tall?25:13,
+                floor(collisionX)+(tall?2:3),floor(collisionY)+(tall?8:4),tall?13:11,tall?25:13,
                 floor(plant.x)+3,floor(plant.y)+14,11,7);
         }
         if(plant.active && plant.y<plant.baseY && !p.dead && touchingPlant) {

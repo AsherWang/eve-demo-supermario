@@ -606,6 +606,8 @@ function drawTiles(g) {
                         world21TileTexture(g,tx,ty,g.bump.tile);
                     if(original!=null) worldTexture(g,original,tx*16.0,ty*16.0,16,16);
                 }
+                if(isWorld42(g) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1)
+                    texture=world42BlockSpriteTexture(g,tile);
                 if(texture!=null && !vineBump) worldTexture(g,texture,tx*16.0,ty*16.0+offsetY,16,16);
                 continue;
             }
