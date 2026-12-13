@@ -1,0 +1,60 @@
+{
+  "schema": "world44-route-evidence-v1",
+  "whole_level_accepted": false,
+  "remaining": "maze failure lanes and repeated-rewind full six-gate coverage",
+  "routes": {
+    "world-4-4-correct-clear": {
+      "frames": 2117,
+      "six_gates_passed": true,
+      "source_commit": "d368dd1",
+      "report_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world44-strict-06\\artifacts\\reports\\world-4-4-correct-clear",
+      "movie_sha256": "3824c740a02982f0321d8dc97d856e2a9bdf3be07b55251bc084ae3dae215762",
+      "frozen_files_sha256": "b4409bb1089c2ed6a8962619d8efffc48dc8fed70b88d9233f3eadf807ccfae2",
+      "reports": {
+        "apu-report.json": "04eb24f81f96ad7400d887248409ca5856afe43e62310912842174b04d8d3b27",
+        "artifact-report.json": "322ab1bad061b83b115a8ffbfc2c112183b2648bc90a840cb2b182e7de567ef8",
+        "audio-report.json": "7de89776c783c9615977543580ce545e30815dbb0a2f045fb65b7ad7f844ef6b",
+        "event-report.json": "3bcc72c9d6b6254eadc6d6ffbe81155ec19d6a042203302bc4655bbbcb52c6c6",
+        "report.json": "3830dd6521116e0f824b2b6e2ef2e4eceb863faf797ddfbec8b784a94a852d67",
+        "state-report.json": "20a386bbc7385588d3e772a1893d3195dba5b469ec2688957b71566c1855cb60",
+        "summary.json": "46f149d203dd6837aa4ef0acea79503111865ca1fe4388b874bd0ae3343d7d2b"
+      },
+      "route_verification": {
+        "schema": "world44-original-route-v1",
+        "passed": true,
+        "movie_sha256": "3824c740a02982f0321d8dc97d856e2a9bdf3be07b55251bc084ae3dae215762",
+        "frames": 2117,
+        "maze_decisions": [
+          {
+            "frame": 424,
+            "page": 5,
+            "correct": true,
+            "y": 64,
+            "player_state": 0
+          },
+          {
+            "frame": 924,
+            "page": 9,
+            "correct": true,
+            "y": 176,
+            "player_state": 0
+          }
+        ],
+        "expected_maze_decisions": [
+          {
+            "page": 5,
+            "correct": true
+          },
+          {
+            "page": 9,
+            "correct": true
+          }
+        ],
+        "death_or_life_loss_frames": [],
+        "restored_5_1_control_frame": 2079,
+        "final_x": 64,
+        "strict_six_gates_claimed": false
+      }
+    }
+  }
+}

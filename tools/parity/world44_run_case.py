@@ -49,7 +49,7 @@ def main():
     elif args.mode=='reference':
         # Direct producer needs an outer lock; run_case already owns its lock.
         from world23_capture_lock import capture_lock
-        command=[sys.executable,str(reference),'--rom',str(args.rom.resolve()),'--movie',str(movie),'--output',str(out/'reference')]
+        command=[sys.executable,str(runtime/'tools/parity/run_reference.py'),'--rom',str(args.rom.resolve()),'--movie',str(movie),'--output',str(out/'reference')]
         with capture_lock('world44-reference',wait_seconds=1800):
             result=subprocess.run(command,cwd=runtime,env=env)
     else:

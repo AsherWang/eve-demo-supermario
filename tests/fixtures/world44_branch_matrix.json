@@ -28,34 +28,66 @@
   "required_routes": [
     {
       "id": "correct-clear",
-      "description": "Normal entrance, both correct grounded paths, axe, rescue, 5-1 control",
+      "description": "Both grounded correct lanes, axe/rescue and 5-1 movement",
+      "strict_six_gates": "passed: world44-strict-06, 2117 frames"
+    },
+    {
+      "id": "first-lower-recover",
+      "description": "First lower grounded lane fails; recover and clear",
       "strict_six_gates": "pending"
     },
     {
-      "id": "first-wrong-height-recover",
-      "description": "First upper-path decision at wrong height, four-page rewind, recover and clear",
+      "id": "first-loop-recover",
+      "description": "Airborne first decision fails; recover and clear",
       "strict_six_gates": "pending"
     },
     {
-      "id": "first-airborne-recover",
-      "description": "First decision at correct height while airborne, rewind, recover and clear",
+      "id": "second-upper-recover",
+      "description": "Second upper grounded lane fails; recover and clear",
       "strict_six_gates": "pending"
     },
     {
-      "id": "second-wrong-height-recover",
-      "description": "Second lower-path decision at wrong height, rewind, recover and clear",
+      "id": "second-middle-recover",
+      "description": "Second middle grounded lane fails; recover and clear",
       "strict_six_gates": "pending"
     },
     {
-      "id": "second-airborne-recover",
-      "description": "Second decision at correct height while airborne, rewind, recover and clear",
+      "id": "second-loop-recover",
+      "description": "Jumping from the correct lower lane fails the second decision; recover and clear",
       "strict_six_gates": "pending"
     },
     {
       "id": "repeated-loops-recover",
-      "description": "Repeated failed decisions preserve timer, lives and stream/scroll state; then clear",
+      "description": "Multiple failures before successful correction and full clear",
       "strict_six_gates": "pending"
     }
   ],
-  "acceptance": "pending; matrix is a requirement, not evidence"
+  "acceptance": "pending; matrix is a requirement, not evidence",
+  "reachable_ground_lanes": {
+    "first": {
+      "upper": {
+        "canonical_y": 64,
+        "correct": true
+      },
+      "lower": {
+        "canonical_y": 176,
+        "correct": false
+      }
+    },
+    "second": {
+      "upper": {
+        "canonical_y": 64,
+        "correct": false
+      },
+      "middle": {
+        "canonical_y": 128,
+        "correct": false
+      },
+      "lower": {
+        "canonical_y": 176,
+        "correct": true
+      }
+    }
+  },
+  "predicate_unit_scope": "Exact-height airborne cases are explicit mechanics checks; route reachability must be demonstrated by controller input and is not assumed from injected unit states."
 }
