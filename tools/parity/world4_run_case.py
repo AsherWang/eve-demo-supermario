@@ -16,6 +16,7 @@ def main():
     p.add_argument('--movie',type=Path,required=True)
     p.add_argument('--rom',type=Path,required=True)
     p.add_argument('--output',type=Path,required=True)
+    p.add_argument('--reference',type=Path,help='Reuse a complete original capture of the identical movie')
     a=p.parse_args()
     movie=json.loads(a.movie.read_text(encoding='utf-8'))
     if movie.get('world')!=4 or movie.get('level') not in (1,2,3,4):
@@ -35,10 +36,24 @@ def main():
               for f in frozen.rglob('*') if f.is_file()}
     (out/'frozen-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8',newline='\n')
     print('Frozen runtime and tool snapshot: '+str(frozen),flush=True)
+    # Reuse only byte-identical movie captures; every gate still runs afresh.
+    reference=a.reference.resolve() if a.reference else None
+    if reference:
+        metadata=json.loads((reference/'manifest.json').read_text(encoding='utf-8'))
+        if metadata['movie_sha256']!=hashlib.sha256(movie_path.read_bytes()).hexdigest():
+            raise ValueError('Reference movie hash differs; capture the original again')
+        shutil.copytree(reference,out/'capture/reference'/movie['name'])
     # Import main directly so the wrapper owns exactly one long queue wait.
-    runner="import sys;sys.path.insert(0,'tools/parity');import run_case;from world23_capture_lock import capture_lock\nwith capture_lock('world4-strict-six-gate',wait_seconds=1800):\n raise SystemExit(run_case.main())"
+    runner="import sys,subprocess;sys.path.insert(0,'tools/parity');import run_case;from world23_capture_lock import capture_lock\nwith capture_lock('world4-strict-six-gate',wait_seconds=1800):\n"
+    if reference:
+        actual=[sys.executable,str(frozen/'tools/parity/run_actual.py'),
+                '--movie',str(movie_path),'--output',str(out/'capture/actual'/movie['name']),
+                '--project',str(frozen),'--timeout','600']
+        runner+=' subprocess.run('+repr(actual)+',check=True)\n'
+    runner+=' raise SystemExit(run_case.main())'
     command=[sys.executable,'-c',runner,
              '--rom',str(a.rom.resolve()),'--movie',str(movie_path),
              '--artifacts',str(out/'capture'),'--actual-timeout','600']
+    if reference:command.append('--skip-runs')
     return subprocess.call(command,cwd=frozen)
 if __name__=='__main__':raise SystemExit(main())
