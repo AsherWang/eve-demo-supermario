@@ -952,11 +952,11 @@ function drawEnemy(g, e) {
 function drawFlag(g) {
     renderOffsetY=g.displayBackgroundYOffset;
     for (local y = 48.0; y <= 176.0; y += 16.0)
-        worldTexture(g, (isWorld31(g)?assets.world31.metatiles[0x25]:(isWorld32(g)?world32FlagpoleTexture(false):assets.scenery.flagShaft)), g.flagX, y, 16.0, 16.0);
+        worldTexture(g, (isWorld43(g)?assets.world43.metatiles[0x25]:isWorld31(g)?assets.world31.metatiles[0x25]:(isWorld32(g)?world32FlagpoleTexture(false):assets.scenery.flagShaft)), g.flagX, y, 16.0, 16.0);
     // The flagpole-ball metatile stores its eight visible scanlines in the
     // lower half of a 16px canvas.  FlagpoleObject places that metatile at
     // row 2, so its visible outline starts at y=40.
-    worldTexture(g, (isWorld31(g)?assets.world31.metatiles[0x24]:(isWorld32(g)?world32FlagpoleTexture(true):assets.scenery.flagBall)), g.flagX, 32.0, 16.0, 16.0);
+    worldTexture(g, (isWorld43(g)?assets.world43.metatiles[0x24]:isWorld31(g)?assets.world31.metatiles[0x24]:(isWorld32(g)?world32FlagpoleTexture(true):assets.scenery.flagBall)), g.flagX, 32.0, 16.0, 16.0);
     renderOffsetY=0.0;
     // OAM Y is the scanline immediately above a sprite.  EnemyGfxHandler
     // writes the flag at g.flagY, and the PPU exposes its first pixel at +1.

@@ -2353,7 +2353,7 @@ function updateGoombas(g, dt) {
             // EnemiesAndLoopsCore skips empty slots during area-parser task 7.
             // Active actors still move; only stream admission waits for the
             // next pass, using that pass's current screen-right boundary.
-            if(usesGroundObjectRuntime(g) && (g.vramAreaParserTask & 7)==7) continue;
+            if((usesGroundObjectRuntime(g) || isWorld43(g)) && (g.vramAreaParserTask & 7)==7) continue;
             if(usesGroundObjectRuntime(g) && e.groupIndex>0 && !e.groupCommand.started) continue;
             local triggerX = e.groupIndex >= 0 ? e.groupCommandX : e.x;
             // The parser adds $30 to ScreenRight_X_Pos and masks the low
@@ -3424,6 +3424,7 @@ function simulateFixed(g, dt) {
     // made by the preceding gameplay pass before preparing this pass's state.
     if((isWorld24(g) || isWorld34(g) || isWorld44(g)) && g.vramBufferAddrCtrl==8) g.colorPhasePending=false;
     local secondaryBufferWasSelected = g.vramBufferAddrCtrl == 6 || ((isWorld24(g) || isWorld34(g) || isWorld44(g)) && g.vramBufferAddrCtrl==8);
+    if(isWorld43(g)) consumeWorld43Ropes(g,secondaryBufferWasSelected);
     if(usesGroundObjectRuntime(g)) consumeWorld21BlockRestorations(g,secondaryBufferWasSelected);
     if(usesGroundObjectRuntime(g) && !secondaryBufferWasSelected && "backgroundErasePending" in g.bump)
         g.bump.backgroundErasePending=false;
