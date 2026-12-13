@@ -1,0 +1,133 @@
+{
+  "schema": "world42-whole-route-evidence-v1",
+  "whole_level_accepted": false,
+  "routes": {
+    "main": {
+      "passed": true,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa834",
+        "0xacda",
+        "0xa690",
+        "0xa891"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world42-main-parent-final-003",
+      "movie_sha256": "185c414fe749f0220054d3e772eb89c35291d4385ef237ae77d6e82a593a9db5",
+      "frozen_manifest_sha256": "899fda66f4c7d2cab89ca741b7815dcf2aa39c845ba53e021f781bf52ba1b103",
+      "report_sha256": {
+        "apu-report.json": "b347c9d2699fe972cbaf5353021358017113688c04f0d423fc6b1d238a960c30",
+        "artifact-report.json": "d5d83e807bf23a19e850f8a64f18a658c3ed81af8a13fcf703a48f9ccf602137",
+        "audio-report.json": "c332cb92f9fa440cbb4d9b5ed16a656dd2436445c14630fae7387dfbef0bce4c",
+        "event-report.json": "2c192a782e9eb8996ccdea8d0e6661103d205499f3037e84968f2897f175b6a4",
+        "report.json": "c39cc38e7f3227a4ed5bec239bdc042747683509b1fd0ad7bed94d8578b61b04",
+        "state-report.json": "fb7ca8d1b908507844eb1e51641abf8bc7954079fb47768e453a09588f0a5791",
+        "summary.json": "5eaf8fa1036db59dc7b3ac709e80be1a7a1f88568c2400415a8770eb3a03a8cb"
+      },
+      "frames": 3152,
+      "artifact_root": "C:\\Users\\ash\\.codex\\worktrees\\world34-development\\super-mario\\local-parity\\world42-main-parent-final-003\\capture",
+      "canonical_artifact_roots": {
+        "reference": "D:/workspace/eve-demos/super-mario/local-parity/reference/world-4-2-main-complete",
+        "actual": "D:/workspace/eve-demos/super-mario/local-parity/actual/world-4-2-main-complete",
+        "reports": "D:/workspace/eve-demos/super-mario/local-parity/reports/world-4-2-main-complete"
+      },
+      "control_milestones": {
+        "underground_control_frame": 376,
+        "overworld_exit_control_frame": 2029,
+        "normal_4_3_control_frame": 3112,
+        "destination_control_tail_frames": 40
+      },
+      "source_compatibility": {
+        "captured_parent_runtime": "74ea6ed",
+        "render_matches_74ea6ed": true,
+        "captured_render_sha256": "52b57be3af961979ff7212783b18873370509a1f8b80b71d986d2c3e4cb35fff",
+        "subsequent_parent_fix": "12ee82f",
+        "original_worker_fix": "fa5f167",
+        "score_transitions": [
+          {
+            "frame": 1676,
+            "frame_counter": 61,
+            "spawn_carry_y_offset": 1
+          },
+          {
+            "frame": 1713,
+            "frame_counter": 98,
+            "spawn_carry_y_offset": 1
+          }
+        ],
+        "equivalence_for_observed_carry_1": {
+          "phase_0": {
+            "captured": 3,
+            "updated": 3
+          },
+          "phase_1": {
+            "captured": 2,
+            "updated": 2
+          }
+        },
+        "scope": "For this fixed route only: both coin producers retain carry1, so the subsequent carry-dependent scorePhaseOffset change has identical outputs. The frozen source/report hashes are preserved; no claim that the newer source itself was captured."
+      },
+      "canonical_copy_verification": {
+        "passed": true,
+        "path": "D:\\workspace\\eve-demos\\super-mario\\local-parity\\world42-main-canonical-copy-verification.json",
+        "sha256": "3584cfdb176ce65a3ce6dd87e60b60b58a507b692d1709503c4905cadf93ac78",
+        "directories": [
+          {
+            "kind": "reference",
+            "files": 6337,
+            "all_sha256_match": true
+          },
+          {
+            "kind": "actual",
+            "files": 8303,
+            "all_sha256_match": true
+          },
+          {
+            "kind": "reports",
+            "files": 14,
+            "all_sha256_match": true
+          }
+        ]
+      }
+    }
+  }
+}
