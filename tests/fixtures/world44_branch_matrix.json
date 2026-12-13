@@ -1,0 +1,61 @@
+{
+  "schema": "smb-world44-branch-matrix-v1",
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "area_pointer": 97,
+  "internal_area": 4,
+  "checkpoint_page": 0,
+  "reward_side_areas": [],
+  "checkpoints": [
+    {
+      "id": "upper-path",
+      "command_column": 76,
+      "decision_page": 5,
+      "canonical_player_y": 64,
+      "required_player_state": 0,
+      "rewind_pages": 4,
+      "area_data_offset": 18
+    },
+    {
+      "id": "lower-path",
+      "command_column": 140,
+      "decision_page": 9,
+      "canonical_player_y": 176,
+      "required_player_state": 0,
+      "rewind_pages": 4,
+      "area_data_offset": 54
+    }
+  ],
+  "required_routes": [
+    {
+      "id": "correct-clear",
+      "description": "Normal entrance, both correct grounded paths, axe, rescue, 5-1 control",
+      "strict_six_gates": "pending"
+    },
+    {
+      "id": "first-wrong-height-recover",
+      "description": "First upper-path decision at wrong height, four-page rewind, recover and clear",
+      "strict_six_gates": "pending"
+    },
+    {
+      "id": "first-airborne-recover",
+      "description": "First decision at correct height while airborne, rewind, recover and clear",
+      "strict_six_gates": "pending"
+    },
+    {
+      "id": "second-wrong-height-recover",
+      "description": "Second lower-path decision at wrong height, rewind, recover and clear",
+      "strict_six_gates": "pending"
+    },
+    {
+      "id": "second-airborne-recover",
+      "description": "Second decision at correct height while airborne, rewind, recover and clear",
+      "strict_six_gates": "pending"
+    },
+    {
+      "id": "repeated-loops-recover",
+      "description": "Repeated failed decisions preserve timer, lives and stream/scroll state; then clear",
+      "strict_six_gates": "pending"
+    }
+  ],
+  "acceptance": "pending; matrix is a requirement, not evidence"
+}

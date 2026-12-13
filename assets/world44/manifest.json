@@ -1,0 +1,47 @@
+{
+  "schema": "smb-world44-assets-v1",
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "offline_only": true,
+  "levels": [
+    "4-4"
+  ],
+  "streams": {
+    "AREA": {
+      "label": "L_CastleArea2",
+      "cpu_address": "0xa210",
+      "length": 127,
+      "sha256": "afd3c25d786be3852525648c0b998cf1f7f7b74531e6d2fbc25900debbacb0c6"
+    },
+    "ENEMY": {
+      "label": "E_CastleArea2",
+      "cpu_address": "0x9d97",
+      "length": 25,
+      "sha256": "baf895b44c2d7da7fb5279d541798a9416c81312c2bf0ed814b6b51e3310a39e"
+    }
+  },
+  "area_pointer": "0x61",
+  "internal_area": 4,
+  "level_number": 3,
+  "shared_rom_level": null,
+  "generated_textures": {
+    "metatiles": "assets/world44/metatile-*.png",
+    "bowser": [
+      "assets/world44/bowser-left-0.png",
+      "assets/world44/bowser-left-1.png",
+      "assets/world44/bowser-left-2.png",
+      "assets/world44/bowser-left-3.png",
+      "assets/world44/bowser-right-0.png",
+      "assets/world44/bowser-right-1.png",
+      "assets/world44/bowser-right-2.png",
+      "assets/world44/bowser-right-3.png"
+    ],
+    "mushroom_retainer": "assets/world44/toad.png",
+    "firebar": [
+      "assets/world44/firebar-0.png",
+      "assets/world44/firebar-1.png"
+    ],
+    "flame": "assets/world44/bowser-flame.png"
+  },
+  "audio_manifest": "assets/world14/audio-manifest.json",
+  "oam_registry": "scripts/generated/world44_oam.nut"
+}
