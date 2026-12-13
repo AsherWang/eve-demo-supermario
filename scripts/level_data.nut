@@ -1,6 +1,10 @@
 // Stage entry definitions. Loaders own their existing area builders; mutable
 // tiles/entities stay in the game state, never in this shared registry.
 LEVEL_DATA <- [
+    {world=6,stage=1,checkpointPage=0,entryOnly=true,load=function(g) {startWarpDestination(g,6);}},
+    {world=7,stage=1,checkpointPage=0,entryOnly=true,load=function(g) {startWarpDestination(g,7);}},
+    {world=8,stage=1,checkpointPage=0,entryOnly=true,load=function(g) {startWarpDestination(g,8);}},
+
     {world=1, stage=1, load=function(g) {
         resetPlayerForArea(g,40,176);
         g.soundEvents.append("resume_music");

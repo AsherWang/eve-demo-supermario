@@ -1721,6 +1721,7 @@ function updateFireballs(g, dt) {
             if (!enemy.alive || enemy.state == "defeated" || enemy.state == "flipped") continue;
             if (!overlaps(fireball.x, fireball.y, fireball.width, fireball.height,
                           enemy.x, enemy.y, enemy.width, enemy.height)) continue;
+            if(isWarpEntryBeetle(enemy)) {explodeFireball(fireball);break;}
             launchDefeatedEnemy(g, enemy);
             parityRecordEvent(g, "gameplay", "fireball_enemy_hit",
                 ",\"enemy\":\"" + enemy.kind + "\"");
@@ -3358,6 +3359,7 @@ function preparePlayerPresentation(g) {
 }
 
 function simulateFixed(g, dt) {
+    if(isWarpDestinationEntry(g) && "warpEntryRandom" in g) hammerBrosAdvanceRandom(g.warpEntryRandom);
     if(isWorld31(g) && "world31Random" in g) hammerBrosAdvanceRandom(g.world31Random);
     // NMI's LFSR continues through pipes, TimerControl and loading screens.
     if(isWorld41(g)) hammerBrosAdvanceRandom(world41SharedRandom(g));

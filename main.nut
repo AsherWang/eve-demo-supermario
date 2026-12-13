@@ -44,6 +44,7 @@ dofile("scripts/world42_transition.nut");
 dofile("scripts/world43.nut");
 dofile("scripts/world44.nut");
 dofile("scripts/world44_entry51.nut");
+dofile("scripts/warp_entries.nut");
 dofile("scripts/title.nut");
 dofile("scripts/level_data.nut");
 dofile("scripts/levels.nut");

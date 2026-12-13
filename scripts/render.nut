@@ -470,6 +470,7 @@ function positiveModulo(value, divisor) {
 }
 
 function drawBackground(g) {
+    if(isWarpDestinationEntry(g)) {drawWarpDestinationBackground(g);return;}
     if(isWorld42(g)) return;
     if(isWorld22Water(g) || (isWorld22(g) && g.stage=="intro")) return;
     if(usesGroundObjectRuntime(g)) {if(g.world==3) screenRect(0,0,256,240,0,0,0);else if(g.area=="main") drawWorld13Background(g);return;}
@@ -590,7 +591,7 @@ function drawTiles(g) {
             if(usesGroundObjectRuntime(g)) {
                 if(world21BlockRestorationPending(g,tx,ty) &&
                    !(g.bump.active && g.bump.tx==tx && g.bump.ty==ty)) continue;
-                local texture=isWorld42(g)?world42TileTexture(g,tx,ty,tile):isWorld41(g)?world41TileTexture(g,tx,ty,tile):isWorld31(g)?world31TileTexture(g,tx,ty,tile):(isWorld32(g)?world32TileTexture(g,tx,ty,tile):world21TileTexture(g,tx,ty,tile));
+                local texture=isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,tile):isWorld42(g)?world42TileTexture(g,tx,ty,tile):isWorld41(g)?world41TileTexture(g,tx,ty,tile):isWorld31(g)?world31TileTexture(g,tx,ty,tile):(isWorld32(g)?world32TileTexture(g,tx,ty,tile):world21TileTexture(g,tx,ty,tile));
                 local vineBump=g.bump.active && g.bump.tile==TILE_BRICK_VINE &&
                     g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1;
                 local offsetY=0.0;
@@ -601,7 +602,7 @@ function drawTiles(g) {
                 if(!vineBump && g.bump.active && g.bump.tx==tx && g.bump.ty==ty &&
                    g.bump.frame>1 && "backgroundErasePending" in g.bump &&
                    g.bump.backgroundErasePending) {
-                    local original=isWorld42(g)?world42TileTexture(g,tx,ty,g.bump.tile):isWorld41(g)?world41TileTexture(g,tx,ty,g.bump.tile):isWorld31(g)?world31TileTexture(g,tx,ty,g.bump.tile):
+                    local original=isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,g.bump.tile):isWorld42(g)?world42TileTexture(g,tx,ty,g.bump.tile):isWorld41(g)?world41TileTexture(g,tx,ty,g.bump.tile):isWorld31(g)?world31TileTexture(g,tx,ty,g.bump.tile):
                         world21TileTexture(g,tx,ty,g.bump.tile);
                     if(original!=null) worldTexture(g,original,tx*16.0,ty*16.0,16,16);
                 }
@@ -824,6 +825,7 @@ function drawFireballs(g) {
 }
 
 function drawEnemy(g, e) {
+    if(isWarpEntryBeetle(e)) {drawWarpEntryBeetle(g,e);return;}
     if(e.kind=="lakitu" || e.kind=="spiny") {drawLakituEnemy(g,e);return;}
     if(e.kind=="hammerBro") {drawHammerBro(g,e);return;}
     if(isWorld33(g) || isWorld43(g)) oamBase=world33OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
@@ -1427,8 +1429,8 @@ function renderGameScene(g) {
     if (g.state == "nextStageLoad" && g.stageLoadFrames < 165) {
         // Castle-to-daylight loading first blanks with the old black palette;
         // the destination universal color transfers before entrance sprites.
-        if((isWorld41(g) || isWorld51(g)) && "loadingWorldTransition" in g && g.loadingWorldTransition) {
-            if(g.stageLoadFrames>=162) screenRect(0,0,256,240,146.0/255,144.0/255,1.0);
+        if((isWorld41(g) || isWorld51(g) || isWarpDestinationEntry(g)) && "loadingWorldTransition" in g && g.loadingWorldTransition) {
+            if(g.stageLoadFrames>=162) {if(isWarpDestinationEntry(g)) drawWarpDestinationBackground(g);else screenRect(0,0,256,240,146.0/255,144.0/255,1.0);}
             else if(g.stageLoadFrames<=7 || g.stageLoadFrames>=149) screenRect(0,0,256,240,0,0,0);
             else drawIntermediateLives(g);
             return;
