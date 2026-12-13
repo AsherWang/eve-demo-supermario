@@ -57,6 +57,8 @@ for(local frame=0;frame<'''+str(frames)+''';frame+=1) {
     print("STATE "+parityStateJson(g,frame)+"\\n");
     foreach(q in g.platforms) if(q.awake && !q.retired) print("PLATFORM "+frame+" "+q.slot+" "+q.x+" "+q.y+" "+q.previousY+" "+q.verticalDummy+"\\n");
     foreach(plant in g.plants) if(plant.active) print("PLANT "+frame+" "+plant.x+" "+plant.y+" "+plant.slot+" "+plant.timer+" "+(plant.moving?1:0)+"\\n");
+    foreach(plant in g.plants) if(plant.active) print("PLANT_OAM "+frame+" "+plant.slot+" "+plant.x+" "+plant.y+" "+("previousY" in plant?plant.previousY:plant.y)+" "+("displayY" in plant?plant.displayY:plant.y)+"\\n");
+    if(g.coinEffect.active && g.coinEffect.phase=="score" && g.coinEffect.scoreFrame==1) print("COIN_PHASE "+frame+" "+g.nesFrameCounter+" "+g.coinEffect.scorePhaseOffset+" "+g.coinEffect.spawnCarryYOffset+"\\n");
     print("ROUTE "+frame+" "+mask+" "+g.world+" "+g.level+" "+g.stage+" "+g.state+" "+g.lives+" "+g.player.x+" "+g.player.y+" "+(g.player.grounded?1:0)+"\\n");
     if((g.level!=2 || g.world!=4) && g.state=="playing") destinationControlFrames+=1;
     if(STOP_ON_POLICY_COMPLETION && (g.player.dead || destinationControlFrames>=40)) break;
