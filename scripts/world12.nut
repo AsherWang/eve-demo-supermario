@@ -351,7 +351,6 @@ function updateWorld12Platforms(g) {
     if(isWorld42(g)) {world42UpdatePlatforms(g);return;}
     local p=g.player;
     foreach(platform in g.platforms) {
-        if(isWorld42(g) && (!platform.awake || platform.retired)) continue;
         if(!platform.awake) {
             local parserBoundary=floor((g.cameraX+LOGICAL_WIDTH-1.0+48.0)/16.0)*16.0;
             if(platform.x-12.0>parserBoundary) continue;
