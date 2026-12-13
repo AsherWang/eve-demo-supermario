@@ -51,8 +51,8 @@ def main():
         enemy_graphics = find_once(prg, bytes.fromhex('fcfcaaabacadfcfcaeafb0b1'), 'EnemyGraphicsTable')
         for phase in range(2):
             sprite = compose_sprite(chr_data, prg[enemy_graphics+phase*6:enemy_graphics+phase*6+6], palette[28:32], 3)
-            sprite.save(out / f'beetle-left-{phase}.png')
-            sprite.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save(out / f'beetle-right-{phase}.png')
+            sprite.save(out / f'beetle-right-{phase}.png')
+            sprite.transpose(Image.Transpose.FLIP_LEFT_RIGHT).save(out / f'beetle-left-{phase}.png')
         compose_koopa_shell(chr_data,prg[enemy_graphics+0x72:enemy_graphics+0x78],palette[28:32],True).save(out/'beetle-shell.png')
         cursor = graphics
         for group, count in enumerate(METATILE_COUNTS):

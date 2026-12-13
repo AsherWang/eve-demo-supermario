@@ -38,8 +38,9 @@ def apply(folder):
     obsolete='if(enemy.kind=="hammerBro" || isWarpEntryBeetle(enemy)) continue;'
     if obsolete in source:
         simulation.write_text(source.replace(obsolete,'if(enemy.kind=="hammerBro") continue;'),encoding='utf-8',newline='\n')
-    replace(simulation,'            launchDefeatedEnemy(g, enemy);',
-        '            if(isWarpEntryBeetle(enemy)) {explodeFireball(fireball);break;}\n            launchDefeatedEnemy(g, enemy);')
+    if 'explodeFireball(fireball);break;}' not in source or 'if(isWarpEntryBeetle(enemy)' not in source:
+        replace(simulation,'            launchDefeatedEnemy(g, enemy);',
+            '            if(isWarpEntryBeetle(enemy)) {explodeFireball(fireball);break;}\n            launchDefeatedEnemy(g, enemy);')
 
 def parity(folder):
     root=Path(folder)

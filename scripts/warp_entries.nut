@@ -1,4 +1,5 @@
 // Original 6/7/8-1 entrance dependencies ONLY. No complete course/bonus claim.
+dofile("scripts/warp_entry_beetle.nut");
 dofile("scripts/generated/warp_entry61_data.nut");
 dofile("scripts/generated/warp_entry61_map.nut");
 dofile("scripts/generated/warp_entry71_data.nut");
@@ -167,18 +168,11 @@ function drawWarpDestinationBackground(g) {
     else screenRect(0,0,256,240,146.0/255,144.0/255,1.0);
 }
 
-function isWarpEntryBeetle(e) {return "buzzyBeetle" in e && e.buzzyBeetle;}
+function isWarpEntryBeetle(e) {return isBuzzyBeetle(e);}
 
 // Beetle shares the original ordinary-enemy movement/shell path with Koopa.
 // Its CHR and fire immunity are selected by the hooks; both use TallBBox.
 function drawWarpEntryBeetle(g,e) {
-    if(!e.displayGraphicsVisible || (!e.alive && e.erasedDisplayFrames<=0)) return;
-    local a=assets["warpEntry"+g.world],state=e.displayState;
-    local shell=state=="shell" || state=="shellMoving" || state=="flipped";
-    local texture=shell?a.beetleShell:(e.displayFacing<0?a.beetleLeft[e.displayGfxFrame]:a.beetleRight[e.displayGfxFrame]);
-    oamBase=world21OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
-    screenOamTexture(texture,floor(e.displayX)-visualCameraX(g),
-        floor(e.displayY+e.displayHeight-24.0+1.0),16,24,
-        floor(e.displayX)-visualCameraX(g));
+    drawBuzzyBeetle(g,e);
 }
 
