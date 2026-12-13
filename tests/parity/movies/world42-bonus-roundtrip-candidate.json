@@ -1,0 +1,281 @@
+{
+  "schema": "smb-parity-movie-v1",
+  "name": "world42-bonus-roundtrip-candidate",
+  "world": 4,
+  "level": 2,
+  "level_id": "4-2",
+  "origin": "normal-entrance",
+  "frames": 1540,
+  "description": "Normal-controller bonus-room roundtrip candidate; not yet accepted",
+  "reference_bootstrap": {
+    "frames": 180,
+    "inputs": [
+      {
+        "port": 0,
+        "start": 40,
+        "end": 46,
+        "buttons": [
+          "start"
+        ]
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "port": 0,
+      "start": 377,
+      "end": 447,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 448,
+      "end": 472,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 473,
+      "end": 498,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 499,
+      "end": 523,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 524,
+      "end": 562,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 563,
+      "end": 587,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 588,
+      "end": 641,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 642,
+      "end": 666,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 667,
+      "end": 684,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 685,
+      "end": 709,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 710,
+      "end": 741,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 742,
+      "end": 765,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 766,
+      "end": 776,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 777,
+      "end": 801,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 802,
+      "end": 850,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 851,
+      "end": 875,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 876,
+      "end": 889,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 890,
+      "end": 926,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 927,
+      "end": 958,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 959,
+      "end": 983,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 984,
+      "end": 995,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 996,
+      "end": 1010,
+      "buttons": [
+        "b",
+        "down",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 1089,
+      "end": 1172,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 1173,
+      "end": 1197,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 1198,
+      "end": 1208,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 1491,
+      "end": 1515,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 1516,
+      "end": 1539,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    }
+  ]
+}

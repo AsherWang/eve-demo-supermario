@@ -101,6 +101,7 @@ function buildWorld42Area(g,stage) {
     descriptor.metatiles <- maps[0];descriptor.blocks <- maps[1];
     descriptor.groundObjectRuntime <- stage!="intro";
     descriptor.checkpoint <- {cameraThreshold=1536,page=6};
+    descriptor.undergroundEntrancePage <- descriptor.firstPage;
     g.world=4;g.level=2;g.stage=stage;
     g.area=(stage=="underground" || stage=="bonus")?"underground":"main";
     g.areaWidth=descriptor.firstPage*16+descriptor.width;

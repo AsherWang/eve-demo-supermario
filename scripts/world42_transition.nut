@@ -30,9 +30,15 @@ function tryWorld42Pipe(g) {
             g.warpWorld=destination;beginWorld42Pipe(g,"warp","down");return true;
         }
     }
+    local canonicalY=p.big && !p.crouching?p.y:p.y-16.0;
+    local mouthContact=false;
+    foreach(offset in (p.big && !p.crouching?[8,24]:[24]))
+        if(floor((canonicalY+offset)/16)==g.world12SidePipeBottomRow) mouthContact=true;
+    // PlayerBGCollision selects the pipe only on a side probe of metatile
+    // $1f. Landing on its shaft or passing beyond it is not an entrance.
     if((g.stage=="underground" || g.stage=="bonus") && g.sidePipeX>=0 &&
-        p.grounded && g.input.right && p.facing>0 && floor(p.x)+13>=g.sidePipeX*16 &&
-        p.y+p.height>=(g.world12SidePipeBottomRow-1)*16 && p.y<(g.world12SidePipeBottomRow+1)*16) {
+        p.grounded && g.input.right && p.facing>0 &&
+        floor((p.x+13)/16)==g.sidePipeX && mouthContact) {
         beginWorld42Pipe(g,g.stage=="bonus"?"return":"exit","side");return true;
     }
     return false;

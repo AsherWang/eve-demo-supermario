@@ -59,7 +59,7 @@ dispatch overrides. `pipeAreaTaskState` exposes each world's own task object.
   pass, one frame differs by five pixels (pipe priority). `007` retains an
   additional HUD rendering failure. Both failed attempts are preserved.
 - `world42-idle-six-008`: corrected priority; direct zero-tolerance comparison
-  matches all 420 frames. Standard six-gate summary is pending the shared lock.
+  matches all 420 frames. Standard six-gate summary: ALL SIX PASS, zero tolerance.
 - `world42-route-001`: controller-only CPU candidate reaches x978 and dies at
   the first lift gap. `002` with earlier jumps dies at x263. Neither is
   acceptance evidence. Only controller input changes after normal origin.
@@ -107,3 +107,18 @@ $env:MESEN_AGENT='D:/workspace/eve-demos/super-mario/.tools/mesen/mesen-agent.ex
 ./.venv/Scripts/python.exe tools/parity/world42_route_probe.py --output local-parity/world42-route-001
 ./.venv/Scripts/python.exe tools/parity/world42_route_probe.py --output local-parity/world42-route-002 --lookahead 64
 ```
+
+The longer `world42-bonus-six-001` candidate failed all six gates. The first
+image difference is frame 572, and the first player motion divergence is the
+Goomba stomp at frame 659. The CPU-only candidate did not establish a valid
+ROM bonus route. Correcting the enemy NMI phase makes the same controller
+movie's X, enemy0, score, coins and time agree through 1540 CPU samples; the
+movie now fails on both implementations and must be rerouted. Death handling
+and native OAM still require comparison. CPU snapshots are diagnostic only.
+
+Bonus page-eight camera retention and exact side-pipe bottom-metatile contact
+are now checked by `world42_cpu_probe.py`; the previous open-ended X predicate
+incorrectly allowed entry after landing on the pipe shaft. The old frozen
+candidate is retained unchanged. `world42-route-009` reached real 4-3 and 40
+control frames without death before the enemy phase correction; it also needs
+rerouting and original-ROM validation, and is not accepted.

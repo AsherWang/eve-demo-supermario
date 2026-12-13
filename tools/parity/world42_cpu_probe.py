@@ -30,6 +30,15 @@ foreach(stage in ["intro","underground","bonus","vineWarp","exit"]) {
     buildWorld42Area(g,stage);
     print("MAP "+stage+" width="+g.areaWidth+" side="+g.sidePipeX+" walkers="+g.goombas.len()+" lifts="+g.platforms.len()+"\\n");
 }
+buildWorld42Area(g,"bonus");g.state="playing";updateCamera(g);
+requireSelfTest(g.cameraX==2048,"4-2 bonus retains page-eight camera");
+foreach(sample in [[2243,176,true],[2274,176,false],[2243,144,false]]) {
+    buildWorld42Area(g,"bonus");g.state="playing";
+    resetPlayerForArea(g,sample[0],sample[1]);g.player.grounded=true;g.player.facing=1;
+    parityApplyMask(g,128);
+    requireSelfTest(tryWorld42Pipe(g)==sample[2],"4-2 side probe must touch pipe-bottom metatile");
+}
+print("PIPE_CONTACT_REGRESSIONS_PASS\\n");
 startWorld42(g);
 for(local frame=0;frame<'''+str(args.frames)+''';frame+=1) {
     parityApplyMask(g,0);simulateFixed(g,FIXED_DT);
