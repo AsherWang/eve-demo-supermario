@@ -20,6 +20,8 @@ function runWorld44SelfTest() {
     local g=createGame();startLevel(g,4,4);
     requireSelfTest(g.world44.firebars.len()==5 && g.world44.podoboos.len()==1,"complete normal enemy stream");
     requireSelfTest(g.world44.bowser.originX==167*16 && g.world44.retainer.x==185*16,"Bowser/retainer stream placement");
+    requireSelfTest(g.plants.len()==1 && g.plants[0].x==648 && g.plants[0].baseY==160,"pipe-generated plant");
+    requireSelfTest(g.time==400,"castle ROM timer header");
     requireSelfTest(g.world44.axeX==173*16 && g.world44.bridgeRight==172,"authentic final room");
     print("WORLD44_SELF_TEST_PASS\n");
 }

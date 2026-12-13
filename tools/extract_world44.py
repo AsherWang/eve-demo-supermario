@@ -3,6 +3,7 @@ Offsets $061/$27 come from the original castle area/enemy stream index.
 Castle audio is shared with World 1-4; this tool never rewrites shared assets.
 """
 from extract_world14 import *
+from extract_smb_assets import ENEMY_PALETTES
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rom", type=Path,
@@ -124,6 +125,8 @@ def main() -> None:
             rear_x=16-front_x
             canvas.crop((rear_x,8,rear_x+16,32)).save(out/f"bowser-rear-{direction}-{pose}.png")
 
+    for frame,index in enumerate((32,33)):
+        compose_sprite(chr_data,enemy_gfx[index*6:(index+1)*6],castle_palettes[4+ENEMY_PALETTES[index]],3,mirror_right=True).save(out/f'plant-{frame}.png')
     # Original World 4-4 saves the mushroom retainer/Toad, not the princess.
     # This is the exact six-tile entry at EnemyGraphicsTable $a2. Castle sprite
     # palette 2 and mirrored right column come from EnemyGfxHandler's OAM.
@@ -162,7 +165,7 @@ def main() -> None:
     }
     metadata["audio_manifest"] = "assets/world14/audio-manifest.json"
     entries=[]
-    for pattern in ('podoboo*.png','bowser-flame*.png','firebar*.png','bowser-front-*.png','bowser-rear-*.png','platform.png'):
+    for pattern in ('plant-*.png','podoboo*.png','bowser-flame*.png','firebar*.png','bowser-front-*.png','bowser-rear-*.png','platform.png'):
         for path in sorted(out.glob(pattern)):
             sprite=Image.open(path).convert('RGBA')
             columns,rows=sprite.width//8,sprite.height//8

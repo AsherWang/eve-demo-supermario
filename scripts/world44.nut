@@ -63,6 +63,7 @@ function loadWorld44Assets() {
         bowserHalves[part+direction] <- poses;
     }
     world44Assets = {bowserHalves=bowserHalves,
+        plants=[loadTexture("assets/world44/plant-0.png"),loadTexture("assets/world44/plant-1.png")],
         spriteZero=loadTexture("assets/world44/sprite-zero.png"),coins=coins,
         questions=questions,
         podobooDown=loadTexture("assets/world44/podoboo-down.png"),
@@ -97,6 +98,10 @@ function loadWorld44Assets() {
 }
 
 function world44TileForMeta(meta) {
+    if(meta==0x10 || meta==0x12) return TILE_PIPE_TOP_LEFT;
+    if(meta==0x11 || meta==0x13) return TILE_PIPE_TOP_RIGHT;
+    if(meta==0x14) return TILE_PIPE_SHAFT_LEFT;
+    if(meta==0x15) return TILE_PIPE_SHAFT_RIGHT;
     if(meta == 0x62 || meta == 0x61) return TILE_SOLID;
     if(meta == 0x52) return TILE_BRICK;
     if(meta == 0x5f) return TILE_HIDDEN_COIN;
@@ -113,7 +118,7 @@ function world44BuildCollision(g) {
     g.levelCoins=[];
     for(local x = 0; x < ROM_WORLD_4_4_METATILES.len(); x += 1)
         for(local row = 0; row < 13; row += 1) {
-            local meta = ROM_WORLD_4_4_METATILES[x][row];
+            local meta = g.world44.metatiles[x][row];
             setTile(g, x, row + 2, world44TileForMeta(meta));
             if(meta==0xC2) g.levelCoins.append({x=x*16.0,y=(row+2)*16.0,
                 width=16.0,height=16.0,active=true});
@@ -201,7 +206,7 @@ function startWorld44(g) {
     g.flagX = 100000.0; g.castleX = 100000.0; g.castleFlagVisible = false;
     g.endLevelScrollLocked = false; g.fireworks = []; g.floatingScores = [];
     local resetWorld = {
-        metatiles = ROM_WORLD_4_4_METATILES,
+        metatiles = [],
         baseMetatiles = ROM_WORLD_4_4_METATILES,
         firebars = [], bowser = null, retainer = null, podoboos = [],
         flameSourceX=-1.0, ambientFlameTimer=0, random=[65,97,227,32,230,167,106], interval=0,
@@ -215,9 +220,11 @@ function startWorld44(g) {
         victoryTask=0, destinationPage=0, scrollFraction=0, worldEndTimer=0,
         scrollLocked=false, parserColumn=24, clearedFootCells={}, scrollLockColumns=[],
         footEraseAges={}, drawClearedFootCells={},
-        loopCommand=false, currentColumn=24, areaDataOffset=0, loopDecisions=[]
+        loopCommand=false, currentColumn=24, areaDataOffset=0, loopDecisions=[],
+        loopLeftGuard={}, loopBufferedColumns={}, loopCount=0
     };
     if("world44" in g) g.world44 = resetWorld; else g.world44 <- resetWorld;
+    foreach(column in ROM_WORLD_4_4_METATILES) g.world44.metatiles.append(clone column);
     local areaPage=0;
     for(local i=2;i+1<ROM_WORLD_4_4_AREA.len();i+=2) {
         local a=ROM_WORLD_4_4_AREA[i],b=ROM_WORLD_4_4_AREA[i+1];
@@ -226,6 +233,7 @@ function startWorld44(g) {
         if((a&15)==13 && ((b&127)==70 || (b&127)==71))
             g.world44.scrollLockColumns.append(areaPage*16+(a>>4));
     }
+    world44InitializePlants(g);
     world44BuildCollision(g);
     world44ParseCastleObjects(g);
     foreach(pod in g.world44.podoboos) if(pod.x<=303.0) {
@@ -278,6 +286,11 @@ function drawWorld44Background(g) {
     // CastlePaletteData makes ROM metatiles $86/$87 the animated lava surface
     // and body. The shared black backdrop is supplied by the parent renderer.
     // Victory scrolling may end one pixel beyond page 9 (camera 2305).
+    // The four-page rewind changes page bytes, not the nametable contents.
+    // Negative columns model the wrapped $ff page at the first maze restart.
+    foreach(column,tiles in g.world44.loopLeftGuard) foreach(row,meta in tiles)
+        if(meta!=0 && meta in world44Assets.metatiles)
+            worldTexture(g,world44Assets.metatiles[meta],column*16.0,(row+2)*16.0,16,16);
     // The NES parser has already rendered the following terrain columns.
     // Draw that guard without extending playable geometry/camera bounds.
     if(world44Assets==null) loadWorld44Assets();
@@ -399,6 +412,7 @@ function updateWorld44Actors(g) {
         }
     }
     local parserBoundary=floor((actorCamera+303.0)/16.0)*16.0;
+    world44UpdatePlants(g);
 
     foreach(bar in w.firebars) {
         if(bar.retired) continue;
@@ -759,7 +773,15 @@ function drawWorld44Actors(g, behind) {
     if(world44Assets == null) loadWorld44Assets();
     if(!("world44" in g) || world44Assets == null) return;
     local w = g.world44, frame = (g.nesFrameCounter + w.stateFrames) & 0xFF;
-    if(behind || w.drawAllHidden) return;
+    if(w.drawAllHidden) return;
+    if(behind) {
+        foreach(plant in g.plants) if(plant.active) {
+            oamBase=world44OamOffset(g,plant.slot);
+            local pose="displayGfxFrame" in plant?plant.displayGfxFrame:0;
+            screenOamTexture(world44Assets.plants[pose],plant.x-visualCameraX(g),plant.displayY+1,16,24);
+        }
+        return;
+    }
     // Retainer OAM attribute $02 has no background-priority bit. Drawing
     // behind metatiles clips the last sprite scanline into the floor.
     if(w.retainer != null && !("hideRetainer" in w && w.hideRetainer))
@@ -985,7 +1007,19 @@ function parseWorld44AreaColumn(g,task) {
     if(task==7) g.world44.parserColumn=floor(g.cameraX/32.0).tointeger()*2+22;
     if(task!=7 && task!=3) return;
     local column=g.world44.parserColumn+(task==3?1:0);
+    foreach(plant in g.plants) if(!plant.awake && !plant.retired && (plant.x-8)/16==column) {
+        plant.retired=true;
+        for(local slot=0;slot<5;slot+=1) if(g.world44.firebarSlots[slot]==null) {
+            plant.slot=slot;plant.awake=true;plant.active=true;plant.retired=false;
+            g.world44.firebarSlots[slot]=plant;break;
+        }
+    }
     if(column==76 || column==140) g.world44.loopCommand=true;
+    if(column in g.world44.loopBufferedColumns) {
+        delete g.world44.loopBufferedColumns[column];
+        g.world44.metatiles[column]=clone ROM_WORLD_4_4_METATILES[column];
+        foreach(row,meta in g.world44.metatiles[column]) setTile(g,column,row+2,world44TileForMeta(meta));
+    }
     // DrawAxe selects the Bowser sprite-palette packet as its column parses.
     if(column==g.world44.axeX/16.0) g.vramBufferAddrCtrl=8;
     if(g.world44.scrollLockColumns.find(column)!=null)
@@ -1046,15 +1080,100 @@ function world44ProcessLoopCommand(g) {
     w.loopDecisions.append({page=page,y=canonicalY,grounded=p.grounded,correct=correct});
     w.loopCommand=false;
     if(correct) return true;
+    // Preserve the two existing block-buffer pages as page coordinates rewind.
+    // Parser tasks subsequently replace columns from the ROM restart offset.
+    local retained={};
+    for(local column=w.currentColumn-32;column<w.currentColumn;column+=1)
+        if(column>=0 && column<w.metatiles.len()) retained[column-64] <- clone w.metatiles[column];
+    w.loopLeftGuard={};w.loopBufferedColumns={};w.loopCount+=1;
+    foreach(column,tiles in retained) {
+        if(column<0) w.loopLeftGuard[column] <- tiles;
+        else {
+            w.metatiles[column]=tiles;w.loopBufferedColumns[column] <- true;
+            foreach(row,meta in tiles) setTile(g,column,row+2,world44TileForMeta(meta));
+        }
+    }
     // Preserve low-byte positions, motion, timer, lives, slot fractions and spin.
     p.x-=1024.0;p.previousX-=1024.0;
     g.cameraX-=1024.0;g.displayCameraX-=1024.0;
     w.currentColumn-=64;w.parserColumn-=64;
     w.areaDataOffset=page==5?0x12:0x36;
     w.firebarSlots=array(5,null);w.projectiles=[];w.flames=[];
-    g.platforms=[];world44ParseCastleObjects(g);
+    g.platforms=[];world44ParseCastleObjects(g);world44InitializePlants(g);
     // A restarted enemy stream skips entries left of the extended boundary.
     foreach(bar in w.firebars) if(bar.x-4<g.cameraX) bar.retired=true;
     foreach(pod in w.podoboos) if(pod.x<g.cameraX) pod.retired=true;
     return true;
 }
+
+function world44InitializePlants(g) {
+    g.plants=[];
+    foreach(x,column in ROM_WORLD_4_4_METATILES) foreach(row,meta in column)
+        if(meta==0x10 || meta==0x12) g.plants.append({x=x*16.0+8,y=(row+2)*16.0,
+            baseY=(row+2)*16.0,displayY=(row+2)*16.0,direction=1,moving=false,timer=0,
+            active=false,awake=false,retired=false,slot=-1});
+}
+function world44UpdatePlants(g) {
+    local p=g.player;
+    local leftBound=world21PlantLeftBound(g.cameraX);
+    foreach(plant in g.plants) if(plant.awake && (!plant.active || floor(plant.x)<leftBound)) {
+        if(plant.slot>=0) g.world44.firebarSlots[plant.slot]=null;
+        plant.active=false;plant.slot=-1;plant.retired=true;
+    }
+    foreach(plant in g.plants) {
+        if(!plant.active || (!true &&
+            (plant.x>g.cameraX+304 || plant.x<g.cameraX-32))) continue;
+
+        plant.displayY <- "previousY" in plant?plant.previousY:plant.y;
+        plant.previousY <- plant.y;
+        if(true && p.dead) continue;
+        local wasWaiting=plant.timer>0;
+        if(wasWaiting) plant.timer-=1;
+        if(!wasWaiting || (true && plant.timer==0)) {
+            if(!plant.moving) {
+                // PlayerEnemyDiff keeps the distance in its low byte; the
+                // page subtraction only chooses its sign before negation.
+                local distance=abs(floor(p.x).tointeger()-plant.x.tointeger());
+                if(true) distance=distance & 255;
+                if(plant.direction>0 && distance<33) continue;
+                plant.direction=-plant.direction;plant.moving=true;
+            }
+            // MovePiranhaPlant compares only the destination of this leg,
+            // and only after its odd-frame movement. Testing both endpoints
+            // on a skipped frame reverses a new rise at its starting point.
+            if((g.nesFrameCounter&1)!=0) {
+                local target=plant.direction<0?plant.baseY-24:plant.baseY;
+                plant.y=clampValue(plant.y+plant.direction,plant.baseY-24,plant.baseY);
+                if(plant.y==target) {
+                    plant.moving=false;plant.timer=64;
+                }
+            }
+        }
+        foreach(ball in g.fireballs) {
+            if(ball.active && !ball.exploding && overlaps(ball.x,ball.y,ball.width,ball.height,
+                plant.x+3,plant.y+1,10,22)) {
+                plant.active=false;g.score+=200;explodeFireball(ball);emitSound(g,"kick");
+            }
+        }
+        local touchingPlant=overlaps(p.x+3,p.y+4,10,p.height-4,plant.x+3,plant.y+1,10,22);
+        if(true) {
+            // Piranhas use bounding-box control 9: inclusive [$03,$0e,$0d,$14].
+            // PlayerEnemyCollision only runs on even FrameCounter passes.
+            local tall=p.big && !p.crouching;
+            touchingPlant=g.state=="playing" && (g.nesFrameCounter&1)==0 && overlaps(
+                floor(p.x)+(tall?2:3),floor(p.y)+(tall?8:4),tall?13:11,tall?25:13,
+                floor(plant.x)+3,floor(plant.y)+14,11,7);
+        }
+        if(plant.active && plant.y<plant.baseY && !p.dead && touchingPlant) {
+            if(p.starTimer>0) {plant.active=false;g.score+=200;}
+            else hurtPlayer(g);
+        }
+    }
+    foreach(plant in g.plants) if(plant.active) {
+        plant.displayGfxFrame <- "preparedGfxFrame" in plant?plant.preparedGfxFrame:((((g.nesFrameCounter+255)&8)==0)?1:0);
+        plant.preparedGfxFrame <- ((g.nesFrameCounter&8)==0)?1:0;
+        g.world44.firebarSlotHigh[plant.slot]=plant.moving?1:0;
+        g.world44.slotVerticalDummy[plant.slot]=(plant.baseY.tointeger()-24)&255;
+    }
+}
+

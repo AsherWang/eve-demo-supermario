@@ -7,9 +7,10 @@ function isWorld51(g) {return g.world==5 && g.level==1;}
 function world51LevelDescriptor() {
     return {world=5,level=1,stage="world51",metatiles=ROM_WORLD_5_1_METATILES,
         blocks=ROM_WORLD_5_1_BLOCKS,enemies=ROM_WORLD_5_1_ENEMIES,
-        entry={x=40,y=176},goal={flagColumn=10000,castleColumn=10004},time=300};
+        entry={x=40,y=176},goal={flagColumn=10000,castleColumn=10004},time=300,groundObjectRuntime=true,checkpoint={cameraThreshold=100000,page=0}};
 }
 function loadWorld51Assets() {
+    loadWorld21Assets();
     if("world51" in assets) return;
     local metatiles={};
     foreach(column in ROM_WORLD_5_1_METATILES) foreach(meta in column)

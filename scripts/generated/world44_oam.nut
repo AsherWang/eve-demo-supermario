@@ -1,6 +1,32 @@
 // Generated native 8x8 sprite cells.
 WORLD44_OAM_CELLS <- [
   [
+    "assets/world44/plant-0.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/plant-0/0-0.png",
+      "assets/world44/oam-cells/plant-0/0-1.png",
+      "assets/world44/oam-cells/plant-0/1-0.png",
+      "assets/world44/oam-cells/plant-0/1-1.png",
+      "assets/world44/oam-cells/plant-0/2-0.png",
+      "assets/world44/oam-cells/plant-0/2-1.png"
+    ]
+  ],
+  [
+    "assets/world44/plant-1.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/plant-1/0-0.png",
+      "assets/world44/oam-cells/plant-1/0-1.png",
+      "assets/world44/oam-cells/plant-1/1-0.png",
+      "assets/world44/oam-cells/plant-1/1-1.png",
+      "assets/world44/oam-cells/plant-1/2-0.png",
+      "assets/world44/oam-cells/plant-1/2-1.png"
+    ]
+  ],
+  [
     "assets/world44/podoboo-down.png",
     2,
     2,
