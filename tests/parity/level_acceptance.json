@@ -303,27 +303,65 @@
       "id": "4-2",
       "world": 4,
       "stage": 2,
-      "required_cases": [],
+      "required_cases": [
+        "world-4-2-main-complete",
+        "world-4-2-branch-coin-room",
+        "world-4-2-warp-5",
+        "world-4-2-warp-6",
+        "world-4-2-warp-7",
+        "world-4-2-warp-8"
+      ],
       "supplemental_cases": [],
       "route_review": null,
-      "required_branches": [],
+      "required_branches": [
+        "coin-room",
+        "underground-5",
+        "vine-6",
+        "vine-7",
+        "vine-8"
+      ],
       "branch_review": null
     },
     {
       "id": "4-3",
       "world": 4,
       "stage": 3,
-      "required_cases": [],
+      "required_cases": [
+        "world-4-3-main-complete",
+        "world-4-3-powerup-complete-v2"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
+      "route_review": {
+        "case": "world-4-3-main-complete",
+        "movie_sha256": "ffa1dd844fd7d606eb87a93c6e3b1a147bb10bdb323b5f32784af43473569efe",
+        "entrance_frame": 0,
+        "exit_frame": 1681,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-13",
+        "evidence": "Reviewed entrance, mushroom platforms, scale lifts, flag949, castle settlement and real 4-4 control1681 with 35 directional frames. All1725 frames and six gates pass in world43-main-10. Required mushroom collection route remains pending."
+      },
       "required_branches": [],
-      "branch_review": null
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-13",
+        "evidence": "Original area0x2c area/enemy streams have no bonus-area links; see tests/fixtures/world43_branch_matrix.json. Additional mushroom collection route is a mandatory required case.",
+        "branches": []
+      }
     },
     {
       "id": "4-4",
       "world": 4,
       "stage": 4,
-      "required_cases": [],
+      "required_cases": [
+        "world-4-4-correct-clear",
+        "world-4-4-first-lower-recover",
+        "world-4-4-first-loop-recover",
+        "world-4-4-second-upper-recover",
+        "world-4-4-second-middle-recover",
+        "world-4-4-second-loop-recover",
+        "world-4-4-repeated-loops-recover"
+      ],
       "supplemental_cases": [],
       "route_review": null,
       "required_branches": [],
