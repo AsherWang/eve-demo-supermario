@@ -23,7 +23,7 @@ def verify(movie_path, reference, actual):
     for row in rows:
         r = bytes.fromhex(row['ram_hex'])
         original.append(dict(frame=row['frame'], world=r[0x75f]+1, level=r[0x75c]+1,
-            underground=r[0x74e] == 0, engine=r[0xe], task=r[0x772],
+            underground=r[0x74e] == 2, engine=r[0xe], task=r[0x772],
             lives=r[0x75a]+1, x=r[0x6d]*256+r[0x86]))
     states = [json.loads(s) for s in actual.read_text().splitlines()]
     host = [dict(frame=s['frame'], world=s['world'], level=s['level'],

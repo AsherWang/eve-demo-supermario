@@ -266,11 +266,38 @@
       "id": "4-1",
       "world": 4,
       "stage": 1,
-      "required_cases": [],
+      "required_cases": [
+        "world-4-1-main-complete",
+        "world-4-1-branch-underground"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
-      "required_branches": [],
-      "branch_review": null
+      "route_review": {
+        "case": "world-4-1-main-complete",
+        "movie_sha256": "a041f89a9cdff1b56bb6d70388b2b0b28666926bc6a16deebb2041d285e22dff",
+        "entrance_frame": 0,
+        "exit_frame": 2103,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-13",
+        "evidence": "Reviewed normal entrance, Lakitu/Spiny course, flag1443, castle settlement, actual 4-2 underground control2645 and 40 directional frames. All2686 frames match at zero tolerance; all six gates pass, three lives and no deaths. Full proof: tests/fixtures/world41_evidence.json."
+      },
+      "required_branches": [
+        "underground-roundtrip"
+      ],
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-13",
+        "evidence": "Original enemy stream has one optional underground area link and no sky branch. Normal controller route traverses the room and side pipe, then restores main control.",
+        "branches": [
+          {
+            "id": "underground-roundtrip",
+            "case": "world-4-1-branch-underground",
+            "frame": 1291,
+            "movie_sha256": "30e191b7b64f5084aa874f24af0a1698e74bef7c3984cbc010d7344bfb9223d6",
+            "evidence": "Reviewed original column132 pipe, underground control997, room traversal/coin pickup, side exit, main return1291 and 40 right-run frames. All1332 frames and six gates pass; no deaths, three lives."
+          }
+        ]
+      }
     },
     {
       "id": "4-2",

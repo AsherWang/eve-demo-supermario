@@ -33,5 +33,7 @@
     }
   ],
   "sky_branches": [],
-  "scope": "ROM branch inventory; strict normal-input roundtrip acceptance pending"
+  "scope": "ROM branch inventory; main and underground controller routes pass all strict six gates",
+  "strict_accepted": true,
+  "evidence": "tests/fixtures/world41_evidence.json"
 }

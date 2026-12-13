@@ -1,0 +1,139 @@
+{
+  "schema": "world41-whole-route-evidence-v1",
+  "whole_level_accepted": true,
+  "routes": {
+    "main": {
+      "passed": true,
+      "frames": 2686,
+      "movie_sha256": "a041f89a9cdff1b56bb6d70388b2b0b28666926bc6a16deebb2041d285e22dff",
+      "evidence_directory": "D:\\workspace\\eve-demos\\super-mario\\local-parity\\world41-main-integrated-05-20261213",
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "frozen_manifest_sha256": "41c4d295e51691daa4f8687e89577f358dabf417933ed406072f6308e8d1296c",
+      "report_sha256": {
+        "apu-report.json": "a29de991b608e79a0c24a1aff64f53babc63f86e2eb8be9fcaed22abc46d0637",
+        "artifact-report.json": "bfa99d9e92332c17c20980444c84fedbcea0fb92b259fa61a861e2ebfed3f663",
+        "audio-report.json": "5e07627c21bfb881622ca08363718cf2e0d28566433c7e4a3dbf548c8651531a",
+        "event-report.json": "d70c20e45afcdbc36a679235e6839c3ff47c10e2f83e80379aad1a06af02ea73",
+        "report.json": "b35cfc7a9d28de2a3f1ceacd3a40f76da840edf578b65c037638da5199c667a0",
+        "state-report.json": "9943b9a0a9460eed0360dc302bc6134241794876b09b9e6bc5d786e6bad471b1",
+        "summary.json": "4abfdc5fc891a7699a2e56d4a878fdee744174765a0e0e315d91f9659d14c6df"
+      },
+      "route": {
+        "schema": "world41-main-route-v1",
+        "movie_sha256": "a041f89a9cdff1b56bb6d70388b2b0b28666926bc6a16deebb2041d285e22dff",
+        "frames": 2686,
+        "passed": true,
+        "traces": {
+          "reference": {
+            "passed": true,
+            "flag_frame": 1443,
+            "restored_control_frame": 2645,
+            "post_control_frames": 40,
+            "post_control_displacement": 30,
+            "death_or_life_loss_frames": []
+          },
+          "actual": {
+            "passed": true,
+            "flag_frame": 1443,
+            "restored_control_frame": 2645,
+            "post_control_frames": 40,
+            "post_control_displacement": 30,
+            "death_or_life_loss_frames": []
+          }
+        },
+        "strict_six_gates_claimed": false
+      }
+    },
+    "underground": {
+      "passed": true,
+      "frames": 1332,
+      "movie_sha256": "30e191b7b64f5084aa874f24af0a1698e74bef7c3984cbc010d7344bfb9223d6",
+      "evidence_directory": "D:\\workspace\\eve-demos\\super-mario\\local-parity\\world41-bonus-integrated-06-20261213",
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "frozen_manifest_sha256": "119343f92456e3b76f375ec841234320080f298ce2e760043146af6a394c1ff6",
+      "report_sha256": {
+        "apu-report.json": "79746c721b130a0c1f24265a4229fbac48639a223dfe29e441a0003db8730db8",
+        "artifact-report.json": "c07dc0f4ef6b8f909cf74d54a4e7c5b52b162a36342faaa9e249a1196db66468",
+        "audio-report.json": "fc11b2d132a19afbf97380ee38588ca7db3c0547dcb30bd6cbcb8359d5258658",
+        "event-report.json": "04407d90e854736ebeac3002c5bf31305bc47af94976c4355dc488f27b7e7f43",
+        "report.json": "b782e05c6153efc8b01fb8eb7d3556d78f7e318282084367bb1861be5fa33ee8",
+        "state-report.json": "380180612f007ed0c1aaf1c8582398ce76b1715566da23f1eeea0112c05f4c8f",
+        "summary.json": "dc3deee4a7d06b947513a6359ba86712d2d1a889f62b4dc5c17d5d69fdbfd6b0"
+      },
+      "route": {
+        "traversed": true,
+        "maximum_branch_x": 1744,
+        "frames": 1332,
+        "branch": "underground",
+        "entered_control": 997,
+        "returned_control": 1291,
+        "first_death": null,
+        "final": {
+          "frame": 1331,
+          "area_data": 42297,
+          "engine": 8,
+          "task": 3,
+          "lives": 3,
+          "x": 2661,
+          "world": 4,
+          "level": 1
+        },
+        "passed": true,
+        "scope": "Original controller-only roundtrip; separate from six comparison gates",
+        "post_return_frames": 40,
+        "post_return_displacement": 45,
+        "actual_roundtrip_passed": true
+      }
+    }
+  }
+}
