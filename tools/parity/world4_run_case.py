@@ -35,8 +35,9 @@ def main():
               for f in frozen.rglob('*') if f.is_file()}
     (out/'frozen-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8',newline='\n')
     print('Frozen runtime and tool snapshot: '+str(frozen),flush=True)
-    # run_case owns capture_lock; never acquire it here as well.
-    command=[sys.executable,str(frozen/'tools/parity/run_case.py'),
+    # Import main directly so the wrapper owns exactly one long queue wait.
+    runner="import sys;sys.path.insert(0,'tools/parity');import run_case;from world23_capture_lock import capture_lock\nwith capture_lock('world4-strict-six-gate',wait_seconds=1800):\n raise SystemExit(run_case.main())"
+    command=[sys.executable,'-c',runner,
              '--rom',str(a.rom.resolve()),'--movie',str(movie_path),
              '--artifacts',str(out/'capture'),'--actual-timeout','600']
     return subprocess.call(command,cwd=frozen)
