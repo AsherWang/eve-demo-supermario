@@ -152,6 +152,9 @@ function updateWorld42Transition(g) {
         parityRecordEvent(g,"music",g.area=="underground"?"underground":"overworld");
         g.soundEvents.append("resume_music");
     } else if(t.phase=="setup") {
+        // SecondaryGameSetup initializes $30; InitializeGame performs the
+        // first SpriteShuffler pass before the entrance motion begins.
+        g.world42.oamPhase <- 1;g.world42.preparedOamPhase <- 1;g.world42.displayOamPhase <- 0;
         local rising=t.target=="return" || t.target=="exit";
         if(t.target=="underground" && g.time==0) {g.time=401;g.displayTime=401;}
         resetPlayerForArea(g,g.cameraX+(rising?56:(t.target=="vineWarp"?64:(t.target=="bonus"?24:40))),rising?240:32);
@@ -214,7 +217,7 @@ function updateWorld42Climbing(g,sharedClimbing) {
     return result;
 }
 
-function world42UpdateWarpActivation(g) {}
+function world42UpdateWarpActivation(g) {g.world42.warpDisplay=g.world42.warpActive;}
 
 function world42ParseAreaColumn(g,task) {
     if(task!=7 && task!=3) return;
@@ -226,7 +229,9 @@ function world42ParseAreaColumn(g,task) {
     if(column==target) {
         g.world42.scrollLocked=!g.world42.scrollLocked;
         g.world42.warpActive=true;
-        foreach(plant in g.plants) {plant.active=false;plant.retired=true;}
+        foreach(plant in g.plants) {
+            plant.warpRetired <- plant.active;plant.active=false;plant.retired=true;
+        }
     }
 }
 
@@ -289,6 +294,7 @@ function world42UpdatePipeActors(g,moveActors=true) {
 function updateWorld42WarpLoading(g) {
     if(!("world42WarpLoading" in g)) return false;
     local t=g.world42WarpLoading;
+    t.firstLifeScreen <- false;
     t.interval-=1;
     if(t.interval<0) {
         t.interval=20;
@@ -306,6 +312,8 @@ function updateWorld42WarpLoading(g) {
     updateNextStageLoad(g);
     g.intervalTimerControl=t.interval;
     if(g.stageLoadFrames==8) t.screenTimer=7;
+    t.firstLifeScreen <- g.stageLoadFrames==8 && t.screenTimer==7 && !("lifeScreenStarted" in t);
+    if(t.firstLifeScreen) t.lifeScreenStarted <- true;
     if(g.state!="nextStageLoad") delete g.world42WarpLoading;
     return true;
 }
@@ -316,11 +324,11 @@ function drawWorld42WarpLoad(g) {
        !("loadingWorldTransition" in g) || !g.loadingWorldTransition ||
        g.stageLoadFrames>=165) return false;
     local frame=g.stageLoadFrames;
-    if(frame<=3) screenRect(0,0,256,240,146.0/255,144.0/255,1.0);
+    if(frame<=3) screenRect(0,0,256,240,0,0,0);
     else if(frame>=162) {
         if(isWarpDestinationEntry(g)) drawWarpDestinationBackground(g);
         else screenRect(0,0,256,240,146.0/255,144.0/255,1.0);
-    } else if(frame>=8 && frame<149) drawIntermediateLives(g);
+    } else if(frame>=8 && frame<149 && !("world42WarpLoading" in g && g.world42WarpLoading.firstLifeScreen)) drawIntermediateLives(g);
     else screenRect(0,0,256,240,0,0,0);
     return true;
 }

@@ -129,7 +129,7 @@ function buildWorld42Area(g,stage) {
     // InitializeArea clears both block slots, including retained Y fractions.
     g.bump.slotYDummies <- [0,0];
     local state={descriptor=descriptor,baseTiles=[],springs=[],vines=[],
-        slotXFractions=[0.0,0.0,0.0,0.0,0.0],enemyCommands=[],enemyCursor=0,warpActive=false,scrollLocked=false,scrollLockedForFrame=false,warpController=null};
+        slotXFractions=[0.0,0.0,0.0,0.0,0.0],enemyCommands=[],enemyCursor=0,warpActive=false,warpDisplay=false,scrollLocked=false,scrollLockedForFrame=false,warpController=null};
     if("world42" in g) g.world42=state;else g.world42 <- state;
     local mapping={};
     foreach(pair in [[0x24,TILE_EMPTY],[0x25,TILE_EMPTY],
@@ -237,11 +237,11 @@ function drawWorld42Actors(g) {
         oamBase=world21OamOffset(g,platform.slot);
         screenOamTexture(assets.world42.platform,floor(platform.x)-visualCameraX(g),floor(platform.previousY)+1,48,8);
     }
-    if(!g.world42.warpActive) return;
+    if(!g.world42.warpDisplay) return;
     drawHudGlyphs([0x20,0x0e,0x15,0x0c,0x18,0x16,0x0e,0x24,0x1d,0x18,0x24,
-        0x20,0x0a,0x1b,0x19,0x24,0x23,0x18,0x17,0x0e,0x2b],40,64);
+        0x20,0x0a,0x1b,0x19,0x24,0x23,0x18,0x17,0x0e,0x2b],32,96);
     local entries=g.stage=="underground"?[[214,5]]:[[50,8],[54,7],[58,6]];
-    foreach(entry in entries) worldTexture(g,assets.hudFont[entry[1]],entry[0]*16+12,128,8,8);
+    foreach(entry in entries) worldTexture(g,assets.hudFont[entry[1]],entry[0]*16+8,136,8,8);
 }
 
 function world42BlockSpriteTexture(g,tile) {
