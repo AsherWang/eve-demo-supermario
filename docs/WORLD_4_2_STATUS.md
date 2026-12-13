@@ -186,3 +186,24 @@ in `tests/fixtures/world42_branch_matrix.json`; none is accepted yet. Warp
 movies include extra controller time for original destination loading, whose
 normal transition still requires reference validation and repair. Old failed
 references/movies are retained. No additional coin coverage is required.
+
+## Current canonical convergence and parent split
+
+Parent owns coin-room canonical capture and its independent findings, frozen at
+8ce84d4 in world42-coinroom-integrated-01-20261213. This worker queues no
+coin-room GPU jobs. Parent death fix d891521 is cherry-picked as 8b371c5.
+
+Main007 retained a VK_INCOMPLETE startup failure. Main008 completed with five
+non-image gates passing and 560 frame differences, first 936. Subsequent wall
+probe, slot retirement and pipe actor fixes are CPU-verified; a fresh native
+main proof remains required. No World 4-2 route is accepted yet.
+
+Warp8 canonical001 preserves the original 2870-frame input and evidence. It
+never reaches warp8 in the original. Correcting vine alignment, the real sky
+loading position and automatic climb timing, and left screen boundary speed
+makes all 2870 standard states match (world42-vine-entry-cpu-003/reports).
+Main3152 CPU state regression also passes (world42-main-vine-regression-cpu-001).
+These are diagnostics, not six-gate acceptance. Commits bf3dec9 and shared
+4485c5a contain these fixes. Reauthored canonical warp8 is 2912 frames, frozen
+in world42-warp8-canonical-002; its normal destination loader still needs
+reference verification. Old capture manifests are unchanged.

@@ -27,8 +27,8 @@
     {
       "route": "vine-8",
       "movie": "tests/parity/movies/world-4-2-warp-8.json",
-      "movie_sha256": "7580d86feb830cd923d29cc41321f74028a473d6f322b31898f512a71b867298",
-      "frames": 2870,
+      "movie_sha256": "0a4863feeecd7a791e4142b9af92bf510e26a7c40e6f36ca2d87a9b403c78ea3",
+      "frames": 2912,
       "origin": "normal-entrance",
       "destination": "8-1",
       "status": "pending-strict-six-gates",
