@@ -43,7 +43,7 @@ function world21LevelDescriptor() {
 function isWorld21(g) {return g.world==2 && g.level==1;}
 
 // A runtime capability, independent of world identity and area destinations.
-function groundObjectStateKey(g) {return "world"+g.world+g.level;}
+function groundObjectStateKey(g) {return isWorld42(g)?"world42":"world"+g.world+g.level;}
 function groundObjectState(g) {
     local key=groundObjectStateKey(g);
     return key in g?g[key]:null;
@@ -384,7 +384,7 @@ function growWorld21Vine(g,tx,ty) {
     }
     groundObjectState(g).vines.append({x=tx*16.0,y=ty*16.0,height=0.0,maximum=96});
     emitSound(g,"bump");parityRecordEvent(g,"gameplay","block_hit");
-    emitWorld21VineSound(g);
+    if(isWorld42(g)) emitSound(g,"vine");else emitWorld21VineSound(g);
 }
 
 function world21SpringControl(g) {

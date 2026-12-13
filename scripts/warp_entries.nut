@@ -6,7 +6,7 @@ dofile("scripts/generated/warp_entry71_data.nut");
 dofile("scripts/generated/warp_entry71_map.nut");
 dofile("scripts/generated/warp_entry81_data.nut");
 dofile("scripts/generated/warp_entry81_map.nut");
-function isWarpDestinationEntry(g) {return g.world>=6 && g.world<=8 && g.level==1;}
+function isWarpDestinationEntry(g) {return g.world>=6 && g.world<=8 && g.level==1 && !isWorld42(g);}
 function warpDestinationDescriptor(world) {
     if(world<6 || world>8) throw "Unsupported warp entry";
     local root=getroottable(),prefix="ROM_WARP_ENTRY_"+world+"1_";
@@ -66,7 +66,7 @@ function startWarpDestination(g,world) {
     g.flagX=descriptor.goal.flagColumn*16.0;g.castleX=descriptor.goal.castleColumn*16.0;g.flagY=48.0;
     g.preparedFlagY=48.0;g.displayFlagY=48.0;g.castleFlagVisible=false;
     g.preparedCastleFlagY=144.0;g.displayCastleFlagY=144.0;
-    resetPlayerForArea(g,descriptor.entry.x,descriptor.entry.y);g.player.grounded=true;g.player.entranceFalling=false;
+    resetPlayerForArea(g,descriptor.entry.x,descriptor.entry.y);g.player.grounded=true;g.player.entranceFalling=false;g.player.movingDir=0;
     g.state="playing";g.stateTimer=0.0;g.checkpointPage=0;
     g.time=descriptor.time;g.displayTime=descriptor.time;g.gameTimerControl=23;g.hurryActive=false;
     g.soundEvents.append("resume_music");

@@ -3,7 +3,7 @@
 // the authentic entrance dependency for a completed World 4-4 transition.
 dofile("scripts/generated/world44_entry51_data.nut");
 dofile("scripts/generated/world44_entry51_map.nut");
-function isWorld51(g) {return g.world==5 && g.level==1;}
+function isWorld51(g) {return g.world==5 && g.level==1 && !isWorld42(g);}
 function world51LevelDescriptor() {
     return {world=5,level=1,stage="world51",metatiles=ROM_WORLD_5_1_METATILES,
         blocks=ROM_WORLD_5_1_BLOCKS,enemies=ROM_WORLD_5_1_ENEMIES,
