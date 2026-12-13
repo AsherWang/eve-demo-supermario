@@ -536,7 +536,8 @@ function drawWorld21Actors(g,behind) {
             local offset=world21BlockBumpOffset(g);
             worldTexture(g,isWorld42(g)?world42BlockSpriteTexture(g,TILE_USED):assets.tiles.used,g.bump.tx*16.0,g.bump.ty*16.0+offset,16,16);
         }
-        foreach(plant in g.plants) if(plant.active) {
+        foreach(plant in g.plants) if(plant.active || (isWorld42(g) &&
+            "warpRetired" in plant && plant.warpRetired && !g.world42.warpDisplay)) {
             oamBase=world21OamOffset(g,plant.slot);
             local counter=(g.nesFrameCounter+254)&255;
             local frame="displayGfxFrame" in plant?plant.displayGfxFrame:
