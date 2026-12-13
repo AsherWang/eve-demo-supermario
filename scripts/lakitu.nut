@@ -196,6 +196,12 @@ function lakituEnemyBox(e,previous=false) {
     return e.kind=="lakitu"?[x+2,y+8,13,25]:[x+3,y+14,11,7];
 }
 function lakituBoxOverlap(a,b) {return overlaps(a[0],a[1],a[2],a[3],b[0],b[1],b[2],b[3]);}
+function lakituCombatBox(e,previous=false) {
+    if(isLakituEnemy(e)) return lakituEnemyBox(e,previous);
+    local x=floor(previous?e.previousX:e.x),y=floor(previous?e.previousY:e.y);
+    local koopa=e.kind=="koopa",shell=koopa && (e.state=="shell" || e.state=="shellMoving");
+    return [x+(koopa?2:3),y-(shell?10:0)+(koopa?8:4),koopa?13:11,koopa?25:7];
+}
 function collideLakituPlayer(g,e,camera) {
     if((e.rawState&32) || (g.nesFrameCounter&1)!=0 || g.state!="playing" || g.player.dead) return;
     if(e.x<camera || e.x>=camera+256 || e.y<0 || e.y>=240) return;
@@ -230,7 +236,8 @@ function lakituOffscreen(e,camera) {
     // CPY #$0d leaves carry set for both IDs. Preserve SBC/ADC carry chain.
     local left=camera.tointeger()-72;
     local right=camera.tointeger()+255+72+(camera.tointeger()>=72?1:0);
-    return e.x<left || (e.x>=right && e.rawState!=5);
+    return ((e.x.tointeger()-left)&65535)>=32768 ||
+        (((e.x.tointeger()-right)&65535)<32768 && e.rawState!=5);
 }
 function stepLakituEnemy(g,e,camera=null) {
     if(camera==null) camera=projectedEnemyCameraX(g);
@@ -244,6 +251,7 @@ function stepLakituEnemy(g,e,camera=null) {
     if(e.y>=256) {retireLakituEnemy(g,e);return;}
     if(!stopped) {
         if(e.kind=="spiny") spinyBackground(g,e);
+        if(e.kind=="spiny") updateNormalEnemyCollisions(g,e);
         collideLakituPlayer(g,e,camera);
         if(!g.player.dead && g.player.transformFrames<=0) {
             if(e.kind=="lakitu") moveLakitu(g,e,camera);else moveSpiny(g,e);

@@ -553,6 +553,8 @@ function bumpEnemiesAbove(g, tx, ty) {
         if (enemy.x + enemy.width <= blockX || enemy.x >= blockX + TILE_SIZE)
             continue;
         if (feet < blockTop - 5.0 || feet > blockTop + 4.0) continue;
+        if(enemy.kind=="lakitu") continue;
+        if(enemy.kind=="spiny") {defeatLakituEnemy(g,enemy,"block");continue;}
         if(enemy.kind=="hammerBro") {
             if(enemy.awake) defeatHammerBro(g,enemy,"block");
             continue;
@@ -1705,6 +1707,10 @@ function updateFireballs(g, dt) {
 
         foreach (enemy in g.goombas) {
             if(enemy.kind=="hammerBro") continue;
+            if(enemy.kind=="lakitu" || enemy.kind=="spiny") {
+                if(collideLakituFireball(g,enemy,fireball)) break;
+                continue;
+            }
             if (!enemy.alive || enemy.state == "defeated" || enemy.state == "flipped") continue;
             if (!overlaps(fireball.x, fireball.y, fireball.width, fireball.height,
                           enemy.x, enemy.y, enemy.width, enemy.height)) continue;
@@ -2033,12 +2039,15 @@ function updateShellEnemyCollisions(g) {
             local secondMoving = second.kind == "koopa" &&
                 second.state == "shellMoving";
             if (!firstMoving && !secondMoving) continue;
+            if(first.kind=="lakitu" || second.kind=="lakitu") continue;
             if (first.state == "defeated" || first.state == "flipped" ||
                 second.state == "defeated" || second.state == "flipped")
                 continue;
-            if (!overlaps(first.x, first.y, first.width, first.height,
-                          second.x, second.y, second.width, second.height))
-                continue;
+            if(first.kind=="spiny" || second.kind=="spiny") {
+                if((g.nesFrameCounter&1)==0 || !first.awake || !second.awake ||
+                   !lakituBoxOverlap(lakituCombatBox(first),lakituCombatBox(second))) continue;
+            } else if (!overlaps(first.x, first.y, first.width, first.height,
+                                 second.x, second.y, second.width, second.height)) continue;
             if (firstMoving && secondMoving) {
                 // Both d7 states enter ProcEnemyCollisions. The unresolved
                 // SetupFloateyNumber #6 write on the first shell is replaced
@@ -2059,7 +2068,9 @@ function updateShellEnemyCollisions(g) {
             // ShellOrBlockDefeat stuns the complete enemy object before adding
             // defeated state d5. Do not erase the victim: shell kills retain
             // its type and follow the same airborne animation as other flips.
-            if(other.kind=="hammerBro") {
+            if(other.kind=="spiny") {
+                if(!defeatLakituEnemy(g,other,"shell",4+shell.shellChain)) continue;
+            } else if(other.kind=="hammerBro") {
                 if(!other.awake || !defeatHammerBro(g,other,"shell",4+shell.shellChain)) continue;
             } else {
                 launchDefeatedEnemy(g, other);
@@ -2153,7 +2164,7 @@ function updateNormalEnemyCollisions(g, actor = null) {
     for (local firstIndex = 0; firstIndex < g.goombas.len(); firstIndex += 1) {
         local first = g.goombas[firstIndex];
         if (actor != null && first != actor) continue;
-        if(first.kind=="hammerBro") continue;
+        if(first.kind=="hammerBro" || first.kind=="lakitu") continue;
         if (!first.awake || !first.alive || first.slot < 0 ||
             first.state == "flipped") continue;
         // GetEnemyBoundBox moves a fully offscreen actor's box to $ff, and
@@ -2162,7 +2173,7 @@ function updateNormalEnemyCollisions(g, actor = null) {
             first.x >= g.cameraX + LOGICAL_WIDTH) continue;
         for (local secondIndex = 0; secondIndex < (actor == null ? firstIndex : g.goombas.len()); secondIndex += 1) {
             local second = g.goombas[secondIndex];
-            if(second.kind=="hammerBro") continue;
+            if(second.kind=="hammerBro" || second.kind=="lakitu") continue;
             if (actor != null && second.slot >= first.slot) continue;
             if (!second.awake || !second.alive || second.slot < 0 ||
                 second.state == "flipped") continue;
@@ -2184,6 +2195,8 @@ function updateNormalEnemyCollisions(g, actor = null) {
                     floor(second.previousX)+(secondKoopa?2:3),
                     floor(second.previousY)-(secondShell?10:0)+(secondKoopa?8:4),secondKoopa?13:11,secondKoopa?25:7);
             }
+            if(first.kind=="spiny" || second.kind=="spiny")
+                touching=lakituBoxOverlap(lakituCombatBox(first),lakituCombatBox(second,true));
             if (!touching) {
                 first.enemyCollisionMask = first.enemyCollisionMask & ~firstBit;
                 second.enemyCollisionMask = second.enemyCollisionMask & ~secondBit;
@@ -2197,8 +2210,8 @@ function updateNormalEnemyCollisions(g, actor = null) {
             // two normal states ProcessEnemyCollisions calls EnemyTurnAround
             // for both objects; a stomped Goomba's zero speed remains zero.
             if (first.state != "shellMoving" && second.state != "shellMoving") {
-                first.vx = -first.vx;
-                second.vx = -second.vx;
+                if(first.kind=="spiny") turnSpiny(first);else first.vx = -first.vx;
+                if(second.kind=="spiny") turnSpiny(second);else second.vx = -second.vx;
                 if (first.kind == "koopa")
                     first.shellDirection = first.vx >= 0.0 ? 1 : -1;
                 if (second.kind == "koopa")
@@ -2244,8 +2257,14 @@ function updateGoombas(g, dt) {
     if(!usesGroundObjectRuntime(g)) updateNormalEnemyCollisions(g);
     local scheduledWorld31=isWorld31(g) && g.area=="main" && "enemyCommands" in g.world31;
     local enemyPass=scheduledWorld31?world31EnemyPass(g,projectedCameraX):g.goombas;
+    if("lakitu" in g && isLakituArea(g) && g.lakitu.enemyPass!=null)
+        enemyPass=g.lakitu.enemyPass(g,projectedCameraX);
     foreach (e in enemyPass) {
         if (!e.alive) continue;
+        if(e.kind=="lakitu" || e.kind=="spiny") {
+            if(e.awake) stepLakituEnemy(g,e,projectedCameraX);
+            continue;
+        }
         if(e.kind=="hammerBro") {
             if(e.awake && !p.dead && p.transformFrames<=0) stepHammerBro(g,e,projectedCameraX);
             continue;
@@ -3477,6 +3496,8 @@ function simulateFixed(g, dt) {
     // bypass PlayerPhysicsSub, before the forced-right walk resumes.
     if(!freezeIntervalTimers && !freezeWorld21Death && g.player.transformFrames<=0 &&
        g.player.runningTimer>0) g.player.runningTimer-=1;
+    if(!freezeIntervalTimers && !freezeWorld21Death && g.player.transformFrames<=0 && "lakitu" in g)
+        tickLakituTimer(g);
     if (!freezeIntervalTimers && !freezeWorld21Death) {
         g.intervalTimerControl -= 1;
         if (g.intervalTimerControl < 0) {

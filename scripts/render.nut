@@ -811,6 +811,7 @@ function drawFireballs(g) {
 }
 
 function drawEnemy(g, e) {
+    if(e.kind=="lakitu" || e.kind=="spiny") {drawLakituEnemy(g,e);return;}
     if(e.kind=="hammerBro") {drawHammerBro(g,e);return;}
     if(isWorld33(g) || isWorld43(g)) oamBase=world33OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
     else if(usesGroundObjectRuntime(g)) oamBase=world21OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
