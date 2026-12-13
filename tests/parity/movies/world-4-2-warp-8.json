@@ -5,8 +5,8 @@
   "level": 2,
   "level_id": "4-2",
   "origin": "normal-entrance",
-  "frames": 2870,
-  "description": "Fixed normal-entrance input candidate with extended real destination control window; strict validation pending.",
+  "frames": 2912,
+  "description": "Normal 4-2 entrance, vine route to warp 8, with destination loading and control tail; strict validation pending",
   "reference_bootstrap": {
     "frames": 180,
     "inputs": [
@@ -614,7 +614,7 @@
     {
       "port": 0,
       "start": 1887,
-      "end": 2124,
+      "end": 2168,
       "buttons": [
         "b",
         "right"
@@ -622,27 +622,8 @@
     },
     {
       "port": 0,
-      "start": 2125,
-      "end": 2149,
-      "buttons": [
-        "a",
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 2150,
-      "end": 2159,
-      "buttons": [
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 2160,
-      "end": 2184,
+      "start": 2169,
+      "end": 2193,
       "buttons": [
         "a",
         "b",
@@ -651,8 +632,8 @@
     },
     {
       "port": 0,
-      "start": 2185,
-      "end": 2198,
+      "start": 2194,
+      "end": 2203,
       "buttons": [
         "b",
         "right"
@@ -660,27 +641,8 @@
     },
     {
       "port": 0,
-      "start": 2199,
-      "end": 2223,
-      "buttons": [
-        "a",
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 2224,
-      "end": 2241,
-      "buttons": [
-        "b",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 2242,
-      "end": 2266,
+      "start": 2204,
+      "end": 2228,
       "buttons": [
         "a",
         "b",
@@ -689,8 +651,8 @@
     },
     {
       "port": 0,
-      "start": 2267,
-      "end": 2291,
+      "start": 2229,
+      "end": 2242,
       "buttons": [
         "b",
         "right"
@@ -698,8 +660,8 @@
     },
     {
       "port": 0,
-      "start": 2292,
-      "end": 2305,
+      "start": 2243,
+      "end": 2267,
       "buttons": [
         "a",
         "b",
@@ -708,48 +670,86 @@
     },
     {
       "port": 0,
-      "start": 2306,
-      "end": 2352,
+      "start": 2268,
+      "end": 2285,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 2286,
+      "end": 2310,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 2311,
+      "end": 2335,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 2336,
+      "end": 2348,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "port": 0,
+      "start": 2349,
+      "end": 2396,
       "buttons": [
         "right"
       ]
     },
     {
       "port": 0,
-      "start": 2353,
-      "end": 2362,
+      "start": 2397,
+      "end": 2404,
       "buttons": [
         "left"
       ]
     },
     {
       "port": 0,
-      "start": 2363,
-      "end": 2363,
+      "start": 2405,
+      "end": 2405,
       "buttons": [
         "right"
       ]
     },
     {
       "port": 0,
-      "start": 2364,
-      "end": 2367,
+      "start": 2406,
+      "end": 2410,
       "buttons": [
         "left"
       ]
     },
     {
       "port": 0,
-      "start": 2373,
-      "end": 2383,
+      "start": 2416,
+      "end": 2439,
       "buttons": [
         "left"
       ]
     },
     {
       "port": 0,
-      "start": 2384,
-      "end": 2418,
+      "start": 2440,
+      "end": 2469,
       "buttons": [
         "a",
         "left"
@@ -757,16 +757,16 @@
     },
     {
       "port": 0,
-      "start": 2419,
-      "end": 2419,
+      "start": 2470,
+      "end": 2480,
       "buttons": [
         "left"
       ]
     },
     {
       "port": 0,
-      "start": 2420,
-      "end": 2449,
+      "start": 2481,
+      "end": 2510,
       "buttons": [
         "a",
         "left"
@@ -774,16 +774,16 @@
     },
     {
       "port": 0,
-      "start": 2450,
-      "end": 2460,
+      "start": 2511,
+      "end": 2538,
       "buttons": [
         "left"
       ]
     },
     {
       "port": 0,
-      "start": 2461,
-      "end": 2490,
+      "start": 2539,
+      "end": 2568,
       "buttons": [
         "a",
         "left"
@@ -791,91 +791,32 @@
     },
     {
       "port": 0,
-      "start": 2491,
-      "end": 2507,
+      "start": 2569,
+      "end": 2571,
       "buttons": [
         "left"
       ]
     },
     {
       "port": 0,
-      "start": 2508,
-      "end": 2535,
-      "buttons": [
-        "a",
-        "left"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 2536,
-      "end": 2536,
-      "buttons": [
-        "a",
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 2537,
-      "end": 2537,
-      "buttons": [
-        "a",
-        "left"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 2538,
-      "end": 2547,
-      "buttons": [
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 2548,
-      "end": 2548,
-      "buttons": [
-        "left"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 2549,
-      "end": 2577,
-      "buttons": [
-        "right"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 2578,
+      "start": 2572,
       "end": 2578,
       "buttons": [
-        "left"
-      ]
-    },
-    {
-      "port": 0,
-      "start": 2579,
-      "end": 2579,
-      "buttons": [
         "right"
       ]
     },
     {
       "port": 0,
-      "start": 2580,
-      "end": 2580,
+      "start": 2582,
+      "end": 2582,
       "buttons": [
         "down"
       ]
     },
     {
       "port": 0,
-      "start": 2631,
-      "end": 2641,
+      "start": 2633,
+      "end": 2644,
       "buttons": [
         "a",
         "b",
@@ -884,8 +825,8 @@
     },
     {
       "port": 0,
-      "start": 2642,
-      "end": 2669,
+      "start": 2645,
+      "end": 2671,
       "buttons": [
         "b",
         "right"
@@ -893,8 +834,8 @@
     },
     {
       "port": 0,
-      "start": 2670,
-      "end": 2869,
+      "start": 2672,
+      "end": 2911,
       "buttons": [
         "right"
       ]
@@ -3770,6 +3711,48 @@
     2866,
     2867,
     2868,
-    2869
+    2869,
+    2870,
+    2871,
+    2872,
+    2873,
+    2874,
+    2875,
+    2876,
+    2877,
+    2878,
+    2879,
+    2880,
+    2881,
+    2882,
+    2883,
+    2884,
+    2885,
+    2886,
+    2887,
+    2888,
+    2889,
+    2890,
+    2891,
+    2892,
+    2893,
+    2894,
+    2895,
+    2896,
+    2897,
+    2898,
+    2899,
+    2900,
+    2901,
+    2902,
+    2903,
+    2904,
+    2905,
+    2906,
+    2907,
+    2908,
+    2909,
+    2910,
+    2911
   ]
 }
