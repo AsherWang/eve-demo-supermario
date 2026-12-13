@@ -221,7 +221,7 @@ function startWorld44(g) {
         scrollLocked=false, parserColumn=24, clearedFootCells={}, scrollLockColumns=[],
         footEraseAges={}, drawClearedFootCells={},
         loopCommand=false, currentColumn=24, areaDataOffset=0, loopDecisions=[],
-        loopLeftGuard={}, loopBufferedColumns={}, loopCount=0
+        loopLeftGuard={}, loopBufferedColumns={}, loopCount=0, loopDrawActors=null
     };
     if("world44" in g) g.world44 = resetWorld; else g.world44 <- resetWorld;
     foreach(column in ROM_WORLD_4_4_METATILES) g.world44.metatiles.append(clone column);
@@ -388,10 +388,11 @@ function world44HurtBowser(g) {
 
 function updateWorld44Actors(g) {
     if(!("world44" in g) || g.state != "playing" || g.player.dead) return;
-    world44ProcessLoopCommand(g);
     local w = g.world44, p = g.player;
     local frame = g.nesFrameCounter;
+    w.loopDrawActors=null;
     world44PrepareActorGraphics(g);
+    world44ProcessLoopCommand(g);
     // Same seven-byte LFSR as the ROM. Exact bootstrap/slot phase remains a parity gate.
     local feedback=((w.random[0]&2)^(w.random[1]&2))!=0?128:0;
     for(local i=0;i<7;i+=1) {
@@ -402,6 +403,7 @@ function updateWorld44Actors(g) {
     local intervalTick=w.interval<0;
     if(intervalTick) w.interval=20;
     if(world44CheckAxeContact(g)) return;
+    world44CheckAxeSides(g);
     local actorCamera=g.cameraX;
     if(p.nesXScroll>0 && !p.scrollSideCollisionTimer) {
         local position=p.previousX-g.cameraX;
@@ -774,7 +776,9 @@ function world44DrawText(g, text, x, y) {
 function drawWorld44Actors(g, behind) {
     if(world44Assets == null) loadWorld44Assets();
     if(!("world44" in g) || world44Assets == null) return;
-    local w = g.world44, frame = (g.nesFrameCounter + w.stateFrames) & 0xFF;
+    local w = g.world44;
+    if(w.loopDrawActors!=null) w=w.loopDrawActors;
+    local frame = (g.nesFrameCounter + w.stateFrames) & 0xFF;
     if(w.drawAllHidden) return;
     if(behind) {
         foreach(plant in g.plants) if(plant.active) {
@@ -980,6 +984,21 @@ function world44ImposeGravity(actor,amount,maxSpeed) {
     }
 }
 
+// The axe is actionable from the feet but solid to the side probes.
+function world44CheckAxeSides(g) {
+    local p=g.player,w=g.world44;
+    local canonicalY=p.big&&!p.crouching?p.y:p.y-16.0;
+    foreach(side in [0,1]) foreach(offset in (p.big&&!p.crouching?[8.0,24.0]:[24.0])) {
+        if(canonicalY<(offset==8.0?32.0:8.0) || canonicalY>=(offset==8.0?228.0:208.0)) continue;
+        local x=floor((p.x+(side==0?2.0:13.0))/16.0).tointeger();
+        local row=floor((canonicalY+offset)/16.0).tointeger()-2;
+        if(x<0 || x>=w.metatiles.len() || row<0 || row>=13) continue;
+        if(w.metatiles[x][row]==0xc5 && !(x*13+row in w.clearedFootCells)) {
+            impedePlayerMove(g,p,side==0?2:1);return;
+        }
+    }
+}
+
 function world44CheckAxeContact(g) {
     local w=g.world44,p=g.player;
     local row=floor((p.y+p.height)/16.0).tointeger()-2;
@@ -1084,6 +1103,19 @@ function world44ProcessLoopCommand(g) {
     w.loopDecisions.append({page=page,y=canonicalY,grounded=p.grounded,correct=correct});
     w.loopCommand=false;
     if(correct) return true;
+    // Keep the prior DMA page for one presentation after the logical rewind.
+    local oldDraw=clone w;
+    foreach(key in ["firebars","projectiles","podoboos"]) {
+        oldDraw[key]=[];
+        foreach(actor in w[key]) {
+            local draw=clone actor;draw.x-=1024.0;
+            if("drawX" in draw) draw.drawX-=1024.0;
+            oldDraw[key].append(draw);
+        }
+    }
+    oldDraw.bowser=clone w.bowser;oldDraw.bowser.drawX-=1024.0;
+    oldDraw.retainer=clone w.retainer;oldDraw.retainer.x-=1024.0;
+    w.loopDrawActors=oldDraw;
     // Preserve the two existing block-buffer pages as page coordinates rewind.
     // Parser tasks subsequently replace columns from the ROM restart offset.
     local retained={};
