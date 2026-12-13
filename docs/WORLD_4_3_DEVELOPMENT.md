@@ -156,3 +156,16 @@ frames to X63, three lives. `world43-powerup-02` freezes the initial v2 diagnost
 before the alternate-frame collision/render refinements; original replay and
 all six gates remain pending. No accepted whole-route claim follows from CPU
 or component evidence.
+
+
+## Main-07 strict full-route acceptance
+
+All six unchanged gates PASS for all 1725 frames in world43-main-07.
+Original normal entry, flag949, real 4-4 control1681, 35 directional frames
+to X63, no deaths or lost lives. The versioned main evidence fixture records
+movie, frozen manifest and all report SHA256 values. This accepts the main
+route only; the mushroom route remains required.
+
+Powerup-03 completed both captures for v2 (2057 frames); all six gates FAIL.
+First state divergence is vertical speed at frame357, before collection.
+Retain and reuse its original capture for repairs; do not repeat acquisition.

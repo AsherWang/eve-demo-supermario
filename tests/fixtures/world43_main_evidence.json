@@ -1,17 +1,18 @@
 {
-  "scope": "1515-frame entrance through settlement, real next-stage tail pending",
+  "schema": "smb-world43-main-evidence-v2",
+  "scope": "Normal entrance through flag, settlement and real World 4-4 with 35 directional frames",
   "summary": {
     "schema": "smb-parity-case-summary-v1",
-    "case": "world-4-3-main-candidate",
-    "passed": false,
+    "case": "world-4-3-main-complete",
+    "passed": true,
     "checks": {
       "artifacts": {
         "passed": true,
         "exit_code": 0
       },
       "frames": {
-        "passed": false,
-        "exit_code": 1
+        "passed": true,
+        "exit_code": 0
       },
       "states": {
         "passed": true,
@@ -39,7 +40,32 @@
       "audio": "audio-report.html"
     }
   },
-  "summary_sha256": "021166b7d163f8f2610c32f2b32ae63f8064cca2a5656860db7b60a69549d426",
-  "path": "local-parity/world43-main-02/capture/reports/world-4-3-main-candidate/summary.json",
-  "full_course_accepted": false
+  "summary_sha256": "f047fa40b065d287dc3e9d65b0a1b2148fb21b0cf68d0db176b8579f269403e4",
+  "path": "local-parity/world43-main-07/capture/reports/world-4-3-main-complete/summary.json",
+  "full_course_accepted": true,
+  "frames": 1725,
+  "movie": "tests/parity/movies/world-4-3-main-complete.json",
+  "movie_sha256": "ffa1dd844fd7d606eb87a93c6e3b1a147bb10bdb323b5f32784af43473569efe",
+  "original_route": {
+    "schema": "world43-original-route-v1",
+    "passed": true,
+    "movie_sha256": "ffa1dd844fd7d606eb87a93c6e3b1a147bb10bdb323b5f32784af43473569efe",
+    "frames": 1725,
+    "normal_entrance": true,
+    "flag_frame": 949,
+    "restored_4_4_control_frame": 1681,
+    "directional_control_frames": 35,
+    "final_x": 63,
+    "death_or_life_loss_frames": [],
+    "strict_six_gates_claimed": false
+  },
+  "frozen_manifest_sha256": "206486b666eae48ed753f10e0e57e997da5211afffdd077ff4758984d24a2122",
+  "report_sha256": {
+    "artifact-report.json": "a161067b3af9f715f54a0cea56f0ba31e0df8ce6780661ede2451148daf929d5",
+    "report.json": "9173d21c7500e51c87ea840be5215a4b54577e2a5564b1f5b2ecb096a6223ed6",
+    "state-report.json": "58429c10b73643aa198ad0c019de31eab4e64a85cee7068ae0b0881c0d8a3696",
+    "event-report.json": "1e25751676b3d208caa8c20fc04df7d8dca93070958a27e1a68a9c1bcc0788c7",
+    "apu-report.json": "18a11eba31d00287e181031655ca8561ef6bee16694b34b8eb08b46a8afcb4dc",
+    "audio-report.json": "aa1740e89aadeef4c6d64472715fc75e423a5a8499005b9da7f6211a26ba08ea"
+  }
 }
