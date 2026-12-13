@@ -3,7 +3,8 @@
 Personal-study, ROM-data-driven reconstruction in EVEngine. Worlds 1–3 are
 playable through their stage transitions. World 4 gameplay is implemented and
 under strict whole-route verification. World 4-1 has passed its main and
-underground bonus routes; World 4-2 through 4-4 still have required routes pending.
+underground bonus routes; World 4-3 has passed its main and mushroom routes.
+World 4-2 and 4-4 still have required routes pending.
 Playable coverage and strict original-ROM acceptance are tracked separately in
 [`docs/ROADMAP.md`](docs/ROADMAP.md) and
 [`docs/WORLD_3_INTEGRATION.md`](docs/WORLD_3_INTEGRATION.md), and
