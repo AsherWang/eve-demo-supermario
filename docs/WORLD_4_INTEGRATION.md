@@ -90,4 +90,4 @@ Windows启动器/原生音频重新构建，音频混音器CTest通过；最终�
 
 合计17条、43116帧，六项门槛保持不变。`tests/fixtures/world42_evidence.json`汇总全部正常拓扑、输入哈希、原版/项目终点控制与报告哈希；各次失败捕获均保留。`world42_final_palette_compatibility.json`确认最终切区保护不会改变此前五条已通过路线的调色板时序。金币房最终证据为`world42-coinroom-integrated-10-20261213`；主线为`world42-main-parent-final-003`。后续关卡仅验证入口，不宣称其整关完成。
 
-正式清单复核输出：`local-parity/world4-final-acceptance-20261214.json`。新版包拟交付`dist/super-mario-world4-20261214-win64/SuperMario.exe`，启动于4-1；完整ZIP与启动检查将在打包后记录。版本0.0.7。
+正式清单复核输出：`local-parity/world4-final-acceptance-20261214.json`，11/32完成。新版包已生成：`dist/super-mario-world4-20261214-win64/SuperMario.exe`，默认启动于4-1，版本0.0.7。完整包为`dist/super-mario-world4-20261214-win64.zip`，5148个文件，103051628字节，ZIP完整性检查通过。启动检查通过：标题与大小图标正常，首次画面呈现前窗口保持隐藏，无错误弹窗，正常关闭退出。交付构建源提交为`8bb29a0dc434323145de00abda3d86070e864214`；包信息、SHA256及启动报告记录于`tests/fixtures/world4_delivery_evidence.json`。Python全套131项测试通过（其中2项跳过），原生音频CTest通过。
