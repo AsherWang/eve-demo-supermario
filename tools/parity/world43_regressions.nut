@@ -46,4 +46,24 @@ requireSelfTest(g.world43RopeQueued.len()==1 && !g.world43RopeRows[column][row],
 consumeWorld43Ropes(g,false);
 requireSelfTest(g.world43RopeQueued.len()==0 && g.world43RopeRows[column][row],
     "Primary NMI must consume the rope packet");
+// Buffered growth size must never replace Fire Mario's existing palette or
+// bypass normal death/throw rendering after a mushroom or normal entry.
+g=createGame();g.player.big=true;g.player.fire=true;startLevel(g,4,3);
+requireSelfTest(g.player.big && g.player.fire,"4-3 entry must retain Fire Mario");
+g.player.romSizeRaw <- 0;g.player.world43DisplaySize <- 0;
+g.player.displayAnimationFrame=0;g.player.displayFacing=1;
+requireSelfTest(marioTexture(g)==assets.marioFire.walkRight[0],
+    "Growth size metadata must preserve Fire Mario's walking palette");
+spawnPowerUp(g,43,2,"mushroom");collectPowerUp(g,g.powerups[0]);
+requireSelfTest(g.player.fire && marioTexture(g)==assets.marioFire.walkRight[0],
+    "An additional mushroom must preserve existing fire status and texture");
+g.player.throwingTimer=1;
+requireSelfTest(marioTexture(g)==assets.marioFire.throwRight,
+    "Growth metadata must preserve Fire Mario's throwing pose");
+g.player.throwingTimer=0;g.player.dead=true;
+requireSelfTest(marioTexture(g)==assets.mario.deadRight,
+    "Growth metadata must not bypass the death pose");
+g.player.dead=false;g.player.fire=false;g.player.displayAnimationFrame=-31;
+requireSelfTest(marioTexture(g)==assets.world43.growth[1][0],
+    "The explicit intermediate growth frame must still render");
 print("WORLD43_REGRESSION_OK\n");

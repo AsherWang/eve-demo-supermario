@@ -721,24 +721,23 @@ function marioTextureFromSet(g, set) {
 
 function marioTexture(g) {
     local p = g.player;
-    if(isWorld43(g) && "romSizeRaw" in p) {
-        if(p.displayAnimationFrame<=-30 && p.displayAnimationFrame>=-32)
-            return assets.world43.growth[-30-p.displayAnimationFrame][p.displayFacing>0?0:1];
-        return marioTextureFromSet(g,p.world43DisplaySize==1?assets.mario:assets.marioBig);
-    }
+    if(isWorld43(g) && !p.dead && !p.fire &&
+       p.displayAnimationFrame<=-30 && p.displayAnimationFrame>=-32)
+        return assets.world43.growth[-30-p.displayAnimationFrame][p.displayFacing>0?0:1];
     if(isWorld22Water(g) && !p.dead && p.displayAnimationFrame<=-10)
         return (((g.nesFrameCounter+255)&4)==0?assets.world22.swimKick:assets.world22.swim)[p.big?"big":"small"][p.displayAnimationFrame<=-10?(-10-p.displayAnimationFrame)%3:0][p.displayFacing>0?0:1];
     if (usesGroundObjectRuntime(g)?p.displayAnimationFrame==-7:p.dead)
         return p.facing > 0 ? assets.mario.deadRight : assets.mario.deadLeft;
+    local visualBig=isWorld43(g) && "world43DisplaySize" in p?p.world43DisplaySize==0:p.big;
     local palettePhase = playerPalettePhase(g);
     if (palettePhase > 0) {
-        local set = p.big ? assets.marioPalettes[palettePhase].big :
+        local set = visualBig ? assets.marioPalettes[palettePhase].big :
                             assets.marioPalettes[palettePhase].small;
         return marioTextureFromSet(g, set);
     }
     if (p.fire && p.throwingTimer > 0.0)
         return p.facing > 0 ? assets.marioFire.throwRight : assets.marioFire.throwLeft;
-    local baseSet = p.fire ? assets.marioFire : (p.big ? assets.marioBig : assets.mario);
+    local baseSet = p.fire ? assets.marioFire : (visualBig ? assets.marioBig : assets.mario);
     return marioTextureFromSet(g, baseSet);
 }
 
