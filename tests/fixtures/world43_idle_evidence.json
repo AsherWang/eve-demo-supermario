@@ -1,0 +1,45 @@
+{
+  "scope": "normal entrance 120-frame idle diagnostic, not whole-course acceptance",
+  "summary": {
+    "schema": "smb-parity-case-summary-v1",
+    "case": "world-4-3-idle",
+    "passed": true,
+    "checks": {
+      "artifacts": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "frames": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "states": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "events": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "apu": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "audio": {
+        "passed": true,
+        "exit_code": 0
+      }
+    },
+    "reports": {
+      "artifacts": "artifact-report.html",
+      "frames": "report.html",
+      "states": "state-report.html",
+      "events": "event-report.html",
+      "apu": "apu-report.html",
+      "audio": "audio-report.html"
+    }
+  },
+  "summary_sha256": "b9d0d96f8490f679828a68a6801272bac57522cb048e429e47adf1504de7ede8",
+  "path": "local-parity/world43-idle-01/capture/reports/world-4-3-idle/summary.json",
+  "full_course_accepted": false
+}

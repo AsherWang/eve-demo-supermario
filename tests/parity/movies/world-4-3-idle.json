@@ -1,0 +1,21 @@
+{
+  "schema": "smb-parity-movie-v1",
+  "name": "world-4-3-idle",
+  "world": 4,
+  "level": 3,
+  "frames": 120,
+  "inputs": [],
+  "reference_bootstrap": {
+    "frames": 600,
+    "inputs": [
+      {
+        "port": 0,
+        "start": 40,
+        "end": 46,
+        "buttons": [
+          "start"
+        ]
+      }
+    ]
+  }
+}
