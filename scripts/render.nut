@@ -1042,7 +1042,7 @@ function coinEffectDrawY(effect) {
         return effect.y + offsets[index] + effect.spawnCarryYOffset;
     }
     // DrawFloateyNumber_Coin retains the coin's Y, then raises the number.
-    local scoreIndex = effect.scoreFrame;
+    local scoreIndex = effect.scoreFrame-("scorePhaseOffset" in effect?effect.scorePhaseOffset:0);
     if (scoreIndex < 0) scoreIndex = 0;
     return effect.y - 5.0 - floor(scoreIndex / 2.0);
 }

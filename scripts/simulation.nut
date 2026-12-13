@@ -456,6 +456,7 @@ function startJumpingCoin(g, tx, ty) {
             displayPhase = g.coinEffect.displayPhase,
             frame = g.coinEffect.frame,
             scoreFrame = g.coinEffect.scoreFrame,
+            scorePhaseOffset = "scorePhaseOffset" in g.coinEffect?g.coinEffect.scorePhaseOffset:0,
             spawnCarryYOffset = g.coinEffect.spawnCarryYOffset
         });
     }
@@ -2537,6 +2538,9 @@ function updateCoinEffect(g, effect, dt) {
         if (effect.frame > 31) {
             effect.phase = "score";
             effect.scoreFrame = 1;
+            // DrawFloateyNumber_Coin decrements on even global frames, not
+            // every second frame relative to this particular coin spawn.
+            effect.scorePhaseOffset <- g.nesFrameCounter&1;
         }
     } else {
         // ProcJumpCoin keeps floatey-number objects screen-relative by adding
@@ -3469,6 +3473,7 @@ function simulateFixed(g, dt) {
     // until buffer 1 is consumed on a later frame.
     if (!secondaryBufferWasSelected) g.displayTime = g.time;
     local animationState = g.state;
+    local pipeAnimationSpeed = abs(g.player.nesXSpeed);
     g.player.courseClearHidden=animationState=="timeBonus" ||
         animationState=="raiseFlag" || animationState=="fireworks" ||
         animationState=="postClearDelay" || animationState=="levelComplete";
@@ -3615,7 +3620,7 @@ function simulateFixed(g, dt) {
     if (processPlayerAnimation) {
         if (animationState == "pipeSide") {
             g.player.nesXSpeedAbsolute = abs(g.player.nesXSpeed);
-            local speed = g.player.nesXSpeedAbsolute;
+            local speed = pipeAnimationSpeed;
             g.player.playerAnimTimerSet = speed >= 0x1C ? 2 :
                 (speed >= 0x0E ? 4 : 7);
         }
