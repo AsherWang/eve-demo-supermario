@@ -101,6 +101,19 @@ WORLD44_OAM_CELLS <- [
     ]
   ],
   [
+    "assets/world44/bowser-front-left-0-castle.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/bowser-front-left-0-castle/0-0.png",
+      "assets/world44/oam-cells/bowser-front-left-0-castle/0-1.png",
+      "assets/world44/oam-cells/bowser-front-left-0-castle/1-0.png",
+      "assets/world44/oam-cells/bowser-front-left-0-castle/1-1.png",
+      "assets/world44/oam-cells/bowser-front-left-0-castle/2-0.png",
+      "assets/world44/oam-cells/bowser-front-left-0-castle/2-1.png"
+    ]
+  ],
+  [
     "assets/world44/bowser-front-left-0.png",
     2,
     3,
@@ -111,6 +124,19 @@ WORLD44_OAM_CELLS <- [
       "assets/world44/oam-cells/bowser-front-left-0/1-1.png",
       "assets/world44/oam-cells/bowser-front-left-0/2-0.png",
       "assets/world44/oam-cells/bowser-front-left-0/2-1.png"
+    ]
+  ],
+  [
+    "assets/world44/bowser-front-left-1-castle.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/bowser-front-left-1-castle/0-0.png",
+      "assets/world44/oam-cells/bowser-front-left-1-castle/0-1.png",
+      "assets/world44/oam-cells/bowser-front-left-1-castle/1-0.png",
+      "assets/world44/oam-cells/bowser-front-left-1-castle/1-1.png",
+      "assets/world44/oam-cells/bowser-front-left-1-castle/2-0.png",
+      "assets/world44/oam-cells/bowser-front-left-1-castle/2-1.png"
     ]
   ],
   [
@@ -127,6 +153,19 @@ WORLD44_OAM_CELLS <- [
     ]
   ],
   [
+    "assets/world44/bowser-front-left-2-castle.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/bowser-front-left-2-castle/0-0.png",
+      "assets/world44/oam-cells/bowser-front-left-2-castle/0-1.png",
+      "assets/world44/oam-cells/bowser-front-left-2-castle/1-0.png",
+      "assets/world44/oam-cells/bowser-front-left-2-castle/1-1.png",
+      "assets/world44/oam-cells/bowser-front-left-2-castle/2-0.png",
+      "assets/world44/oam-cells/bowser-front-left-2-castle/2-1.png"
+    ]
+  ],
+  [
     "assets/world44/bowser-front-left-2.png",
     2,
     3,
@@ -137,6 +176,19 @@ WORLD44_OAM_CELLS <- [
       "assets/world44/oam-cells/bowser-front-left-2/1-1.png",
       "assets/world44/oam-cells/bowser-front-left-2/2-0.png",
       "assets/world44/oam-cells/bowser-front-left-2/2-1.png"
+    ]
+  ],
+  [
+    "assets/world44/bowser-front-left-3-castle.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/bowser-front-left-3-castle/0-0.png",
+      "assets/world44/oam-cells/bowser-front-left-3-castle/0-1.png",
+      "assets/world44/oam-cells/bowser-front-left-3-castle/1-0.png",
+      "assets/world44/oam-cells/bowser-front-left-3-castle/1-1.png",
+      "assets/world44/oam-cells/bowser-front-left-3-castle/2-0.png",
+      "assets/world44/oam-cells/bowser-front-left-3-castle/2-1.png"
     ]
   ],
   [
@@ -153,6 +205,19 @@ WORLD44_OAM_CELLS <- [
     ]
   ],
   [
+    "assets/world44/bowser-front-right-0-castle.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/bowser-front-right-0-castle/0-0.png",
+      "assets/world44/oam-cells/bowser-front-right-0-castle/0-1.png",
+      "assets/world44/oam-cells/bowser-front-right-0-castle/1-0.png",
+      "assets/world44/oam-cells/bowser-front-right-0-castle/1-1.png",
+      "assets/world44/oam-cells/bowser-front-right-0-castle/2-0.png",
+      "assets/world44/oam-cells/bowser-front-right-0-castle/2-1.png"
+    ]
+  ],
+  [
     "assets/world44/bowser-front-right-0.png",
     2,
     3,
@@ -163,6 +228,19 @@ WORLD44_OAM_CELLS <- [
       "assets/world44/oam-cells/bowser-front-right-0/1-1.png",
       "assets/world44/oam-cells/bowser-front-right-0/2-0.png",
       "assets/world44/oam-cells/bowser-front-right-0/2-1.png"
+    ]
+  ],
+  [
+    "assets/world44/bowser-front-right-1-castle.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/bowser-front-right-1-castle/0-0.png",
+      "assets/world44/oam-cells/bowser-front-right-1-castle/0-1.png",
+      "assets/world44/oam-cells/bowser-front-right-1-castle/1-0.png",
+      "assets/world44/oam-cells/bowser-front-right-1-castle/1-1.png",
+      "assets/world44/oam-cells/bowser-front-right-1-castle/2-0.png",
+      "assets/world44/oam-cells/bowser-front-right-1-castle/2-1.png"
     ]
   ],
   [
@@ -179,6 +257,19 @@ WORLD44_OAM_CELLS <- [
     ]
   ],
   [
+    "assets/world44/bowser-front-right-2-castle.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/bowser-front-right-2-castle/0-0.png",
+      "assets/world44/oam-cells/bowser-front-right-2-castle/0-1.png",
+      "assets/world44/oam-cells/bowser-front-right-2-castle/1-0.png",
+      "assets/world44/oam-cells/bowser-front-right-2-castle/1-1.png",
+      "assets/world44/oam-cells/bowser-front-right-2-castle/2-0.png",
+      "assets/world44/oam-cells/bowser-front-right-2-castle/2-1.png"
+    ]
+  ],
+  [
     "assets/world44/bowser-front-right-2.png",
     2,
     3,
@@ -189,6 +280,19 @@ WORLD44_OAM_CELLS <- [
       "assets/world44/oam-cells/bowser-front-right-2/1-1.png",
       "assets/world44/oam-cells/bowser-front-right-2/2-0.png",
       "assets/world44/oam-cells/bowser-front-right-2/2-1.png"
+    ]
+  ],
+  [
+    "assets/world44/bowser-front-right-3-castle.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/bowser-front-right-3-castle/0-0.png",
+      "assets/world44/oam-cells/bowser-front-right-3-castle/0-1.png",
+      "assets/world44/oam-cells/bowser-front-right-3-castle/1-0.png",
+      "assets/world44/oam-cells/bowser-front-right-3-castle/1-1.png",
+      "assets/world44/oam-cells/bowser-front-right-3-castle/2-0.png",
+      "assets/world44/oam-cells/bowser-front-right-3-castle/2-1.png"
     ]
   ],
   [
@@ -205,6 +309,19 @@ WORLD44_OAM_CELLS <- [
     ]
   ],
   [
+    "assets/world44/bowser-rear-left-0-castle.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/bowser-rear-left-0-castle/0-0.png",
+      "assets/world44/oam-cells/bowser-rear-left-0-castle/0-1.png",
+      "assets/world44/oam-cells/bowser-rear-left-0-castle/1-0.png",
+      "assets/world44/oam-cells/bowser-rear-left-0-castle/1-1.png",
+      "assets/world44/oam-cells/bowser-rear-left-0-castle/2-0.png",
+      "assets/world44/oam-cells/bowser-rear-left-0-castle/2-1.png"
+    ]
+  ],
+  [
     "assets/world44/bowser-rear-left-0.png",
     2,
     3,
@@ -215,6 +332,19 @@ WORLD44_OAM_CELLS <- [
       "assets/world44/oam-cells/bowser-rear-left-0/1-1.png",
       "assets/world44/oam-cells/bowser-rear-left-0/2-0.png",
       "assets/world44/oam-cells/bowser-rear-left-0/2-1.png"
+    ]
+  ],
+  [
+    "assets/world44/bowser-rear-left-1-castle.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/bowser-rear-left-1-castle/0-0.png",
+      "assets/world44/oam-cells/bowser-rear-left-1-castle/0-1.png",
+      "assets/world44/oam-cells/bowser-rear-left-1-castle/1-0.png",
+      "assets/world44/oam-cells/bowser-rear-left-1-castle/1-1.png",
+      "assets/world44/oam-cells/bowser-rear-left-1-castle/2-0.png",
+      "assets/world44/oam-cells/bowser-rear-left-1-castle/2-1.png"
     ]
   ],
   [
@@ -231,6 +361,19 @@ WORLD44_OAM_CELLS <- [
     ]
   ],
   [
+    "assets/world44/bowser-rear-left-2-castle.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/bowser-rear-left-2-castle/0-0.png",
+      "assets/world44/oam-cells/bowser-rear-left-2-castle/0-1.png",
+      "assets/world44/oam-cells/bowser-rear-left-2-castle/1-0.png",
+      "assets/world44/oam-cells/bowser-rear-left-2-castle/1-1.png",
+      "assets/world44/oam-cells/bowser-rear-left-2-castle/2-0.png",
+      "assets/world44/oam-cells/bowser-rear-left-2-castle/2-1.png"
+    ]
+  ],
+  [
     "assets/world44/bowser-rear-left-2.png",
     2,
     3,
@@ -241,6 +384,19 @@ WORLD44_OAM_CELLS <- [
       "assets/world44/oam-cells/bowser-rear-left-2/1-1.png",
       "assets/world44/oam-cells/bowser-rear-left-2/2-0.png",
       "assets/world44/oam-cells/bowser-rear-left-2/2-1.png"
+    ]
+  ],
+  [
+    "assets/world44/bowser-rear-left-3-castle.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/bowser-rear-left-3-castle/0-0.png",
+      "assets/world44/oam-cells/bowser-rear-left-3-castle/0-1.png",
+      "assets/world44/oam-cells/bowser-rear-left-3-castle/1-0.png",
+      "assets/world44/oam-cells/bowser-rear-left-3-castle/1-1.png",
+      "assets/world44/oam-cells/bowser-rear-left-3-castle/2-0.png",
+      "assets/world44/oam-cells/bowser-rear-left-3-castle/2-1.png"
     ]
   ],
   [
@@ -257,6 +413,19 @@ WORLD44_OAM_CELLS <- [
     ]
   ],
   [
+    "assets/world44/bowser-rear-right-0-castle.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/bowser-rear-right-0-castle/0-0.png",
+      "assets/world44/oam-cells/bowser-rear-right-0-castle/0-1.png",
+      "assets/world44/oam-cells/bowser-rear-right-0-castle/1-0.png",
+      "assets/world44/oam-cells/bowser-rear-right-0-castle/1-1.png",
+      "assets/world44/oam-cells/bowser-rear-right-0-castle/2-0.png",
+      "assets/world44/oam-cells/bowser-rear-right-0-castle/2-1.png"
+    ]
+  ],
+  [
     "assets/world44/bowser-rear-right-0.png",
     2,
     3,
@@ -267,6 +436,19 @@ WORLD44_OAM_CELLS <- [
       "assets/world44/oam-cells/bowser-rear-right-0/1-1.png",
       "assets/world44/oam-cells/bowser-rear-right-0/2-0.png",
       "assets/world44/oam-cells/bowser-rear-right-0/2-1.png"
+    ]
+  ],
+  [
+    "assets/world44/bowser-rear-right-1-castle.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/bowser-rear-right-1-castle/0-0.png",
+      "assets/world44/oam-cells/bowser-rear-right-1-castle/0-1.png",
+      "assets/world44/oam-cells/bowser-rear-right-1-castle/1-0.png",
+      "assets/world44/oam-cells/bowser-rear-right-1-castle/1-1.png",
+      "assets/world44/oam-cells/bowser-rear-right-1-castle/2-0.png",
+      "assets/world44/oam-cells/bowser-rear-right-1-castle/2-1.png"
     ]
   ],
   [
@@ -283,6 +465,19 @@ WORLD44_OAM_CELLS <- [
     ]
   ],
   [
+    "assets/world44/bowser-rear-right-2-castle.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/bowser-rear-right-2-castle/0-0.png",
+      "assets/world44/oam-cells/bowser-rear-right-2-castle/0-1.png",
+      "assets/world44/oam-cells/bowser-rear-right-2-castle/1-0.png",
+      "assets/world44/oam-cells/bowser-rear-right-2-castle/1-1.png",
+      "assets/world44/oam-cells/bowser-rear-right-2-castle/2-0.png",
+      "assets/world44/oam-cells/bowser-rear-right-2-castle/2-1.png"
+    ]
+  ],
+  [
     "assets/world44/bowser-rear-right-2.png",
     2,
     3,
@@ -293,6 +488,19 @@ WORLD44_OAM_CELLS <- [
       "assets/world44/oam-cells/bowser-rear-right-2/1-1.png",
       "assets/world44/oam-cells/bowser-rear-right-2/2-0.png",
       "assets/world44/oam-cells/bowser-rear-right-2/2-1.png"
+    ]
+  ],
+  [
+    "assets/world44/bowser-rear-right-3-castle.png",
+    2,
+    3,
+    [
+      "assets/world44/oam-cells/bowser-rear-right-3-castle/0-0.png",
+      "assets/world44/oam-cells/bowser-rear-right-3-castle/0-1.png",
+      "assets/world44/oam-cells/bowser-rear-right-3-castle/1-0.png",
+      "assets/world44/oam-cells/bowser-rear-right-3-castle/1-1.png",
+      "assets/world44/oam-cells/bowser-rear-right-3-castle/2-0.png",
+      "assets/world44/oam-cells/bowser-rear-right-3-castle/2-1.png"
     ]
   ],
   [

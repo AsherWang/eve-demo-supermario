@@ -61,6 +61,8 @@ function loadWorld44Assets() {
     foreach(part in ["front","rear"]) foreach(direction in ["left","right"]) {
         local poses=[];for(local pose=0;pose<4;pose+=1) poses.append(loadTexture("assets/world44/bowser-"+part+"-"+direction+"-"+pose+".png"));
         bowserHalves[part+direction] <- poses;
+        local castlePoses=[];for(local pose=0;pose<4;pose+=1) castlePoses.append(loadTexture("assets/world44/bowser-"+part+"-"+direction+"-"+pose+"-castle.png"));
+        bowserHalves[part+direction+"castle"] <- castlePoses;
     }
     world44Assets = {bowserHalves=bowserHalves,
         plants=[loadTexture("assets/world44/plant-0.png"),loadTexture("assets/world44/plant-1.png")],
@@ -208,7 +210,7 @@ function startWorld44(g) {
     g.flagX = 100000.0; g.castleX = 100000.0; g.castleFlagVisible = false;
     g.endLevelScrollLocked = false; g.fireworks = []; g.floatingScores = [];
     local resetWorld = {
-        metatiles = [],
+        metatiles = [],bowserPaletteReady=false,
         baseMetatiles = ROM_WORLD_4_4_METATILES,
         firebars = [], bowser = null, retainer = null, podoboos = [],
         flameSourceX=-1.0, ambientFlameTimer=0, random=[65,97,227,32,230,167,106], interval=0,
@@ -828,7 +830,7 @@ function drawWorld44Actors(g, behind) {
         // -16 when facing right, and always eight pixels below the front.
         // DrawSpriteObject tests direction bit 1 for tile flipping, while
         // Bowser's rear placement tests bit 0. Initial $df sets both bits.
-        local facing=(b.drawMovingDir&2)!=0?"left":"right";
+        local facing=((b.drawMovingDir&2)!=0?"left":"right")+(w.bowserPaletteReady?"":"castle");
         oamBase=world44OamOffset(g,b.slot);
         screenOamTexture(world44Assets.bowserHalves["front"+facing][pose],b.drawX-visualCameraX(g),b.drawY+1,16,24);
         oamBase=world44OamOffset(g,b.rearSlot);
@@ -1056,6 +1058,7 @@ function parseWorld44AreaColumn(g,task) {
 
 function world44ConsumeTimerPresentation(g, secondarySelected, discardPrimary) {
     local w=g.world44;
+    if(discardPrimary) w.bowserPaletteReady=true;
     if(!("timerPacketValue" in w)) {
         w.timerPacketValue <- null;w.timerLastValue <- g.displayTime;
     }

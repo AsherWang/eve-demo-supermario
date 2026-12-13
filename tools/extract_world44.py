@@ -124,6 +124,12 @@ def main() -> None:
             canvas.crop((front_x,0,front_x+16,24)).save(out/f"bowser-front-{direction}-{pose}.png")
             rear_x=16-front_x
             canvas.crop((rear_x,8,rear_x+16,32)).save(out/f"bowser-rear-{direction}-{pose}.png")
+            # Before DrawAxe's palette packet reaches NMI, Bowser still uses
+            # castle sprite palette 1. Keep the same CHR/flip/pose with that palette.
+            for part,phase in (("front",pose//2),("rear",pose%2)):
+                sprite=compose_sprite(chr_data,bowser_rows[f"{part}-{phase}"],castle_palettes[5],3)
+                if direction=="left": sprite=sprite.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+                sprite.save(out/f"bowser-{part}-{direction}-{pose}-castle.png")
 
     for frame,index in enumerate((32,33)):
         compose_sprite(chr_data,enemy_gfx[index*6:(index+1)*6],castle_palettes[4+ENEMY_PALETTES[index]],3,mirror_right=True).save(out/f'plant-{frame}.png')
