@@ -81,6 +81,8 @@ function world42Map(stage) {
 function loadWorld42Assets() {
     loadWorld21Assets();
     if("world42" in assets) return;
+    dofile("scripts/generated/world42_oam_cells.nut");
+    foreach(entry in WORLD42_OAM_CELLS) OAM_TEXTURE_CELLS.append(entry);
     local ground={};
     foreach(stage in ["intro","vineWarp","exit"]) foreach(column in world42Map(stage)[0]) foreach(meta in column)
         if(meta!=0 && !(meta in ground)) ground[meta] <- loadTexture("assets/world13/metatile-"+meta+".png");
@@ -97,7 +99,11 @@ function loadWorld42Assets() {
             shell=loadTexture("assets/world42/"+kind+"-shell-"+frame+".png")});
         actors[kind] <- frames;
     }
-    assets.world42 <- {ground=ground,underground=underground,actors=actors,blocks={}};
+    assets.world42 <- {ground=ground,underground=underground,actors=actors,blocks={},
+        goombas=[loadTexture("assets/world42/goomba-0.png"),loadTexture("assets/world42/goomba-1.png")],
+        goombaDefeated=loadTexture("assets/world42/goomba-defeated.png"),
+        plants=[loadTexture("assets/world42/piranha-0.png"),loadTexture("assets/world42/piranha-1.png")],
+        platform=loadTexture("assets/world42/platform.png")};
     foreach(area in ["ground","underground"]) foreach(kind in ["brick","used"])
         assets.world42.blocks[area+kind] <- loadTexture("assets/world42/block-"+area+"-"+kind+".png");
 }
@@ -206,8 +212,10 @@ function world42EnemyTexture(g,e,state) {
 }
 
 function drawWorld42Actors(g) {
-    foreach(platform in g.platforms) if(platform.awake && !platform.retired)
-        worldTexture(g,assets.world12.platform,floor(platform.x),floor(platform.previousY)+1,48,8);
+    foreach(platform in g.platforms) if(platform.awake && !platform.retired) {
+        oamBase=world21OamOffset(g,platform.slot);
+        screenOamTexture(assets.world42.platform,floor(platform.x)-visualCameraX(g),floor(platform.previousY)+1,48,8);
+    }
     if(!g.world42.warpActive) return;
     drawHudGlyphs([0x20,0x0e,0x15,0x0c,0x18,0x16,0x0e,0x24,0x1d,0x18,0x24,
         0x20,0x0a,0x1b,0x19,0x24,0x23,0x18,0x17,0x0e,0x2b],40,64);
@@ -230,7 +238,12 @@ function world42SlotOccupied(g,slot) {
 
 function world42EnemyPass(g,camera) {
     local s=g.world42,right=floor(camera).tointeger()+255,boundary=(right+48)&~15;
-    foreach(p in g.platforms) if(p.awake && !p.retired && p.x<camera-64) {p.retired=true;p.slot=-1;}
+    foreach(p in g.platforms) if(p.awake && !p.retired && p.x<camera-72) {
+        if(!("slotYRegisters" in s)) s.slotYRegisters <- array(5,null);
+        s.slotYRegisters[p.slot]={speed=p.direction<0?-1:0,force=p.direction<0?16:240,
+            dummy=(p.verticalDummy+(p.direction<0?16:240))&255};
+        p.retired=true;p.slot=-1;
+    }
     for(local slot=0;slot<5;slot+=1) {
         if(s.warpController!=null && s.warpController.slot==slot) {
             local y=g.player.y-(g.player.big && !g.player.crouching?0:16);

@@ -45,7 +45,8 @@ for(local frame=0;frame<'''+str(frames)+''';frame+=1) {
                 if(!isSolidAt(g,x,row) || isSolidAt(g,x,row-1)) danger=true;
             }
             foreach(e in g.goombas) if(e.alive && e.awake && e.x-p.x>0 && e.x-p.x<48) danger=true;
-            foreach(plant in g.plants) if(!plant.retired && plant.x-p.x>0 && plant.x-p.x<80) danger=true;
+            foreach(q in g.platforms) if(q.awake && !q.retired) print("PLATFORM "+frame+" "+q.slot+" "+q.x+" "+q.y+" "+q.previousY+" "+q.verticalDummy+"\\n");
+    foreach(plant in g.plants) if(!plant.retired && plant.x-p.x>0 && plant.x-p.x<80) danger=true;
             if(danger && !((g.stage=="underground" || g.stage=="bonus") && p.x>g.sidePipeX*16-64)) {
                 mask=131;jumpLeft='''+str(args.jump_hold)+''';
             }
@@ -55,6 +56,7 @@ for(local frame=0;frame<'''+str(frames)+''';frame+=1) {
     if(frame>0) {parityApplyMask(g,mask);simulateFixed(g,FIXED_DT);}
     g.input.jumpQueued=false;g.input.fireQueued=false;g.input.resetQueued=false;
     print("STATE "+parityStateJson(g,frame)+"\\n");
+    foreach(q in g.platforms) if(q.awake && !q.retired) print("PLATFORM "+frame+" "+q.slot+" "+q.x+" "+q.y+" "+q.previousY+" "+q.verticalDummy+"\\n");
     foreach(plant in g.plants) if(plant.active) print("PLANT "+frame+" "+plant.x+" "+plant.y+" "+plant.slot+" "+plant.timer+" "+(plant.moving?1:0)+"\\n");
     print("ROUTE "+frame+" "+mask+" "+g.world+" "+g.level+" "+g.stage+" "+g.state+" "+g.lives+" "+g.player.x+" "+g.player.y+" "+(g.player.grounded?1:0)+"\\n");
     if((g.level!=2 || g.world!=4) && g.state=="playing") destinationControlFrames+=1;
