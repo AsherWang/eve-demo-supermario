@@ -182,7 +182,8 @@ function updateWorld42Transition(g) {
         if(ready) updateWorld21SkyEntrance(g);
         if(g.state=="playing") {t.phase="done";t.engineTask=8;updateTimer(g);}
     }
-    if(actorPass && ((g.nesFrameCounter+1)&7)==0) {
+    // ChgAreaMode returns before RotatePalette on the area-switch pass.
+    if(actorPass && t.phase!="header" && ((g.nesFrameCounter+1)&7)==0) {
         g.pendingColorPhase=g.colorRotateOffset;g.colorPhasePending=true;
         g.colorRotateOffset=(g.colorRotateOffset+1)%6;
     }
