@@ -3599,6 +3599,7 @@ function simulateFixed(g, dt) {
             g.respawnPrimeDirection = 0;
             g.respawnPrimeRun = false;
         }
+        if(isWorld42(g)) world42FilterController(g);
         updatePlayer(g, dt);
         if (g.state == "playing" && !tryStartAreaTransition(g)) {
             if(!isWorld43(g)) updatePowerUps(g, dt);

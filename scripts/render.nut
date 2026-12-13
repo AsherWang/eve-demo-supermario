@@ -606,8 +606,9 @@ function drawTiles(g) {
                         world21TileTexture(g,tx,ty,g.bump.tile);
                     if(original!=null) worldTexture(g,original,tx*16.0,ty*16.0,16,16);
                 }
+                // Moving block sprites remain in front of status-bar background.
                 if(isWorld42(g) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1)
-                    texture=world42BlockSpriteTexture(g,tile);
+                    continue;
                 if(texture!=null && !vineBump) worldTexture(g,texture,tx*16.0,ty*16.0+offsetY,16,16);
                 continue;
             }
@@ -1513,6 +1514,7 @@ function renderGameScene(g) {
         drawHud(g);
         renderOffsetY=0.0;
     }
+    if(isWorld42(g)) drawWorld42MovingBlock(g);
     // Foreground star sprites cover the HUD background, like other OAM actors.
     if(usesGroundObjectRuntime(g)) drawPowerUps(g,false,true);
     // Lower OAM indexes win sprite-over-sprite priority on the PPU.  Draw
