@@ -230,3 +230,83 @@ Parent owns coin-room (3217-frame ecdbd16 movie/matrix retained by merge
 acf338d), and delegated warp5 validation to the World4-3 worker. Parent's
 66981ed pipe fixes are incorporated as344a12f. No coin-room GPU is queued
 by this worker. Main and vine GPU jobs remain strictly one at a time.
+
+## Vine8 canonical003 findings and canonical004 freeze
+
+Canonical003 completed all2912 frames: artifacts/states/events/APU/audio PASS,
+frames FAIL598 (first982). It is not acceptance. The real original reaches8-1
+and supplies a normal controllable tail; the canonical movie remains unchanged.
+
+Shared300d192 fixes the single underground vine maximum48 and coin-score
+presentation phase; owned ae76c10 places warp text at ROM nametable coordinates.
+Shared27eca35 uses the ROM graphics skid threshold9 for4-2, matching animation
+timer/set/control through the former1336..1367 failures. Owned808a574 gives the
+automatic sky-vine climb background priority and clears it after control resumes.
+Shared44d7330 separates normal transition loading from direct-entry priming:
+real destination enemy slots now dispatch on InitializeGame/PlayerEntrance,
+not during screen setup. All destination enemy slot/X/Y samples2793..2911
+match, with all2912 standard states PASS in world42-warp-enemy-load-cpu-002.
+
+Parent warp-loader b854555/011cb38 are incorporated as92ca341/bd8bd28.
+Parent5d1c02e falling reload is incorporated as80f45d1. Merge da4323f includes
+main throughf18d6c5 (including fixed coin-room camera98f3ee0) and retains vine
+priority cleanup. Main3152 standard states PASS in
+world42-main-parent-merged-cpu-002/reports after that merge.
+
+world42-warp8-canonical-004 freezes da4323f and reuses the byte-identical
+canonical003 original. It is this worker's only queued GPU job. Native image
+confirmation remains pending. Parent owns coin-room; Nietzsche owns warp5.
+Vine6/7 have canonical movies but still require original full-route capture
+and all six strict gates. No old proof manifest or coin matrix entry changed.
+
+## Native warp8 canonical004/005: three frames remain
+
+Canonical004:2912 frames, five non-image gates PASS; only2349,2350,2639
+failed images. Canonical005: same five gates PASS, only2350(34pixels),
+2633/2634(blue source palette incorrectly cleared black) failed. All other
+2909 images match exactly, including both vine coin scores and the8-1
+beetle/control tail. Old manifests are retained unchanged.
+
+Parent merges6f9a338 and subsequent993ac47 integration add block fraction
+reset, castle last-control animation, warp text delay, plant retirement,
+life-screen first-pass blank and regression coverage. Shared8c7aaca keeps
+vine score pixels while preserving the parent's then-current brick score
+formula algebraically. Parent's later3cd47bb coin-only convergence is under
+cross-route review; it is NOT blindly mixed into canonical006.
+
+Owned437734a retains the sky source palette during InitializeArea and the
+sky warp plant's last prepared page; sharedc8da035 draws retained pages.
+world42-vine-last-oam-cpu-001 passes2912 standard states. Canonical006 freezes
+these fixes and is the only queued GPU task. Parent retains coin-room, and
+Nietzsche retains underground warp5. Main and vine6/7 full native proofs
+remain required. No route is marked accepted yet.
+
+Owned2c27ae2 advances plant presentation without physics on the final pipe
+pass, equivalent to the parent's integrated final drain. Coin3217 standard
+states PASS in world42-coin-final-plant-cpu-001; final displayY79 matches the
+original visible top80. Parent performs native coin confirmation.
+
+## Final parallel ownership update
+
+Parent assigned main3152 native validation to Nash after World4-4 completion.
+This worker now owns only vine6/7/8 strict captures and shared vine fixes;
+no main, coin-room or warp5 GPU job is queued here. Canonical006 is running.
+Merge71ebca6 incorporates parent0ab5e4f, including d5b60d4's adopted unified
+score formula. Plant retirement now exclusively uses warpRetiredFrames=2
+for active plants in both underground and sky, replacing warpRetirePages.
+The source-area palette distinction is preserved. Parent3cd47bb's interim
+score formula is not used. Component world42_presentation reports PASS.
+
+## Vine8 accepted
+
+world42-warp8-canonical-006 passes all six strict gates for2912/2912 frames,
+zero pixel/channel tolerance. tests/fixtures/world42_vine8_evidence.json
+records report/movie/freeze hashes, original area topology, three lives with
+no deaths and40 real8-1 control frames. Parent canonical movie is byte-identical.
+Canonical reference/actual/reports are copied to the parent's local-parity
+case world-4-2-warp-8 without modifying source proofs or parent source files.
+
+Only vine8 is accepted in this worker's matrix update; parent owns the overall
+level decision and other delegated routes. Vine6 canonical001 now starts its
+first complete original/actual capture, with vine7 next. Both use parent unified
+plant retirement and score implementation in71ebca6.

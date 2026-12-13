@@ -1,0 +1,68 @@
+{
+  "schema": "world42-whole-route-evidence-v1",
+  "whole_level_accepted": false,
+  "routes": {
+    "vine-8": {
+      "passed": true,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa834",
+        "0xacda",
+        "0xa9d0",
+        "0xaa01"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.codex\\worktrees\\world32-development\\super-mario\\local-parity\\world42-warp8-canonical-006",
+      "movie_sha256": "0a4863feeecd7a791e4142b9af92bf510e26a7c40e6f36ca2d87a9b403c78ea3",
+      "frozen_manifest_sha256": "5e66e87a109ce2c65791831d98fae97c2ff485c01700dfea0b0022cf77dfeb96",
+      "report_sha256": {
+        "apu-report.json": "e612590bd8adf83d33782cc3a1b65b5284792df1bd7b6b5984f3fa29f90f16e0",
+        "artifact-report.json": "3488f672846d7d4ba2f76228d36ddd5f87cbd01e94b5f573f0bb4bc39c5c1a2d",
+        "audio-report.json": "58cbe12a6f693c6b21646029849959fc164bdb59364004d13cf4e660c496a765",
+        "event-report.json": "f36b1574460455906e9b993792ee7dde27ef780bad9c2e210892aeca550d0ae1",
+        "report.json": "74d8af80b6cf5baa77123bcace23e3edfff4bff16179078d4fc0df2fe8c5901b",
+        "state-report.json": "c2f510fd9d4a58f23213224f1c2f1f473458d0cc88196ac508b340218e82b39a",
+        "summary.json": "15d707197d7c51a67d1403fc3f93babf5b8d6cf8423e80353701bfab438d7fba"
+      }
+    }
+  }
+}

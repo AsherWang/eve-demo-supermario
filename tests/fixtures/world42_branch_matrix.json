@@ -31,9 +31,11 @@
       "frames": 2912,
       "origin": "normal-entrance",
       "destination": "8-1",
-      "status": "pending-strict-six-gates",
+      "status": "accepted-strict-six-gates",
       "case": "world-4-2-warp-8",
-      "diagnostic_movie": "tests/parity/movies/world42-vine-8-fixed-candidate.json"
+      "diagnostic_movie": "tests/parity/movies/world42-vine-8-fixed-candidate.json",
+      "evidence": "tests/fixtures/world42_vine8_evidence.json",
+      "evidence_directory": "local-parity/world42-warp8-canonical-006"
     },
     {
       "route": "vine-7",
