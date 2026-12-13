@@ -95,6 +95,7 @@ emu.addEventCallback(function()
     emu.write(0x009f,0,ram)
     emu.write(0x0433,0,ram)
     emu.write(0x001d,2,ram)
+    emu.write(0x079e,255,ram) -- enemy-contact immunity for geometry only
     emu.write(0x0716,1,ram) -- disable collisions for geometry extraction only
     emu.write(0x0745,0,ram) -- bypass loops for geometry extraction only
     emu.write(0x0723,0,ram) -- let parser emit complete final room
@@ -104,8 +105,8 @@ end,emu.eventType.endFrame)
     script=output/'capture-forward.lua';script.write_text(lua,encoding='utf-8', newline="\n")
     with capture_lock("world44-map"):
         result=subprocess.run([str(tool_path('mesen')),str(args.rom.resolve()),
-            '--frames','2000','--home',str(output/'forward-home'),
-            '--input','0:start@40-46','--input','0:right,b@80-1999',
+            '--frames','3000','--home',str(output/'forward-home'),
+            '--input','0:start@40-46','--input','0:right,b@80-2999',
             '--lua',str(script),'--lua-allow-io','--timeout','120'],
             creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0),capture_output=True,text=True,encoding='utf-8',timeout=150)
     (output/'stdout.log').write_text(result.stdout,encoding='utf-8', newline="\n")

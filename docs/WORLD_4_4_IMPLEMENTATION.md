@@ -29,3 +29,19 @@ $env:MESEN_AGENT='D:/workspace/eve-demos/super-mario/.tools/mesen/mesen-agent.ex
 ```
 
 Map capture freezes its Lua before waiting on the common `world23_capture_lock.capture_lock`. All output is worktree-local. Data/matrix provenance does not constitute route or strict-six-gate evidence. 5-1 is an entry dependency only and is not claimed complete.
+
+## Runtime milestone (not strict acceptance)
+
+`startWorld44(g)` and `isWorld44(g)` own castle state `g.world44`; dispatch mirrors the accepted World34 hooks. Loader registration: world=4, stage=4, checkpointPage=0. Parent owns shared main/registry/reference dispatch. `world44_harness.py` copies/adapts shared files solely in ignored output snapshots.
+`beginWorld51Load(g)` retains progress and enters the shared normal next-stage loader. `scripts/world44_entry51.nut` provides `startWorld51(g)`, `world51TileTexture`, `isWorld51`; register world=5,stage=1. Only the first 48 real ROM columns are supplied; 5-1 is NOT complete.
+
+Map `local-parity/world44-map-02` captured all 192 course columns plus 16 guard columns. First failed extraction is retained at `world44-map-01` (2000 frames insufficient for complete tail).
+Fixed controller candidate `world44-search-05/movie.json`, freshly replayed in `world44-host-01`, passes host mechanics and 2117-frame no-death entrance/axe/rescue/5-1-control checks. Axe 1209, victory walk 1347, rescue 1534, next-world request 1912. This is host evidence only. Canonical `world-4-4-correct-clear.json` adds a final right-input segment to exercise 5-1 control; must be checked against the ROM afresh.
+
+```powershell
+$env:EVE_EXE='D:/workspace/eve-demos/super-mario/.tools/evengine/eve-sdk/win32/bin/eve.exe'
+./.venv/Scripts/python.exe tools/parity/world44_simulation.py --movie local-parity/world44-search-05/movie.json --output local-parity/world44-host-01 --self-test --require-clear
+./.venv/Scripts/python.exe -m unittest discover -s tests/parity -p test_world44.py
+```
+
+Four Python data/map/OAM/origin tests pass. Explicit mechanics fixture exercises both maze decisions at exact/wrong heights while grounded/airborne, checking preserved lives/time/motion and correct stream rewind offsets. It is not normal-route evidence.

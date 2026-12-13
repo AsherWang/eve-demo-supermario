@@ -25,6 +25,22 @@ class World44DataTests(unittest.TestCase):
         self.assertEqual(manifest['internal_area'],4)
         self.assertEqual(manifest['area_pointer'],'0x61')
 
+    def test_map_and_texture_coverage(self):
+        path=ROOT/'scripts/generated/world44_map.nut'
+        columns=json.loads(path.read_text().split('<-',1)[1].split(';',1)[0])
+        self.assertEqual(len(columns),192)
+        self.assertTrue(all(len(c)==13 for c in columns))
+        self.assertEqual([(x,y) for x,c in enumerate(columns) for y,t in enumerate(c) if t==0xc5],[(173,6)])
+        self.assertEqual([x for x,c in enumerate(columns) if 0x89 in c],list(range(160,173)))
+        for tile in {t for c in columns for t in c if t}:
+            self.assertTrue((ROOT/f'assets/world44/metatile-{tile}.png').is_file(),tile)
+        manifest=json.loads((ROOT/'assets/world44/manifest.json').read_text())
+        self.assertEqual(manifest['map']['sha256'],hashlib.sha256(path.read_bytes()).hexdigest())
+        guard=json.loads(path.read_text().split('ROM_WORLD_4_4_RIGHT_GUARD <-',1)[1].strip().rstrip(';'))
+        self.assertEqual(len(guard),16)
+        self.assertTrue(all(len(c)==13 for c in guard))
+        self.assertEqual(guard[0][0],0x62)
+
     def test_oam_cells_reconstruct_sprite_pixels(self):
         source=(ROOT/'scripts/generated/world44_oam.nut').read_text()
         entries=json.loads(source.split('<-',1)[1].strip().rstrip(';'))
