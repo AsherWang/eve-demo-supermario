@@ -3495,6 +3495,7 @@ function simulateFixed(g, dt) {
     // made by the preceding gameplay pass before preparing this pass's state.
     if((isWorld24(g) || isWorld34(g) || isWorld44(g)) && g.vramBufferAddrCtrl==8) g.colorPhasePending=false;
     local secondaryBufferWasSelected = g.vramBufferAddrCtrl == 6 || ((isWorld24(g) || isWorld34(g) || isWorld44(g)) && g.vramBufferAddrCtrl==8);
+    if(isWorld44(g)) world44ConsumeTimerPresentation(g,secondaryBufferWasSelected,g.vramBufferAddrCtrl==8);
     if(isWorld43(g)) consumeWorld43Ropes(g,secondaryBufferWasSelected);
     if(usesGroundObjectRuntime(g)) consumeWorld21BlockRestorations(g,secondaryBufferWasSelected);
     if(usesGroundObjectRuntime(g) && !secondaryBufferWasSelected && "backgroundErasePending" in g.bump)
@@ -3533,7 +3534,7 @@ function simulateFixed(g, dt) {
     // The timer digits share primary VRAM buffer 1 with the palette packet.
     // If NMI selected the area-parser buffer, retain the previous PPU digits
     // until buffer 1 is consumed on a later frame.
-    if (!secondaryBufferWasSelected) g.displayTime = g.time;
+    if (!secondaryBufferWasSelected && !isWorld44(g)) g.displayTime = g.time;
     local animationState = g.state;
     local pipeAnimationSpeed = abs(g.player.nesXSpeed);
     g.player.courseClearHidden=animationState=="timeBonus" ||
