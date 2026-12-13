@@ -1,0 +1,636 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "outputs": {
+    "used-underground-bg.png": {
+      "tiles": [
+        87,
+        89,
+        88,
+        90
+      ],
+      "palette": [
+        15,
+        60,
+        28,
+        15
+      ],
+      "sha256": "77c4574d78cc120a5d6fdf01553c6ab3983cdfc32f5be6fe3a28b6c2e6bc685f"
+    },
+    "vine-top-underground.png": {
+      "tile": 224,
+      "palette": [
+        15,
+        28,
+        54,
+        23
+      ],
+      "sha256": "c0d07443755454292ad69cc57f5d49d163d6f8c0324c0332596e87597de3cf64"
+    },
+    "vine-body-underground.png": {
+      "tile": 225,
+      "palette": [
+        15,
+        28,
+        54,
+        23
+      ],
+      "sha256": "2c0a3a258f1231ffcc5267d49c6a3bc6ddb054336c1cea0bdff0d54e2ea90a6a"
+    },
+    "vine-body-flipped-underground.png": {
+      "tile": 225,
+      "palette": [
+        15,
+        28,
+        54,
+        23
+      ],
+      "flip_x": true,
+      "sha256": "4a4e7854d69900fb38114f2b931c3d9e3d4197e7f850e4151c15176d48ccd549"
+    },
+    "mushroom-metatile-0.png": {
+      "tiles": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
+    },
+    "mushroom-metatile-1.png": {
+      "tiles": [
+        39,
+        39,
+        39,
+        39
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "97b6f5d5c78490ee3d1abe8a4dcce6d804d42525a4d25f689c9494382c2fe90e"
+    },
+    "mushroom-metatile-2.png": {
+      "tiles": [
+        36,
+        36,
+        36,
+        53
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "cc29e488ac1444c2c89246a179eb85778e342f21e05f04a6f3143e405cfe2cf3"
+    },
+    "mushroom-metatile-3.png": {
+      "tiles": [
+        54,
+        37,
+        55,
+        37
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "1e949510b45b392a3fa34145dc9b91352fe602f61940b1448d4cabfced93a589"
+    },
+    "mushroom-metatile-4.png": {
+      "tiles": [
+        36,
+        56,
+        36,
+        36
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "6ef74a11724b19e17dc0d92cb0cba1e4aee3ff928abf009b4e952f5a8931f006"
+    },
+    "mushroom-metatile-5.png": {
+      "tiles": [
+        36,
+        48,
+        48,
+        38
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "881c3dc4d8980a200bc2f8b80725051c12154dc7aa669bb0f2491daa28a6e788"
+    },
+    "mushroom-metatile-6.png": {
+      "tiles": [
+        38,
+        38,
+        52,
+        38
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "a675bfacea0b4d4850f5e1904f02d1cb92dc52a639e84483b085dc457f2f116e"
+    },
+    "mushroom-metatile-7.png": {
+      "tiles": [
+        36,
+        49,
+        36,
+        50
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "81932da848609e4a4c57613910579d59b31a990dd7b314644fdb5bfdc2d9efde"
+    },
+    "mushroom-metatile-8.png": {
+      "tiles": [
+        51,
+        38,
+        36,
+        51
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "93a850ff84d9be5849f9114f23387f53d3539895334c64e56ccdd44bdea32ec4"
+    },
+    "mushroom-metatile-9.png": {
+      "tiles": [
+        52,
+        38,
+        38,
+        38
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "d7f2807401c7fffde4089a668a802a2252f29521fd54a43534a9d53084c7f435"
+    },
+    "mushroom-metatile-10.png": {
+      "tiles": [
+        38,
+        38,
+        38,
+        38
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "875bf4031e75e008610904e12a973247d25bc14a36acd834de36fe92e6db5a60"
+    },
+    "mushroom-metatile-11.png": {
+      "tiles": [
+        36,
+        192,
+        36,
+        192
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "756971914e4bdd3f509cc9a685d59d95efa361fec4ee44e6baae7bf9c6a87203"
+    },
+    "mushroom-metatile-12.png": {
+      "tiles": [
+        36,
+        127,
+        127,
+        36
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "b501160a2e43f90322e8e76f998dc8bf73a89497397ecb23340b8da439886fb0"
+    },
+    "mushroom-metatile-13.png": {
+      "tiles": [
+        184,
+        186,
+        185,
+        187
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "951dfcfad8014a140626a7b736f533cdc2896cb9705d8a4bca033a55a4976279"
+    },
+    "mushroom-metatile-14.png": {
+      "tiles": [
+        184,
+        188,
+        185,
+        189
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "ee396fcc39153eb6455a17b993692de45ace5579d3617dd210e24b881e09f30c"
+    },
+    "mushroom-metatile-15.png": {
+      "tiles": [
+        186,
+        188,
+        187,
+        189
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "3613fda0fbe4e9c5e2c10e968c94f4c8c146b3d454b65ffa1ede3c0ed56ef308"
+    },
+    "mushroom-metatile-16.png": {
+      "tiles": [
+        96,
+        100,
+        97,
+        101
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "785a8c6aa0530e88d690df2b82853ceaf648080e6dee5f2338d2d1efda9fe49e"
+    },
+    "mushroom-metatile-17.png": {
+      "tiles": [
+        98,
+        102,
+        99,
+        103
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "a88c6913c95a85813088bd4b79446145754053677ddcdeb76a78ba35cc139256"
+    },
+    "mushroom-metatile-18.png": {
+      "tiles": [
+        96,
+        100,
+        97,
+        101
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "785a8c6aa0530e88d690df2b82853ceaf648080e6dee5f2338d2d1efda9fe49e"
+    },
+    "mushroom-metatile-19.png": {
+      "tiles": [
+        98,
+        102,
+        99,
+        103
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "a88c6913c95a85813088bd4b79446145754053677ddcdeb76a78ba35cc139256"
+    },
+    "mushroom-metatile-20.png": {
+      "tiles": [
+        104,
+        104,
+        105,
+        105
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "cf3fd48dec2b46c0997e4d9c146893e256cca8ab5d9ca545511d45d618f20e54"
+    },
+    "mushroom-metatile-21.png": {
+      "tiles": [
+        38,
+        38,
+        106,
+        106
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "6949dc05c4258c3cc0c2d3cf9eb96501ba2bd19df3f9021a9f490f7097039e56"
+    },
+    "mushroom-metatile-22.png": {
+      "tiles": [
+        75,
+        76,
+        77,
+        78
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "c30cc6ccf27b64d1e2c6fadcb64b3c98501adc5a91ac744b66b060afb22db103"
+    },
+    "mushroom-metatile-23.png": {
+      "tiles": [
+        77,
+        79,
+        77,
+        79
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "8f79c5edefed0f895cbdf9809224c08bc987d7221169432833cc9252558aaa35"
+    },
+    "mushroom-metatile-24.png": {
+      "tiles": [
+        77,
+        78,
+        80,
+        81
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "f1ff4493d907ec31638deb575b08375b1c2f77ce09eb62e30c0abcae2b4f09ff"
+    },
+    "mushroom-metatile-25.png": {
+      "tiles": [
+        107,
+        112,
+        44,
+        45
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "0eda0207d9c5cf85bc266ba8f66185366fce103c57b861a064a5dffc512be2c0"
+    },
+    "mushroom-metatile-26.png": {
+      "tiles": [
+        108,
+        113,
+        109,
+        114
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "92f1356065a2d069d5559aea9e2ffd47ef04a9caf53c07cfa16d78a242167671"
+    },
+    "mushroom-metatile-27.png": {
+      "tiles": [
+        110,
+        115,
+        111,
+        116
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "884a5c4af00a3c8858dfa78c2da922b0918f4eaf7d85db51d737a7186b5b7696"
+    },
+    "mushroom-metatile-28.png": {
+      "tiles": [
+        134,
+        138,
+        135,
+        139
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "87b475e6e9d0fd1ad214967d02d1d872bbbb80b71dc9975e1dbb0433d0f4952f"
+    },
+    "mushroom-metatile-29.png": {
+      "tiles": [
+        136,
+        140,
+        136,
+        140
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "66992cdddc2170d3c1f00d04d2b34643e881802e6f4daa2d54e8fa3e42877081"
+    },
+    "mushroom-metatile-30.png": {
+      "tiles": [
+        137,
+        141,
+        105,
+        105
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "ba069551d004c7b4ede97be15933abdcbbb03d6effe20556985d405317531aca"
+    },
+    "mushroom-metatile-31.png": {
+      "tiles": [
+        142,
+        145,
+        143,
+        146
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "92135157ec4618f28b9ba53afd5b711e098888518624dd0de9bc7f95d7d9ebab"
+    },
+    "mushroom-metatile-32.png": {
+      "tiles": [
+        38,
+        147,
+        38,
+        147
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "19614e2c837ec8140cfd524f268041701858eb11aa4d0de2560062309b49c782"
+    },
+    "mushroom-metatile-33.png": {
+      "tiles": [
+        144,
+        148,
+        105,
+        105
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "c0e792fba0c8d154a2d7adc7aaf5eec51de92f7c2b316447f40490626af05b2b"
+    },
+    "mushroom-metatile-34.png": {
+      "tiles": [
+        164,
+        233,
+        234,
+        235
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "7b7f6d699933362d821248dfb10d0392ace7958fff3d2ee73913e46b274d0c67"
+    },
+    "mushroom-metatile-35.png": {
+      "tiles": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
+    },
+    "mushroom-metatile-36.png": {
+      "tiles": [
+        36,
+        47,
+        36,
+        61
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "783ce204a8e2c9faf4f855dd823acb661658b62e268a8da712a06c380a049024"
+    },
+    "mushroom-metatile-37.png": {
+      "tiles": [
+        162,
+        162,
+        163,
+        163
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "25e11ba1aff0ea1d95e119d6f598f528e7f4f4857dc3437a8d320612a314d1b9"
+    },
+    "mushroom-metatile-38.png": {
+      "tiles": [
+        36,
+        36,
+        36,
+        36
+      ],
+      "palette": [
+        34,
+        39,
+        22,
+        15
+      ],
+      "sha256": "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
+    }
+  }
+}

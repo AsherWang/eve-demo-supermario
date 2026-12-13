@@ -89,7 +89,10 @@ function loadWorld42Assets() {
     local underground={};
     foreach(stage in ["underground","bonus"]) foreach(column in world42Map(stage)[0]) foreach(meta in column)
         if(!(meta in underground)) underground[meta] <- loadTexture("assets/world12/metatile-"+meta+".png");
-    underground[0xc4] <- loadTexture("assets/world12/metatile-196.png");
+    underground[0xc4] <- loadTexture("assets/world42/used-underground-bg.png");
+    local mushroom={};
+    foreach(column in world42Map("vineWarp")[0]) foreach(meta in column)
+        if(meta<64 && !(meta in mushroom)) mushroom[meta] <- loadTexture("assets/world42/mushroom-metatile-"+meta+".png");
     local actors={};
     foreach(kind in ["beetle","koopa"]) {
         local frames=[];
@@ -99,7 +102,10 @@ function loadWorld42Assets() {
             shell=loadTexture("assets/world42/"+kind+"-shell-"+frame+".png")});
         actors[kind] <- frames;
     }
-    assets.world42 <- {ground=ground,underground=underground,actors=actors,blocks={},
+    assets.world42 <- {ground=ground,underground=underground,mushroom=mushroom,actors=actors,blocks={},
+        vineTop=loadTexture("assets/world42/vine-top-underground.png"),
+        vineBody=loadTexture("assets/world42/vine-body-underground.png"),
+        vineBodyFlipped=loadTexture("assets/world42/vine-body-flipped-underground.png"),
         goombas=[loadTexture("assets/world42/goomba-0.png"),loadTexture("assets/world42/goomba-1.png")],
         goombaDefeated=loadTexture("assets/world42/goomba-defeated.png"),
         plants=[loadTexture("assets/world42/piranha-0.png"),loadTexture("assets/world42/piranha-1.png")],
@@ -198,6 +204,7 @@ function world42TileTexture(g,tx,ty,tile) {
     if(tile!=g.world42.baseTiles[tileIndex(tx,ty)]) return tileTexture(g,tile);
     if(meta==0xc2 || meta==0xc3) return null;
     if(meta==0xc0 || meta==0xc1) return g.area=="underground"?assets.world12.questions[g.displayColorPhase]:assets.tiles.questions[g.displayColorPhase];
+    if(g.stage=="vineWarp" && meta<64 && meta in assets.world42.mushroom) return assets.world42.mushroom[meta];
     local textures=g.area=="underground"?assets.world42.underground:assets.world42.ground;
     return meta in textures?textures[meta]:null;
 }
@@ -213,6 +220,7 @@ function world42EnemyTexture(g,e,state) {
 
 function drawWorld42Actors(g) {
     foreach(platform in g.platforms) if(platform.awake && !platform.retired) {
+        if("previousVisible" in platform && !platform.previousVisible) continue;
         oamBase=world21OamOffset(g,platform.slot);
         screenOamTexture(assets.world42.platform,floor(platform.x)-visualCameraX(g),floor(platform.previousY)+1,48,8);
     }
@@ -286,6 +294,8 @@ function world42UpdatePlatforms(g) {
  foreach(q in g.platforms) {
   if(!q.awake || q.retired) continue;
   q.previousY=q.y;
+  q.previousVisible <- "drawVisible" in q?q.drawVisible:q.y<240;
+  q.drawVisible <- q.y<240;
   if("justSpawned" in q && q.justSpawned) {q.justSpawned=false;continue;}
   local small=!p.big || p.crouching;
   local x="world42CollisionX" in p?p.world42CollisionX:p.x;
