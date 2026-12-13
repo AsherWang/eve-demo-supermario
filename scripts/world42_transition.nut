@@ -48,6 +48,10 @@ function tryWorld42Pipe(g) {
 
 function world42EntranceControl(g,pipe) {
     local p=g.player,t=g.world42Transition,direction=1;
+    // GetPlayerAnimSpeed samples the preceding speed before EnterSidePipe
+    // forces $08. A running entry first reloads 2, then the slow walk uses 7.
+    local animationSpeed=abs(p.nesXSpeed);
+    p.playerAnimTimerSet=animationSpeed>=0x1c?2:(animationSpeed>=0x0e?4:7);
     if(pipe) {p.nesXSpeed=(p.x.tointeger()&15)?8:0;direction=p.nesXSpeed?1:0;}
     if(direction) {
         local force=p.movingDir==1 && p.runningTimer>0?0xe4:0x98;
