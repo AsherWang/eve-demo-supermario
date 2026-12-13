@@ -182,6 +182,10 @@ function buildWorld42Area(g,stage) {
     }
     if(stage=="exit") {g.flagX=198*16.0;g.castleX=202*16.0;}
     g.cameraX=descriptor.firstPage*256.0;g.displayCameraX=g.cameraX;
+    world42PrimeLoadedActors(g);
+}
+
+function world42PrimeLoadedActors(g) {
     foreach(e in g.goombas) if(e.x<g.cameraX+255) e.alive=false;
     foreach(plant in g.plants) {
         if(plant.x<g.cameraX) plant.retired=true;

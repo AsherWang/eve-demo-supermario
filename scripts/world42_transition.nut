@@ -125,7 +125,7 @@ function updateWorld42Transition(g) {
         }
         local remaining=g.time;
         buildWorld42Area(g,t.target=="return"?"underground":t.target);
-        if(t.target=="return") {g.cameraX=8*256.0;g.displayCameraX=g.cameraX;}
+        if(t.target=="return") {g.cameraX=8*256.0;g.displayCameraX=g.cameraX;world42PrimeLoadedActors(g);}
         g.soundEvents.clear();parityRecordEvent(g,"music","silence");
         p=g.player;g.time=remaining;g.displayTime=remaining;g.gameTimerControl=0;
         p.x=0;p.y=p.big?0:16;p.facing=0;p.grounded=true;p.movingDir=0;
@@ -163,9 +163,11 @@ function updateWorld42Transition(g) {
             p.vineX <- 64.0;p.vineAuto <- false;emitWorld21VineSound(g);
         }
     } else if(t.phase=="rise") {
+        world42UpdatePipeActors(g);
         p.y-=1;
         if(p.y-(p.big?0:16)<145) {t.phase="done";t.engineTask=8;g.state="playing";updateTimer(g);}
     } else if(t.phase=="drop") {
+        world42UpdatePipeActors(g);
         local y=p.y-(p.big?0:16);
         if(y>=48) {t.phase="done";t.engineTask=8;g.state="playing";g.gameTimerControl=24;g.time-=1;}
         else if(p.grounded) {p.grounded=false;p.entranceFalling=true;}
