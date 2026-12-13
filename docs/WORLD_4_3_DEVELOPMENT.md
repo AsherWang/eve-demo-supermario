@@ -19,3 +19,42 @@ $env:MESEN_AGENT='D:/workspace/eve-demos/super-mario/.tools/mesen/mesen-agent.ex
 ./.venv/Scripts/python.exe tools/parity/world43_capture_map.py --rom 'D:/workspace/eve-demos/super-mario/roms/Super Mario Bros. (World).nes' --output local-parity/world43-map-01
 ./.venv/Scripts/python.exe -m unittest discover -s tests/parity -p test_world43_data.py
 ```
+
+## Initial strict entrance diagnostic
+
+`world-4-3-idle` passed all six unchanged gates for every frame 0..119. Evidence is `local-parity/world43-idle-01/capture/reports/world-4-3-idle/summary.json`; checked-in index is `tests/fixtures/world43_idle_evidence.json`. This is not whole-level or branch acceptance.
+
+Shared runtime hooks are a separate commit, 02bd75c (simulation/render/parity). Parent 3954d87 was cherry-picked as 9f044ca. Parent-owned main/level_data/common/run_reference additions were merged from main 21fded4 (merge 6fc1b50); no local parent-owned changes remain.
+
+```powershell
+$env:EVE_EXE='D:/workspace/eve-demos/super-mario/.tools/evengine/eve-sdk/win32/bin/eve.exe'
+$env:MESEN_AGENT='D:/workspace/eve-demos/super-mario/.tools/mesen/mesen-agent.exe'
+./.venv/Scripts/python.exe tools/parity/world43_run_case.py --movie tests/parity/movies/world-4-3-idle.json --rom 'D:/workspace/eve-demos/super-mario/roms/Super Mario Bros. (World).nes' --output local-parity/world43-idle-01
+```
+
+The wrapper freezes main/config/scripts/assets/tools/native into a new output directory before calling standard run_case, which owns the shared GPU lock. Never wrap it in another lock. Use fresh output directories for retries.
+
+Initial always-forward random route search (5000 trials) reached x=1726, then died; it supplied no accepted movie. A branching controller search is used to plan a candidate; only independent continuous replay from the normal entrance can qualify as route evidence.
+
+## Continuous main-route diagnostics
+
+The fixed main candidate independently reaches the flag and settlement in the original ROM and runtime with three lives. The initial search emitted directional input on comparison frame 0; the standard original origin is a pre-control observation. Candidate frame 0 is now neutral, with all later controller frames unchanged. The search also starts with a neutral pass. No runtime frame-dependent correction was added.
+
+`world43-cpu-04` matches all 1515 frames of the standard state gate against original main-01 state evidence: flag frame 949, settlement frame 1514. This is a CPU diagnostic using the original's unchanged effective controller sequence, not six-gate acceptance. Fresh main-02 capture is pending.
+
+Two ROM-backed corrections are owned by world43.nut: platform admission uses the current frame's projected scrolling boundary; InitVStf clears speed/force while retaining the reused slot's vertical dummy fraction. The latter matters for a scale reusing a vertical-platform slot. World33 helpers and source remain unchanged.
+
+```powershell
+./.venv/Scripts/python.exe tools/parity/world43_run_simulation.py --movie tests/parity/movies/world-4-3-main-candidate.json --output local-parity/world43-cpu-04
+./.venv/Scripts/python.exe tools/parity/compare_states.py --reference local-parity/world43-main-01/capture/reference/world-4-3-runtime-clear-candidate/state.jsonl --actual local-parity/world43-cpu-04/state.jsonl --output local-parity/world43-cpu-04/reports
+./.venv/Scripts/python.exe tools/parity/world43_run_case.py --movie tests/parity/movies/world-4-3-main-candidate.json --rom 'D:/workspace/eve-demos/super-mario/roms/Super Mario Bros. (World).nes' --output local-parity/world43-main-02
+```
+
+
+## Main-02 and real next-stage tail
+
+Main-02 completed all 1515 frames with artifacts/states/events/APU/audio PASS. Frames FAIL (mushroom palette and remaining presentation diagnostics); zero tolerances retained. ROM MushroomPaletteData at $8d44 replaces background palette zero with $22,$27,$16,$0f for AreaStyle=1; the extractor now applies that packet.
+
+Merged parent real World 4-4/5-1 loaders in d8821bd. `world-4-3-main-complete.json` is 1725 frames and adds normal 4-4 loading plus 35 frames of right input. Integrated CPU replay `world43-tail-cpu-01` reaches controllable 4-4 at frame1681, no deaths, three lives. No stub exists in this route. Graphics and six-gate tail verification pending.
+
+`tools/parity/world43_regressions.nut` passes the projected parser boundary and retained vertical-fraction fixtures. The complete replay is still the acceptance authority.

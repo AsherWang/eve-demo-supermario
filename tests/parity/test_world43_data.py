@@ -30,6 +30,10 @@ class World43DataTests(unittest.TestCase):
         self.assertEqual(sum(m in (194,195) for c in cols for m in c),27)
         for meta in {v for c in cols for v in c}:
             self.assertTrue((ROOT/f'assets/world43/metatile-{meta}.png').is_file())
+    def test_mushroom_palette(self):
+        m=json.loads((ROOT/"assets/world43/manifest.json").read_text())
+        self.assertEqual(m["graphics"]["mushroom_palette"],[0x22,0x27,0x16,0x0f])
+
     def test_shared_sprite_palette(self):
         from PIL import Image
         for name in ['platform.png','red-koopa-0-left.png','red-paratroopa-0-left.png']:

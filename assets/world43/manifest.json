@@ -14,6 +14,13 @@
   },
   "graphics": {
     "palette_cpu_address": "0x8cc8",
+    "mushroom_palette_cpu_address": "0x8d44",
+    "mushroom_palette": [
+      34,
+      39,
+      22,
+      15
+    ],
     "metatile_cpu_address": "0x8b10",
     "metatile_ids": [
       0,

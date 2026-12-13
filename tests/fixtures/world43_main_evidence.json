@@ -1,0 +1,45 @@
+{
+  "scope": "1515-frame entrance through settlement, real next-stage tail pending",
+  "summary": {
+    "schema": "smb-parity-case-summary-v1",
+    "case": "world-4-3-main-candidate",
+    "passed": false,
+    "checks": {
+      "artifacts": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "frames": {
+        "passed": false,
+        "exit_code": 1
+      },
+      "states": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "events": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "apu": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "audio": {
+        "passed": true,
+        "exit_code": 0
+      }
+    },
+    "reports": {
+      "artifacts": "artifact-report.html",
+      "frames": "report.html",
+      "states": "state-report.html",
+      "events": "event-report.html",
+      "apu": "apu-report.html",
+      "audio": "audio-report.html"
+    }
+  },
+  "summary_sha256": "021166b7d163f8f2610c32f2b32ae63f8064cca2a5656860db7b60a69549d426",
+  "path": "local-parity/world43-main-02/capture/reports/world-4-3-main-candidate/summary.json",
+  "full_course_accepted": false
+}

@@ -75,7 +75,10 @@ def main() -> None:
         "ground palette",
     )
     palettes = list(prg[palette_offset + 3 : palette_offset + 35])
-    # World 4-3 uses the standard daytime ground palette and mushroom style.
+    # ScreenRoutines selects MushroomPaletteData for AreaStyle=1, replacing
+    # background palette zero after the ordinary ground palette packet.
+    mushroom_offset = find_once(prg, bytes.fromhex("3f00042227160f00"), "mushroom palette")
+    palettes[0:4] = prg[mushroom_offset + 3:mushroom_offset + 7]
     background_palettes = [palettes[index : index + 4] for index in range(0, 16, 4)]
     sprite_palettes = [palettes[index : index + 4] for index in range(16, 32, 4)]
     graphics_offset = find_once(
@@ -165,6 +168,8 @@ def main() -> None:
 
     metadata["graphics"] = {
         "palette_cpu_address": hex(0x8000 + palette_offset),
+        "mushroom_palette_cpu_address": hex(0x8000 + mushroom_offset),
+        "mushroom_palette": palettes[:4],
         "metatile_cpu_address": hex(0x8000 + graphics_offset),
         "metatile_ids": [
             group * 64 + index
