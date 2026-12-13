@@ -149,3 +149,19 @@ Neither is a claim of strict whole-route acceptance.
 Coin-room and warp input candidates also reach real destinations with control
 tails, but they require fresh original comparison after lift corrections.
 No whole 4-2 route is accepted yet; all failed directories remain intact.
+
+## Parent main03 handoff and frame 2104 diagnosis
+
+Parent has integrated `be6fc17` and `851b90a` and frozen main03 at
+`624db60`. Offline APU replay against integrated02 passes all 2686 frames
+(15648 writes), recorded in `local-parity/world42-from41-apu-001/reports/apu-report.json`.
+Native entrance frames 2266--2269 await the parent's unified capture.
+
+The integrated02 right floor gap is already present at frames 1700, 2000,
+2102 and 2103, as well as 2104. At (250,220), the original is RGB
+(254,204,197), while actual is sky (146,144,255), not black. The 238-column
+4-1 map ends at world X=3808; camera X=3561 leaves screen X=247..255
+uncovered. `drawTiles` clamps to areaWidth-1. Frame 2104 retains the old
+scene through loadingRenderLevel; startWorld42 runs later. Evidence:
+`local-parity/world42-from41-floor-boundary.json`. Parent owns extending
+4-1's ROM-derived terminal map; no loader timing change is justified.
