@@ -1319,6 +1319,7 @@ function updatePlayer(g, dt) {
         if(p.x>g.cameraX+239) {p.x=g.cameraX+239;p.nesXSpeed=0;p.vx=0;}
         if(p.y-(p.big?0:16)>=3*256) beginWorld21SkyReturn(g);
     } else if (p.y > LOGICAL_HEIGHT + 32.0) killPlayer(g);
+    if(isWorld42(g) && p.x<=g.cameraX && p.nesXSpeed<0) {p.nesXSpeed=0;p.vx=0;}
     if (p.x < g.cameraX) {
         p.x = g.cameraX;
         if (p.vx < 0.0) p.vx = 0.0;
