@@ -160,10 +160,12 @@ function world44ParseCastleObjects(g) {
                 x = unit * 16.0, y = row * 16.0, width = 32.0, height = 32.0,
                 originX = unit * 16.0, direction = -1, hp = 5, defeated = false,
                 awake=false,slot=-1,rearSlot=-1,fireDefeated=false,
-                drawX=unit*16.0,drawY=row*16.0,drawMovingDir=2,drawControls=0,
+                drawX=unit*16.0,drawY=row*16.0,drawMovingDir=0xDF,drawControls=0,
                 falling = false, hidden = false, drawHidden=false, vy = 0.0, ySpeed = 0.0,
                 fireTimer = 0xDF, feetTimer = 32, feetFrame = 0,
-                bodyControls = 0, movementSpeed = 2, movingDir = 2,
+                // InitBowser also stores the fire timer byte in MovingDir.
+                // Graphics uses bit 0; patrol logic compares the full byte.
+                bodyControls = 0, movementSpeed = 2, movingDir = 0xDF,
                 maxRange = 0x21, flameTimerCtrl = 0, flameYOffset = 0,
                 jumpTimer=32, verticalY=row*16, verticalSpeed=0, verticalForce=0, verticalDummy=0
             };
@@ -820,7 +822,7 @@ function drawWorld44Actors(g, behind) {
     }
     local b = w.bowser;
     if(b != null && !b.drawHidden) {
-        local right=b.drawMovingDir==1;
+        local right=(b.drawMovingDir&1)!=0;
         local pose=((b.drawControls & 0x80)!=0?2:0)+(b.drawControls & 1);
         // b.x is the front object. The rear is +16 when facing left,
         // -16 when facing right, and always eight pixels below the front.
@@ -959,7 +961,7 @@ function world44BowserHitsPlayer(g,b) {
     local left=p.x+(big?2.0:3.0),right=p.x+(big?14.0:13.0);
     local top=canonicalY+(big?8.0:20.0),bottom=canonicalY+32.0;
     foreach(rear in [false,true]) {
-        local x=b.x+(rear?(b.movingDir==1?-16.0:16.0):0.0);
+        local x=b.x+(rear?((b.movingDir&1)!=0?-16.0:16.0):0.0);
         local y=b.y+(rear?8.0:0.0);
         if(right>=x && left<=x+16.0 && bottom>=y+2.0 && top<=y+21.0) return true;
     }

@@ -96,3 +96,9 @@ GPU capture attempts are serialized using the shared lock with a 1800-second wai
 - `world44-second-loop-strict-04`: five non-image gates PASS; remaining 47 image failures are the Podoboo's inherited vertical fraction. Commit `2d99dd8` preserves the flame lane in the aliased Enemy_YMF_Dummy slot byte; native verification pending.
 
 The v2 evidence index records report hashes and original route predicates. Three of seven required routes are accepted; no whole-level claim yet. Correct strict-08 preserves a VK_INCOMPLETE initialization failure and does not invalidate the prior accepted correct-route evidence.
+
+### Remaining second-maze diagnostics
+
+Second-middle strict-final-01: all five non-image gates PASS across 2573 frames; exactly one image failure at 1576 (17 pixels at x255). ROM InitBowser stores `$df` in MovingDir as well as the fire timer. Graphics/rear placement reads bit 0, whereas patrol compares the full byte with 1. Preserving that initial byte and testing bit 0 fixes the prematurely left-facing rear at the right screen edge. Full CPU replay and mechanics pass; fresh native acceptance remains required.
+
+Second-upper strict-final-01 has a parser-task-7 ambient flame admission discrepancy; `7a09e94` defers admission while retaining global timer progression. CPU whole-route states pass after the fix; native retry is pending.
