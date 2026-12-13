@@ -97,14 +97,14 @@ function initializeWarpDestinationEnemies(g) {
         if(x>=g.areaWidth*16) break; // Authored entrance ends at column 48.
         if(id==0 || id==2 || id==6 || id==14) {
             local e=makeEnemyAt(x.tofloat(),row+1,id==6?"goomba":"koopa");
-            e.vx=-12.0/16*NES_FRAME_RATE;
+            e.vx=-8.0/16*NES_FRAME_RATE;
             if(id==14) e.greenJump <- true;
             if(id==2) e.buzzyBeetle <- true;
             entries.append(e);g.goombas.append(e);
         } else if(id>=0x37 && id<0x3f) {
             local first=g.goombas.len();appendEnemyGroup(g,x/16,id);
             for(local n=first;n<g.goombas.len();n+=1) {
-                g.goombas[n].vx=-12.0/16*NES_FRAME_RATE;entries.append(g.goombas[n]);
+                g.goombas[n].vx=-8.0/16*NES_FRAME_RATE;entries.append(g.goombas[n]);
             }
         } else if(id!=17 && id!=24) throw "Unsupported enemy inside warp entrance: "+id;
         s.enemyCommands.append({x=x,y=row*16+8,id=id,entries=entries,group=id>=0x37});
@@ -154,7 +154,7 @@ function drawWarpDestinationBackground(g) {
 function isWarpEntryBeetle(e) {return "buzzyBeetle" in e && e.buzzyBeetle;}
 
 // Beetle shares the original ordinary-enemy movement/shell path with Koopa.
-// Its CHR, fire immunity and short bounding box are selected by the hooks.
+// Its CHR and fire immunity are selected by the hooks; both use TallBBox.
 function drawWarpEntryBeetle(g,e) {
     if(!e.displayGraphicsVisible || (!e.alive && e.erasedDisplayFrames<=0)) return;
     local a=assets["warpEntry"+g.world],state=e.displayState;

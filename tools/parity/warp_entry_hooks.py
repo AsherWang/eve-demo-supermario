@@ -31,8 +31,6 @@ def apply(folder):
         'function simulateFixed(g, dt) {\n    if(isWarpDestinationEntry(g) && "warpEntryRandom" in g) hammerBrosAdvanceRandom(g.warpEntryRandom);')
     replace(root/'scripts/simulation.nut','if(enemy.kind=="hammerBro") continue;',
         'if(enemy.kind=="hammerBro" || isWarpEntryBeetle(enemy)) continue;')
-    replace(root/'scripts/simulation.nut','enemyBoxHeight=13.0;enemyBoxX=floor(e.x)+2.0;enemyBoxWidth=13.0;',
-        'enemyBoxHeight=13.0;enemyBoxX=floor(e.x)+2.0;enemyBoxWidth=13.0;\n            if(isWarpEntryBeetle(e)) {enemyBoxY+=4;enemyBoxHeight=9;}')
 
 def parity(folder):
     root=Path(folder)

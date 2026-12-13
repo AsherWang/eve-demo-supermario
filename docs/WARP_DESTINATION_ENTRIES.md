@@ -22,15 +22,14 @@ score, coins and lives while resetting the area. Do not bypass the shared
 stage reset. The 4-2 vine-warp order is left **8**, middle **7**, right **6**.
 
 `tools/parity/warp_entry_hooks.py:apply` is the executable minimal integration
-recipe for main, LEVEL_DATA, rendering, fire immunity and the beetle collision
-box. It is applied only in frozen test snapshots here; the parent owns the
+recipe for main, LEVEL_DATA, rendering and fire immunity. It is applied only in frozen test snapshots here; the parent owns the
 actual integration commit. The random-register hook must advance once per NMI;
 when integrating the parent's global RNG, bind that existing register rather
 than advancing two generators. No input/movie/frame index controls gameplay.
 
 The shared ground-object capability drives pipe plants, jumping Koopas,
-ordinary enemy slots and interactions. Secondary hard mode is enabled for
-these destinations. The entrance parser retains stream order and the ROM's
+ordinary enemy slots and interactions. Secondary hard mode enables flagged spawns in
+these destinations; ordinary walker speed still uses primary hard mode. The entrance parser retains stream order and the ROM's
 ScreenRight skip rule. 6-1's first Lakitu is at x=512; 8-1's first Buzzy Beetle
 is at x=288. Neither is hidden to make captures pass.
 
