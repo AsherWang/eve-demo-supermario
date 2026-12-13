@@ -111,7 +111,7 @@
         54,
         23
       ],
-      "sha256": "c473135687b5c9bd5ba9889adfb7c16a641f6fe53493ddac62c02ff42cd42c4a"
+      "sha256": "9969ab9341b0d1d6429b31272fbf5df7e7f97072c5686bdb999058c87ba208f4"
     },
     "koopa-shell-1.png": {
       "graphics_index": 18,
@@ -121,7 +121,7 @@
         54,
         23
       ],
-      "sha256": "e54d4b02f725502f5224a8dd2044c2521e1bbb4dbce8a974664d9ec6025b1a9a"
+      "sha256": "05ec34a632acb7a859bc993b36861ff4def3346a19e00112994784aa58559162"
     }
   }
 }

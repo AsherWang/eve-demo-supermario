@@ -31,7 +31,7 @@ def main():
         for frame,index in enumerate(shell_indices):
             tiles=prg[graphics+index*6:graphics+(index+1)*6]
             path=out/f'{name}-shell-{frame}.png'
-            compose_koopa_shell(chr_data,tiles,colors,right_side_up=False).save(path)
+            compose_koopa_shell(chr_data,tiles,colors,right_side_up=name=="koopa").save(path)
             outputs[path.name]=dict(graphics_index=index,palette=colors,sha256=hashlib.sha256(path.read_bytes()).hexdigest())
     (out/'sprites-manifest.json').write_text(json.dumps(dict(rom_sha256=EXPECTED,
         graphics_cpu_address=hex(graphics+0x8000),palette_cpu_address=hex(palette+0x8000),

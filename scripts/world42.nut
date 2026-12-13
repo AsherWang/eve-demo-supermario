@@ -110,6 +110,8 @@ function loadWorld42Assets() {
         goombaDefeated=loadTexture("assets/world42/goomba-defeated.png"),
         plants=[loadTexture("assets/world42/piranha-0.png"),loadTexture("assets/world42/piranha-1.png")],
         platform=loadTexture("assets/world42/platform.png")};
+    assets.world42.spriteZeroMasks <- [];
+    for(local phase=0;phase<6;phase+=1) assets.world42.spriteZeroMasks.append(loadTexture("assets/world42/hud-sprite0-underground-"+phase+".png"));
     foreach(area in ["ground","underground"]) foreach(kind in ["brick","used"])
         assets.world42.blocks[area+kind] <- loadTexture("assets/world42/block-"+area+"-"+kind+".png");
 }
@@ -181,7 +183,12 @@ function buildWorld42Area(g,stage) {
     if(stage=="exit") {g.flagX=198*16.0;g.castleX=202*16.0;}
     g.cameraX=descriptor.firstPage*256.0;g.displayCameraX=g.cameraX;
     foreach(e in g.goombas) if(e.x<g.cameraX+255) e.alive=false;
-    foreach(plant in g.plants) if(plant.x<g.cameraX) plant.retired=true;
+    foreach(plant in g.plants) {
+        if(plant.x<g.cameraX) plant.retired=true;
+        else if(plant.x<=g.cameraX+255 && allocateEnemySlot(g,plant)) {
+            plant.awake=true;plant.active=true;
+        }
+    }
 }
 
 function startWorld42(g) {

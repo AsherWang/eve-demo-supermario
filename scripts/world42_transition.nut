@@ -4,7 +4,7 @@ function initializeWorld42Transition(g,target,phase) {
     local random="world42Transition" in g?g.world42Transition.random:[165,0,0,0,0,0,0];
     local t={phase=phase,target=target,behindPipe=phase=="side" || phase=="down",areaTimer=0,
         screenTask=12,columns=0,operTask=3,engineTask=7,screenDisabled=false,
-        playerYHigh=1,hudTimeReady=phase!="intro",random=random};
+        playerYHigh=1,hudTimeReady=phase!="intro",random=random,sourceUnderground=g.area=="underground"};
     if(phase=="side") {t.areaTimer=g.cameraX>=256?0x34:0xa0;t.engineTask=2;}
     if(phase=="down") {t.areaTimer=0x30;t.engineTask=3;}
     if("world42Transition" in g) g.world42Transition=t;else g.world42Transition <- t;

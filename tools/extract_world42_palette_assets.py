@@ -2,7 +2,7 @@
 import argparse, hashlib, json
 from pathlib import Path
 from PIL import Image
-from extract_smb_assets import find_once, compose_metatile, tile_image, METATILE_COUNTS
+from extract_smb_assets import find_once, compose_metatile, tile_image, METATILE_COUNTS, decode_tile
 from extract_world42 import EXPECTED
 ROOT=Path(__file__).resolve().parents[1]
 def main():
@@ -24,5 +24,14 @@ def main():
  patch=find_once(prg,bytes.fromhex('3f00042227160f00'),'mushroom palette');pal=list(prg[patch+3:patch+7])
  for meta in range(METATILE_COUNTS[0]):
   tiles=prg[bg+meta*4:bg+meta*4+4];save(f'mushroom-metatile-{meta}.png',compose_metatile(chr_data,tiles,pal),tiles=list(tiles),palette=pal)
+ zero=decode_tile(chr_data,0xff,0)
+ for phase in range(6):
+  coin=Image.open(ROOT/f'assets/items/hud-coin-underground-{phase}.png').convert('RGBA');im=Image.new('RGBA',(8,8))
+  for y in range(8):
+   for x in range(8):
+    if zero[y*8+x]:
+     color=coin.getpixel((x,y+1)) if y<7 else (0,0,0,0)
+     im.putpixel((x,y),color if color[3] else (0,0,0,255))
+  save(f'hud-sprite0-underground-{phase}.png',im,tile=255)
  (out/'palette-assets-manifest.json').write_text(json.dumps(dict(rom_sha256=EXPECTED,outputs=records),indent=2)+'\n')
 if __name__=='__main__':main()

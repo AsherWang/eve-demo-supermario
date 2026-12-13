@@ -631,6 +631,30 @@
         15
       ],
       "sha256": "232c2eac760eae604f9dd43352c0b272396b7cfaf220081b54583b6d0cbc2320"
+    },
+    "hud-sprite0-underground-0.png": {
+      "tile": 255,
+      "sha256": "5283c89af9fe9352239d6e4a6e97ca588dd53c123fc968fb5906502b055287e3"
+    },
+    "hud-sprite0-underground-1.png": {
+      "tile": 255,
+      "sha256": "5283c89af9fe9352239d6e4a6e97ca588dd53c123fc968fb5906502b055287e3"
+    },
+    "hud-sprite0-underground-2.png": {
+      "tile": 255,
+      "sha256": "5283c89af9fe9352239d6e4a6e97ca588dd53c123fc968fb5906502b055287e3"
+    },
+    "hud-sprite0-underground-3.png": {
+      "tile": 255,
+      "sha256": "cfc7120793963ff146f5fe132f23522686f9f42798c46a193d18febb3fe33e88"
+    },
+    "hud-sprite0-underground-4.png": {
+      "tile": 255,
+      "sha256": "0801fee566fa15492060fc5e167408ad8bdd9d553575ce454281edcfb1dc9497"
+    },
+    "hud-sprite0-underground-5.png": {
+      "tile": 255,
+      "sha256": "cfc7120793963ff146f5fe132f23522686f9f42798c46a193d18febb3fe33e88"
     }
   }
 }
