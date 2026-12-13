@@ -207,3 +207,26 @@ These are diagnostics, not six-gate acceptance. Commits bf3dec9 and shared
 4485c5a contain these fixes. Reauthored canonical warp8 is 2912 frames, frozen
 in world42-warp8-canonical-002; its normal destination loader still needs
 reference verification. Old capture manifests are unchanged.
+
+## Canonical main002 and warp8 normal loading
+
+Main canonical001 acquired all3152 original frames, then actual startup failed
+with VK_INCOMPLETE. Canonical002 reused that byte-identical reference and
+passed artifacts/states/events/APU/audio, with269 failed image frames (first
+1286). HUD sprite-zero, shell flips, SetupJumpCoin origin, entrance plant
+allocation, source-palette blanking and animation reload have since been
+corrected. CPU main-animation-cpu-001 passes3152 states and matches all three
+animation timer/control fields over flag contact and real4-3 control tail.
+Fresh native main confirmation remains required; no acceptance claim.
+
+Warp8 canonical002 original reaches selected8-1 at2582, initializes2632,
+and resumes control2797. Commits a0da6f6/b6c7f68 implement this real loader;
+world42-warp-load-cpu-003 passes2912 states/events and17253 APU writes.
+Canonical003 is frozen and singly queued to verify the updated native images.
+Canonical vine6/7 inputs have been reauthored and CPU reach actual6-1/7-1
+with normal loading and control tails; no original/six-gate acceptance yet.
+
+Parent owns coin-room (3217-frame ecdbd16 movie/matrix retained by merge
+acf338d), and delegated warp5 validation to the World4-3 worker. Parent's
+66981ed pipe fixes are incorporated as344a12f. No coin-room GPU is queued
+by this worker. Main and vine GPU jobs remain strictly one at a time.
