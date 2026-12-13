@@ -2589,7 +2589,10 @@ function updateCoinEffect(g, effect, dt) {
             // DrawFloateyNumber_Coin decrements on even global frames, not
             // every second frame relative to this particular coin spawn.
             // World 4-2 prepares misc OAM before advancing its frame counter.
-            effect.scorePhaseOffset <- (g.nesFrameCounter&1)-(isWorld42(g)?1:0);
+            // The transition pass itself raises the number on even frames;
+            // retain that first decrement when expressing its later half-rate rise.
+            local odd=g.nesFrameCounter&1;
+            effect.scorePhaseOffset <- isWorld42(g)?(odd?2:-1):odd;
         }
     } else {
         // ProcJumpCoin keeps floatey-number objects screen-relative by adding
