@@ -169,3 +169,22 @@ route only; the mushroom route remains required.
 Powerup-03 completed both captures for v2 (2057 frames); all six gates FAIL.
 First state divergence is vertical speed at frame357, before collection.
 Retain and reuse its original capture for repairs; do not repeat acquisition.
+
+
+## Powerup v2 strict repair progress
+
+Original v2 independently clears all 2057 frames: pickup378, flag1125,
+real 4-4 control2013 and 35 directional frames to X63, no deaths.
+Powerup-04/05 pass artifacts, states, APU and audio. Events failed only
+because original PowerUpGrab ($FE bit $20) was not synthesized as collection;
+275ab5c fixes that decoder and the unchanged event comparator passes on
+the same captures. The original six-gate summaries remain retained unchanged.
+
+0b39e9c fixes used-block rebound, inclusive item collision, and retained
+player ability during castle loading; CPU2057 and main1725 states PASS.
+The render repairs include native growth cells (5964b48), block movement
+(b30bc40), mirrored big stand tiles (fe50e7f), big/fire OAM cells (678e82a),
+and score/HUD composition (13be2c1 + b014b2f). Powerup-05 still has183
+mismatching frames before the latter repairs. Powerup-06 freezes all of them
+and waits under the shared 1800-second lock, reusing the original v2 capture.
+Main acceptance is separate from the still-incomplete item route.

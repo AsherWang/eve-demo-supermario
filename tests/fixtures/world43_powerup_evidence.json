@@ -1,0 +1,63 @@
+{
+  "schema": "smb-world43-powerup-evidence-v1",
+  "full_course_accepted": false,
+  "summary": {
+    "schema": "smb-parity-case-summary-v1",
+    "case": "world-4-3-powerup-complete-v2",
+    "passed": false,
+    "checks": {
+      "artifacts": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "frames": {
+        "passed": false,
+        "exit_code": 1
+      },
+      "states": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "events": {
+        "passed": false,
+        "exit_code": 1
+      },
+      "apu": {
+        "passed": true,
+        "exit_code": 0
+      },
+      "audio": {
+        "passed": true,
+        "exit_code": 0
+      }
+    },
+    "reports": {
+      "artifacts": "artifact-report.html",
+      "frames": "report.html",
+      "states": "state-report.html",
+      "events": "event-report.html",
+      "apu": "apu-report.html",
+      "audio": "audio-report.html"
+    }
+  },
+  "path": "local-parity/world43-powerup-05/capture/reports/world-4-3-powerup-complete-v2/summary.json",
+  "summary_sha256": "201ccbb471f2baecfb745f3a495fb17547444fa7f3b0bf4b89cbc939fcfcaf67",
+  "movie": "tests/parity/movies/world-4-3-powerup-complete-v2.json",
+  "original_route": {
+    "schema": "world43-original-route-v1",
+    "passed": true,
+    "movie_sha256": "10e10c90f509e27f99938e661c1a9e0f6507d80a7c28c3ea4b4f8632d2945efc",
+    "frames": 2057,
+    "normal_entrance": true,
+    "flag_frame": 1125,
+    "restored_4_4_control_frame": 2013,
+    "directional_control_frames": 35,
+    "final_x": 63,
+    "death_or_life_loss_frames": [],
+    "strict_six_gates_claimed": false
+  },
+  "repaired_events_diagnostic": "local-parity/world43-powerup-04/events-corrected/event-report.json",
+  "repaired_events_passed": true,
+  "pending_frozen_case": "local-parity/world43-powerup-06",
+  "remaining": "Recheck all six gates after collection event decoder, big-player OAM registration, mirrored stand pose and HUD/score composition fixes."
+}

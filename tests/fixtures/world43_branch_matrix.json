@@ -144,11 +144,12 @@
       "normal_entrance": true,
       "requires_collection": true,
       "requires_flag_and_next_stage": true,
-      "status": "powerup-03 original captured; all six gates FAIL, first state mismatch357; repair pending",
+      "status": "powerup-05 artifacts/states/APU/audio PASS; frames/events FAIL; corrected events diagnostic PASS; frozen powerup-06 pending",
       "movie": "tests/parity/movies/world-4-3-powerup-complete-v2.json",
       "cpu_collection_frame": 378,
       "cpu_flag_frame": 1125,
-      "cpu_next_stage_control_frame": 2013
+      "cpu_next_stage_control_frame": 2013,
+      "evidence": "tests/fixtures/world43_powerup_evidence.json"
     }
   ],
   "map_coin_count": 27,
