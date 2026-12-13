@@ -310,7 +310,7 @@ function parityStateJson(g, frame) {
         ",\"control\":" + p.playerAnimCtrl +
         ",\"prepared_frame\":" + p.animationFrame +
         ",\"display_frame\":" + p.displayAnimationFrame + "}" +
-        ",\"camera_x\":" + g.cameraX +
+        ",\"camera_x\":" + (isWorld44(g)?(g.cameraX.tointeger()&65535):g.cameraX) +
         ",\"display_camera_x\":" + g.displayCameraX +
         ",\"previous_scroll_amount\":" + g.previousScrollAmount +
         ",\"frame_counter\":" + ((g.nesFrameCounter + (world22Tasks || (g.state=="nextStageLoad" && g.stageLoadFrames<=1 && g.world==2 && "loadingRenderLevel" in g && g.loadingRenderLevel==2)?0:255)) & 0xFF) +

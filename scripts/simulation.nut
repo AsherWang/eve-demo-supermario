@@ -2631,13 +2631,17 @@ function updateCamera(g) {
         maximum=("skyScrollLockColumn" in descriptor?descriptor.skyScrollLockColumn:
             descriptor.skyScrollColumns)*TILE_SIZE;
     }
-    g.cameraX = clampValue(g.cameraX, 0.0, maximum.tofloat());
+    // Castle maze rewind can wrap the screen's high page through $ff while
+    // Mario is on page zero. Keep signed coordinates internally until scrolling
+    // catches up; the parity adapter exposes the original 16-bit page value.
+    local minimum=isWorld44(g) && g.world44.loopCount>0?-256.0:0.0;
+    g.cameraX = clampValue(g.cameraX, minimum, maximum.tofloat());
     if(usesGroundObjectRuntime(g) && g.area=="sky") scrollAmount=g.cameraX-cameraBeforeScroll;
     // The PPU renders the frame from the left edge that existed before this
     // pass applied ScrollAmount.  Keep that display edge separate from the
     // RAM-side ScreenLeft_X_Pos used by gameplay and parity state checks.
     g.displayCameraX = clampValue(g.cameraX - scrollAmount,
-                                  0.0, maximum.tofloat());
+                                  minimum, maximum.tofloat());
     g.previousScrollAmount = scrollAmount;
     g.flagContactScrollPending = false;
     // HalfwayPageNybbles stores page 5 for World 1-1.  It is only retained
@@ -3037,7 +3041,7 @@ function updatePlayerAnimationState(g, allowInput=true) {
         p.playerAnimCtrl = 0;
         return;
     }
-    if (p.skidding || ((usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g)) && p.grounded && p.nesXSpeedAbsolute>=0x0b &&
+    if (p.skidding || ((usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld44(g)) && p.grounded && p.nesXSpeedAbsolute>=0x0b &&
         p.facing!=(p.movingDir==1?1:-1))) {
         p.animationFrame = -4;
         p.playerAnimCtrl = 0;
@@ -3297,7 +3301,7 @@ function updateNextStageLoad(g) {
         g.stageLoadFrames = 165;
         g.time += 1; // InitializeGameTimer uses the selected stage's time limit.
         g.displayTime = g.time;
-        if(isWorld32(g)) {
+        if(isWorld32(g) || isWorld51(g)) {
             // InitializeGame and PlayerEntrance still dispatch enemy slots.
             // The first pass admits the Koopa before normal input resumes.
             local counter=g.nesFrameCounter;g.nesFrameCounter=(counter+255)&255;
@@ -3310,7 +3314,7 @@ function updateNextStageLoad(g) {
         g.time -= 1;
         g.displayTime = g.time;
         g.gameTimerControl = 24;
-        if(isWorld32(g)) {
+        if(isWorld32(g) || isWorld51(g)) {
             local counter=g.nesFrameCounter;g.nesFrameCounter=(counter+255)&255;
             updateGoombas(g,FIXED_DT);g.nesFrameCounter=counter;
         }
