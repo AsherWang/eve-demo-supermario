@@ -84,6 +84,10 @@ function loadWorld42Assets() {
     local ground={};
     foreach(stage in ["intro","vineWarp","exit"]) foreach(column in world42Map(stage)[0]) foreach(meta in column)
         if(meta!=0 && !(meta in ground)) ground[meta] <- loadTexture("assets/world13/metatile-"+meta+".png");
+    local underground={};
+    foreach(stage in ["underground","bonus"]) foreach(column in world42Map(stage)[0]) foreach(meta in column)
+        if(!(meta in underground)) underground[meta] <- loadTexture("assets/world12/metatile-"+meta+".png");
+    underground[0xc4] <- loadTexture("assets/world12/metatile-196.png");
     local actors={};
     foreach(kind in ["beetle","koopa"]) {
         local frames=[];
@@ -93,7 +97,9 @@ function loadWorld42Assets() {
             shell=loadTexture("assets/world42/"+kind+"-shell-"+frame+".png")});
         actors[kind] <- frames;
     }
-    assets.world42 <- {ground=ground,actors=actors};
+    assets.world42 <- {ground=ground,underground=underground,actors=actors,blocks={}};
+    foreach(area in ["ground","underground"]) foreach(kind in ["brick","used"])
+        assets.world42.blocks[area+kind] <- loadTexture("assets/world42/block-"+area+"-"+kind+".png");
 }
 
 function buildWorld42Area(g,stage) {
@@ -175,12 +181,13 @@ function world42TileTexture(g,tx,ty,tile) {
     local d=g.world42.descriptor,x=tx-d.firstPage*16;
     if(ty<2 || ty>=15 || x<0 || x>=d.metatiles.len()) return null;
     local meta=d.metatiles[x][ty-2];
+    if(tile==TILE_USED && g.area=="underground") return assets.world42.underground[0xc4];
     if(meta==0 || meta==0x24 || meta==0x25 || meta==0x5f || meta==0x60)
         return tile==TILE_USED?assets.tiles.used:null;
     if(tile!=g.world42.baseTiles[tileIndex(tx,ty)]) return tileTexture(g,tile);
     if(meta==0xc2 || meta==0xc3) return null;
     if(meta==0xc0 || meta==0xc1) return g.area=="underground"?assets.world12.questions[g.displayColorPhase]:assets.tiles.questions[g.displayColorPhase];
-    local textures=g.area=="underground"?assets.world12.metatiles:assets.world42.ground;
+    local textures=g.area=="underground"?assets.world42.underground:assets.world42.ground;
     return meta in textures?textures[meta]:null;
 }
 
@@ -195,10 +202,15 @@ function world42EnemyTexture(g,e,state) {
 
 function drawWorld42Actors(g) {
     foreach(platform in g.platforms) if(platform.awake)
-        worldTexture(g,assets.world12.platform,floor(platform.x),floor(platform.y)+1,48,8);
+        worldTexture(g,assets.world12.platform,floor(platform.x),floor(platform.previousY)+1,48,8);
     if(!g.world42.warpActive) return;
     drawHudGlyphs([0x20,0x0e,0x15,0x0c,0x18,0x16,0x0e,0x24,0x1d,0x18,0x24,
         0x20,0x0a,0x1b,0x19,0x24,0x23,0x18,0x17,0x0e,0x2b],40,64);
     local entries=g.stage=="underground"?[[214,5]]:[[50,8],[54,7],[58,6]];
     foreach(entry in entries) worldTexture(g,assets.hudFont[entry[1]],entry[0]*16+12,128,8,8);
+}
+
+function world42BlockSpriteTexture(g,tile) {
+    local area=g.area=="underground"?"underground":"ground";
+    return assets.world42.blocks[area+(tile==TILE_USED?"used":"brick")];
 }

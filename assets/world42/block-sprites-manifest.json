@@ -1,0 +1,69 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "outputs": {
+    "block-ground-brick.png": {
+      "tiles": [
+        133,
+        133,
+        134,
+        134
+      ],
+      "palette_id": 3,
+      "palette": [
+        15,
+        15,
+        54,
+        23
+      ],
+      "sha256": "df1bfc3b87bbff881b3b4ac6bc42501d1c83b60528a658a4c202fd9903883360"
+    },
+    "block-ground-used.png": {
+      "tiles": [
+        135,
+        135,
+        135,
+        135
+      ],
+      "palette_id": 3,
+      "palette": [
+        15,
+        15,
+        54,
+        23
+      ],
+      "sha256": "4ed289fd706401c099ae11389439ebcfebbaf9fd9515c7136446fc7fd44702a3"
+    },
+    "block-underground-brick.png": {
+      "tiles": [
+        134,
+        134,
+        134,
+        134
+      ],
+      "palette_id": 3,
+      "palette": [
+        15,
+        12,
+        60,
+        28
+      ],
+      "sha256": "18933a2462f02a00fae39f92f01fc38d238056640b14fd31a8aba91ab6dbfbd9"
+    },
+    "block-underground-used.png": {
+      "tiles": [
+        135,
+        135,
+        135,
+        135
+      ],
+      "palette_id": 1,
+      "palette": [
+        15,
+        28,
+        54,
+        23
+      ],
+      "sha256": "956b91c0d2eb8895ddd3e409043a7e71ce89fdb440ed7b36e27f8e25351db0db"
+    }
+  }
+}
