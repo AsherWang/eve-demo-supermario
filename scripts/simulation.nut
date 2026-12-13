@@ -2259,7 +2259,7 @@ function projectedEnemyCameraX(g) {
     local p=g.player;
     local projectedCameraX = g.cameraX;
     if (p.nesXScroll > 0 && !p.scrollSideCollisionTimer &&
-        !(isWorld42(g) && g.world42.warpActive) &&
+        !(isWorld42(g) && g.world42.scrollLockedForFrame) &&
         !(usesGroundObjectRuntime(g) && g.area=="sky" &&
           (groundObjectState(g).skyScrollLocked || p.previousY-(p.big?0:16)>=256))) {
         local positionForScroll = p.previousX - g.cameraX;
@@ -2639,7 +2639,7 @@ function updateCamera(g) {
          (g.state == "endLevel" && !g.endLevelScrollLocked)) &&
         (!p.dead || p.deadTimer == 0.0) &&
         p.nesXScroll > 0 && !p.scrollSideCollisionTimer &&
-        !(isWorld42(g) && g.world42.warpActive) &&
+        !(isWorld42(g) && g.world42.scrollLockedForFrame) &&
         !((isWorld24(g) && g.world24.scrollLocked) || (isWorld34(g) && g.world34.scrollLocked) || (isWorld44(g) && g.world44.scrollLocked)) &&
         !(usesGroundObjectRuntime(g) && g.area=="sky" &&
           (groundObjectState(g).skyScrollLocked || p.previousY-(p.big?0:16)>=256))) {
@@ -3246,6 +3246,7 @@ function beginNextStageLoad(g, dt) {
     g.loadingRenderCameraX <- g.cameraX;
     g.loadingPlayerBig <- g.player.big;
     g.loadingPlayerFire <- g.player.fire;
+    if(isWorld42(g)) g.nesFrameCounter=(g.nesFrameCounter+1)&255;
     g.level += 1;
     g.state = "nextStageLoad";
     g.stageLoadFrames = 0;
@@ -3320,6 +3321,7 @@ function updateNextStageLoad(g) {
         g.vramBufferAddrCtrl = 6;
     else if (g.stageLoadFrames == 160)
         g.vramBufferAddrCtrl = g.level==4?4:2;
+    if(g.stageLoadFrames==162 && isWorld43(g)) g.vramBufferAddrCtrl=11;
     if (g.stageLoadFrames == 161 && (isWorld31(g) || isWorld32(g) || isWorld51(g))) g.vramBufferAddrCtrl=isWorld51(g)?9:10; // Snow palette packet.
     if (g.stageLoadFrames == 164) {
         parityRecordEvent(g, "music", isWorld42(g)?"pipe_intro":(g.level==4?"castle":"overworld"));
