@@ -1048,7 +1048,7 @@ function updateNesHorizontalPhysics(g, p, direction) {
         if (!p.grounded && !inputPresent) return;
         if (oldSign != 0) {
             applyNesXAcceleration(p, -oldSign,
-                isWorld43(g) && facingAgainstMotion ? force*2 : force);
+                (isWorld42(g) || isWorld43(g)) && facingAgainstMotion ? force*2 : force);
             if ((oldSign > 0 && p.nesXSpeed < 0) ||
                 (oldSign < 0 && p.nesXSpeed > 0)) {
                 p.nesXSpeed = 0;
