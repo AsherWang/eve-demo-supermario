@@ -127,3 +127,6 @@ The experimental shared patch is retained at
 `local-parity/world43-powerup-cpu-06/shared-diagnostic.patch` and is not in the
 runtime commits. Original CPU routes jointly cover 17 of 27 coins; that is not
 strict accepted coverage. All-coins search01 stalled at X=577 and is retained.
+
+All-coins search02 adds walking/released-input choices and reaches X=853, then
+exhausts its frontier without a complete route. It is planning evidence only.

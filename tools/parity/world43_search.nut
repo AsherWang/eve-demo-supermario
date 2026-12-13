@@ -23,7 +23,7 @@ local needCoins=("WORLD43_SEARCH_ALL_COINS" in getroottable()) && WORLD43_SEARCH
 local frontier=[{g=g,masks=[0],value=0.0,collected=false}],best=0.0;
 for(local depth=0;depth<(needCoins?480:260);depth+=1) {
     local next=[],seen={};
-    foreach(node in frontier) foreach(mask in [130,131,2,3,66,67]) {
+    foreach(node in frontier) foreach(mask in (needCoins?[130,131,2,3,66,67,128,129,64,65,0,1]:[130,131,2,3,66,67])) {
         local h=world43SearchCopy(node.g,{}),masks=clone node.masks;
         local collected=node.collected;
         for(local step=0;step<8;step+=1) {
