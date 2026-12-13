@@ -173,10 +173,15 @@ function updateWorld42Climbing(g,sharedClimbing) {
     return result;
 }
 
-function world42UpdateWarpActivation(g) {
-    local boundary=floor(g.cameraX/32).tointeger()*2+22;
-    local column=g.stage=="underground"?230:(g.stage=="vineWarp"?70:100000);
-    if(boundary>=column) {
+function world42UpdateWarpActivation(g) {}
+
+function world42ParseAreaColumn(g,task) {
+    if(task!=7 && task!=3) return;
+    if(task==7) g.world42.warpParserColumn <- floor(g.cameraX/32).tointeger()*2+22;
+    if(!("warpParserColumn" in g.world42)) return;
+    local column=g.world42.warpParserColumn+(task==3?1:0);
+    local target=g.stage=="underground"?230:(g.stage=="vineWarp"?70:-1);
+    if(column==target) {
         g.world42.warpActive=true;
         foreach(plant in g.plants) {plant.active=false;plant.retired=true;}
     }

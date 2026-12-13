@@ -113,7 +113,7 @@ function buildWorld42Area(g,stage) {
     g.areaWidth=descriptor.firstPage*16+descriptor.width;
     world12ResetObjects(g);g.romBackgroundCollision=true;
     local state={descriptor=descriptor,baseTiles=[],springs=[],vines=[],
-        slotXFractions=[0.0,0.0,0.0,0.0,0.0],warpActive=false};
+        slotXFractions=[0.0,0.0,0.0,0.0,0.0],enemyCommands=[],enemyCursor=0,warpActive=false};
     if("world42" in g) g.world42=state;else g.world42 <- state;
     local mapping={};
     foreach(pair in [[0x24,TILE_EMPTY],[0x25,TILE_EMPTY],
@@ -148,6 +148,7 @@ function buildWorld42Area(g,stage) {
     state.baseTiles=clone g.tiles;g.world12BaseTiles=clone g.tiles;
     foreach(record in world42EnemyStream(stage)) {
         if(record.kind!="enemy" || record.hardOnly) continue;
+        local first=g.goombas.len(),firstPlatform=g.platforms.len();
         local id=record.id,x=record.column*16.0;
         if(id>=0x37 && id<0x3f) appendEnemyGroup(g,record.column,id);
         else if(id==0 || id==2 || id==6) {
@@ -158,8 +159,12 @@ function buildWorld42Area(g,stage) {
             local y=record.row*16.0;
             g.platforms.append({x=x+12,y=y,initialY=y,previousY=y,id=id,
                 direction=id==0x26?-1:1,speed=id==0x26?-240.0/256:240.0/256,
-                width=48.0,awake=false});
+                width=48.0,awake=false,retired=false,slot=-1});
         }
+        local command={x=x,walkers=[],platform=null};
+        for(local i=first;i<g.goombas.len();i+=1) command.walkers.append(g.goombas[i]);
+        if(g.platforms.len()>firstPlatform) command.platform=g.platforms.top();
+        state.enemyCommands.append(command);
     }
     if(stage=="exit") {g.flagX=198*16.0;g.castleX=202*16.0;}
     g.cameraX=descriptor.firstPage*256.0;g.displayCameraX=g.cameraX;
@@ -201,7 +206,7 @@ function world42EnemyTexture(g,e,state) {
 }
 
 function drawWorld42Actors(g) {
-    foreach(platform in g.platforms) if(platform.awake)
+    foreach(platform in g.platforms) if(platform.awake && !platform.retired)
         worldTexture(g,assets.world12.platform,floor(platform.x),floor(platform.previousY)+1,48,8);
     if(!g.world42.warpActive) return;
     drawHudGlyphs([0x20,0x0e,0x15,0x0c,0x18,0x16,0x0e,0x24,0x1d,0x18,0x24,
@@ -213,4 +218,68 @@ function drawWorld42Actors(g) {
 function world42BlockSpriteTexture(g,tile) {
     local area=g.area=="underground"?"underground":"ground";
     return assets.world42.blocks[area+(tile==TILE_USED?"used":"brick")];
+}
+
+function world42SlotOccupied(g,slot) {
+    foreach(e in g.goombas) if(e.alive && e.awake && e.slot==slot) return true;
+    foreach(p in g.plants) if(p.active && p.slot==slot) return true;
+    foreach(p in g.platforms) if(p.awake && !p.retired && p.slot==slot) return true;
+    return false;
+}
+
+function world42EnemyPass(g,camera) {
+    local s=g.world42,right=floor(camera).tointeger()+255,boundary=(right+48)&~15;
+    foreach(p in g.platforms) if(p.awake && !p.retired && p.x<camera-64) {p.retired=true;p.slot=-1;}
+    for(local slot=0;slot<5;slot+=1) {
+        local active=null;
+        foreach(e in g.goombas) if(e.alive && e.awake && e.slot==slot) {active=e;break;}
+        if(active!=null) {yield active;continue;}
+        if(world42SlotOccupied(g,slot) || (g.vramAreaParserTask&7)==7 || g.player.dead) continue;
+        if(s.enemyCursor>=s.enemyCommands.len()) continue;
+        local c=s.enemyCommands[s.enemyCursor];
+        if(c.x>boundary) continue;
+        s.enemyCursor+=1;
+        if(c.x<right) {
+            foreach(e in c.walkers) e.alive=false;
+            if(c.platform!=null) c.platform.retired=true;
+            continue;
+        }
+        if(c.platform!=null) {c.platform.awake=true;c.platform.slot=slot;c.platform.justSpawned <- true;
+            c.platform.verticalDummy <- ("slotYRegisters" in s && s.slotYRegisters[slot]!=null)?s.slotYRegisters[slot].dummy:0;
+            continue;}
+        foreach(e in c.walkers) {
+            if(e.groupIndex>=0) e.x=right+e.groupIndex*24.0;
+            if(!allocateEnemySlot(g,e)) {e.alive=false;continue;}
+            e.awake=true;
+        }
+    }
+}
+
+// RunLargePlatform: inclusive 48x13 box before movement, then carry only
+// when the player's bottom is within six pixels of its top.
+function world42UpdatePlatforms(g) {
+ local p=g.player;
+ foreach(q in g.platforms) {
+  if(!q.awake || q.retired) continue;
+  q.previousY=q.y;
+  if("justSpawned" in q && q.justSpawned) {q.justSpawned=false;continue;}
+  local small=!p.big || p.crouching;
+  local x="world42CollisionX" in p?p.world42CollisionX:p.x;
+  local y="world42CollisionY" in p?p.world42CollisionY:p.y;
+  local canonical=y-(small?16:0),left=floor(x)+(small?3:2),right=floor(x)+(small?13:14);
+  local top=floor(y)+(small?4:8),bottom=floor(y)+p.height,py=floor(q.y),px=floor(q.x);
+  local riding=false;
+  if(!p.dead && canonical>-32 && canonical<208 && right>=px && left<=px+48 && bottom>=py && top<=py+13) {
+   if(py+13-top<4 && p.nesYSpeed<0) {p.nesYSpeed=1;p.vy=60;}
+   if(bottom-py<6 && p.nesYSpeed>=0) riding=true;
+   else if(right-px<8) impedePlayerMove(g,p,1);
+   else if(px+48-left-1>=0 && px+48-left-1<9) impedePlayerMove(g,p,2);
+  }
+  if(p.dead) continue;
+  if(!("verticalDummy" in q)) q.verticalDummy <- 0;
+  local force=q.verticalDummy+(q.direction<0?16:240);
+  q.verticalDummy=force&255;
+  q.y=((py.tointeger()+(q.direction<0?-1:0)+(force>>8))&255).tofloat();
+  if(riding) {p.y=q.y-p.height;p.grounded=true;p.entranceFalling=false;p.nesYSpeed=0;p.nesYMoveForce=0;p.vy=0;}
+ }
 }
