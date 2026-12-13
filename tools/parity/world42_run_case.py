@@ -27,6 +27,11 @@ def freeze(out):
         shutil.copytree(ROOT/name,project/name)
     for name in ('main.nut','config.nut'):
         shutil.copy2(ROOT/name,project/name)
+    # Whole-level workers can legitimately own the GPU for more than 120 s.
+    # Extend only queue patience in this frozen runner, retaining its one lock.
+    patch(project/'tools/parity/run_case.py',
+        "with capture_lock('strict-six-gate-case'):",
+        "with capture_lock('strict-six-gate-case', wait_seconds=1800):")
     files={str(p.relative_to(project)):hashlib.sha256(p.read_bytes()).hexdigest()
            for p in project.rglob('*') if p.is_file()}
     (out/'freeze.json').write_text(json.dumps(files,indent=2)+'\n',encoding='utf-8')
@@ -38,14 +43,36 @@ def main():
     parser.add_argument('--movie',type=Path,required=True)
     parser.add_argument('--rom',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--reference',type=Path,help='Verified reference directory for this unchanged movie')
     args=parser.parse_args()
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=False)
     project=freeze(out)
     movie=out/'movie.json';shutil.copy2(args.movie,movie)
+    if args.reference:
+        from common import sha256_file
+        reference_manifest=json.loads((args.reference/'manifest.json').read_text())
+        if reference_manifest['movie_sha256']!=sha256_file(movie) or reference_manifest['rom_sha256']!=sha256_file(args.rom):
+            raise RuntimeError('reference ROM/movie provenance differs')
+        # The source code is part of provenance too, not just ROM and inputs.
+        old_runtime=args.reference.parents[2]/'runtime'
+        for relative in ['tools/parity/run_reference.py','tools/parity/world42_reference.py',
+                         'tools/parity/world22_reference.py','tools/parity/continuous_reference_video.py']:
+            if sha256_file(old_runtime/relative)!=sha256_file(project/relative):
+                raise RuntimeError('reference generator differs: '+relative)
+        data=json.loads(movie.read_text());name=data['name']
+        reference=out/'artifacts/reference'/name
+        shutil.copytree(args.reference,reference)
+        from world23_capture_lock import capture_lock
+        with capture_lock('world42-actual-verified-reference',wait_seconds=1800):
+            subprocess.run([sys.executable,str(project/'tools/parity/run_actual.py'),
+                '--movie',str(movie),'--output',str(out/'artifacts/actual'/name),
+                '--project',str(project),'--timeout','180'],cwd=project,check=True)
+        # Only the reference generation/actual capture are skipped; all six
+        # validators and the APU model/audio renderer execute below.
     # run_case holds the common capture lock; never acquire a second one here.
     result=subprocess.run([sys.executable,str(project/'tools/parity/run_case.py'),
         '--movie',str(movie),'--rom',str(args.rom.resolve()),'--artifacts',str(out/'artifacts'),
-        '--actual-timeout','180'],cwd=project)
+        '--actual-timeout','180']+(['--skip-runs'] if args.reference else []),cwd=project)
     raise SystemExit(result.returncode)
 
 
