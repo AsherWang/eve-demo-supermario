@@ -59,10 +59,11 @@ for(local frame=0;frame<'''+str(frames)+''';frame+=1) {
     foreach(plant in g.plants) if(plant.active) print("PLANT "+frame+" "+plant.x+" "+plant.y+" "+plant.slot+" "+plant.timer+" "+(plant.moving?1:0)+"\\n");
     print("ROUTE "+frame+" "+mask+" "+g.world+" "+g.level+" "+g.stage+" "+g.state+" "+g.lives+" "+g.player.x+" "+g.player.y+" "+(g.player.grounded?1:0)+"\\n");
     if((g.level!=2 || g.world!=4) && g.state=="playing") destinationControlFrames+=1;
-    if(g.player.dead || destinationControlFrames>=40) break;
+    if(STOP_ON_POLICY_COMPLETION && (g.player.dead || destinationControlFrames>=40)) break;
 }
 print("WORLD42_ROUTE_COMPLETE\\n");
 '''
+    source=source.replace('STOP_ON_POLICY_COMPLETION','false' if args.movie else 'true')
     script=out/'probe.nut';script.write_text(source,encoding='utf-8')
     result=subprocess.run([str(tool_path('eve')),'run','--no-window','-r',str(script)],
         cwd=project,capture_output=True,text=True,timeout=120)
