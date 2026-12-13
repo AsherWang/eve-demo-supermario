@@ -1,0 +1,13 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "script_sha256": "ca2111a5c9c40ea5c7c91d11d467168b33661782e1c97e99436368c1a52a71b6",
+  "generator_sha256": "f6e115c810cc9e8ae221511fb01ad501dae0c91f0b55313f739d258a8fe05910",
+  "area": "vine_warp",
+  "fixture": true,
+  "area_pointer": 47,
+  "area_data_address": "0xa9d0",
+  "first_page": 0,
+  "width": 80,
+  "output_sha256": "5e06c0e8f1862b866a29f309a0eb750e540df853be92dc9244d8ad8e1713023d",
+  "columns_sha256": "bd1db3b76d76c417ad397737dc31433e56f0f13eadabba3664d5e8e6a9348837"
+}
