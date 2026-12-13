@@ -828,6 +828,7 @@ function drawWorld44Actors(g, behind) {
         screenOamTexture((fireFrame&2)!=0?world44Assets.bowserFlameFlipped:world44Assets.bowserFlame,floor(shot.drawX)-visualCameraX(g),floor(shot.drawY)+1.0,24.0,8.0);
     }
     if(w.drawGameplay) foreach(pod in w.podoboos) if(pod.awake && !pod.retired && pod.drawY<240.0) {
+        world44CollectPodobooBlankRow(g,pod);
         oamBase=world44OamOffset(g,pod.slot)+8;
         screenOamTexture(pod.drawSpeed<128?world44Assets.podobooDown:world44Assets.podoboo,
             pod.x-visualCameraX(g),pod.drawY+9.0,16.0,16.0);
@@ -1056,7 +1057,7 @@ function world44OamOffset(g,slot) {
 // Next-world dependency only. Full 5-1 gameplay is owned by a later task.
 function world44NextLevelDescriptor() {
     return {world=5,level=1,stage="world51",areaPointer=0x2a,internalArea=0,
-        entry={x=40,y=176},time=400,wholeLevelAccepted=false};
+        entry={x=40,y=176},time=300,wholeLevelAccepted=false};
 }
 function beginWorld51Load(g) {
     local scene=clone g;scene.player=clone g.player;scene.world44=clone g.world44;
@@ -1177,3 +1178,13 @@ function world44UpdatePlants(g) {
     }
 }
 
+
+function world44CollectPodobooBlankRow(g,pod) {
+    // EnemyGraphicsTable's first Podoboo row is $fc,$fc. These transparent
+    // sprites still consume two of the PPU's eight slots on each scanline.
+    if(!oamCollecting || pod.drawY<0 || pod.drawY>=239) return;
+    foreach(column in [0,1]) {
+        local x=floor(pod.x-visualCameraX(g)).tointeger()+column*8;
+        if(x>0 && x<256) oamEntries[(world44OamOffset(g,pod.slot)+column*4)&255] <- {y=pod.drawY+1};
+    }
+}

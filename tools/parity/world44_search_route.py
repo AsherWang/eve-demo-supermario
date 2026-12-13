@@ -7,7 +7,7 @@ from common import tool_path
 def main():
     p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True)
     p.add_argument('--beam',type=int,default=40);p.add_argument('--steps',type=int,default=200)
-    p.add_argument('--waypoints',default='[]');p.add_argument('--prefix',type=Path);p.add_argument('--normal-start',action='store_true');args=p.parse_args()
+    p.add_argument('--stop-after-loop',type=int,default=0);p.add_argument('--tail',type=int,default=900);p.add_argument('--waypoints',default='[]');p.add_argument('--prefix',type=Path);p.add_argument('--normal-start',action='store_true');args=p.parse_args()
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
     prefix=[]
     if args.prefix:
@@ -40,7 +40,7 @@ for(local step=0;step<STEPS;step+=1) {
         local g=copyState(node.g),path=clone node.path;
         for(local f=0;f<8;f+=1) {advance(g,mask);path.append(mask);if(g.player.dead) break;}
         if(g.player.dead || g.lives!=3 || g.player.y>240.0) continue;
-        if(g.state!="playing") {found={g=g,path=path};break;}
+        if(g.state!="playing" || (STOP_AFTER_LOOP>0 && g.world44.loopDecisions.len()>=STOP_AFTER_LOOP && !g.world44.loopDecisions[g.world44.loopDecisions.len()-1].correct)) {found={g=g,path=path};break;}
         local p=g.player;local phase=node.phase;
         if(phase<waypoints.len() && abs(p.x-waypoints[phase][0])<12 && abs(p.y-waypoints[phase][1])<8) phase+=1;
         local key=phase+":"+(floor(p.x/4.0))+":"+(floor(p.y/4.0))+":"+(p.grounded?1:0)+":"+
@@ -55,6 +55,7 @@ for(local step=0;step<STEPS;step+=1) {
     beam=[];
     for(local i=0;i<candidates.len() && i<BEAM;i+=1) beam.append(candidates[i]);
     if(beam.len()==0) {print("NO_CANDIDATES\n");break;}
+    if((step%10)==0) {local csv="";foreach(i,mask in beam[0].path) csv+=(i?",":"")+mask;print("CHECKPOINT "+step+" [0,"+csv+"]\n");}
     if((step%10)==0) print("PROGRESS "+step+" x="+beam[0].g.player.x+" y="+beam[0].g.player.y+" phase="+beam[0].phase+"\n");
 }
 local best=found!=null?found:(beam.len()>0?beam[0]:null);
@@ -66,14 +67,16 @@ if(best!=null) {
 '''
     if args.normal_start:
         code=code.replace('origin.player.parityOriginFriction=true;','').replace('origin.nesFrameCounter=(origin.nesFrameCounter+1)&255;','').replace('MASKS [0,','MASKS [')
+    code=code.replace('STOP_AFTER_LOOP',str(args.stop_after_loop))
     code=code.replace('STEPS',str(args.steps)).replace('BEAM',str(args.beam))
     script=out/'search.nut';script.write_text(code, newline="\n")
-    r=subprocess.run([str(tool_path('eve')),'run','--no-window','-r',str(script)],cwd=prepare(out/'runtime'),capture_output=True,text=True,timeout=600)
-    (out/'engine.log').write_text(r.stdout+'\n'+r.stderr, newline="\n")
-    print('\n'.join(line for line in r.stdout.splitlines() if not line.startswith('MASKS ')))
+    with (out/'engine.log').open('w',encoding='utf-8') as log:
+        r=subprocess.run([str(tool_path('eve')),'run','--no-window','-r',str(script)],cwd=prepare(out/'runtime'),stdout=log,stderr=subprocess.STDOUT,text=True,timeout=600)
+    r.stdout=(out/'engine.log').read_text(encoding='utf-8')
+    print('\n'.join(line for line in r.stdout.splitlines() if not line.startswith(('MASKS ','CHECKPOINT '))))
     rows=[json.loads(line[6:]) for line in r.stdout.splitlines() if line.startswith('MASKS ')]
     if not rows:raise RuntimeError('No route; inspect engine.log')
-    masks=rows[-1];masks.extend([0]*900)
+    masks=rows[-1];masks.extend([0]*args.tail)
     sections=[];start=0
     for end in range(1,len(masks)+1):
         if end<len(masks) and masks[end]==masks[start]:continue

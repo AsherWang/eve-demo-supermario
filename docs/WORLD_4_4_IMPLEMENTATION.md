@@ -45,3 +45,12 @@ $env:EVE_EXE='D:/workspace/eve-demos/super-mario/.tools/evengine/eve-sdk/win32/b
 ```
 
 Four Python data/map/OAM/origin tests pass. Explicit mechanics fixture exercises both maze decisions at exact/wrong heights while grounded/airborne, checking preserved lives/time/motion and correct stream rewind offsets. It is not normal-route evidence.
+
+## Integrated strict comparison follow-up
+
+Parent main dispatch is merged. `world44_harness.prepare` now copies the real runtime without replacements; `world44_run_case` invokes the ordinary `run_case.py` and optionally reuses a verified matching reference.
+Reference `world44-strict-03` proves the full 2117-frame original controller route, both correct decisions 424/924, restored 5-1 control 2079, final X 64, no life loss. Continuous boot has identical state/APU trace. Native initialization failed with VK_INCOMPLETE; preserved.
+`world44-strict-04`: artifacts, states, events, APU and audio PASS, frames FAIL (433/2117; zero tolerance). Difference intervals: 217..321, 666..730, 786..887, 1086..1210, 2081..2116. Investigation identifies missing pipe-generated Piranha/slot inheritance, reversal-animation handling and next-world Koopa initialization. These are being fixed and rechecked; not accepted.
+`3e298a3` / `a283a56` correct ROM timer headers (castle 400, 5-1 300), entrance acceleration and day-snow packet 9. `9f1a665` / `b4ad15a` add the pipe plant, slot behavior, retained maze nametable buffers, wrapped camera page, castle reversal animation and 5-1 enemy startup. Full integrated CPU replay and mechanics pass after these updates. Visual rerun remains required.
+
+First failed-decision controller diagnostic: `world44-first-wrong-host-02`, 425 frames, no death, decision 424 at Y54 airborne; this prefix is explicitly NOT full branch acceptance. Both maze height/ground predicates also have isolated mechanics tests. Wrong-path camera/nametable behavior awaits full original/host branch comparison.

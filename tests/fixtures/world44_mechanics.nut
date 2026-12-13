@@ -23,5 +23,11 @@ function runWorld44SelfTest() {
     requireSelfTest(g.plants.len()==1 && g.plants[0].x==648 && g.plants[0].baseY==160,"pipe-generated plant");
     requireSelfTest(g.time==400,"castle ROM timer header");
     requireSelfTest(g.world44.axeX==173*16 && g.world44.bridgeRight==172,"authentic final room");
+    local oldCollecting=oamCollecting,oldEntries=oamEntries;
+    oamCollecting=true;oamEntries={};g.cameraX=0;g.displayCameraX=0;
+    world44CollectPodobooBlankRow(g,{x=100,drawY=111,slot=1});
+    requireSelfTest(oamEntries.len()==2,"transparent Podoboo row consumes two OAM slots");
+    foreach(key,entry in oamEntries) requireSelfTest(entry.y==112,"blank OAM uses original top row Y");
+    oamCollecting=oldCollecting;oamEntries=oldEntries;
     print("WORLD44_SELF_TEST_PASS\n");
 }

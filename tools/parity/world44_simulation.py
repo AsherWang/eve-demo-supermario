@@ -31,6 +31,12 @@ for(local f=0;f<masks.len();f+=1) {
     reportedLoops=g.world44.loopDecisions.len();
     g.input.jumpQueued=false;g.input.fireQueued=false;g.input.resetQueued=false;
     print("STATE "+parityStateJson(g,f)+"\n");
+    local actorJson="ACTORS {\"frame\":"+f+",\"parser_column\":"+g.world44.currentColumn+",\"bars\":[";
+    foreach(i,bar in g.world44.firebars) actorJson+=(i?",":"")+"["+bar.slot+","+bar.x+","+bar.spinLow+","+bar.spinHigh+","+bar.drawSpinHigh+","+(bar.awake?1:0)+","+(bar.retired?1:0)+"]";
+    actorJson+="],\"plants\":[";
+    foreach(i,plant in g.plants) actorJson+=(i?",":"")+"["+plant.slot+","+plant.x+","+plant.y+","+(plant.active?1:0)+","+plant.timer+"]";
+    print(actorJson+"]}\n");
+
     print("CASTLE {\"frame\":"+f+",\"world\":"+g.world+",\"stage\":"+g.level+
         ",\"state\":\""+g.state+"\",\"bridge_offset\":"+g.world44.bridgeOffset+
         ",\"rescued\":"+parityBool(g.world44.rescued)+",\"message\":"+g.world44.primaryMsgCounter+
@@ -50,8 +56,8 @@ print("SIMULATION_COMPLETE\n");
     script=out/'replay.nut';script.write_text(source,newline='\n')
     r=subprocess.run([str(tool_path('eve')),'run','--no-window','-r',str(script)],cwd=prepare(out/'runtime'),capture_output=True,text=True,timeout=120)
     (out/'engine.log').write_text(r.stdout+'\n'+r.stderr, newline="\n")
-    groups={prefix:[json.loads(line[len(prefix):]) for line in r.stdout.splitlines() if line.startswith(prefix)] for prefix in ('STATE ','CASTLE ','PARITY_EVENT ','LOOP ')}
-    for prefix,name in [('LOOP ','loops'),('STATE ','state'),('CASTLE ','castle'),('PARITY_EVENT ','events')]:
+    groups={prefix:[json.loads(line[len(prefix):]) for line in r.stdout.splitlines() if line.startswith(prefix)] for prefix in ('STATE ','CASTLE ','PARITY_EVENT ','LOOP ','ACTORS ')}
+    for prefix,name in [('ACTORS ','actors'),('LOOP ','loops'),('STATE ','state'),('CASTLE ','castle'),('PARITY_EVENT ','events')]:
         (out/(name+'.jsonl')).write_text(''.join(json.dumps(row)+'\n' for row in groups[prefix]), newline="\n")
     states=groups['STATE '];castle=groups['CASTLE ']
     if r.returncode or len(states)!=movie['frames'] or 'SIMULATION_COMPLETE' not in r.stdout:raise RuntimeError('replay failed: '+str(out/'engine.log'))
