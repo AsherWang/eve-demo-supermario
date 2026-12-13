@@ -596,7 +596,15 @@ function updateWorld21DeathReload(g) {
         g.vramScrollThirtyTwo=0;g.vramAreaParserTask=0;g.vramBufferAddrCtrl=0;
     } else if(frame==3) {
         local page=g.checkpointPage,time=g.time,control=g.gameTimerControl;
-        g.player=createPlayer();getLevelData(g.world,g.level).load(g);
+        g.player=createPlayer();
+        if(isWorld42(g)) {
+            // ContinueGame reloads the underground area, not the surface
+            // inter-level intro. Keep the same death handler after this pass.
+            buildWorld42Area(g,"underground");
+            g.world42.descriptor.time <- 400;
+            initializeWorld42Transition(g,"underground","done");
+            g.world42Transition.engineTask=8;
+        } else getLevelData(g.world,g.level).load(g);
         g.player.playerAnimTimerSet=0;
         g.checkpointPage=page;g.time=time;g.displayTime=time;g.gameTimerControl=control;
         // InitializeArea restores ScreenLeft from the halfway page before
@@ -618,11 +626,15 @@ function updateWorld21DeathReload(g) {
     if(frame>end && frame<=end+12) g.vramBufferAddrCtrl=6;
     if(frame==end+13) g.vramBufferAddrCtrl=2;
     if(frame==end+17) {
-        parityRecordEvent(g,"music","overworld");g.soundEvents.append("resume_music");
+        parityRecordEvent(g,"music",isWorld42(g)?"underground":"overworld");g.soundEvents.append("resume_music");
     } else if(frame==end+18) {
         g.player=createPlayer();
         local page=g.checkpointPage;
         initializeWorld21Checkpoint(g,page);
+        if(isWorld42(g) && page==0) {
+            resetPlayerForArea(g,40,32);
+            g.player.grounded=false;g.player.entranceFalling=true;
+        }
         // InitializeMemory clears PlayerAnimTimerSet; airborne entry does
         // not run GetPlayerAnimSpeed until Mario lands.
         g.player.playerAnimTimerSet=0;
