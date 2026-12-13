@@ -462,7 +462,7 @@ function updateWorld44Actors(g) {
     // flame generator is outside the current parser boundary.
     if(w.ambientFlameTimer>0) w.ambientFlameTimer-=1;
     if(w.flameSourceX>=0.0 && w.flameSourceX<=parserBoundary && !w.bowser.awake) {
-        if(w.ambientFlameTimer<=0 && world44SpawnBowserFlame(g,true)) {
+        if(w.ambientFlameTimer<=0 && (g.vramAreaParserTask&7)!=7 && world44SpawnBowserFlame(g,true)) {
             w.ambientFlameTimer=world44NextFlameTimer(w.bowser)+32;
             w.projectiles[w.projectiles.len()-1].x=actorCamera+287.0;
         }
