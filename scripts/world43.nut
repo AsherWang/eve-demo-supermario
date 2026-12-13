@@ -118,6 +118,7 @@ function startWorld43(g,page=0) {
     world13ResetObjects(g);
     if("world33SlotFractions" in g) g.world33SlotFractions=array(5,0);else g.world33SlotFractions<-array(5,0);
     g.world33OamPhase <- 0;
+    g.world43SlotYDummy <- array(5,0);
     applyWorld43Map(g);
     decodeWorld43Enemies(g);world33LinkPlatforms(g);
     foreach(e in g.goombas) if(e.x<g.cameraX) e.alive=false;
@@ -153,7 +154,159 @@ function world43TileTexture(g,tx,ty,tile) {
     if(meta==0xc0 || meta==0xc1) return assets.world43.questions[g.displayColorPhase%6];
     return meta in assets.world43.metatiles?assets.world43.metatiles[meta]:null;
 }
-function updateWorld43Actors(g) {updateWorld33Actors(g);}
+function updateWorld43Platforms(g) {
+    local p=g.player;
+    local projectedCameraX=g.cameraX+(p.nesXScroll>0?p.nesXScroll:0);
+    foreach(platform in g.platforms) {
+        if(platform.retired) continue;
+        local retireAfterMove=platform.awake && platform.x<=projectedCameraX-73.0;
+        if(platform.motion=="balance" && platform.partner!=null)
+            retireAfterMove=retireAfterMove && platform.partner.x<=projectedCameraX-73.0;
+        local newlyAwake=false;
+        if(!platform.awake) {
+            local boundary=floor((projectedCameraX+LOGICAL_WIDTH-1.0+48.0)/16.0)*16.0;
+            if(platform.x>boundary) continue;
+            platform.awake=true;
+            newlyAwake=true;
+        }
+        if(platform.slot<0) for(local slot=0;slot<5;slot+=1) {
+            local occupied=false;
+            foreach(e in g.goombas)
+                if(e.alive && e.awake && e.slot==slot) {occupied=true;break;}
+            foreach(other in g.platforms)
+                if(other!=platform && other.awake && !other.retired &&
+                   other.slot==slot) {occupied=true;break;}
+            foreach(bullet in g.world13Bullets)
+                if(bullet.active && bullet.slot==slot) {occupied=true;break;}
+            if(!occupied) {
+                platform.slot=slot;
+                // InitVStf resets speed/force, but retains the slot Y fraction.
+                platform.verticalDummy=g.world43SlotYDummy[slot];
+                if(platform.motion=="horizontal") platform.fraction=g.world33SlotFractions[slot].tofloat();
+                break;
+            }
+        }
+        if(platform.slot<0) continue;
+        // The parser's allocation pass only initializes the vertical actor;
+        // EnemyMovementSubs begins on its following pass.
+        if(newlyAwake && platform.motion=="vertical") continue;
+        world33PlatformContact(g,platform);
+        platform.previousX=platform.x;platform.previousY=platform.y;
+        local oldX=platform.x,oldY=platform.y,newX=oldX,newY=oldY;
+        if(platform.motion=="vertical") {
+            local center=platform.initialY+64.0;
+            if((platform.verticalSpeed|platform.verticalForce)==0) {
+                platform.verticalDummy=0;
+                if(platform.verticalY<platform.initialY.tointeger()) {
+                    if((g.nesFrameCounter&7)==0) platform.verticalY+=1;
+                } else {
+                    world13ImposeGravity(platform,5,10,3,
+                        platform.verticalY>=center);
+                }
+            } else {
+                world13ImposeGravity(platform,5,10,3,
+                    platform.verticalY>=center);
+            }
+            newY=platform.verticalY.tofloat();
+        } else if(platform.motion=="horizontal") {
+            if((g.nesFrameCounter&3)==0) {
+                if((platform.primaryCounter&1)==0) {
+                    if(platform.secondaryCounter==14)
+                        platform.primaryCounter=(platform.primaryCounter+1)&0xff;
+                    else platform.secondaryCounter+=1;
+                } else {
+                    if(platform.secondaryCounter==0)
+                        platform.primaryCounter=(platform.primaryCounter+1)&0xff;
+                    else platform.secondaryCounter-=1;
+                }
+            }
+            // MoveWithXMCntrs stores the two's complement of the secondary
+            // counter while moving unless primary-counter bit 1 is set.
+            // MoveObjectHorizontally then treats that byte as 8.8 movement:
+            // the low nibble contributes low-nibble*16 to the force, while
+            // the signed high nibble contributes whole pixels. The force
+            // carry is added to the pixel movement in the same step.
+            local moveCounter=platform.secondaryCounter;
+            if((platform.primaryCounter&2)==0)
+                moveCounter=(-moveCounter)&0xff;
+            local lowNibble=(moveCounter&0x0f)*16;
+            local highNibble=moveCounter>>4;
+            if(highNibble>=8) highNibble-=16;
+            platform.fraction+=lowNibble;
+            local movementCarry=0;
+            while(platform.fraction>=256.0) {
+                platform.fraction-=256.0;
+                movementCarry+=1;
+            }
+            newX+=highNibble+movementCarry;
+        } else if(platform.motion=="balance" || platform.motion=="drop") {
+            // Pair movement is handled once after allocation and ordinary movers.
+            if(retireAfterMove) {platform.retired=true;platform.slot=-1;}
+            continue;
+        } else {
+            platform.fraction+=platform.speed;
+            while(platform.fraction<0.0) {platform.fraction+=1.0;newY-=1.0;}
+            while(platform.fraction>=1.0) {platform.fraction-=1.0;newY+=1.0;}
+            if(newY<0.0) newY+=256.0;
+            if(newY>=256.0) newY-=256.0;
+        }
+        platform.x=newX;platform.y=newY;
+        // OffscreenBoundsCheck runs after movement. A right-moving platform
+        // can cross back inside the boundary during its final candidate pass.
+        retireAfterMove=platform.x<=projectedCameraX-73.0;
+        if(platform.motion=="horizontal") g.world33SlotFractions[platform.slot]=platform.fraction.tointeger();
+        world33PlatformRider(g,platform,oldX,oldY,newX,newY);
+        g.world43SlotYDummy[platform.slot]=platform.verticalDummy;
+        // Erase only after the final movement pass so both horizontal and
+        // vertical fractional bytes survive for the next object in this slot.
+        if(retireAfterMove) {
+            platform.retired=true;platform.lastSlot=platform.slot;platform.slot=-1;
+        }
+    }
+    updateWorld33Scales(g);
+    foreach(platform in g.platforms) if(platform.awake && platform.slot>=0)
+        g.world43SlotYDummy[platform.slot]=platform.verticalDummy;
+}
+
+
+function updateWorld43Actors(g) {
+    // Visible OAM is two gameplay passes behind the RAM shuffler.
+    g.world33OamPhase=(g.world33OamPhase+1)%3;
+    foreach(e in g.goombas) {
+        local slot=e.slot>=0?e.slot:("world33LastSlot" in e?e.world33LastSlot:-1);
+        if(slot>=0) g.world43SlotYDummy[slot]=("paratroopa" in e && e.paratroopa)?e.verticalDummy:e.nesYDummy;
+    }
+    world33RememberEnemyFractions(g);
+    foreach(e in g.goombas) {
+        if(!e.alive || !("paratroopa" in e) || !e.paratroopa) continue;
+        if(("world13Facing" in e) && e.vx<0.0) e.world13Facing=-1;
+        if(("world13Facing" in e) && e.vx>0.0) e.world13Facing=1;
+        if(!e.awake || e.state!="walking") {
+            e.anchorX=e.x;e.verticalY=e.y.tointeger();
+            e.verticalSpeed=0;e.verticalForce=0;e.verticalDummy=0;
+            continue;
+        }
+        // ProcMoveRedPTroopa has no horizontal movement routine. updateGoombas
+        // runs first for shared collisions, so undo its generic walk step.
+        local newlyAwake=e.vx!=0.0;
+        e.x=e.anchorX;e.vx=0.0;
+        if(newlyAwake) continue;
+        if((e.verticalSpeed|e.verticalForce)==0) {
+            e.verticalDummy=0;
+            if(e.verticalY<e.originalY && (g.nesFrameCounter&7)==0)
+                e.verticalY+=1;
+            else if(e.verticalY>=e.originalY)
+                world13ImposeGravity(e,3,6,2,e.verticalY>=e.centerY);
+        } else {
+            world13ImposeGravity(e,3,6,2,e.verticalY>=e.centerY);
+        }
+        e.y=e.verticalY.tofloat();e.vy=0.0;e.grounded=false;
+    }
+    updateWorld43Platforms(g);
+    updateWorld13Bullets(g);
+}
+
+
 function drawWorld43Actors(g,behind) {drawWorld33Actors(g,behind);}
 function drawWorld43Background(g) {drawWorld13Background(g);}
 function world43LevelDescriptor() {

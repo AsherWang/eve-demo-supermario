@@ -1,15 +1,15 @@
 {
   "schema": "smb-parity-movie-v1",
-  "name": "world-4-3-runtime-clear-candidate",
+  "name": "world-4-3-main-candidate",
   "level_id": "4-3",
   "world": 4,
   "level": 3,
-  "description": "Controller-only runtime search candidate. Original ROM independent verification required.",
+  "description": "Continuous controller route from neutral normal-entry frame through flag and settlement; real World 4-4 tail pending.",
   "frames": 1515,
   "inputs": [
     {
       "port": 0,
-      "start": 0,
+      "start": 1,
       "end": 55,
       "buttons": [
         "b",

@@ -17,7 +17,8 @@ function world43SearchCopy(v,seen) {
     return out;
 }
 local g=createGame();startLevel(g,4,3);parityInitialize(g);
-local frontier=[{g=g,masks=[],value=0.0}],best=0.0;
+parityApplyMask(g,0);simulateFixed(g,FIXED_DT);
+local frontier=[{g=g,masks=[0],value=0.0}],best=0.0;
 for(local depth=0;depth<260;depth+=1) {
     local next=[],seen={};
     foreach(node in frontier) foreach(mask in [130,131,2,3,66,67]) {
