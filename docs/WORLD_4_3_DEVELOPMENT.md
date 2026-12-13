@@ -8,7 +8,7 @@ The map is a continuous ROM parser extraction with separately verified goal cont
 
 The owned module reuses World 3-3 actor movement, platform contact and OAM helpers while owning World 4-3 loading, streams, terrain, textures and descriptor. Parent dispatch interfaces: startWorld43(g), isWorld43(g), updateWorld43Actors(g), drawWorld43Actors(g,behind), drawWorld43Background(g), world43TileTexture(g,x,y,tile), updateWorld43DeathReload(g), world43LevelDescriptor(). Reference entry: world43_reference.build_world43_origin_lua().
 
-Status: data and module implementation only. Strict six-gate whole-route acceptance pending, including actual World 4-4 loader integration. No stub qualifies for acceptance.
+Status (2026-12-13): strict whole-route acceptance complete for main and mushroom v2. Main-11 (1725 frames) and powerup-11 (2057 frames) pass all six unchanged gates at zero tolerance, from normal entrance through real World 4-4 with 35 directional frames. The historical diagnostic sections below preserve failed and superseded work; final evidence is in tests/fixtures/world43_main_evidence.json and world43_powerup_evidence.json.
 
 Commands (run at C:/Users/ash/.codex/worktrees/world33-development/super-mario):
 
@@ -201,3 +201,35 @@ coordinate together with prepared OAM, rather than mixing presentation and
 live movement samples. Main-10 passes every pixel with this replacement.
 Queued superseded powerup-07/08/09 and main-09 were cancelled before actual
 capture, with cancellation records retained. Powerup-10 is in progress.
+
+
+## Final strict acceptance (2026-12-13)
+
+Runtime commit cdf1b09. Main-11 and powerup-11 use identical frozen runtime,
+assets and tools (5205 files); each source hash matches the committed checkout.
+Both use normal entry, fixed controller inputs, all-frame captures and the
+unchanged artifacts/frames/states/events/APU/audio gates. Channel tolerance,
+allowed mismatched pixels, missing frames and failed frames are all zero.
+
+| Route | Frames | Collection | Flag | Real 4-4 control | Direction tail | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| Main-11 | 1725 | n/a | 949 | 1681 | 35 frames, ends X63 | six PASS |
+| Powerup-11 | 2057 | 378 | 1125 | 2013 | 35 frames, ends X63 | six PASS |
+
+The original retains three lives throughout both movies. Mushroom v2 retains
+big Mario into 4-4 (raw size0/status1). No independent bonus/warp area links
+exist in the verified 4-3 enemy stream. The item matrix covers its one power-up
+block; no all-coins route is an acceptance condition. No map sample or component
+test substitutes for either accepted complete movie.
+
+Final reports: local-parity/world43-main-11/capture/reports/world-4-3-main-complete
+and local-parity/world43-powerup-11/capture/reports/world-4-3-powerup-complete-v2.
+Versioned fixtures include movie, frozen-manifest and six report SHA256 hashes,
+plus independently checked original normal-entry/control-tail proof.
+
+The last two pixel failures in powerup-10 were the growth-frozen enemy pose
+being selected from live TimerControl. cdf1b09 buffers that pose alongside OAM;
+powerup-11 and the same-version main-11 both pass. Parent already integrated
+82ba089, 22ee323, 473812e and b1810e9; the final shared runtime cherry-pick is
+cdf1b09, followed by this final evidence commit. Do not cherry-pick merge commits.
+No push was performed.

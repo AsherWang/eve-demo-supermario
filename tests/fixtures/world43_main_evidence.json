@@ -41,7 +41,7 @@
     }
   },
   "summary_sha256": "f047fa40b065d287dc3e9d65b0a1b2148fb21b0cf68d0db176b8579f269403e4",
-  "path": "local-parity/world43-main-10/capture/reports/world-4-3-main-complete/summary.json",
+  "path": "local-parity/world43-main-11/capture/reports/world-4-3-main-complete/summary.json",
   "full_course_accepted": true,
   "frames": 1725,
   "movie": "tests/parity/movies/world-4-3-main-complete.json",
@@ -59,7 +59,7 @@
     "death_or_life_loss_frames": [],
     "strict_six_gates_claimed": false
   },
-  "frozen_manifest_sha256": "bbc1b1e05fb2bc4dbaeeaaed11cf7fdab93d89d0b1fefa93cad662e8183d5007",
+  "frozen_manifest_sha256": "d58f3a0a3e0f63d38acf897a8e0a60a6173d7e1a6b1fde8d2f932aff2e7b0961",
   "report_sha256": {
     "artifact-report.json": "a161067b3af9f715f54a0cea56f0ba31e0df8ce6780661ede2451148daf929d5",
     "report.json": "9173d21c7500e51c87ea840be5215a4b54577e2a5564b1f5b2ecb096a6223ed6",
@@ -69,7 +69,8 @@
     "audio-report.json": "aa1740e89aadeef4c6d64472715fc75e423a5a8499005b9da7f6211a26ba08ea"
   },
   "previous_accepted_summary": {
-    "path": "local-parity/world43-main-07/capture/reports/world-4-3-main-complete/summary.json",
+    "path": "local-parity/world43-main-10/capture/reports/world-4-3-main-complete/summary.json",
     "sha256": "f047fa40b065d287dc3e9d65b0a1b2148fb21b0cf68d0db176b8579f269403e4"
-  }
+  },
+  "runtime_commit": "cdf1b09fdc921192af14418b2560a73d1a97a1ad"
 }

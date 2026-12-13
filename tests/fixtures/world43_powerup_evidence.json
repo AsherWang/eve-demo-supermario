@@ -1,26 +1,28 @@
 {
-  "schema": "smb-world43-powerup-evidence-v1",
-  "full_course_accepted": false,
+  "schema": "smb-world43-powerup-evidence-v2",
+  "scope": "Normal entrance, mushroom collection, settlement and real World 4-4 directional control",
+  "full_course_accepted": true,
+  "frames": 2057,
   "summary": {
     "schema": "smb-parity-case-summary-v1",
     "case": "world-4-3-powerup-complete-v2",
-    "passed": false,
+    "passed": true,
     "checks": {
       "artifacts": {
         "passed": true,
         "exit_code": 0
       },
       "frames": {
-        "passed": false,
-        "exit_code": 1
+        "passed": true,
+        "exit_code": 0
       },
       "states": {
         "passed": true,
         "exit_code": 0
       },
       "events": {
-        "passed": false,
-        "exit_code": 1
+        "passed": true,
+        "exit_code": 0
       },
       "apu": {
         "passed": true,
@@ -40,9 +42,10 @@
       "audio": "audio-report.html"
     }
   },
-  "path": "local-parity/world43-powerup-05/capture/reports/world-4-3-powerup-complete-v2/summary.json",
-  "summary_sha256": "201ccbb471f2baecfb745f3a495fb17547444fa7f3b0bf4b89cbc939fcfcaf67",
+  "path": "local-parity/world43-powerup-11/capture/reports/world-4-3-powerup-complete-v2/summary.json",
+  "summary_sha256": "6752be91407ee2c879c1eba823d5ae262b27d08cfc06a99cf9e638c75c58a48c",
   "movie": "tests/parity/movies/world-4-3-powerup-complete-v2.json",
+  "movie_sha256": "10e10c90f509e27f99938e661c1a9e0f6507d80a7c28c3ea4b4f8632d2945efc",
   "original_route": {
     "schema": "world43-original-route-v1",
     "passed": true,
@@ -56,8 +59,17 @@
     "death_or_life_loss_frames": [],
     "strict_six_gates_claimed": false
   },
-  "repaired_events_diagnostic": "local-parity/world43-powerup-04/events-corrected/event-report.json",
-  "repaired_events_passed": true,
-  "pending_frozen_case": "local-parity/world43-powerup-06",
-  "remaining": "Recheck all six gates after collection event decoder, big-player OAM registration, mirrored stand pose and HUD/score composition fixes."
+  "original_collection_frame": 378,
+  "final_size_raw": 0,
+  "final_status_raw": 1,
+  "runtime_commit": "cdf1b09fdc921192af14418b2560a73d1a97a1ad",
+  "frozen_manifest_sha256": "d58f3a0a3e0f63d38acf897a8e0a60a6173d7e1a6b1fde8d2f932aff2e7b0961",
+  "report_sha256": {
+    "artifact-report.json": "30cdcafae82686e3fed0610a75f8244056772b329a1b58dd6a7003276330a324",
+    "report.json": "b292f1ff869b0710ac05c6fee6c11099ba9fe037efa2007738d3e018856de037",
+    "state-report.json": "60fb4e8902af52fca77b972f2e228697117f76c6a92466b2923ba96e3cb0fb3f",
+    "event-report.json": "e529c3e925d401adb0d23380470ab7d04db37df066cf3e3dd18ff1b926f64b55",
+    "apu-report.json": "6917ff585d81ab05175280e5b69969379788e3b1c10e26916fd7a546d7da6fde",
+    "audio-report.json": "25691156cca3a460ecc3a3b931ebac1c7ca7457f63341803e847240a8981737f"
+  }
 }

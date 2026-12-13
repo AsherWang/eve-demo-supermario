@@ -134,7 +134,7 @@
     "power-up block collection and real next-stage control",
     "scale pairs and vertical platforms; map coins independently collectible, no all-coins route requirement"
   ],
-  "strict_accepted": false,
+  "strict_accepted": true,
   "item_routes": [
     {
       "id": "powerup-43-2",
@@ -144,12 +144,14 @@
       "normal_entrance": true,
       "requires_collection": true,
       "requires_flag_and_next_stage": true,
-      "status": "powerup-05 artifacts/states/APU/audio PASS; frames/events FAIL; corrected events diagnostic PASS; frozen powerup-06 pending",
+      "status": "PASS: powerup-11, all 2057 frames, zero tolerance",
       "movie": "tests/parity/movies/world-4-3-powerup-complete-v2.json",
       "cpu_collection_frame": 378,
       "cpu_flag_frame": 1125,
       "cpu_next_stage_control_frame": 2013,
-      "evidence": "tests/fixtures/world43_powerup_evidence.json"
+      "evidence": "tests/fixtures/world43_powerup_evidence.json",
+      "original_collection_frame": 378,
+      "original_next_stage_control_frame": 2013
     }
   ],
   "map_coin_count": 27,
@@ -158,7 +160,8 @@
     "normal_entrance": true,
     "next_stage": "4-4",
     "cpu_next_stage_control_frame": 1681,
-    "six_gate_status": "PASS: main-10, all 1725 frames, zero tolerance; includes latest parent timer changes",
+    "six_gate_status": "PASS: main-11, all 1725 frames, zero tolerance",
     "evidence": "tests/fixtures/world43_main_evidence.json"
-  }
+  },
+  "all_coins_route_required": false
 }
