@@ -271,3 +271,20 @@ function world42UpdatePipeActors(g) {
     s.displayOamPhase <- "preparedOamPhase" in s?s.preparedOamPhase:0;
     s.oamPhase <- (phase+1)%3;s.preparedOamPhase <- s.oamPhase;
 }
+
+// Warp loading retains the source nametable until screen disable, then runs
+// the normal intermediate-life and destination-palette display tasks.
+function drawWorld42WarpLoad(g) {
+    if(g.state!="nextStageLoad" || !("loadingRenderWorld" in g) ||
+       g.loadingRenderWorld!=4 || g.loadingRenderLevel!=2 ||
+       !("loadingWorldTransition" in g) || !g.loadingWorldTransition ||
+       g.stageLoadFrames>=165) return false;
+    local frame=g.stageLoadFrames;
+    if(frame<=3) screenRect(0,0,256,240,146.0/255,144.0/255,1.0);
+    else if(frame>=162) {
+        if(isWarpDestinationEntry(g)) drawWarpDestinationBackground(g);
+        else screenRect(0,0,256,240,146.0/255,144.0/255,1.0);
+    } else if(frame>=8 && frame<149) drawIntermediateLives(g);
+    else screenRect(0,0,256,240,0,0,0);
+    return true;
+}
