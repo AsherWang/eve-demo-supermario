@@ -58,3 +58,41 @@ Main-02 completed all 1515 frames with artifacts/states/events/APU/audio PASS. F
 Merged parent real World 4-4/5-1 loaders in d8821bd. `world-4-3-main-complete.json` is 1725 frames and adds normal 4-4 loading plus 35 frames of right input. Integrated CPU replay `world43-tail-cpu-01` reaches controllable 4-4 at frame1681, no deaths, three lives. No stub exists in this route. Graphics and six-gate tail verification pending.
 
 `tools/parity/world43_regressions.nut` passes the projected parser boundary and retained vertical-fraction fixtures. The complete replay is still the acceptance authority.
+
+
+Power-up route: `world-4-3-powerup-complete.json` runs 1977 frames, collects the mushroom normally at frame408, reaches flag1143 and restores real World4-4 control1933. `world43-powerup-cpu-01` shows three lives/no deaths and big Mario retained at the endpoint. Original/six-gate evidence pending. Main merge cb21d49 includes the latest integrated World4-2 and World4-4 hooks.
+
+Render attempts world43-render-03 and -04 failed during Vulkan initialization with VK_INCOMPLETE; both are retained. Each retry freezes into a new directory before waiting on the shared lock.
+
+
+## Scale and rendering iteration (2026-12-13)
+
+Main was merged again at 7f98e2f. World43-owned scale/rope implementation is
+committed as dc0926a; minimal shared admission/rope/flag-palette hooks are
+958558a. Parent-owned dispatch and registration files remain unchanged locally.
+
+`world43-cpu-07/comparison/state-report.json` passes every standard state field
+for all 1515 frames. Additionally, every active red Koopa/red Paratroopa slot's
+x/y matches the original throughout this movie after independent scale-slot
+retirement. This extra diagnostic does not substitute for any acceptance gate.
+
+`world43-render-06/reports/report.json` compares every frame with channel and
+pixel tolerance zero: 200 of 1515 frames differ (down from 948 in render-05).
+Remaining categories were scale pre-move drawing order, OAM shuffle phase,
+primary rope-buffer consumption, and retained animation timer on flag contact.
+Render-07 was frozen before waiting on the shared GPU lock and is retained as a
+separate diagnostic; later fixes will use a fresh snapshot.
+
+Commands for this iteration (from this worktree, with shared EVE_EXE):
+
+```powershell
+./.venv/Scripts/python.exe -m unittest discover -s tests/parity -p test_world43_data.py
+& $env:EVE_EXE run --no-window -r tools/parity/world43_regressions.nut
+./.venv/Scripts/python.exe tools/parity/world43_run_simulation.py --movie tests/parity/movies/world-4-3-main-candidate.json --output local-parity/world43-cpu-07 --require-clear
+./.venv/Scripts/python.exe tools/parity/compare_states.py --reference local-parity/world43-main-02/capture/reference/world-4-3-main-candidate/state.jsonl --actual local-parity/world43-cpu-07/state.jsonl --output local-parity/world43-cpu-07/comparison
+./.venv/Scripts/python.exe tools/parity/world43_run_render.py --movie tests/parity/movies/world-4-3-main-candidate.json --reference local-parity/world43-main-02/capture/reference/world-4-3-main-candidate --output local-parity/world43-render-07
+```
+
+No whole-level acceptance is claimed yet. The 1725-frame main route and
+1977-frame collected-mushroom route still need six-gate evidence through the
+real controllable World4-4 tail.

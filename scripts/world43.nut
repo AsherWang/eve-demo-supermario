@@ -119,12 +119,13 @@ function startWorld43(g,page=0) {
     g.cameraX=page*256.0;g.displayCameraX=g.cameraX;
     world13ResetObjects(g);
     if("world33SlotFractions" in g) g.world33SlotFractions=array(5,0);else g.world33SlotFractions<-array(5,0);
-    g.world33OamPhase <- 0;
+    // OAM shuffling is observed one pass earlier than the RAM snapshot.
+    g.world33OamPhase <- 1;
     g.world43SlotYDummy <- array(5,0);
     applyWorld43Map(g);
     decodeWorld43Enemies(g);world33LinkPlatforms(g);
     g.world43RopeRows <- {};
-    g.world43RopeQueued <- [];g.world43RopePrepared <- [];
+    g.world43RopeQueued <- [];
     foreach(p in g.platforms) if(p.motion=="balance") {
         local col=floor((p.x+24)/16).tointeger(),rows=array(30,false);
         for(local row=2;row<15;row+=1) if(ROM_WORLD_4_3_METATILES[col][row-2]==0x40) {
@@ -356,11 +357,8 @@ function world43QueueRope(g,p,up,filled) {
     g.world43RopeQueued.append({column=floor((p.x+24)/16).tointeger(),row=row,filled=filled});
 }
 function consumeWorld43Ropes(g,secondaryBufferWasSelected) {
-    foreach(update in g.world43RopePrepared)
+    if(secondaryBufferWasSelected) return;
+    foreach(update in g.world43RopeQueued)
         g.world43RopeRows[update.column][update.row]=update.filled;
-    g.world43RopePrepared.clear();
-    if(!secondaryBufferWasSelected) {
-        g.world43RopePrepared=g.world43RopeQueued;
-        g.world43RopeQueued=[];
-    }
+    g.world43RopeQueued.clear();
 }
