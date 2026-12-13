@@ -3102,7 +3102,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
         p.playerAnimCtrl = 0;
         return;
     }
-    if (p.skidding || ((usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld44(g)) && p.grounded && p.nesXSpeedAbsolute>=0x0b &&
+    if (p.skidding || ((usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld44(g)) && p.grounded && p.nesXSpeedAbsolute>=(isWorld42(g)?0x09:0x0b) &&
         p.facing!=(p.movingDir==1?1:-1))) {
         p.animationFrame = -4;
         p.playerAnimCtrl = 0;
@@ -3380,7 +3380,7 @@ function updateNextStageLoad(g) {
         if(isWorld42(g)) {finishWorld42NextStageLoad(g,frameCounter);return;}
         g.time += 1; // InitializeGameTimer uses the selected stage's time limit.
         g.displayTime = g.time;
-        if(isWorld32(g) || isWorld51(g)) {
+        if(isWorld32(g) || isWorld51(g) || isWarpDestinationEntry(g)) {
             // InitializeGame and PlayerEntrance still dispatch enemy slots.
             // The first pass admits the Koopa before normal input resumes.
             local counter=g.nesFrameCounter;g.nesFrameCounter=(counter+255)&255;
@@ -3393,7 +3393,7 @@ function updateNextStageLoad(g) {
         g.time -= 1;
         g.displayTime = g.time;
         g.gameTimerControl = 24;
-        if(isWorld32(g) || isWorld51(g)) {
+        if(isWorld32(g) || isWorld51(g) || isWarpDestinationEntry(g)) {
             local counter=g.nesFrameCounter;g.nesFrameCounter=(counter+255)&255;
             updateGoombas(g,FIXED_DT);g.nesFrameCounter=counter;
         }

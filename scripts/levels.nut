@@ -10,6 +10,7 @@ function startLevel(g, world, stage, newLife=false) {
     local score=g.score, coins=g.coins, lives=g.lives, input=g.input;
     local frameCounter=g.nesFrameCounter;
     local big=!newLife && g.player.big, fire=!newLife && g.player.fire;
+    local transitionLoad=g.state=="nextStageLoad";
     local fresh=createGame();
     foreach(key,value in fresh) g[key]=value;
     g.score=score;g.queuedScore=score;g.displayScore=score;
@@ -17,7 +18,9 @@ function startLevel(g, world, stage, newLife=false) {
     g.lives=lives;g.input=input;
     g.player.big=big;g.player.fire=fire;g.player.height=big?32.0:16.0;
     if(world>=2) g.nesFrameCounter=frameCounter;
+    g.levelLoadFromTransition <- transitionLoad;
     definition.load(g);
+    delete g.levelLoadFromTransition;
 }
 
 function updateWorld1StageDeath(g) {

@@ -382,7 +382,7 @@ function growWorld21Vine(g,tx,ty) {
         if(item.active) item.visualErasePending <- true;
         item.active=false;
     }
-    groundObjectState(g).vines.append({x=tx*16.0,y=ty*16.0,height=0.0,maximum=96});
+    groundObjectState(g).vines.append({x=tx*16.0,y=ty*16.0,height=0.0,maximum=isWorld42(g)?48:96});
     emitSound(g,"bump");parityRecordEvent(g,"gameplay","block_hit");
     if(isWorld42(g)) emitSound(g,"vine");else emitWorld21VineSound(g);
 }
@@ -548,7 +548,7 @@ function drawWorld21Actors(g,behind) {
         }
         foreach(vine in groundObjectState(g).vines) if(("displayHeight" in vine?vine.displayHeight:vine.height)>=8 &&
             (!("displayActive" in vine) || vine.displayActive))
-            for(local i=0;i<12;i+=1) {
+            for(local i=0;i<("maximum" in vine && vine.maximum==48?6:12);i+=1) {
                 local height="displayHeight" in vine?vine.displayHeight:vine.height;
                 local y=vine.y-height+i*8;
                 if(y>vine.y || y<0 || y>=239) continue;

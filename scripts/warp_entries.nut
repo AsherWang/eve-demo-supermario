@@ -31,6 +31,7 @@ function loadWarpDestinationAssets(world) {
     }
 }
 function startWarpDestination(g,world) {
+    local loading="levelLoadFromTransition" in g && g.levelLoadFromTransition;
     loadWarpDestinationAssets(world);
     local descriptor=warpDestinationDescriptor(world);
     g.world=descriptor.world;g.level=descriptor.level;g.stage=descriptor.stage;g.area="main";
@@ -70,7 +71,7 @@ function startWarpDestination(g,world) {
     g.state="playing";g.stateTimer=0.0;g.checkpointPage=0;
     g.time=descriptor.time;g.displayTime=descriptor.time;g.gameTimerControl=23;g.hurryActive=false;
     g.soundEvents.append("resume_music");
-    primeWarpDestinationEnemyEntry(g);
+    if(!loading) primeWarpDestinationEnemyEntry(g);
 }
 
 function primeWarpDestinationEnemyEntry(g) {

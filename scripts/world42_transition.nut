@@ -71,7 +71,7 @@ function updateWorld42Transition(g) {
     if(!("world42Transition" in g)) return false;
     local t=g.world42Transition,p=g.player;
     t.risePass <- t.phase=="rise";
-    if(t.phase=="done") return false;
+    if(t.phase=="done") {t.behindPipe=false;return false;}
     if(t.phase=="blockedDestination") return true;
     if(g.colorPhasePending && g.vramBufferAddrCtrl!=6) {
         g.displayColorPhase=g.pendingColorPhase;g.colorPhasePending=false;
@@ -163,7 +163,7 @@ function updateWorld42Transition(g) {
         if(t.target=="vineWarp") {
             g.world42.vines=[{x=64.0,y=240.0,height=0.0,maximum=96}];
             p.x=56;p.y=p.big?240:256;p.vineClimbing <- true;
-            t.phase="vine";g.areaEntranceFrames=0;
+            t.phase="vine";t.behindPipe=true;g.areaEntranceFrames=0;
             p.vineX <- 64.0;p.vineAuto <- false;emitWorld21VineSound(g);
         }
     } else if(t.phase=="rise") {
