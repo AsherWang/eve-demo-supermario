@@ -2330,6 +2330,7 @@ function updateGoombasFrame(g, dt) {
             // prepares the current origin for the next OAM page.
             e.previousX=e.x;e.previousY=e.y;e.previousHeight=e.height;
         }
+        if(isWorld43(g)) e.world43PreviousClipX <- floor(e.x)-projectedCameraX;
         if (p.dead || isWorld43(g) && p.transformFrames>0) continue;
         e.previousX=e.x;e.previousY=e.y;e.previousHeight=e.height;
         if(!usesGroundObjectRuntime(g)) e.previousFacing=e.vx<0?-1:(e.vx>0?1:
@@ -3704,6 +3705,11 @@ function simulateFixed(g, dt) {
         enemy.preparedHeight = enemy.previousHeight;
         enemy.displayX = enemy.preparedX;
         enemy.preparedX = enemy.previousX;
+        if(isWorld43(g) && "world43PreviousClipX" in enemy) {
+            enemy.world43DisplayClipX <- "world43PreparedClipX" in enemy?
+                enemy.world43PreparedClipX:enemy.world43PreviousClipX;
+            enemy.world43PreparedClipX <- enemy.world43PreviousClipX;
+        }
         enemy.displayFacing=enemy.preparedFacing;
         enemy.preparedFacing=enemy.previousFacing;
         enemy.displayGfxFrame=enemy.preparedGfxFrame;

@@ -953,6 +953,7 @@ function drawEnemy(g, e) {
         screenOamTexture(texture,floor(drawX)-visualCameraX(g),floor(drawY),16.0,height,
             // World 2-1 edge bits belong to the same prepared OAM image.
             // Other paths retain their integer pre-movement reconstruction.
+            (isWorld43(g) && "world43DisplayClipX" in e)?e.world43DisplayClipX:
             (usesGroundObjectRuntime(g)?floor(drawX):floor(e.previousX+(e.vx<0.0?0.5:0.0)))-
                 visualCameraX(g),0,overwrittenHead?1:0);
     else worldTexture(g, texture, floor(drawX), floor(drawY), 16.0, height);
