@@ -1,7 +1,7 @@
 // Normal-entry original movie. This intentional death is diagnostic, not clear evidence.
 eve_init <- function() {};eve_update <- function(dt) {};eve_render <- function() {};eve_quit <- function() {};
 dofile("main.nut");loadTexture=function(path) {return path;};loadAssets();PARITY_MOVIE_ENABLED=false;
-dofile("tests/fixtures/lakitu_opening.nut");
+if(!("LAKITU_ROUTE" in getroottable())) dofile("tests/fixtures/lakitu_opening.nut");
 local g=createGame();startLevel(g,4,1);initializeWorld41Parity(g);g.player.parityOriginFriction=true;
 local cellMetadata={};
 foreach(entry in LAKITU_ROUTE.graphics) foreach(n,cell in entry[1])
@@ -50,5 +50,5 @@ foreach(f,mask in LAKITU_ROUTE.masks) {
         }
     }
 }
-print("LAKITU_NORMAL_ENTRY_RAM_OK frames="+LAKITU_ROUTE.rows.len()+" death=196\n");
+print("LAKITU_NORMAL_ENTRY_RAM_OK frames="+LAKITU_ROUTE.rows.len()+"\n");
 print("LAKITU_NORMAL_ENTRY_OAM_OK frames="+LAKITU_ROUTE.rows.len()+"\n");
