@@ -2907,11 +2907,11 @@ function updateCourseClear(g, dt) {
             g.fireworksRemaining -= 1;
             local index = g.fireworksRemaining + g.fireworksOffsetState;
             g.fireworks.append({
-                x = (isWorld33(g)?world33LevelDescriptor().goal.starFlagColumn*16.0:g.castleX+32.0) - 48.0 + xOffsets[index],
+                x = (isWorld43(g)?world43LevelDescriptor().goal.starFlagColumn*16.0:isWorld33(g)?world33LevelDescriptor().goal.starFlagColumn*16.0:g.castleX+32.0) - 48.0 + xOffsets[index],
                 y = yPositions[index].tofloat(),
                 // The integrated clear dispatcher has already consumed the first
                 // explosion pass (ROM counter 8 -> 7) when this is queued.
-                frames = (isWorld22(g) || g.world==3)?23:24
+                frames = (isWorld22(g) || g.world==3 || isWorld43(g))?23:24
             });
             g.fireworkSpawnFrames = 32;
             // The star flag sees the exhausted counter on the next pass.
@@ -3009,7 +3009,7 @@ function updatePlayerAnimationState(g, allowInput=true) {
         p.playerAnimCtrl = 0;
         return;
     }
-    if (p.skidding || ((usesGroundObjectRuntime(g) || isWorld33(g)) && p.grounded && p.nesXSpeedAbsolute>=0x0b &&
+    if (p.skidding || ((usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g)) && p.grounded && p.nesXSpeedAbsolute>=0x0b &&
         p.facing!=(p.movingDir==1?1:-1))) {
         p.animationFrame = -4;
         p.playerAnimCtrl = 0;
@@ -3045,7 +3045,7 @@ function updateFireworks(g, dt) {
         if (g.fireworks[i].frames <= 0) {
             g.fireworks.remove(i);
             g.score += 500;
-            if(isWorld22(g) || g.world==3) g.queuedScore=g.score;
+            if(isWorld22(g) || g.world==3 || isWorld43(g)) g.queuedScore=g.score;
             emitSound(g, "blast");
         }
     }
@@ -3056,6 +3056,7 @@ function updateDeathReload(g) {
     if(usesGroundObjectRuntime(g)) {updateWorld21DeathReload(g);return;}
     if(isWorld23(g)) {updateWorld23DeathReload(g);return;}
     if(isWorld34(g)) {updateWorld34DeathReload(g);return;}
+    if(isWorld43(g)) {updateWorld43DeathReload(g);return;}
     if(isWorld33(g)) {updateWorld33DeathReload(g);return;}
     if(isWorld24(g)) {updateWorld24DeathReload(g);return;}
     if(g.world>=3 || g.level>=3) {updateWorld1StageDeath(g);return;}
@@ -3330,7 +3331,7 @@ function preparePlayerPresentation(g) {
 
 function simulateFixed(g, dt) {
     if(isWorld31(g) && "world31Random" in g) hammerBrosAdvanceRandom(g.world31Random);
-    if(isWorld22(g) || g.world==3) {
+    if(isWorld22(g) || g.world==3 || isWorld43(g)) {
         g.displayFireworks <- [];foreach(burst in g.fireworks) g.displayFireworks.append(clone burst);
     }
     g.simTime += dt;
@@ -3510,7 +3511,8 @@ function simulateFixed(g, dt) {
             updateGoombas(g, dt);
             updateLevelCoins(g);
             if ((g.world==1 || (isWorld22(g) && g.area=="main")) && g.level == 2) updateWorld12Actors(g);
-            if (isWorld33(g)) updateWorld33Actors(g);
+            if (isWorld43(g)) updateWorld43Actors(g);
+            else if (isWorld33(g)) updateWorld33Actors(g);
             else if (isWorld23(g)) updateWorld23Actors(g);
             else if (g.level == 3) updateWorld13Actors(g);
             if (isWorld34(g)) updateWorld34Actors(g);

@@ -474,6 +474,7 @@ function drawBackground(g) {
     if(usesGroundObjectRuntime(g)) {if(g.world==3) screenRect(0,0,256,240,0,0,0);else if(g.area=="main") drawWorld13Background(g);return;}
     if(isWorld23(g)) {drawWorld23Background(g);return;}
     if(isWorld31(g)) {screenRect(0,0,256,240,0,0,0);return;}
+    if(isWorld43(g)) {drawWorld43Background(g);return;}
     if(isWorld33(g)) {drawWorld33Background(g);return;}
     if(isWorld34(g)) {drawWorld34Background(g);return;}
     if(isWorld41(g)) {screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;}
@@ -595,7 +596,7 @@ function drawTiles(g) {
                 continue;
             }
             if(g.level>=3) {
-                local texture=isWorld33(g)?world33TileTexture(g,tx,ty,tile):isWorld34(g)?world34TileTexture(g,tx,ty,tile):isWorld23(g)?world23TileTexture(g,tx,ty,tile):
+                local texture=isWorld43(g)?world43TileTexture(g,tx,ty,tile):isWorld33(g)?world33TileTexture(g,tx,ty,tile):isWorld34(g)?world34TileTexture(g,tx,ty,tile):isWorld23(g)?world23TileTexture(g,tx,ty,tile):
                     (isWorld24(g)?world24TileTexture(g,tx,ty,tile):
                     (g.level==3?world13TileTexture(g,tx,ty,tile):world14TileTexture(g,tx,ty,tile)));
                 local offsetY=0.0;
@@ -784,7 +785,7 @@ function drawLevelCoins(g) {
     foreach (coin in g.levelCoins) {
         if (!coin.active && !("visualErasePending" in coin && coin.visualErasePending)) continue;
         local phase = g.displayColorPhase;
-        local texture = isWorld32(g)?world32CoinTexture(g):isWorld22Water(g)?assets.world22.coins[phase]:isWorld33(g)?assets.world33.coins[phase]:isWorld34(g)?world34Assets.coins[phase]:isWorld24(g)?world24Assets.coins[phase]:isWorld23(g)?assets.world23.coins[phase]:
+        local texture = isWorld32(g)?world32CoinTexture(g):isWorld22Water(g)?assets.world22.coins[phase]:isWorld43(g)?assets.world43.coins[phase]:isWorld33(g)?assets.world33.coins[phase]:isWorld34(g)?world34Assets.coins[phase]:isWorld24(g)?world24Assets.coins[phase]:isWorld23(g)?assets.world23.coins[phase]:
             g.level == 3 || (usesGroundObjectRuntime(g) && g.area=="sky") ? assets.world13.coins[phase] :
             assets.items.undergroundCoins[phase];
         worldTexture(g, texture,
@@ -811,7 +812,7 @@ function drawFireballs(g) {
 
 function drawEnemy(g, e) {
     if(e.kind=="hammerBro") {drawHammerBro(g,e);return;}
-    if(isWorld33(g)) oamBase=world33OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
+    if(isWorld33(g) || isWorld43(g)) oamBase=world33OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
     else if(usesGroundObjectRuntime(g)) oamBase=world21OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
     if (!e.alive && e.erasedDisplayFrames <= 0) return;
     if(usesGroundObjectRuntime(g) && !e.displayGraphicsVisible) return;
@@ -920,7 +921,7 @@ function drawEnemy(g, e) {
         if(visualState=="walking" || visualState=="falling") drawX=e.displayX;
     }
     local overwrittenHead=false;
-    if(usesGroundObjectRuntime(g) || isWorld33(g))
+    if(usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g))
         foreach(score in g.floatingScores) if(score.owner==e && score.age>=1)
             overwrittenHead=true;
     if(g.level==3 || usesGroundObjectRuntime(g))
@@ -954,12 +955,12 @@ function drawFlag(g) {
 }
 
 function drawFireworks(g) {
-    foreach (burst in ((isWorld22(g) || g.world==3) && "displayFireworks" in g?g.displayFireworks:g.fireworks)) {
+    foreach (burst in ((isWorld22(g) || g.world==3 || isWorld43(g)) && "displayFireworks" in g?g.displayFireworks:g.fireworks)) {
         local frame = floor((24 - burst.frames) / 8).tointeger();
         if (frame < 0) frame = 0;
         if (frame > 2) frame = 2;
         worldTexture(g, assets.items.fireballExplosions[frame],
-                     burst.x-((isWorld22(g) || g.world==3)?4:0), burst.y-((isWorld22(g) || g.world==3)?3:0), 16.0, 16.0);
+                     burst.x-((isWorld22(g) || g.world==3 || isWorld43(g))?4:0), burst.y-((isWorld22(g) || g.world==3 || isWorld43(g))?3:0), 16.0, 16.0);
     }
 }
 
@@ -1132,10 +1133,10 @@ function drawEffects(g) {
         if (texture != null) {
             // The first enemy OAM row is replaced, not an additional pair.
             local y=floatingScoreDrawY(g,score);
-            if(usesGroundObjectRuntime(g) || isWorld33(g)) {
+            if(usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g)) {
                 local slot=score.owner.slot>=0?score.owner.slot:score.owner.erasedSlot;
                 if(slot>=0) {
-                    local offset=isWorld33(g)?world33OamOffset(g,slot):world21OamOffset(g,slot);
+                    local offset=(isWorld33(g) || isWorld43(g))?world33OamOffset(g,slot):world21OamOffset(g,slot);
                     if(oamCollecting) {
                         oamEntries[offset] <- {y=floor(y).tointeger()};
                         oamEntries[offset+4] <- {y=floor(y).tointeger()};
@@ -1278,7 +1279,7 @@ function areaTransitionOverlay(g) {
 }
 
 function renderGame(g) {
-    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld33(g)) && g.area=="main" && g.state=="playing" || isWorld22Water(g) || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
+    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld33(g) || isWorld43(g)) && g.area=="main" && g.state=="playing" || isWorld22Water(g) || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
         try {
             oamEntries={};oamEntries[0] <- {y=25}; // fixed HUD sprite zero
             oamCollecting=true;
@@ -1445,7 +1446,8 @@ function renderGameScene(g) {
     drawPowerUps(g, true);
     drawFireballs(g);
     if ((g.world==1 || isWorld22(g)) && g.level == 2) drawWorld12Actors(g, true);
-    if(isWorld33(g)) drawWorld33Actors(g,true);
+    if(isWorld43(g)) drawWorld43Actors(g,true);
+    else if(isWorld33(g)) drawWorld33Actors(g,true);
     else if (g.world==1 && g.level == 3) drawWorld13Actors(g, true);
     if (isWorld34(g)) drawWorld34Actors(g, true);
     else if (isWorld24(g)) drawWorld24Actors(g, true);
@@ -1504,7 +1506,8 @@ function renderGameScene(g) {
     drawEffects(g);
     if(isWorld31(g)) drawHammerBroProjectiles(g);
     if (g.world==1 && g.level == 2) drawWorld12Actors(g, false);
-    if(isWorld33(g)) drawWorld33Actors(g,false);
+    if(isWorld43(g)) drawWorld43Actors(g,false);
+    else if(isWorld33(g)) drawWorld33Actors(g,false);
     else if (g.world==1 && g.level == 3) drawWorld13Actors(g, false);
     if (isWorld34(g)) drawWorld34Actors(g, false);
     else if (isWorld24(g)) drawWorld24Actors(g, false);

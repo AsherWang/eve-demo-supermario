@@ -74,7 +74,7 @@ function parityAdvanceOneFrame(g) {
     parityApplyMask(g, mask);
     // World 3-3 loads the pre-pass timer/actor state, so its first observation
     // must execute that pass. Other fixture origins already represent frame 0.
-    if (g.parity.frame == 0 && !isWorld33(g) && !("PARITY_NORMAL_ENTRY" in getroottable() && PARITY_NORMAL_ENTRY)) {
+    if (g.parity.frame == 0 && !isWorld33(g) && !isWorld43(g) && !("PARITY_NORMAL_ENTRY" in getroottable() && PARITY_NORMAL_ENTRY)) {
         // Mesen's saved origin frame is an observable pre-control state.  Do
         // not consume the first comparison input until the following frame.
         if(!(isWorld22(g) && "world22Transition" in g)) {
