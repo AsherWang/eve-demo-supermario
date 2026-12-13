@@ -1,0 +1,35 @@
+{
+  "scope": "Original ID2 graphics and fire immunity component checks, not a full route or trajectory",
+  "report": {
+    "passed": true,
+    "original_oam_vectors": 704,
+    "draw_states": 10,
+    "fire_immunity_cases": 2,
+    "freeze_sha256": "e77835ec4cc551fff8ca043be77caf1a7915cd23ea6c475bafea03fe8c916f41",
+    "log_sha256": "729f9065b73a469ecdbe87487066b902c8c808af2033ec878c46f0d1b6a311fe",
+    "gpu_mismatched_pixels": 0,
+    "gpu_poses": 20,
+    "expected_sha256": "c0c8f2ffeea786aa6dd0276f325c6a0f11a794a1ceca2afa993f7226cb7146cc",
+    "actual_sha256": "359d9fae9200d1124caebedc5c430204538dec007020aed7eb907070951be97f"
+  },
+  "evidence": {
+    "local-parity/warp-entries/beetle-oam-gpu-f/summary.json": {
+      "sha256": "4ad13cb824f1805c9851490d820ea7633b836f08275b48062d74682ab4edf0f6"
+    },
+    "local-parity/warp-entries/beetle-oam-gpu-f/freeze.json": {
+      "sha256": "e77835ec4cc551fff8ca043be77caf1a7915cd23ea6c475bafea03fe8c916f41"
+    },
+    "local-parity/warp-entries/beetle-oam-gpu-f/log.txt": {
+      "sha256": "729f9065b73a469ecdbe87487066b902c8c808af2033ec878c46f0d1b6a311fe"
+    },
+    "local-parity/warp-entries/beetle-oam-gpu-f/gpu.log": {
+      "sha256": "041c6050a1fd15957ff431e8f6eb5179ed117840280452998743e814ede90e46"
+    },
+    "local-parity/warp-entries/beetle-oam-gpu-f/expected.png": {
+      "sha256": "c0c8f2ffeea786aa6dd0276f325c6a0f11a794a1ceca2afa993f7226cb7146cc"
+    },
+    "local-parity/warp-entries/beetle-oam-gpu-f/frozen-project/beetle-sheet.png": {
+      "sha256": "359d9fae9200d1124caebedc5c430204538dec007020aed7eb907070951be97f"
+    }
+  }
+}

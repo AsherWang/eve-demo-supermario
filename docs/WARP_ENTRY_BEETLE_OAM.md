@@ -47,8 +47,21 @@ CPU evidence: `local-parity/warp-entries/beetle-oam-unit-b/log.txt`;
 The optional GPU test draws twenty poses through the actual `drawEnemy`
 dispatch and compares every pixel against separately executed original OAM.
 It freezes its project and expected image before waiting on the shared
-`capture_lock(wait_seconds=1800)`. The first GPU attempt preserved an SDK
-`VK_INCOMPLETE` startup failure; a fresh frozen attempt is queued.
+`capture_lock(wait_seconds=1800)`.
+
+Final GPU evidence: `local-parity/warp-entries/beetle-oam-gpu-f/summary.json`
+passes all twenty ground/underground poses with **zero mismatched pixels**.
+The same run passes all 704 OAM vectors, ten drawing/state calls and two
+fire-immunity checks. Compact hashes are committed in
+`tests/fixtures/warp_entry_beetle_evidence.json`. Earlier attempts remain
+preserved: a/b failed SDK `VK_INCOMPLETE`; c exposed missing test-only asset
+initialization; d/e exposed the asynchronous screenshot polling contract.
+The final fixture uses an absolute local screenshot path and polls until
+`saveFramePng` reports completion. These fixture fixes do not change gameplay.
+
+The integrated runtime also passes the six strict 8-1 entrance gates and the
+41-frame all-enemy-slot comparison in
+`local-parity/warp-entries/strict81-c/case/reports/warp-entry-81-right40`.
 
 These are graphics, collision-immunity and entrance checks. They do not
 certify a full original defeated-enemy flight trajectory, a complete 4-2

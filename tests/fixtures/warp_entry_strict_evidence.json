@@ -186,5 +186,77 @@
         "mismatches": []
       }
     }
-  ]
+  ],
+  "post_buzzy_regression": {
+    "source_commit": "457a0c1980e53a904fff8a841768d0777e3d0c16",
+    "world": 8,
+    "frames": 41,
+    "summary": {
+      "schema": "smb-parity-case-summary-v1",
+      "case": "warp-entry-81-right40",
+      "passed": true,
+      "checks": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "reports": {
+        "artifacts": "artifact-report.html",
+        "frames": "report.html",
+        "states": "state-report.html",
+        "events": "event-report.html",
+        "apu": "apu-report.html",
+        "audio": "audio-report.html"
+      }
+    },
+    "all_normal_enemy_slots": {
+      "passed": true,
+      "frames": 41,
+      "fields": [
+        "slot",
+        "id",
+        "x",
+        "y",
+        "x_speed",
+        "state"
+      ],
+      "scope": "All normal enemy slots; pipe plants retain separate shared actor path",
+      "mismatches": []
+    },
+    "evidence": {
+      "local-parity/warp-entries/strict81-c/case/reports/warp-entry-81-right40/summary.json": {
+        "sha256": "6a82e7a5f33bea76717e72461e744e2a9b696a18de1f66fc80b959e44817a22c"
+      },
+      "local-parity/warp-entries/strict81-c/case/reports/warp-entry-81-right40/all-enemy-slots.json": {
+        "sha256": "3f176d7c32918f8f4f81866db159e3e7f0f9510542d9504731d1a72bac163e9d"
+      },
+      "local-parity/warp-entries/strict81-c/freeze.json": {
+        "sha256": "80591138f14bd2170d19f8d928faefd96c3709d3422512e1154e81e2b157bb70"
+      },
+      "local-parity/warp-entries/strict81-c/movie.json": {
+        "sha256": "8437b2adb5802f922aaac5da844da59a545699fc20db644a33e6b0713adfbf5c"
+      }
+    }
+  }
 }

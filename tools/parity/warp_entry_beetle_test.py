@@ -45,11 +45,12 @@ def main():
             source+='beetleSheetActors.append({'+','.join(f'{k}={json.dumps(v)}' for k,v in a.items())+'});\n'
         source+='''
 beetleSheetFrames <- 0;
-eve_init=function(){game=createGame();loadBuzzyBeetleAssets();};
+beetleSheetSaved <- false;
+eve_init=function(){game=createGame();assets={};loadBuzzyBeetleAssets();};
 eve_update=function(dt){};
 eve_quit=function(){};
 eve_render=function(){
-    if(beetleSheetFrames==3) gfx.saveFramePng("beetle-sheet.png");
+    if(beetleSheetFrames>=3 && !beetleSheetSaved) beetleSheetSaved=gfx.saveFramePng("beetle-sheet.png");
     beetleSheetFrames+=1;gfx.clear();screenRect(0,0,256,240,0,0,0);
     foreach(a in beetleSheetActors){
         local e=makeEnemyAt(a.x,0,"koopa");e.beetle <- true;
@@ -60,6 +61,7 @@ eve_render=function(){
     }
 };
 '''
+        source=source.replace('"beetle-sheet.png"',json.dumps((frozen/'beetle-sheet.png').as_posix()))
         with (frozen/'main.nut').open('a',encoding='utf-8') as handle:handle.write(source)
         with (frozen/'config.nut').open('a',encoding='utf-8') as handle:
             handle.write('\nconfig.hotReload=false;config.startupSelfTests=false;\n')
@@ -79,6 +81,9 @@ eve_render=function(){
                     deadline=time.monotonic()+120
                     while time.monotonic()<deadline and process.poll() is None:
                         if (frozen/'beetle-sheet.png').exists():time.sleep(.3);break
+                        handle.flush()
+                        runtime_log=(out/'gpu.log').read_text(encoding='utf-8',errors='replace').lower()
+                        if any(marker in runtime_log for marker in ('frame error:','eve_init failed:','run failed:')):break
                         time.sleep(.1)
                 finally:
                     if process.poll() is None:process.terminate();process.wait(timeout=10)

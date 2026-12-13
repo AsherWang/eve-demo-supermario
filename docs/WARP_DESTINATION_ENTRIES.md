@@ -104,6 +104,9 @@ Latest 18-case CPU evidence after the shared Buzzy graphics change is
 `local-parity/warp-entries/beetle-integrated-handoff/summary.json`. Buzzy
 walking/shell/flip/revival OAM checks and underground reuse are documented
 separately in `WARP_ENTRY_BEETLE_OAM.md`.
+After integrating that shared renderer, `strict81-c` again passes all six
+gates and all 41 normal-enemy-slot comparisons. Its freeze records runtime
+commit `457a0c1`; this regression is included in the compact evidence index.
 
 `warp_entry_case.py` freezes all runtime/assets/tools before the shared GPU
 wait and runs the standard comparison case with 41 observations (origin plus
