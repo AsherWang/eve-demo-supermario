@@ -116,7 +116,8 @@ function updateWorld42Transition(g) {
             }
             // InitializeArea follows the same life-screen and entrance tasks as
             // other normal world transitions, retaining the old timer until setup.
-            g.loadingWorldTransition <- true;g.loadingWaited <- false;
+            g.loadingWorldTransition <- true;g.loadingWaited <- true;
+            g.world42WarpLoading <- {interval=g.intervalTimerControl,screenTimer=0};
             g.loadingRenderWorld <- 4;g.loadingRenderLevel <- 2;
             g.loadingPlayerBig <- p.big;g.loadingPlayerFire <- p.fire;
             g.loadingRemainingTime <- g.time;
@@ -280,6 +281,30 @@ function world42UpdatePipeActors(g,moveActors=true) {
 
 // Warp loading retains the source nametable until screen disable, then runs
 // the normal intermediate-life and destination-palette display tasks.
+function updateWorld42WarpLoading(g) {
+    if(!("world42WarpLoading" in g)) return false;
+    local t=g.world42WarpLoading;
+    t.interval-=1;
+    if(t.interval<0) {
+        t.interval=20;
+        if(t.screenTimer>0) t.screenTimer-=1;
+    }
+    g.intervalTimerControl=t.interval;
+    // DisplayIntermediate waits for seven live interval-divider ticks.
+    // Keep the shared loader's display phase while the actual timer runs.
+    if(g.stageLoadFrames==8) {
+        g.vramBufferAddrCtrl=0;
+        g.nesFrameCounter=(g.nesFrameCounter+1)&255;
+        if(t.screenTimer==0) g.stageLoadFrames=147;
+        return true;
+    }
+    updateNextStageLoad(g);
+    g.intervalTimerControl=t.interval;
+    if(g.stageLoadFrames==8) t.screenTimer=7;
+    if(g.state!="nextStageLoad") delete g.world42WarpLoading;
+    return true;
+}
+
 function drawWorld42WarpLoad(g) {
     if(g.state!="nextStageLoad" || !("loadingRenderWorld" in g) ||
        g.loadingRenderWorld!=4 || g.loadingRenderLevel!=2 ||
