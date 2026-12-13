@@ -3371,6 +3371,8 @@ function updateNextStageLoad(g) {
         g.colorPhasePending = false;
         g.state = "nextStageLoad";
         g.stageLoadFrames = 165;
+        if("loadingRenderWorld" in g && g.loadingRenderWorld==4 && g.loadingRenderLevel==2 ||
+           isWorld43(g) && "loadingRenderLevel" in g && g.loadingRenderLevel==2) g.player.playerAnimTimerSet=0;
         if(isWorld42(g)) {finishWorld42NextStageLoad(g,frameCounter);return;}
         g.time += 1; // InitializeGameTimer uses the selected stage's time limit.
         g.displayTime = g.time;
