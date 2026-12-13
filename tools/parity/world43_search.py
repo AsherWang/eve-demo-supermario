@@ -9,9 +9,11 @@ ROOT=Path(__file__).resolve().parents[2]
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--output',type=Path,required=True)
+    parser.add_argument('--powerup',action='store_true')
+    parser.add_argument('--all-coins',action='store_true')
     args=parser.parse_args()
     out=args.output.resolve();out.mkdir(parents=True,exist_ok=True)
-    script=out/'search.nut';script.write_text('dofile("tools/parity/world43_search.nut");\n',
+    script=out/'search.nut';script.write_text('WORLD43_SEARCH_POWERUP <- '+('true' if args.powerup else 'false')+';\nWORLD43_SEARCH_ALL_COINS <- '+('true' if args.all_coins else 'false')+';\ndofile("tools/parity/world43_search.nut");\n',
         encoding='utf-8',newline='\n')
     result=subprocess.run([str(tool_path('eve')),'run','--no-window','-r',str(script)],cwd=ROOT,
         capture_output=True,text=True,timeout=600)

@@ -96,3 +96,34 @@ Commands for this iteration (from this worktree, with shared EVE_EXE):
 No whole-level acceptance is claimed yet. The 1725-frame main route and
 1977-frame collected-mushroom route still need six-gate evidence through the
 real controllable World4-4 tail.
+
+
+## Resumed full-route verification (2026-12-13)
+
+Merged main `7c3a3df` as `62ae806`, preserving the newer local primary-rope
+consumption implementation. Original uncommitted coin-search work is retained.
+Shared transition fix `3bcc5e6` initializes the normal 4-4 entrance acceleration
+before the first directional input. `world43-tail-cpu-04/comparison` passes all
+1725 frames of the unchanged state comparator. `world43-tail-cpu-05` records
+11 map coins and a real 35-frame directional 4-4 tail ending at X=63.
+Original route verification independently finds flag949/control1681, three
+lives throughout, and the same X=63 endpoint. These are state/route diagnostics,
+not six-gate acceptance.
+
+`world43-main-03` and `world43-main-04` retain native Vulkan VK_INCOMPLETE
+failures. Retry processes use `VK_LOADER_LAYERS_DISABLE=~implicit~`, as in the
+existing repository capture instructions; no machine environment was changed.
+`world43-main-05` was cancelled while queued because its pre-transition-fix
+snapshot was superseded; `world43-main-06`
+is frozen after the fix and reuses the byte-identical complete main-04 original
+capture. Both use the single 1800-second lock owned by world4_run_case.
+
+The first original mushroom route capture, `world43-powerup-01`, disproves the
+old CPU-only route: original pickup390, no flag, life loss879. Do not promote
+its CPU completion to accepted coverage. Diagnostics `world43-powerup-cpu-04`
+through `-06` isolate global emergence phase, blocked reversal friction, and
+visible-item collision; growth freeze/size/score timing remains unfinished.
+The experimental shared patch is retained at
+`local-parity/world43-powerup-cpu-06/shared-diagnostic.patch` and is not in the
+runtime commits. Original CPU routes jointly cover 17 of 27 coins; that is not
+strict accepted coverage. All-coins search01 stalled at X=577 and is retained.
