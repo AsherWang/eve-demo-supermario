@@ -388,6 +388,7 @@ function consumeWorld43Ropes(g,secondaryBufferWasSelected) {
 function collectWorld43Mushroom(g,item) {
     local p=g.player;
     item.active=false;
+    item.visualErasePending <- true; // Last prepared mushroom OAM survives collection.
     parityRecordEvent(g,"gameplay","powerup_collect",",\"kind\":\"mushroom\"");
     emitSound(g,"powerup");
     // SetPRout selects task 9 and TimerControl=$ff without clearing motion.
