@@ -1,0 +1,178 @@
+{
+  "schema": "world54-rom-topology-v1",
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "world": 5,
+  "level": 4,
+  "area_pointer": "0x62",
+  "area_address": "0xa28f",
+  "enemy_address": "0x9db0",
+  "area_sha256": "2dc4ee9df25aaa8f39e0043d920977404c38ebb20ce9eb281ce74d761c6bbcf7",
+  "enemy_sha256": "610fdfcfdac018559534387105398591fbb69da0972105acf275ca20e63c2c21",
+  "bonus_links": [],
+  "objects": [
+    {
+      "column": 16,
+      "row": 11,
+      "id": "0xc",
+      "hard_only": false
+    },
+    {
+      "column": 20,
+      "row": 11,
+      "id": "0xc",
+      "hard_only": true
+    },
+    {
+      "column": 23,
+      "row": 7,
+      "id": "0x1f",
+      "hard_only": true
+    },
+    {
+      "column": 30,
+      "row": 11,
+      "id": "0xc",
+      "hard_only": false
+    },
+    {
+      "column": 43,
+      "row": 13,
+      "id": "0x1b",
+      "hard_only": true
+    },
+    {
+      "column": 49,
+      "row": 9,
+      "id": "0x1d",
+      "hard_only": false
+    },
+    {
+      "column": 55,
+      "row": 5,
+      "id": "0x1d",
+      "hard_only": false
+    },
+    {
+      "column": 55,
+      "row": 13,
+      "id": "0x1b",
+      "hard_only": true
+    },
+    {
+      "column": 61,
+      "row": 9,
+      "id": "0x1d",
+      "hard_only": false
+    },
+    {
+      "column": 67,
+      "row": 13,
+      "id": "0x1d",
+      "hard_only": true
+    },
+    {
+      "column": 73,
+      "row": 9,
+      "id": "0x1d",
+      "hard_only": false
+    },
+    {
+      "column": 82,
+      "row": 6,
+      "id": "0x1d",
+      "hard_only": false
+    },
+    {
+      "column": 85,
+      "row": 10,
+      "id": "0x2b",
+      "hard_only": false
+    },
+    {
+      "column": 88,
+      "row": 10,
+      "id": "0x2c",
+      "hard_only": false
+    },
+    {
+      "column": 92,
+      "row": 10,
+      "id": "0x1b",
+      "hard_only": false
+    },
+    {
+      "column": 98,
+      "row": 0,
+      "id": "0x15",
+      "hard_only": false
+    },
+    {
+      "column": 103,
+      "row": 11,
+      "id": "0x1c",
+      "hard_only": true
+    },
+    {
+      "column": 109,
+      "row": 11,
+      "id": "0xc",
+      "hard_only": true
+    },
+    {
+      "column": 113,
+      "row": 11,
+      "id": "0xc",
+      "hard_only": true
+    },
+    {
+      "column": 131,
+      "row": 11,
+      "id": "0xc",
+      "hard_only": true
+    },
+    {
+      "column": 135,
+      "row": 8,
+      "id": "0x2d",
+      "hard_only": false
+    },
+    {
+      "column": 138,
+      "row": 6,
+      "id": "0x28",
+      "hard_only": false
+    },
+    {
+      "column": 153,
+      "row": 0,
+      "id": "0x35",
+      "hard_only": false
+    }
+  ],
+  "destination": {
+    "world": 6,
+    "level": 1,
+    "area_pointer": "0x2e",
+    "loaded_area_address": "0xa95d"
+  },
+  "required_routes": [
+    {
+      "id": "lower",
+      "origin": "normal-entrance",
+      "path": "lower castle corridor, lifts, Bowser bridge, rescue, 6-1 control tail"
+    },
+    {
+      "id": "upper",
+      "origin": "normal-entrance",
+      "path": "upper castle corridor, lifts, Bowser bridge, rescue, 6-1 control tail"
+    }
+  ],
+  "bonus_branch_count": 0,
+  "bonus_branch_basis": "Complete E_CastleArea3 has no three-byte area-link (row $e) entries; L_CastleArea3 has no vine/enterable-pipe route.",
+  "loaded_area_address": "0xa291",
+  "stream_length": {
+    "area": 115,
+    "enemy": 47
+  },
+  "scope": "ROM topology inventory; strict whole-level acceptance is recorded separately in world54_evidence.json."
+}

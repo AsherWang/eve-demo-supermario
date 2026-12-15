@@ -214,7 +214,7 @@ function startWorld54(g) {
         baseMetatiles = ROM_WORLD_5_4_METATILES,
         firebars = [], bowser = null, retainer = null, podoboos = [],
         flameSourceX=-1.0, ambientFlameTimer=0, random=[65,97,227,32,230,167,106], interval=0,
-        oamPhase=0,drawGameplay=true,drawAllHidden=false,firebarSlots = array(5,null), firebarSlotHigh = array(5,0), slotVerticalDummy=array(5,0),
+        oamPhase=0,drawGameplay=true,drawAllHidden=false,firebarSlots = array(5,null), firebarSlotHigh = array(5,0), slotVerticalDummy=array(5,0),slotXForce=array(5,0),
         projectiles = [], flames = [], bridgeRight = 140,
         axeX = 141.0 * 16.0, stateFrames = 0, clearStarted = false,
         rescued = false, completeFrames = 0, axeSparkle = 0,
@@ -373,7 +373,7 @@ function world54SpawnBowserFlame(g, ambient=false) {
     if(slot<0) return false;
     local lane=w.random[slot]&3,target=WORLD54_FLAME_Y[lane].tofloat();
     // Flame_PRandomOfs aliases Enemy_YMF_Dummy in the shared slot RAM.
-    w.slotVerticalDummy[slot]=lane;
+    w.slotVerticalDummy[slot]=lane;w.slotXForce[slot]=0;
     local shot={x=ambient?g.cameraX+287.0:b.x-14.0,y=ambient?target:b.y+8.0,
         width=24.0,height=8.0,vx=-1.375,vy=0.0,targetY=target,active=true,slot=slot,fresh=true};
     shot.drawX <- shot.x;shot.drawY <- shot.y;
@@ -424,7 +424,7 @@ function updateWorld54Actors(g) {
 
     foreach(bar in w.firebars) {
         if(bar.retired) continue;
-        if(bar.awake && bar.x<actorCamera-73.0) {
+        if(bar.awake && bar.x<actorCamera-72.0) {
             w.firebarSlots[bar.slot]=null;
             if(bar.duplicateSlot>=0) w.firebarSlots[bar.duplicateSlot]=null;
             bar.retired=true;continue;
@@ -472,7 +472,7 @@ function updateWorld54Actors(g) {
     if(w.ambientFlameTimer>0) w.ambientFlameTimer-=1;
     if(w.flameSourceX>=0.0 && w.flameSourceX<=parserBoundary && !w.bowser.awake) {
         if(w.ambientFlameTimer<=0 && (g.vramAreaParserTask&7)!=7 && world54SpawnBowserFlame(g,true)) {
-            w.ambientFlameTimer=world54NextFlameTimer(w.bowser)+32;
+            w.ambientFlameTimer=world54NextFlameTimer(w.bowser)+16;
             w.projectiles[w.projectiles.len()-1].x=actorCamera+287.0;
         }
     }
@@ -564,6 +564,7 @@ function updateWorld54Actors(g) {
         local shot = w.projectiles[index];
         if(shot.fresh) {shot.fresh=false;continue;}
         shot.x += shot.vx;
+        w.slotXForce[shot.slot]=((shot.x-floor(shot.x))*256).tointeger();
         if(shot.y < shot.targetY) shot.y += 1.0;
         else if(shot.y > shot.targetY) shot.y -= 1.0;
         if(world54FlameHitsPlayer(g,shot)) {
@@ -610,7 +611,7 @@ function updateWorld54Actors(g) {
             hurtPlayer(g,{kind="podoboo",x=pod.x});if(p.dead) return;
         }
     }
-    updateWorld54Platforms(g);
+    updateWorld54Platforms(g,actorCamera);
 
     // ROM metatiles $86/$87 are lava. Falling through their body is fatal.
     local column = floor((p.x + p.width * 0.5) / TILE_SIZE).tointeger();
@@ -877,10 +878,17 @@ function updateWorld54DeathReload(g) {
     if(g.deathReloadFrames>=166) startLevel(g,5,4,true);
 }
 
-function updateWorld54Platforms(g) {
+function updateWorld54Platforms(g,actorCamera) {
     foreach(platform in g.platforms) {
         if(platform.retired) continue;
-        if(platform.x<g.cameraX-73.0) {
+        // CPY PiranhaPlant leaves carry set for platform IDs: subtract exactly $48.
+        if(platform.x<actorCamera-72.0) {
+            if(platform.id!=0x28 && platform.slot>=0) {
+                platform.fraction+=platform.speed;
+                local dy=floor(platform.fraction);platform.fraction-=dy;
+                platform.y=(platform.y+dy+256.0)%256.0;
+                g.world54.slotVerticalDummy[platform.slot]=(platform.fraction*256).tointeger();
+            }
             platform.retired=true;
             if(platform.slot>=0) {
                 g.world54.firebarSlots[platform.slot]=null;
@@ -893,7 +901,9 @@ function updateWorld54Platforms(g) {
             local projected=g.cameraX+(g.player.nesXScroll>0?g.player.nesXScroll:0);
             if(platform.spawnX>floor((projected+303.0)/16.0)*16.0) continue;
             for(local slot=0;slot<5;slot+=1) if(g.world54.firebarSlots[slot]==null) {
-                platform.slot=slot;g.world54.firebarSlots[slot]=platform;break;
+                platform.slot=slot;g.world54.firebarSlots[slot]=platform;
+                platform.fraction=(platform.id==0x28?g.world54.slotXForce[slot]:g.world54.slotVerticalDummy[slot])/256.0;
+                break;
             }
             if(platform.slot<0) continue;
             platform.awake=true;continue;
@@ -915,11 +925,13 @@ function updateWorld54Platforms(g) {
             platform.fraction+=speed/16.0;
             local dx=floor(platform.fraction);
             platform.fraction-=dx;platform.x+=dx;
+            g.world54.slotXForce[platform.slot]=(platform.fraction*256).tointeger();
             world54PlatformCollision(g,platform,oldX,oldY,platform.x,platform.y);
         } else {
             platform.fraction+=platform.speed;
             local dy=floor(platform.fraction);platform.fraction-=dy;
             platform.y=(oldY+dy+256.0)%256.0;
+            g.world54.slotVerticalDummy[platform.slot]=(platform.fraction*256).tointeger();
             // Small lift objects draw two 24px platforms separated by 128px.
             // Do not carry a rider across the vertical wrapping seam.
             foreach(offset in [0.0,128.0]) {
@@ -1105,7 +1117,7 @@ function world54OamOffset(g,slot) {
     return value>=256?(value+0x28)&255:value;
 }
 
-// Next-world dependency only. Full 5-1 gameplay is owned by a later task.
+// Authentic 6-1 entrance dependency; no complete 6-1 course claim.
 function world54NextLevelDescriptor() {
     return {world=6,level=1,stage="world61",areaPointer=0x2e,internalArea=0,
         entry={x=40,y=176},time=400,wholeLevelAccepted=false};

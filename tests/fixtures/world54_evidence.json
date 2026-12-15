@@ -1,0 +1,186 @@
+{
+  "schema": "world54-whole-route-evidence-v1",
+  "whole_level_accepted": true,
+  "routes": {
+    "lower": {
+      "passed": true,
+      "frames": 1827,
+      "normal_origin": true,
+      "normal_destination": [
+        6,
+        1
+      ],
+      "corridor": "lower",
+      "corridor_verified": true,
+      "castle_clear_verified": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa291",
+        "0xa95d"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "control_tail_start": 1787,
+          "control_tail_end": 1826,
+          "control_tail_x": [
+            40,
+            85
+          ],
+          "destination": [
+            6,
+            1
+          ],
+          "first_destination_control": 1785,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "control_tail_start": 1787,
+          "control_tail_end": 1826,
+          "control_tail_x": [
+            40,
+            85
+          ],
+          "destination": [
+            6,
+            1
+          ],
+          "first_destination_control": 1785,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.codex\\worktrees\\world54-development\\super-mario\\local-parity\\world54-lower-strict-03",
+      "movie_sha256": "e8839b268f97f9868c00cbb14e528572cbe26b62ea3dd14139afbc151ae0c672",
+      "frozen_manifest_sha256": "fb3f55c87ad816f68cc2368e68473ee7def990b5e9309991896c85cd1433e3b4",
+      "report_sha256": {
+        "apu-report.json": "085ee595f51d7f8b6a1dc4351d6961bf539667e862b6555323bfa596ca08c195",
+        "artifact-report.json": "a6f289ef1bcc56d363755f5400921309638ff3dc33cdae2265be2519b842fcd9",
+        "audio-report.json": "fb13fec9bfceae79c63bce1256f014bffa722aa39a5673623cca97ee8ec388c7",
+        "event-report.json": "c4e97d365639435789a4201d981fc9d2ac3180d27513dd12dfe61cfeb194655f",
+        "report.json": "79e32ac45d68ce2a939e2b51a4bd75dcfee848de1b5b3f2aec25f81adb2bdfac",
+        "state-report.json": "955e5879edd7d7704275d935408e5f7762a68cfb637eb955c2fb04554012d7ef",
+        "summary.json": "421256ab87b84d57051206b5919c095241f0710d965bd3943e2b2a7f021186c1"
+      }
+    },
+    "upper": {
+      "passed": true,
+      "frames": 1827,
+      "normal_origin": true,
+      "normal_destination": [
+        6,
+        1
+      ],
+      "corridor": "upper",
+      "corridor_verified": true,
+      "castle_clear_verified": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa291",
+        "0xa95d"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "control_tail_start": 1787,
+          "control_tail_end": 1826,
+          "control_tail_x": [
+            40,
+            85
+          ],
+          "destination": [
+            6,
+            1
+          ],
+          "first_destination_control": 1785,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "control_tail_start": 1787,
+          "control_tail_end": 1826,
+          "control_tail_x": [
+            40,
+            85
+          ],
+          "destination": [
+            6,
+            1
+          ],
+          "first_destination_control": 1785,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.codex\\worktrees\\world54-development\\super-mario\\local-parity\\world54-upper-strict-01",
+      "movie_sha256": "eaf9e2d2d18255d302fcc25251d303bce4299f3c8859e973085d127be9babab5",
+      "frozen_manifest_sha256": "fb3f55c87ad816f68cc2368e68473ee7def990b5e9309991896c85cd1433e3b4",
+      "report_sha256": {
+        "apu-report.json": "9ff9a684f855ae9186f435c49e893ab05e37e9336b168f64cb83b7c75f44f636",
+        "artifact-report.json": "6e5ebbc665d6be925da8b949c231097ec6ba8d0ef58810c0a16aea52400541a8",
+        "audio-report.json": "560714c3e32ee76b32490d3de2e82135820ffdd53e89f28af04f40386dd31916",
+        "event-report.json": "a56809e5dfb6ab501a1fc4e9e11e7483d0cd5f72fce11576a9eb67cc36739dd1",
+        "report.json": "fd8783431e6dd6b59104f8650242ffce9aa1785d47445e1235fe9fc285143970",
+        "state-report.json": "955e5879edd7d7704275d935408e5f7762a68cfb637eb955c2fb04554012d7ef",
+        "summary.json": "44c372e76500283c7fc7cc6379b9e0358d1942b812f51565fd67d59ab70e9c92"
+      }
+    }
+  }
+}
