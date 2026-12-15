@@ -1476,7 +1476,8 @@ function renderGameScene(g) {
     drawPowerUps(g, true);
     drawFireballs(g);
     if ((g.world==1 || isWorld22(g)) && g.level == 2) drawWorld12Actors(g, true);
-    if(isWorld43(g)) drawWorld43Actors(g,true);
+    if(isWorld53(g)) drawWorld53Actors(g,true);
+    else if(isWorld43(g)) drawWorld43Actors(g,true);
     else if(isWorld33(g)) drawWorld33Actors(g,true);
     else if (g.world==1 && g.level == 3) drawWorld13Actors(g, true);
     if (isWorld44(g)) drawWorld44Actors(g, true);
@@ -1539,7 +1540,8 @@ function renderGameScene(g) {
     drawEffects(g);
     if(isWorld31(g) || isWorld52(g)) drawHammerBroProjectiles(g);
     if (g.world==1 && g.level == 2) drawWorld12Actors(g, false);
-    if(isWorld43(g)) drawWorld43Actors(g,false);
+    if(isWorld53(g)) drawWorld53Actors(g,false);
+    else if(isWorld43(g)) drawWorld43Actors(g,false);
     else if(isWorld33(g)) drawWorld33Actors(g,false);
     else if (g.world==1 && g.level == 3) drawWorld13Actors(g, false);
     if (isWorld44(g)) drawWorld44Actors(g, false);

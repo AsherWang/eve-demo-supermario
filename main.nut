@@ -47,6 +47,7 @@ dofile("scripts/world44_entry51.nut");
 dofile("scripts/warp_entries.nut");
 dofile("scripts/world52.nut");
 dofile("scripts/title.nut");
+dofile("scripts/world53.nut");
 dofile("scripts/level_data.nut");
 dofile("scripts/levels.nut");
 dofile("scripts/render.nut");
@@ -116,6 +117,7 @@ eve_init = function() {
                 initializeWorld21Checkpoint(game,PARITY_CHECKPOINT_PAGE,(game.nesFrameCounter+255)&255);
         }
     }
+    if(parityIsEnabled() && "PARITY_START_WORLD" in getroottable() && PARITY_START_WORLD==5) startLevel(game,5,PARITY_START_LEVEL);
     if(parityIsEnabled() && "PARITY_START_WORLD" in getroottable() && PARITY_START_WORLD==4) {
         startLevel(game,4,PARITY_START_LEVEL);
         if(PARITY_START_LEVEL==2) initializeWorld42Parity(game);

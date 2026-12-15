@@ -3649,6 +3649,7 @@ function simulateFixed(g, dt) {
             if (isWorld43(g)) {updateWorld43Actors(g);updatePowerUps(g,dt);}
             else if (isWorld33(g)) updateWorld33Actors(g);
             else if (isWorld23(g)) updateWorld23Actors(g);
+            else if(isWorld53(g)) updateWorld53Actors(g);
             else if (g.level == 3) updateWorld13Actors(g);
             if (isWorld44(g)) updateWorld44Actors(g);
             else if (isWorld34(g)) updateWorld34Actors(g);
