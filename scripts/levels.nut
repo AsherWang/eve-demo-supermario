@@ -6,6 +6,7 @@ function startWorld1Stage(g, stage, newLife=false) {
 
 function startLevel(g, world, stage, newLife=false) {
     if("lakitu" in g) g.lakitu.enabled=false;
+    if("cannons" in g) g.cannons.enabled=false;
     local definition=getLevelData(world,stage);
     local score=g.score, coins=g.coins, lives=g.lives, input=g.input;
     local frameCounter=g.nesFrameCounter;

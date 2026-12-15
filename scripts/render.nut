@@ -1501,6 +1501,7 @@ function renderGameScene(g) {
         playerBehindBackground=g.player.displayBehindBackground;
     local playerHidden = g.state == "areaReload" || (usesGroundObjectRuntime(g) && g.state=="deathEntrance") || ("displayVisible" in g.player && !g.player.displayVisible) || (isWorld44(g) && g.world44.drawAllHidden) || (isWorld54(g) && g.world54.drawAllHidden) || (isWorld34(g) && g.world34.drawAllHidden) || (isWorld24(g) && g.world24.drawAllHidden);
     if (playerBehindBackground && !playerHidden) drawPlayer(g);
+    foreach(e in g.goombas) if(isCannonBullet(e)) drawCannonBullet(g,e,true);
     // DrawStarFlag uses OAM attribute $22: opaque castle metatiles
     // cover the rising flag, including the crenellations at its final height.
     if(usesGroundObjectRuntime(g) && g.area=="main") drawCastle(g);
