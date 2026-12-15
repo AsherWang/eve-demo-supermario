@@ -251,6 +251,7 @@ function restoreWorld21Main(g,page=7) {
     g.goombas=[];decodeWorld11Enemies(g,g[groundObjectStateKey(g)].descriptor.enemies);
     if(isWorld31(g)) initializeWorld31EnemySchedule(g);
     if(isWorld41(g)) initializeWorld41EnemySchedule(g);
+    if(isWorld51(g)) initializeWorld51EnemySchedule(g);
     foreach(plant in g.plants) {
         plant.y=plant.baseY;plant.direction=1;plant.moving=false;plant.timer=0;
         plant.active=false;plant.awake=false;plant.retired=false;plant.slot=-1;

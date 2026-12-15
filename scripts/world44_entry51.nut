@@ -51,6 +51,7 @@ function startWorld51(g) {
     }
     state.baseTiles=clone g.tiles;
     decodeWorld11Enemies(g,descriptor.enemies);
+    initializeWorld51EnemySchedule(g);
     g.flagX=descriptor.goal.flagColumn*16.0;g.castleX=descriptor.goal.castleColumn*16.0;g.flagY=48.0;
     g.preparedFlagY=48.0;g.displayFlagY=48.0;g.castleFlagVisible=false;
     g.preparedCastleFlagY=144.0;g.displayCastleFlagY=144.0;
@@ -86,11 +87,91 @@ function initializeWorld51Parity(g) {
         g.nesFrameCounter=0x18+pass;updateGoombas(g,FIXED_DT);
     }
     foreach(e in g.goombas) if(e.awake) {
-        e.preparedX=e.previousX;e.displayX=e.previousX;
-        e.preparedY=e.previousY;e.displayY=e.previousY;
-        e.preparedHeight=e.previousHeight;e.displayHeight=e.previousHeight;
+        e.preparedX=e.previousX;
         e.preparedGfxFrame=e.previousGfxFrame;e.displayGfxFrame=e.previousGfxFrame;
         e.preparedGraphicsVisible=e.previousGraphicsVisible;e.displayGraphicsVisible=e.previousGraphicsVisible;
     }
     g.nesFrameCounter=0x1a;
 }
+
+function initializeWorld51EnemySchedule(g) {
+    local normal=clone g.goombas;
+    local commands=[],ordered=[],ni=0,page=0,data=g.world51.descriptor.enemies;
+    for(local i=0;i<data.len() && data[i]!=255;) {
+        local a=data[i],b=data[i+1],row=a&15;
+        if(b&128) page+=1;
+        if(row==15 && !(b&128)) {page=b&63;i+=2;continue;}
+        if(row==14) {i+=3;continue;}
+        local id=b&63,entries=[];
+        if(!(b&64)) {
+            if(id==0 || id==6 || id==14) entries.append(normal[ni++]);
+            else if(id>=0x37 && id<0x3f) {
+                local count=((id-0x37)&1)?3:2;
+                for(local n=0;n<count;n+=1) entries.append(normal[ni++]);
+            }
+        }
+        if(entries.len()>0) {
+            foreach(e in entries) {e.streamOffset <- i;ordered.append(e);}
+            commands.append({offset=i,x=(page*16+(a>>4))*16,entries=entries,group=id>=0x37});
+        }
+        i+=2;
+    }
+    g.goombas=ordered;g.world51.enemyCommands <- commands;g.world51.enemyCursor <- 0;
+}
+
+function world51SlotOccupied(g,slot) {
+    foreach(e in g.goombas) if(e.alive && e.awake && e.slot==slot) return true;
+    foreach(p in g.plants) if(p.active && p.awake && p.slot==slot) return true;
+    foreach(s in g.world51.springs) if(s.active && s.slot==slot) return true;
+    return false;
+}
+
+function world51ActivateEnemy(g,e,slot) {
+    if(!allocateEnemySlot(g,e,slot)) return false;
+    e.awake=true;
+    return true;
+}
+
+// Lazy generator: movement of a yielded actor finishes before the next slot
+// is examined. A retired slot is never revisited in this pass. Parser order
+// comes from byte offsets, independent of mutable positions and actor kinds.
+function world51EnemyPass(g,camera) {
+    local state=g.world51,right=camera+255,boundary=floor((right+48)/16)*16;
+    for(local slot=0;slot<5;slot+=1) {
+        local actor=null;
+        foreach(e in g.goombas) if(e.alive && e.awake && e.slot==slot) {actor=e;break;}
+        if(actor!=null) {yield actor;continue;}
+        if(world51SlotOccupied(g,slot) || (g.vramAreaParserTask&7)==7 || g.player.dead) continue;
+        while(state.enemyCursor<state.enemyCommands.len()) {
+            local command=state.enemyCommands[state.enemyCursor];
+            local remaining=[];
+            foreach(e in command.entries)
+                if(e.alive && !e.awake && g.goombas.find(e)!=null) remaining.append(e);
+            if(remaining.len()==0) {state.enemyCursor+=1;continue;}
+            if(command.x<right) {
+                foreach(e in remaining) e.alive=false;
+                state.enemyCursor+=1;
+                // AdvanceEnemyStream returns to the slot loop; the next slot
+                // handles the following command, not this already visited one.
+                break;
+            }
+            if(command.x>boundary) break;
+            if(command.group) {
+                local member=0;
+                foreach(e in remaining) {
+                    local target=-1;
+                    for(local n=0;n<5;n+=1) if(!world51SlotOccupied(g,n)) {target=n;break;}
+                    if(target<0) {e.alive=false;continue;}
+                    e.x=right+member*24;member+=1;
+                    e.groupCommand.started=true;
+                    // Group commands may initialize a lower, already visited
+                    // empty slot; requested-slot allocation avoids reordering.
+                    local released=state.releasedSlots[target];state.releasedSlots[target]=false;
+                    world51ActivateEnemy(g,e,target);state.releasedSlots[target]=released;
+                }
+            } else world51ActivateEnemy(g,remaining[0],slot);
+            state.enemyCursor+=1;break;
+        }
+    }
+}
+
