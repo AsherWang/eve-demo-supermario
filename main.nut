@@ -134,6 +134,8 @@ eve_init = function() {
     if(parityIsEnabled() && "PARITY_START_WORLD" in getroottable() && PARITY_START_WORLD==5 && PARITY_START_LEVEL==2) {
         startLevel(game,5,2);initializeWorld52Parity(game);
     }
+    if(parityIsEnabled() && "PARITY_START_WORLD" in getroottable() && PARITY_START_WORLD==5 && PARITY_START_LEVEL==4)
+        startLevel(game,5,4);
     if(config.previewScenario=="world23-route") startLevel(game,2,3);
     if(config.previewScenario=="world24-route") startLevel(game,2,4);
     if(config.previewScenario=="world22-route") startLevel(game,2,2);

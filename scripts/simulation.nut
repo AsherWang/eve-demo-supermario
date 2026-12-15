@@ -768,7 +768,7 @@ function movePlayerY(g, p, dt, fallingOrStationary = false) {
             p.vy = 0.0;
             p.headCollision = true;
             if(g.romBackgroundCollision && (tile==TILE_SOLID || tile==TILE_GROUND ||
-                (isWorld43(g) && tile==TILE_USED))) {
+                ((isWorld43(g) || isWorld54(g)) && tile==TILE_USED))) {
                 // SolidOrClimb sets +1 rather than PlayerHeadCollision's 0.
                 p.headCollisionSpeed=1;
                 parityRecordEvent(g,"gameplay","block_hit",
