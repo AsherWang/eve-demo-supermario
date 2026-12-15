@@ -21,6 +21,7 @@ local g=createGame();startLevel(g,5,1);initializeWorld51Parity(g);parityInitiali
 for(local frame=0;frame<PARITY_FRAME_MASKS.len();frame+=1) {
  g.parity.frame=frame;parityAdvanceOneFrame(g);
  print("STATE "+parityStateJson(g,frame)+"\\n");
+ foreach(plant in g.plants) if(plant.active) print("PLANT "+frame+","+plant.slot+","+plant.x+","+plant.y+","+plant.timer+"\\n");
  print("BRANCH {\\"frame\\":"+frame+",\\"area\\":\\""+g.area+"\\",\\"state\\":\\""+g.state+
  "\\",\\"x\\":"+g.player.x+",\\"y\\":"+g.player.y+",\\"dead\\":"+(g.player.dead?"true":"false")+
  ",\\"lives\\":"+g.lives+",\\"vines\\":"+g.world51.vines.len()+"}\\n");

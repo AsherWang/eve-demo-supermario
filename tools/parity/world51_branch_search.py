@@ -100,7 +100,7 @@ if(found!=null) {
     replacements['FOLLOWUP']='1600' if args.goal=='entry' else '0'
     if args.target_x is not None:replacements['TARGET_X']=str(args.target_x)
     if args.target_y is not None:replacements['TARGET_Y']=str(args.target_y)
-    if args.goal=='waypoint':replacements['GOAL']='p.x>='+replacements['TARGET_X']+' && p.grounded'
+    if args.goal=='waypoint':replacements['GOAL']='p.x>='+replacements['TARGET_X']+' && p.grounded && abs(p.y-('+replacements['TARGET_Y']+'))<1'
     # The inner stepping loop also needs the player's local name.
     code=code.replace('advance(g,mask);path.append(mask);\n    if', 'advance(g,mask);path.append(mask);local p=g.player;\n    if')
     for key,value in replacements.items():code=code.replace(key,value)
@@ -117,4 +117,3 @@ if(found!=null) {
     (out/'movie.json').write_text(json.dumps(movie_from_masks(rows[-1],args.target),indent=2)+'\n',encoding='utf-8',newline='\n')
 
 if __name__=='__main__':main()
-

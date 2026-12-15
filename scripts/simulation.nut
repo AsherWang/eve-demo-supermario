@@ -709,7 +709,7 @@ function movePlayerX(g, p, dt) {
 
 function movePlayerY(g, p, dt, fallingOrStationary = false) {
     local nextY = p.y + p.vy * dt;
-    if(isWorld42(g)) p.world42CollisionY <- nextY;
+    if(isWorld42(g) || isWorld51(g)) p.world42CollisionY <- nextY;
     p.grounded = false;
     p.headCollision = false;
     p.headCollisionSpeed = 0;
@@ -1271,7 +1271,7 @@ function updatePlayer(g, dt) {
     p.nesXScroll = (springActive?world21SpringControl(g):deltaX) + pendingPlatformXScroll;
     p.vx = deltaX / dt;
     movePlayerX(g, p, dt);
-    if(isWorld42(g)) {
+    if(isWorld42(g) || isWorld51(g)) {
         // BoundingBoxCore precedes PlayerBGCollision in PlayerCtrlRoutine.
         p.world42CollisionX <- p.x;p.world42CollisionY <- p.y;
     }
