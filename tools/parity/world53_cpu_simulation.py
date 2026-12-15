@@ -43,6 +43,7 @@ for(local frame=0;frame<PARITY_FRAME_MASKS.len();frame+=1) {
         }
         foreach(e in g.world13Bullets) if(e.active) {actors+=sep+"["+e.slot+",8,"+floor(e.x)+","+floor(e.y)+"]";sep=",";}
         foreach(e in g.platforms) if(e.awake && !e.retired) {actors+=sep+"["+e.slot+","+e.id+","+floor(e.x)+","+floor(e.y)+"]";sep=",";}
+        foreach(e in g.world53.controllers) {actors+=sep+"["+e.slot+",23,"+e.x+","+e.y+"]";sep=",";}
         print("ACTORS ["+frame+",["+actors+"]]\\n");
     }
     g.parity.awaitingCapture=false;
