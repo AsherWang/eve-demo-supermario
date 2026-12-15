@@ -1,0 +1,47 @@
+{
+  "schema": "world52-route-matrix-v1",
+  "main": {
+    "pointer": 49,
+    "address": "0xaa94",
+    "goal_column": 200,
+    "destination": [
+      5,
+      3
+    ]
+  },
+  "branches": [
+    {
+      "name": "water",
+      "trigger": {
+        "kind": "down-pipe",
+        "column": 55,
+        "row": 10
+      },
+      "pointer": 0,
+      "address": "0xae08",
+      "entry_page": 0,
+      "return_pointer": 49,
+      "return_page": 7
+    },
+    {
+      "name": "sky",
+      "trigger": {
+        "kind": "vine-brick",
+        "column": 85,
+        "row": 5
+      },
+      "pointer": 43,
+      "address": "0xa87c",
+      "entry_page": 0,
+      "return_pointer": 49,
+      "return_page": 8
+    }
+  ],
+  "required_routes": [
+    "main",
+    "water",
+    "sky"
+  ],
+  "topology_note": "The water return is page 7, beyond the vine at column 85. Each bonus has a separate normal-entrance complete route to 5-3. Link command columns are not physical entrances.",
+  "strict_accepted": false
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "world52-entry-dependency-evidence-v1",
+  "scope": "120-frame normal entrance diagnostic only; not whole-course acceptance",
+  "whole_level_accepted": false,
+  "normal_destination": [
+    5,
+    2
+  ],
+  "movie_sha256": "4ad6699811df6f611f9abae2034405e774d9fed45c0d9e0a67e3d02e9a0e52c7",
+  "frozen_manifest_sha256": "4fb7540d3c65ae5691a070cf9063377197e9d03bf1e600af43417750f61440b2",
+  "evidence_directory": "C:\\Users\\ash\\.codex\\worktrees\\world52-development\\super-mario\\local-parity\\world52-entry-strict-001",
+  "six_gates": {
+    "artifacts": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "frames": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "states": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "events": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "apu": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "audio": {
+      "passed": true,
+      "exit_code": 0
+    }
+  },
+  "report_sha256": {
+    "apu-report.json": "d82b3979f5ead43a1fd3c5afe7d034064ad8526fb71481beadc42fb3498e6499",
+    "artifact-report.json": "0e0627992ccbd776b6f55aadafbd7ab328da55e5675d7af91f5069826b0c93ae",
+    "audio-report.json": "cd5291bc69bf7cb0ec7f49e00c64da6ee1e1632e77a3d624e65510d2c6f12de4",
+    "event-report.json": "500d8a533c6a34459400e6c0094eb6835ad36d8da084eef480f650e69d468fd1",
+    "report.json": "e256d2a1b74414e5553c57e456d34887af592b3f58169041c6498405430b8cc9",
+    "state-report.json": "50e9b8cac6ee0e23d1b62ebe2e98f9824b364db882a66e867a1a4c54425b12f9",
+    "summary.json": "3ae3902f7bdc2e352b485f47e7bc94989b3a6079ded3fa97b25a79b27d37df97"
+  }
+}

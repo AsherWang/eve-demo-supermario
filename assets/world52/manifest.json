@@ -1,0 +1,118 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "palette": [
+    34,
+    48,
+    0,
+    16,
+    15,
+    54,
+    23,
+    15,
+    15,
+    48,
+    33,
+    15,
+    15,
+    39,
+    23,
+    15,
+    15,
+    22,
+    39,
+    24,
+    15,
+    26,
+    48,
+    39,
+    15,
+    22,
+    48,
+    39,
+    15,
+    15,
+    54,
+    23
+  ],
+  "areas": [
+    {
+      "name": "main",
+      "area_pointer": 49,
+      "streams": {
+        "area": {
+          "address": "0xaa92",
+          "length": 115,
+          "sha256": "0b35e8e4bdcfe8291c32ad5b4d03fec7c004703aa3f8046cb169b77c95e0a368"
+        },
+        "enemies": {
+          "address": "0xa035",
+          "length": 43,
+          "sha256": "1c925d9289183d70844a6a213e005d54dc9b982ec5a58f7d86ba39e39fbede43"
+        }
+      },
+      "links": [
+        {
+          "offset": 2,
+          "column": 26,
+          "destination": 0,
+          "entrance_page": 0
+        },
+        {
+          "offset": 15,
+          "column": 84,
+          "destination": 43,
+          "entrance_page": 0
+        }
+      ]
+    },
+    {
+      "name": "water",
+      "area_pointer": 0,
+      "streams": {
+        "area": {
+          "address": "0xae06",
+          "length": 63,
+          "sha256": "977d298c18f9d8789cc90b0ce1d147ea3b0c1b401cf88cb72a753c060444ea90"
+        },
+        "enemies": {
+          "address": "0xa160",
+          "length": 17,
+          "sha256": "8667a3070bc6653079485e10f189ee86ee8b99c8fcb28237e29cb6a4caffa337"
+        }
+      },
+      "links": [
+        {
+          "offset": 6,
+          "column": 30,
+          "destination": 49,
+          "entrance_page": 7
+        }
+      ]
+    },
+    {
+      "name": "sky",
+      "area_pointer": 43,
+      "streams": {
+        "area": {
+          "address": "0xa87a",
+          "length": 21,
+          "sha256": "0db8ddb65f8ef5aeccc23b916a97689a3ca0c5b8b6e827728fa5813e948b9963"
+        },
+        "enemies": {
+          "address": "0x9fa0",
+          "length": 9,
+          "sha256": "e047beeb2f7be842bb926b9aeaaee82af1e46273d2787fb71756a02427b2fd30"
+        }
+      },
+      "links": [
+        {
+          "offset": 5,
+          "column": 16,
+          "destination": 49,
+          "entrance_page": 8
+        }
+      ]
+    }
+  ],
+  "strict_accepted": false
+}
