@@ -38,6 +38,7 @@ dofile("scripts/world32.nut");
 dofile("scripts/world33.nut");
 dofile("scripts/world34.nut");
 dofile("scripts/lakitu.nut");
+dofile("scripts/cannons.nut");
 dofile("scripts/world41.nut");
 dofile("scripts/world42.nut");
 dofile("scripts/world42_transition.nut");

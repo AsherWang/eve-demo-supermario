@@ -559,7 +559,7 @@ function bumpEnemiesAbove(g, tx, ty) {
         if (enemy.x + enemy.width <= blockX || enemy.x >= blockX + TILE_SIZE)
             continue;
         if (feet < blockTop - 5.0 || feet > blockTop + 4.0) continue;
-        if(enemy.kind=="lakitu") continue;
+        if(enemy.kind=="lakitu" || isCannonBullet(enemy)) continue;
         if(enemy.kind=="spiny") {defeatLakituEnemy(g,enemy,"block");continue;}
         if(enemy.kind=="hammerBro") {
             if(enemy.awake) defeatHammerBro(g,enemy,"block");
@@ -1743,6 +1743,7 @@ function updateFireballs(g, dt) {
             projectileTargets.sort(function(a,b) {return b.slot-a.slot;});
         }
         foreach (enemy in projectileTargets) {
+            if(isCannonBullet(enemy)) {collideCannonFireball(g,enemy,fireball);continue;}
             if(enemy.kind=="hammerBro") continue;
             if(enemy.kind=="lakitu" || enemy.kind=="spiny") {
                 // ROM checks all five slots even after setting explosion d7.
@@ -2079,7 +2080,7 @@ function updateShellEnemyCollisions(g) {
             local secondMoving = second.kind == "koopa" &&
                 second.state == "shellMoving";
             if (!firstMoving && !secondMoving) continue;
-            if(first.kind=="lakitu" || second.kind=="lakitu") continue;
+            if(first.kind=="lakitu" || second.kind=="lakitu" || isCannonBullet(first) || isCannonBullet(second)) continue;
             if (first.state == "defeated" || first.state == "flipped" ||
                 second.state == "defeated" || second.state == "flipped")
                 continue;
@@ -2195,6 +2196,7 @@ function allocateEnemySlot(g, enemy, requestedSlot=-1) {
 }
 
 function releaseEnemySlot(enemy,g=null) {
+    if(g!=null) rememberCannonSlotMotion(g,enemy);
     if(g!=null) rememberWorld21EnemyMotion(g,enemy);
     enemy.slot = -1;
     enemy.enemyCollisionMask = 0;
@@ -2206,7 +2208,7 @@ function updateNormalEnemyCollisions(g, actor = null) {
     for (local firstIndex = 0; firstIndex < g.goombas.len(); firstIndex += 1) {
         local first = g.goombas[firstIndex];
         if (actor != null && first != actor) continue;
-        if(first.kind=="hammerBro" || first.kind=="lakitu") continue;
+        if(first.kind=="hammerBro" || first.kind=="lakitu" || isCannonBullet(first)) continue;
         if (!first.awake || !first.alive || first.slot < 0 ||
             first.state == "flipped") continue;
         // GetEnemyBoundBox moves a fully offscreen actor's box to $ff, and
@@ -2215,7 +2217,7 @@ function updateNormalEnemyCollisions(g, actor = null) {
             first.x >= g.cameraX + LOGICAL_WIDTH) continue;
         for (local secondIndex = 0; secondIndex < (actor == null ? firstIndex : g.goombas.len()); secondIndex += 1) {
             local second = g.goombas[secondIndex];
-            if(second.kind=="hammerBro" || second.kind=="lakitu") continue;
+            if(second.kind=="hammerBro" || second.kind=="lakitu" || isCannonBullet(second)) continue;
             if (actor != null && second.slot >= first.slot) continue;
             if (!second.awake || !second.alive || second.slot < 0 ||
                 second.state == "flipped") continue;
@@ -2292,6 +2294,7 @@ function updateGoombas(g, dt) {
 }
 
 function updateGoombasFrame(g, dt) {
+    rememberCannonSlots(g);
     if(usesGroundObjectRuntime(g)) groundObjectState(g).releasedSlots <- [false,false,false,false,false];
     local p = g.player;
     // Enemy stream parsing follows ScrollHandler in the original frame.  Use
@@ -2312,7 +2315,7 @@ function updateGoombasFrame(g, dt) {
     if("lakitu" in g && isLakituArea(g) && g.lakitu.enemyPass!=null)
         enemyPass=g.lakitu.enemyPass(g,projectedCameraX);
     foreach (e in enemyPass) {
-        if (!e.alive) continue;
+        if (!e.alive || isCannonBullet(e)) continue;
         if(e.kind=="lakitu" || e.kind=="spiny") {
             if(e.awake) stepLakituEnemy(g,e,projectedCameraX);
             continue;
@@ -2733,6 +2736,7 @@ function updateVramAreaParserScheduler(g) {
     }
     g.vramAreaParserTask -= 1;
     local completedTask = g.vramAreaParserTask;
+    parseCannonColumn(g,completedTask);
     if(isWorld22Water(g)) parseWorld22AreaColumn(g,completedTask);
     if(isWorld42(g)) world42ParseAreaColumn(g,completedTask);
     if(isWorld54(g)) parseWorld54AreaColumn(g,completedTask);
@@ -3455,6 +3459,7 @@ function preparePlayerPresentation(g) {
 }
 
 function simulateFixed(g, dt) {
+    if(isWorld51(g) && "cannons" in g) hammerBrosAdvanceRandom(g.cannons.random);
     if(isWarpDestinationEntry(g) && "warpEntryRandom" in g) hammerBrosAdvanceRandom(g.warpEntryRandom);
     if(isWorld52(g) && "world52Random" in g) hammerBrosAdvanceRandom(g.world52Random);
     if(isWorld31(g) && "world31Random" in g) hammerBrosAdvanceRandom(g.world31Random);
@@ -3614,6 +3619,7 @@ function simulateFixed(g, dt) {
        g.player.runningTimer>0) g.player.runningTimer-=1;
     if(!freezeIntervalTimers && !freezeWorld21Death && g.player.transformFrames<=0 && "lakitu" in g)
         tickLakituTimer(g);
+    if(!freezeIntervalTimers && !freezeWorld21Death) tickCannonFrameTimers(g);
     if (!freezeIntervalTimers && !freezeWorld21Death) {
         g.intervalTimerControl -= 1;
         if (g.intervalTimerControl < 0) {
@@ -3705,6 +3711,10 @@ function simulateFixed(g, dt) {
     } else if(usesGroundObjectRuntime(g) && g.state=="gameOver") {
         updateWorld21GameOver(g);
     }
+    if(isCannonArea(g) && (animationState=="playing" || animationState=="pipeDown" ||
+       animationState=="pipeSide" || animationState=="pipeUp" || animationState=="endLevel" ||
+       animationState=="flagSlide" || animationState=="autoWalk" || animationState=="areaExitEntrance"))
+        processCannons(g);
     // Entrance handlers may select normal control during this same frame.
     // RunGameTimer therefore observes the expired control slot immediately,
     // as seen at underground-entry, pipe-exit, and death-respawn boundaries.
@@ -3727,6 +3737,7 @@ function simulateFixed(g, dt) {
     // Together with the capture adapter's one-frame presentation latency, the
     // three-stage queue reproduces the state visible in the prepared OAM.
     foreach (enemy in g.goombas) {
+        if(isCannonBullet(enemy)) {enemy.displayBehind=enemy.preparedBehind;enemy.preparedBehind=enemy.previousBehind;}
         enemy.displayState = enemy.preparedState;
         enemy.preparedState = enemy.queuedState;
         enemy.queuedState = enemy.state;

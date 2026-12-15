@@ -830,6 +830,7 @@ function drawFireballs(g) {
 }
 
 function drawEnemy(g, e) {
+    if(isCannonBullet(e)) {drawCannonBullet(g,e);return;}
     if(isWarpEntryBeetle(e)) {drawWarpEntryBeetle(g,e);return;}
     if(e.kind=="lakitu" || e.kind=="spiny") {drawLakituEnemy(g,e);return;}
     if(e.kind=="hammerBro") {drawHammerBro(g,e);return;}
