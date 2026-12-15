@@ -1,0 +1,128 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "routines": {
+    "move_lakitu": 53032,
+    "spawn": 50084,
+    "render": 59517,
+    "normal_move": 51831,
+    "background": 57281,
+    "offscreen": 54906,
+    "offscreen_bits": 61871,
+    "relative": 61778,
+    "bbox": 57923,
+    "enemies_collision": 55859,
+    "player_collision": 55379,
+    "cannons": 47548
+  },
+  "oam": {
+    "1": [
+      [
+        79,
+        252,
+        3,
+        64
+      ],
+      [
+        79,
+        252,
+        3,
+        72
+      ],
+      [
+        87,
+        232,
+        3,
+        64
+      ],
+      [
+        87,
+        231,
+        3,
+        72
+      ],
+      [
+        95,
+        234,
+        3,
+        64
+      ],
+      [
+        95,
+        233,
+        3,
+        72
+      ]
+    ],
+    "2": [
+      [
+        79,
+        252,
+        67,
+        64
+      ],
+      [
+        79,
+        252,
+        67,
+        72
+      ],
+      [
+        87,
+        231,
+        67,
+        64
+      ],
+      [
+        87,
+        232,
+        67,
+        72
+      ],
+      [
+        95,
+        233,
+        67,
+        64
+      ],
+      [
+        95,
+        234,
+        67,
+        72
+      ]
+    ]
+  },
+  "palettes": [
+    [
+      15,
+      22,
+      39,
+      24
+    ],
+    [
+      15,
+      26,
+      48,
+      39
+    ],
+    [
+      15,
+      22,
+      48,
+      39
+    ],
+    [
+      15,
+      15,
+      54,
+      23
+    ]
+  ],
+  "sources": [
+    "game/objects/dynamic.asm",
+    "game/level/terrain_objects.asm",
+    "game/collisions/actors.asm",
+    "rendering/actors/enemies.asm"
+  ],
+  "engine": "py65 MPU6502; original ROM routines and CHR"
+}
