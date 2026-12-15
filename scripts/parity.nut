@@ -249,8 +249,8 @@ function parityStateJson(g, frame) {
     } else if (g.state == "flagSlide") {
         engineSubroutine = 4;
     }
-    if(isWorld24(g) || isWorld34(g) || isWorld44(g)) {
-        local mode=isWorld44(g)?world44RomMode(g):isWorld34(g)?world34RomMode(g):world24RomMode(g);
+    if(isWorld24(g) || isWorld34(g) || isWorld44(g) || isWorld54(g)) {
+        local mode=isWorld54(g)?world54RomMode(g):isWorld44(g)?world44RomMode(g):isWorld34(g)?world34RomMode(g):world24RomMode(g);
         if(mode!=null) {operMode=mode.oper_mode;operModeTask=mode.oper_mode_task;engineSubroutine=mode.game_engine_subroutine;}
     }
     local world22Tasks=hasPipeAreaTasks(g);
@@ -311,7 +311,7 @@ function parityStateJson(g, frame) {
         ",\"control\":" + p.playerAnimCtrl +
         ",\"prepared_frame\":" + p.animationFrame +
         ",\"display_frame\":" + p.displayAnimationFrame + "}" +
-        ",\"camera_x\":" + (isWorld44(g)?(g.cameraX.tointeger()&65535):g.cameraX) +
+        ",\"camera_x\":" + (isWorld54(g)?(g.cameraX.tointeger()&65535):isWorld44(g)?(g.cameraX.tointeger()&65535):g.cameraX) +
         ",\"display_camera_x\":" + g.displayCameraX +
         ",\"previous_scroll_amount\":" + g.previousScrollAmount +
         ",\"frame_counter\":" + ((g.nesFrameCounter + (world22Tasks || (g.state=="nextStageLoad" && g.stageLoadFrames<=1 && g.world==2 && "loadingRenderLevel" in g && g.loadingRenderLevel==2)?0:255)) & 0xFF) +
