@@ -3392,7 +3392,7 @@ function updateNextStageLoad(g) {
         if(isWorld42(g)) {finishWorld42NextStageLoad(g,frameCounter);return;}
         g.time += 1; // InitializeGameTimer uses the selected stage's time limit.
         g.displayTime = g.time;
-        if(isWorld32(g) || isWorld51(g) || isWorld52(g) || isWarpDestinationEntry(g)) {
+        if(isWorld32(g) || isWorld51(g) || isWorld52(g) || isWorld53(g) || isWarpDestinationEntry(g)) {
             // InitializeGame and PlayerEntrance still dispatch enemy slots.
             // The first pass admits the Koopa before normal input resumes.
             local counter=g.nesFrameCounter;g.nesFrameCounter=(counter+255)&255;
@@ -3405,7 +3405,7 @@ function updateNextStageLoad(g) {
         g.time -= 1;
         g.displayTime = g.time;
         g.gameTimerControl = 24;
-        if(isWorld32(g) || isWorld51(g) || isWorld52(g) || isWarpDestinationEntry(g)) {
+        if(isWorld32(g) || isWorld51(g) || isWorld52(g) || isWorld53(g) || isWarpDestinationEntry(g)) {
             local counter=g.nesFrameCounter;g.nesFrameCounter=(counter+255)&255;
             updateGoombas(g,FIXED_DT);g.nesFrameCounter=counter;
         }
@@ -3465,7 +3465,7 @@ function simulateFixed(g, dt) {
     if(isWorld31(g) && "world31Random" in g) hammerBrosAdvanceRandom(g.world31Random);
     // NMI's LFSR continues through pipes, TimerControl and loading screens.
     if(isWorld41(g)) hammerBrosAdvanceRandom(world41SharedRandom(g));
-    if(isWorld53(g) && "world53" in g) hammerBrosAdvanceRandom(g.world53.random);
+    if(isWorld53(g)) advanceWorld53Random(g);
     if(isWorld22(g) || g.world==3 || isWorld43(g)) {
         g.displayFireworks <- [];foreach(burst in g.fireworks) g.displayFireworks.append(clone burst);
     }
