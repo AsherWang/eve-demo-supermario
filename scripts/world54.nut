@@ -153,7 +153,7 @@ function world54ParseCastleObjects(g) {
                 x = unit * 16.0 + 4.0, y = row * 16.0 + 4.0,
                 length = longBar ? 12 : 6,
                 spinLow = 0, spinHigh = 0, drawSpinHigh=0,
-                awake = false, retired = false, slot = -1,
+                awake = false, retired = false, slot = -1, duplicateSlot=-1,
                 spinSpeed = WORLD54_FIREBAR_SPEED[id - 0x1B],
                 spinDirection = WORLD54_FIREBAR_DIRECTION[id - 0x1B]
             });
@@ -425,7 +425,9 @@ function updateWorld54Actors(g) {
     foreach(bar in w.firebars) {
         if(bar.retired) continue;
         if(bar.awake && bar.x<actorCamera-73.0) {
-            w.firebarSlots[bar.slot]=null;bar.retired=true;continue;
+            w.firebarSlots[bar.slot]=null;
+            if(bar.duplicateSlot>=0) w.firebarSlots[bar.duplicateSlot]=null;
+            bar.retired=true;continue;
         }
         if(!bar.awake) {
             if((g.vramAreaParserTask&7)==7) continue;
@@ -439,6 +441,9 @@ function updateWorld54Actors(g) {
             // slots retain their previous high byte, including offscreen phase.
             bar.spinHigh=w.firebarSlotHigh[slot];bar.drawSpinHigh=bar.spinHigh;
             w.firebarSlots[slot]=bar;
+            if(bar.id==0x1f) for(local other=0;other<5;other+=1) if(w.firebarSlots[other]==null) {
+                bar.duplicateSlot=other;w.firebarSlots[other]=bar;break;
+            }
             continue;
         }
         if(bar.x<=actorCamera || bar.x>actorCamera+255.0) continue;
@@ -536,7 +541,7 @@ function updateWorld54Actors(g) {
                 b.fireTimer = 32;
                 b.bodyControls = world54ToggleBit(b.bodyControls, 0x80);
                 if((b.bodyControls & 0x80) == 0) {
-                    b.fireTimer = world54NextFlameTimer(b);
+                    b.fireTimer = world54NextFlameTimer(b)-16;
                     world54SpawnBowserFlame(g);
                 }
             }
@@ -805,7 +810,7 @@ function drawWorld54Actors(g, behind) {
         local drawBar=clone bar;drawBar.spinHigh=bar.drawSpinHigh;
         for(local index = 0; index < bar.length; index += 1) {
             local point = world54FirebarPoint(drawBar, index);
-            oamBase=world54OamOffset(g,bar.slot)+index*4;
+            oamBase=index>=6 && bar.duplicateSlot>=0?world54OamOffset(g,bar.duplicateSlot)+(index-6)*4:world54OamOffset(g,bar.slot)+index*4;
             // Firebar coordinates permit x=0; unlike GetXOffscreenBits,
             // the source rejects wrapped segments by their distance from the pivot.
             local screenX=point.x-visualCameraX(g);
