@@ -834,7 +834,7 @@ function drawEnemy(g, e) {
     if(isWarpEntryBeetle(e)) {drawWarpEntryBeetle(g,e);return;}
     if(e.kind=="lakitu" || e.kind=="spiny") {drawLakituEnemy(g,e);return;}
     if(e.kind=="hammerBro") {drawHammerBro(g,e);return;}
-    if(isWorld33(g) || isWorld43(g)) oamBase=world33OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
+    if(isWorld33(g) || isWorld43(g) || isWorld53(g)) oamBase=world33OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
     else if(usesGroundObjectRuntime(g)) oamBase=world21OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
     if (!e.alive && e.erasedDisplayFrames <= 0) return;
     if(usesGroundObjectRuntime(g) && !e.displayGraphicsVisible) return;
@@ -1161,7 +1161,7 @@ function drawEffects(g) {
             if(usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g)) {
                 local slot=score.owner.slot>=0?score.owner.slot:score.owner.erasedSlot;
                 if(slot>=0) {
-                    local offset=(isWorld33(g) || isWorld43(g))?world33OamOffset(g,slot):world21OamOffset(g,slot);
+                    local offset=(isWorld33(g) || isWorld43(g) || isWorld53(g))?world33OamOffset(g,slot):world21OamOffset(g,slot);
                     if(oamCollecting) {
                         oamEntries[offset] <- {y=floor(y).tointeger()};
                         oamEntries[offset+4] <- {y=floor(y).tointeger()};
