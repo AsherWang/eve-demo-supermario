@@ -430,7 +430,7 @@ function spawnPowerUp(g, tx, ty, kind) {
 
 function startJumpingCoin(g, tx, ty) {
     local hammerCoinSlot=-1;
-    if(isWorld31(g) && "hammerBros" in g) hammerCoinSlot=world31AllocateCoinSlot(g);
+    if((isWorld31(g) || isWorld52(g)) && "hammerBros" in g) hammerCoinSlot=isWorld52(g)?world52AllocateCoinSlot(g):world31AllocateCoinSlot(g);
     // SMB has three misc-object slots ($2a-$32).  A later block hit must not
     // overwrite an older jumping coin/floatey-number object that is still
     // active in another slot.
@@ -2308,7 +2308,7 @@ function updateGoombasFrame(g, dt) {
     if(usesGroundObjectRuntime(g)) groundObjectState(g).gfxDeathSlot <- p.dead?-1:5;
     if(!usesGroundObjectRuntime(g)) updateNormalEnemyCollisions(g);
     local scheduledWorld31=isWorld31(g) && g.area=="main" && "enemyCommands" in g.world31;
-    local enemyPass=isWorld42(g)?world42EnemyPass(g,projectedCameraX):(scheduledWorld31?world31EnemyPass(g,projectedCameraX):g.goombas);
+    local enemyPass=isWorld52(g) && g.area=="main"?world52EnemyPass(g,projectedCameraX):isWorld42(g)?world42EnemyPass(g,projectedCameraX):(scheduledWorld31?world31EnemyPass(g,projectedCameraX):g.goombas);
     if("lakitu" in g && isLakituArea(g) && g.lakitu.enemyPass!=null)
         enemyPass=g.lakitu.enemyPass(g,projectedCameraX);
     foreach (e in enemyPass) {
@@ -3071,7 +3071,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
         // (downward) Y speed.  The US ROM trace therefore reloads $04 while
         // FlagpoleSlide forces down input. ProcessPlayerAction advances
         // AnimCtrl over the exclusive upper bound $02.
-        p.playerAnimTimerSet = (isWorld31(g) || isWorld32(g) || isWorld42(g) || isWorld43(g))?world32FlagAnimationTimer(g):4;
+        p.playerAnimTimerSet = (isWorld31(g) || isWorld52(g) || isWorld32(g) || isWorld42(g) || isWorld43(g))?world32FlagAnimationTimer(g):4;
         if (p.nesYSpeed == 0) {
             p.animationFrame = -5;
             p.playerAnimCtrl = 0;
@@ -3352,9 +3352,9 @@ function updateNextStageLoad(g) {
     else if (g.stageLoadFrames == 160)
         g.vramBufferAddrCtrl = g.level==4?4:2;
     if(g.stageLoadFrames==162 && isWorld43(g)) g.vramBufferAddrCtrl=11;
-    if (g.stageLoadFrames == 161 && (isWorld31(g) || isWorld32(g) || isWorld51(g) ||
+    if (g.stageLoadFrames == 161 && (isWorld31(g) || isWorld32(g) || isWorld51(g) || isWorld52(g) ||
         (isWarpDestinationEntry(g) && g.world==7)))
-        g.vramBufferAddrCtrl=(isWorld51(g) || g.world==7)?9:10; // Alternate entrance palette packet.
+        g.vramBufferAddrCtrl=(isWorld51(g) || isWorld52(g) || g.world==7)?9:10; // Alternate entrance palette packet.
     if (g.stageLoadFrames == 164) {
         parityRecordEvent(g, "music", isWorld42(g)?"pipe_intro":(g.level==4?"castle":"overworld"));
         g.soundEvents.append("resume_music");
@@ -3386,7 +3386,7 @@ function updateNextStageLoad(g) {
         if(isWorld42(g)) {finishWorld42NextStageLoad(g,frameCounter);return;}
         g.time += 1; // InitializeGameTimer uses the selected stage's time limit.
         g.displayTime = g.time;
-        if(isWorld32(g) || isWorld51(g) || isWarpDestinationEntry(g)) {
+        if(isWorld32(g) || isWorld51(g) || isWorld52(g) || isWarpDestinationEntry(g)) {
             // InitializeGame and PlayerEntrance still dispatch enemy slots.
             // The first pass admits the Koopa before normal input resumes.
             local counter=g.nesFrameCounter;g.nesFrameCounter=(counter+255)&255;
@@ -3399,7 +3399,7 @@ function updateNextStageLoad(g) {
         g.time -= 1;
         g.displayTime = g.time;
         g.gameTimerControl = 24;
-        if(isWorld32(g) || isWorld51(g) || isWarpDestinationEntry(g)) {
+        if(isWorld32(g) || isWorld51(g) || isWorld52(g) || isWarpDestinationEntry(g)) {
             local counter=g.nesFrameCounter;g.nesFrameCounter=(counter+255)&255;
             updateGoombas(g,FIXED_DT);g.nesFrameCounter=counter;
         }
@@ -3454,6 +3454,7 @@ function preparePlayerPresentation(g) {
 
 function simulateFixed(g, dt) {
     if(isWarpDestinationEntry(g) && "warpEntryRandom" in g) hammerBrosAdvanceRandom(g.warpEntryRandom);
+    if(isWorld52(g) && "world52Random" in g) hammerBrosAdvanceRandom(g.world52Random);
     if(isWorld31(g) && "world31Random" in g) hammerBrosAdvanceRandom(g.world31Random);
     // NMI's LFSR continues through pipes, TimerControl and loading screens.
     if(isWorld41(g)) hammerBrosAdvanceRandom(world41SharedRandom(g));

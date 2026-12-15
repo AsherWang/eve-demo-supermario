@@ -1,13 +1,13 @@
 // NTSC SMB ID $05. Explicit opt-in; no fixture or ROM dependency at runtime.
 function isHammerBrosArea(g) {
-    return g.world==3 && g.level==1 && g.area=="main" && "hammerBros" in g && g.hammerBros.enabled;
+    return (isWorld31(g) || isWorld52(g)) && g.area=="main" && "hammerBros" in g && g.hammerBros.enabled;
 }
 
 function initializeHammerBros(g, enemyStream) {
     // Remove only actors owned by an earlier initialization of this module.
     for(local i=g.goombas.len()-1;i>=0;i-=1)
         if(g.goombas[i].kind=="hammerBro") g.goombas.remove(i);
-    g.hammerBros <- {enabled=g.world==3 && g.level==1, enemies=[],
+    g.hammerBros <- {enabled=(isWorld31(g) || isWorld52(g)), enemies=[],
         hammers=array(9,null), random=[0xa5,0,0,0,0,0,0],
         externalRandom=false, hard=false, miscAvailable=null, oamOffset=null,
         integrated=false, preparedHammers=[], displayHammers=[]};
@@ -184,7 +184,7 @@ function stepHammerBro(g,e,cameraX=null) {
         e.displayX=e.x;e.displayY=e.y;e.displayFacing=e.facing;
         e.displayGfxFrame=e.previousGfxFrame;
     } else if(e.slot>=0) {
-        g.world31.slotXFractions[e.slot]=e.xForce/256.0;
+        groundObjectState(g).slotXFractions[e.slot]=e.xForce/256.0;
         rememberWorld21EnemyMotion(g,e);
     }
     // Hammer Bro and Piranha share the carry-sensitive left bound.

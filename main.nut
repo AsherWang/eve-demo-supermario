@@ -45,6 +45,7 @@ dofile("scripts/world43.nut");
 dofile("scripts/world44.nut");
 dofile("scripts/world44_entry51.nut");
 dofile("scripts/warp_entries.nut");
+dofile("scripts/world52.nut");
 dofile("scripts/title.nut");
 dofile("scripts/level_data.nut");
 dofile("scripts/levels.nut");
@@ -126,6 +127,9 @@ eve_init = function() {
     }
     if(parityIsEnabled() && "PARITY_START_WORLD" in getroottable() && PARITY_START_WORLD==5 && PARITY_START_LEVEL==1) {
         startLevel(game,5,1);initializeWorld51Parity(game);
+    }
+    if(parityIsEnabled() && "PARITY_START_WORLD" in getroottable() && PARITY_START_WORLD==5 && PARITY_START_LEVEL==2) {
+        startLevel(game,5,2);initializeWorld52Parity(game);
     }
     if(config.previewScenario=="world23-route") startLevel(game,2,3);
     if(config.previewScenario=="world24-route") startLevel(game,2,4);

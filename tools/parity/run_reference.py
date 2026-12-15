@@ -207,6 +207,9 @@ def run_command(command: list[str], stdout_path: Path, stderr_path: Path) -> tup
 
 
 def build_movie_origin_lua(movie: dict) -> str:
+    if movie.get("world", 1)==5 and movie.get("level")==2:
+        from world52_reference import build_world52_origin_lua
+        return build_world52_origin_lua()
     # Reference support may precede runtime support; run_actual keeps its
     # own strict stage gate and must never silently replay 2-2 as 2-1.
     if (type(movie.get("world")) is int and type(movie.get("level")) is int
