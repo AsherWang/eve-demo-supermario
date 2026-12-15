@@ -3022,7 +3022,7 @@ function updateCourseClear(g, dt) {
                 y = yPositions[index].tofloat(),
                 // The integrated clear dispatcher has already consumed the first
                 // explosion pass (ROM counter 8 -> 7) when this is queued.
-                frames = (isWorld22(g) || g.world==3 || isWorld43(g))?23:24
+                frames = (isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g))?23:24
             });
             g.fireworkSpawnFrames = 32;
             // The star flag sees the exhausted counter on the next pass.
@@ -3157,7 +3157,7 @@ function updateFireworks(g, dt) {
         if (g.fireworks[i].frames <= 0) {
             g.fireworks.remove(i);
             g.score += 500;
-            if(isWorld22(g) || g.world==3 || isWorld43(g)) g.queuedScore=g.score;
+            if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g)) g.queuedScore=g.score;
             emitSound(g, "blast");
         }
     }

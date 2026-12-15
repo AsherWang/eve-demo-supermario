@@ -57,7 +57,8 @@ def main():
         with capture_lock('world44-reference',wait_seconds=1800):
             result=subprocess.run(command,cwd=runtime,env=env)
     else:
-        command=[sys.executable,str(runtime/'tools/parity/run_case.py'),'--rom',str(args.rom.resolve()),'--movie',str(movie),'--artifacts',str(out/'artifacts'),'--actual-timeout',str(args.timeout)]
+        runner="import sys;sys.path.insert(0,'tools/parity');import run_case;from world23_capture_lock import capture_lock\nwith capture_lock('strict-six-gate-case',wait_seconds=1800):\n raise SystemExit(run_case.main())"
+        command=[sys.executable,'-c',runner,'--rom',str(args.rom.resolve()),'--movie',str(movie),'--artifacts',str(out/'artifacts'),'--actual-timeout',str(args.timeout)]
         result=subprocess.run(command,cwd=runtime,env=env)
     (out/'command.json').write_text(json.dumps(command,indent=2)+'\n',encoding='utf-8',newline='\n')
     return result.returncode
