@@ -1,13 +1,14 @@
-// Authentic World 5-1 entrance dependency for the World 4-4 ending.
-// The remaining course and bonus routes are not implemented here; this is only
-// the authentic entrance dependency for a completed World 4-4 transition.
+// World 5-1 course and underground bonus; strict acceptance tracked separately.
 dofile("scripts/generated/world44_entry51_data.nut");
-dofile("scripts/generated/world44_entry51_map.nut");
+dofile("scripts/generated/world51_map.nut");
+dofile("scripts/generated/world51_branch_maps.nut");
 function isWorld51(g) {return g.world==5 && g.level==1 && !isWorld42(g);}
 function world51LevelDescriptor() {
     return {world=5,level=1,stage="world51",metatiles=ROM_WORLD_5_1_METATILES,
         blocks=ROM_WORLD_5_1_BLOCKS,enemies=ROM_WORLD_5_1_ENEMIES,
-        entry={x=40,y=176},goal={flagColumn=10000,castleColumn=10004},time=300,groundObjectRuntime=true,checkpoint={cameraThreshold=100000,page=0}};
+        entry={x=40,y=176},goal={flagColumn=199,castleColumn=203},time=300,groundObjectRuntime=true,checkpoint={cameraThreshold=1536,page=6},
+        undergroundMetatiles=ROM_WORLD_5_1_UNDERGROUND_METATILES,undergroundBlocks=ROM_WORLD_5_1_UNDERGROUND_BLOCKS,
+        undergroundEntrancePage=8,bonusPipeColumn=156,bonusPipeRow=7,bonusReturnPage=10};
 }
 function loadWorld51Assets() {
     loadWorld21Assets();
@@ -63,6 +64,13 @@ function startWorld51(g) {
 
 function world51TileTexture(g,tx,ty,tile) {
     if(ty<2 || ty>=15 || tx<0 || tx>=g.areaWidth) return null;
+    if(g.area=="underground") {
+        local x=tx-g.world51.descriptor.undergroundEntrancePage*16;
+        if(x<0 || x>=ROM_WORLD_5_1_UNDERGROUND_METATILES.len()) return null;
+        local meta=ROM_WORLD_5_1_UNDERGROUND_METATILES[x][ty-2];
+        if(meta==0 || meta==0xc2) return null;
+        return meta in assets.world12.metatiles?assets.world12.metatiles[meta]:tileTexture(g,tile);
+    }
     local meta=ROM_WORLD_5_1_METATILES[tx][ty-2];
     if(meta==0 || meta==0x24 || meta==0x25 || meta==0x5f || meta==0x60) return null;
     if(tile!=g.world51.baseTiles[tileIndex(tx,ty)]) return tileTexture(g,tile);
@@ -70,3 +78,19 @@ function world51TileTexture(g,tx,ty,tile) {
     return meta in assets.world51.metatiles?assets.world51.metatiles[meta]:null;
 }
 
+
+function initializeWorld51Parity(g) {
+    initializeWorld21Parity(g);
+    // Original cold entry admits the first walker during the three pre-control passes.
+    for(local pass=0;pass<3;pass+=1) {
+        g.nesFrameCounter=0x18+pass;updateGoombas(g,FIXED_DT);
+    }
+    foreach(e in g.goombas) if(e.awake) {
+        e.preparedX=e.previousX;e.displayX=e.previousX;
+        e.preparedY=e.previousY;e.displayY=e.previousY;
+        e.preparedHeight=e.previousHeight;e.displayHeight=e.previousHeight;
+        e.preparedGfxFrame=e.previousGfxFrame;e.displayGfxFrame=e.previousGfxFrame;
+        e.preparedGraphicsVisible=e.previousGraphicsVisible;e.displayGraphicsVisible=e.previousGraphicsVisible;
+    }
+    g.nesFrameCounter=0x1a;
+}

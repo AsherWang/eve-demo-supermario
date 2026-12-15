@@ -583,15 +583,10 @@ function drawTiles(g) {
                 if(texture!=null) worldTexture(g,texture,tx*16.0,ty*16.0,16,16);
                 continue;
             }
-            if(isWorld51(g)) {
-                local texture=world51TileTexture(g,tx,ty,tile);
-                if(texture!=null) worldTexture(g,texture,tx*16.0,ty*16.0,16,16);
-                continue;
-            }
             if(usesGroundObjectRuntime(g)) {
                 if(world21BlockRestorationPending(g,tx,ty) &&
                    !(g.bump.active && g.bump.tx==tx && g.bump.ty==ty)) continue;
-                local texture=isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,tile):isWorld42(g)?world42TileTexture(g,tx,ty,tile):isWorld41(g)?world41TileTexture(g,tx,ty,tile):isWorld31(g)?world31TileTexture(g,tx,ty,tile):(isWorld32(g)?world32TileTexture(g,tx,ty,tile):world21TileTexture(g,tx,ty,tile));
+                local texture=isWorld51(g)?world51TileTexture(g,tx,ty,tile):isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,tile):isWorld42(g)?world42TileTexture(g,tx,ty,tile):isWorld41(g)?world41TileTexture(g,tx,ty,tile):isWorld31(g)?world31TileTexture(g,tx,ty,tile):(isWorld32(g)?world32TileTexture(g,tx,ty,tile):world21TileTexture(g,tx,ty,tile));
                 local vineBump=g.bump.active && g.bump.tile==TILE_BRICK_VINE &&
                     g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1;
                 local offsetY=0.0;
@@ -602,7 +597,7 @@ function drawTiles(g) {
                 if(!vineBump && g.bump.active && g.bump.tx==tx && g.bump.ty==ty &&
                    g.bump.frame>1 && "backgroundErasePending" in g.bump &&
                    g.bump.backgroundErasePending) {
-                    local original=isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,g.bump.tile):isWorld42(g)?world42TileTexture(g,tx,ty,g.bump.tile):isWorld41(g)?world41TileTexture(g,tx,ty,g.bump.tile):isWorld31(g)?world31TileTexture(g,tx,ty,g.bump.tile):
+                    local original=isWorld51(g)?world51TileTexture(g,tx,ty,g.bump.tile):isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,g.bump.tile):isWorld42(g)?world42TileTexture(g,tx,ty,g.bump.tile):isWorld41(g)?world41TileTexture(g,tx,ty,g.bump.tile):isWorld31(g)?world31TileTexture(g,tx,ty,g.bump.tile):
                         world21TileTexture(g,tx,ty,g.bump.tile);
                     if(original!=null) worldTexture(g,original,tx*16.0,ty*16.0,16,16);
                 }
