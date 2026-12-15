@@ -52,6 +52,7 @@ function startWorld51(g) {
     state.baseTiles=clone g.tiles;
     decodeWorld11Enemies(g,descriptor.enemies);
     initializeWorld51EnemySchedule(g);
+    initializeCannons(g,world51SharedRandom(g),descriptor.metatiles);
     g.flagX=descriptor.goal.flagColumn*16.0;g.castleX=descriptor.goal.castleColumn*16.0;g.flagY=48.0;
     g.preparedFlagY=48.0;g.displayFlagY=48.0;g.castleFlagVisible=false;
     g.preparedCastleFlagY=144.0;g.displayCastleFlagY=144.0;
@@ -82,6 +83,7 @@ function world51TileTexture(g,tx,ty,tile) {
 
 function initializeWorld51Parity(g) {
     initializeWorld21Parity(g);
+    g.world51Random <- [200,173,60,102,30,210,239];g.cannons.random=g.world51Random;
     // Original cold entry admits the first walker during the three pre-control passes.
     for(local pass=0;pass<3;pass+=1) {
         g.nesFrameCounter=0x18+pass;updateGoombas(g,FIXED_DT);
@@ -175,3 +177,12 @@ function world51EnemyPass(g,camera) {
     }
 }
 
+
+function world51SharedRandom(g) {
+    if(!("world51Random" in g)) {
+        if("world44" in g) g.world51Random <- g.world44.random;
+        else if("nesRandom" in g) g.world51Random <- g.nesRandom;
+        else g.world51Random <- [0xa5,0,0,0,0,0,0];
+    }
+    return g.world51Random;
+}

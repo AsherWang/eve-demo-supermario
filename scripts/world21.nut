@@ -68,6 +68,7 @@ function initializeWorld21Parity(g) {
 }
 
 function initializeWorld21Checkpoint(g,page,entryCounter=null) {
+    if(isWorld51(g)) initializeCannons(g,world51SharedRandom(g),ROM_WORLD_5_1_METATILES,page*16);
     if(isWorld41(g)) resetWorld41EnemyArea(g);
     g.cameraX=page*256.0;g.displayCameraX=g.cameraX;
     resetPlayerForArea(g,page*256+40,176);g.player.grounded=true;
@@ -207,6 +208,7 @@ function tryWorld21BonusPipe(g) {
 }
 
 function loadWorld21Underground(g) {
+    if(isWorld51(g) && "cannons" in g) g.cannons.enabled=false;
     if(isWorld31(g)) deactivateWorld31HammerBros(g);
     saveMainArea(g);
     g[groundObjectStateKey(g)].savedActors <- {plants=g.plants,checkpoint=g.checkpointPage};

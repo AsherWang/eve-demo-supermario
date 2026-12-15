@@ -726,6 +726,10 @@ function movePlayerY(g, p, dt, fallingOrStationary = false) {
         local footXs = [p.x + 3.0, p.x + 12.0];
         foreach (footX in footXs) {
             local tx = floor(footX / TILE_SIZE).tointeger();
+            local footTile=getTile(g,tx,ty);
+            // The ROM selects the first nonzero foot metatile before testing
+            // invisibility; a hidden left block suppresses the right floor sample.
+            if(g.romBackgroundCollision && (footTile==TILE_HIDDEN_ONEUP || footTile==TILE_HIDDEN_COIN)) break;
             if (isSolidAt(g, tx, ty)) {
                 // PlayerBGCollision only lands when the low nibble of the
                 // sprite Y is below five.  A deeper foot hit is tail-called
@@ -838,6 +842,10 @@ function handlePlayerBackgroundSides(g, p) {
                    ty>=g.world12SidePipeBottomRow-1 &&
                    ty<=g.world12SidePipeBottomRow) return;
                 if(world21AnimatedSpringTile(g,tx,ty)) continue;
+                local sideTile=getTile(g,tx,ty);
+                // A hidden metatile terminates DoPlayerSideCheck, including
+                // the opposite-side probe; it is not an empty sample.
+                if(sideTile==TILE_HIDDEN_ONEUP || sideTile==TILE_HIDDEN_COIN) return;
                 if(isSolidAt(g,tx,ty)) {
                     impedePlayerMove(g,p,side==0?2:1);
                     return;
@@ -894,6 +902,8 @@ function playerHasFootSupport(g, p) {
     local footXs = [p.x + 3.0, p.x + 12.0];
     foreach (footX in footXs) {
         local tx = floor(footX / TILE_SIZE).tointeger();
+        local footTile=getTile(g,tx,ty);
+        if(g.romBackgroundCollision && (footTile==TILE_HIDDEN_ONEUP || footTile==TILE_HIDDEN_COIN)) return false;
         if (isSolidAt(g, tx, ty)) return true;
     }
     return false;
