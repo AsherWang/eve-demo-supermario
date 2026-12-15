@@ -1,6 +1,9 @@
 // World 5-3 uses GroundArea7 with SecondaryHardMode enabled.
 function isWorld53(g) {return g.world==5 && g.level==3;}
-function loadWorld53Assets() {loadWorld13Assets();}
+function loadWorld53Assets() {
+    loadWorld13Assets();if("world53" in assets) return;
+    assets.world53 <- {platform=loadTexture("assets/world53/platform.png")};
+}
 function decodeWorld53Enemies(g) {
     local data=ROM_WORLD_1_3_ENEMIES,page=0,cursor=0;
     local horizontalPlatformCount=0;
@@ -56,7 +59,7 @@ function decodeWorld53Enemies(g) {
             g.platforms.append({x=x,y=row*16.0,initialY=row*16.0,
                 previousX=x,previousY=row*16.0,id=id,motion="horizontal",
                 width=32.0,awake=false,retired=false,slot=-1,lastSlot=-1,
-                fraction=0.0,
+                fraction=0.0,verticalDummy=0,
                 secondaryCounter=0,primaryCounter=0});
             horizontalPlatformCount+=1;
         } else if(id==0x17) {
@@ -93,6 +96,23 @@ function startWorld53(g) {
     g.intervalTimerControl=0;g.colorRotateOffset=1;
     g.displayColorPhase=0;g.pendingColorPhase=0;g.colorPhasePending=false;
     g.vramAreaParserTask=0;g.vramBufferAddrCtrl=0;
+    g.world33SlotFractions <- array(5,0);g.world43SlotYDummy <- array(5,0);g.world33OamPhase <- 0;
+    g.world53 <- {random=[200,173,60,102,30,210,239],timer=30,filter=4,frenzy=true,cursor=0,commands=[]};
+    // InitializeGame and PlayerEntrance have processed the first $17 command.
+    g.world13BulletSources[0].awake=true;
+    g.world13Bullets.append({x=284.0,y=152.0,previousX=285.0,previousY=152.0,
+        displayX=287.0,displayY=152.0,kind="bullet",state="walking",alive=true,verticalY=152,active=true,slot=0,dead=false,verticalSpeed=0,verticalForce=0,verticalDummy=0});
+    local data=ROM_WORLD_1_3_ENEMIES,page=0,enemy=0,platform=0;
+    for(local i=0;i<data.len()-1;i+=2) {
+        local a=data[i],b=data[i+1],id=b&63;if(b&128) page+=1;
+        local x=(page*16+(a>>4))*16;
+        local actor=null;
+        if(id==0x17) {if(i==0) continue;}
+        else if(id>=0x24 && id<=0x29) actor=g.platforms[platform++];
+        else actor=g.goombas[enemy++];
+        g.world53.commands.append({x=x,id=id,actor=actor});
+    }
+    g.player.movingDir=0;g.player.parityOriginFriction=true;
     g.state="playing";g.stateTimer=0.0;g.checkpointPage=0;
     g.soundEvents.append("resume_music");
 }
@@ -101,5 +121,221 @@ function world53LevelDescriptor() {
         entry={x=40,y=176},goal={flagColumn=152,castleColumn=155,starFlagColumn=159},
         checkpoint={page=4,cameraThreshold=1024},time=300,branches=[]};
 }
-function updateWorld53Actors(g) {updateWorld13Actors(g);}
-function drawWorld53Actors(g,behind) {drawWorld13Actors(g,behind);}
+function updateWorld53Actors(g) {
+    world33RememberEnemyFractions(g);
+    foreach(e in g.goombas) {
+        if(!e.alive || !("paratroopa" in e) || !e.paratroopa) continue;
+        if(!e.awake || e.state!="walking") {e.anchorX=e.x;continue;}
+        local fresh=e.vx!=0;e.x=e.anchorX;e.vx=0;
+        if(fresh) continue;
+        if((e.verticalSpeed|e.verticalForce)==0) {
+            e.verticalDummy=0;
+            if(e.verticalY<e.originalY) {if((g.nesFrameCounter&7)==0) e.verticalY+=1;}
+            else world13ImposeGravity(e,3,6,2,e.verticalY>=e.centerY);
+        } else world13ImposeGravity(e,3,6,2,e.verticalY>=e.centerY);
+        e.y=e.verticalY.tofloat();e.vy=0;e.grounded=false;
+    }
+}
+function drawWorld53Actors(g,behind) {
+    if(behind) return;
+    foreach(p in g.platforms) if(p.awake && !p.retired && p.slot>=0) {
+        oamBase=world33OamOffset(g,p.slot);
+        screenOamTexture(assets.world53.platform,p.previousX-visualCameraX(g),p.previousY+1,32,8,p.previousX-visualCameraX(g));
+    }
+    foreach(b in g.world13Bullets) if(b.active) {
+        oamBase=world33OamOffset(g,b.slot);
+        screenOamTexture(assets.world13.bulletBill,floor(b.displayX)-visualCameraX(g),b.displayY-4,16,24,floor(b.displayX)-visualCameraX(g));
+    }
+}
+function world53StepPlatform(g,selected) {
+    local p=g.player;
+    local projectedCameraX=g.cameraX+(p.nesXScroll>0?p.nesXScroll:0);
+    foreach(platform in [selected]) {
+        if(platform.retired) continue;
+        local retireAfterMove=platform.awake && platform.x<=projectedCameraX-73.0;
+        local newlyAwake=false;
+        if(!platform.awake) {
+            if((g.vramAreaParserTask & 7)==7) continue;
+            local boundary=floor((projectedCameraX+LOGICAL_WIDTH-1.0+48.0)/16.0)*16.0;
+            if(platform.x>boundary) continue;
+            platform.awake=true;
+            newlyAwake=true;
+        }
+        if(platform.slot<0) for(local slot=0;slot<5;slot+=1) {
+            local occupied=false;
+            foreach(e in g.goombas)
+                if(e.alive && e.awake && e.slot==slot) {occupied=true;break;}
+            foreach(other in g.platforms)
+                if(other!=platform && other.awake && !other.retired &&
+                   other.slot==slot) {occupied=true;break;}
+            foreach(bullet in g.world13Bullets)
+                if(bullet.active && bullet.slot==slot) {occupied=true;break;}
+            if(!occupied) {
+                platform.slot=slot;
+                // InitVStf resets speed/force, but retains the slot Y fraction.
+                platform.verticalDummy=g.world43SlotYDummy[slot];
+                if(platform.motion=="horizontal") platform.fraction=g.world33SlotFractions[slot].tofloat();
+                break;
+            }
+        }
+        if(platform.slot<0) continue;
+        // The parser's allocation pass only initializes the vertical actor;
+        // EnemyMovementSubs begins on its following pass.
+        if(newlyAwake && platform.motion=="vertical") continue;
+        world53PlatformContact(g,platform);
+        platform.previousX=platform.x;platform.previousY=platform.y;
+        // Slots render in ascending order. The first scale is drawn before
+        // its higher-slot owner moves the pair; retain that pre-move sample.
+        if(platform.motion=="balance" && platform.partner!=null &&
+           platform.x<platform.partner.x && platform.slot<platform.partner.slot) {
+            platform.previousY=("world43PreMoveY" in platform)?platform.world43PreMoveY:platform.y;
+            platform.world43PreMoveY <- platform.y;
+        }
+        local oldX=platform.x,oldY=platform.y,newX=oldX,newY=oldY;
+        if(platform.motion=="vertical") {
+            local center=platform.initialY+64.0;
+            if((platform.verticalSpeed|platform.verticalForce)==0) {
+                platform.verticalDummy=0;
+                if(platform.verticalY<platform.initialY.tointeger()) {
+                    if((g.nesFrameCounter&7)==0) platform.verticalY+=1;
+                } else {
+                    world13ImposeGravity(platform,5,10,3,
+                        platform.verticalY>=center);
+                }
+            } else {
+                world13ImposeGravity(platform,5,10,3,
+                    platform.verticalY>=center);
+            }
+            newY=platform.verticalY.tofloat();
+        } else if(platform.motion=="horizontal") {
+            if((g.nesFrameCounter&3)==0) {
+                if((platform.primaryCounter&1)==0) {
+                    if(platform.secondaryCounter==14)
+                        platform.primaryCounter=(platform.primaryCounter+1)&0xff;
+                    else platform.secondaryCounter+=1;
+                } else {
+                    if(platform.secondaryCounter==0)
+                        platform.primaryCounter=(platform.primaryCounter+1)&0xff;
+                    else platform.secondaryCounter-=1;
+                }
+            }
+            // MoveWithXMCntrs stores the two's complement of the secondary
+            // counter while moving unless primary-counter bit 1 is set.
+            // MoveObjectHorizontally then treats that byte as 8.8 movement:
+            // the low nibble contributes low-nibble*16 to the force, while
+            // the signed high nibble contributes whole pixels. The force
+            // carry is added to the pixel movement in the same step.
+            local moveCounter=platform.secondaryCounter;
+            if((platform.primaryCounter&2)==0)
+                moveCounter=(-moveCounter)&0xff;
+            local lowNibble=(moveCounter&0x0f)*16;
+            local highNibble=moveCounter>>4;
+            if(highNibble>=8) highNibble-=16;
+            platform.fraction+=lowNibble;
+            local movementCarry=0;
+            while(platform.fraction>=256.0) {
+                platform.fraction-=256.0;
+                movementCarry+=1;
+            }
+            newX+=highNibble+movementCarry;
+        } else if(platform.motion=="balance" || platform.motion=="drop") {
+            // Pair movement is handled once after allocation and ordinary movers.
+            if(retireAfterMove) {platform.retired=true;platform.slot=-1;}
+            continue;
+        } else {
+            platform.fraction+=platform.speed;
+            while(platform.fraction<0.0) {platform.fraction+=1.0;newY-=1.0;}
+            while(platform.fraction>=1.0) {platform.fraction-=1.0;newY+=1.0;}
+            if(newY<0.0) newY+=256.0;
+            if(newY>=256.0) newY-=256.0;
+        }
+        platform.x=newX;platform.y=newY;
+        // OffscreenBoundsCheck runs after movement. A right-moving platform
+        // can cross back inside the boundary during its final candidate pass.
+        retireAfterMove=platform.x<=projectedCameraX-73.0;
+        if(platform.motion=="horizontal") g.world33SlotFractions[platform.slot]=platform.fraction.tointeger();
+        world33PlatformRider(g,platform,oldX,oldY,newX,newY);
+        g.world43SlotYDummy[platform.slot]=platform.verticalDummy;
+        // Erase only after the final movement pass so both horizontal and
+        // vertical fractional bytes survive for the next object in this slot.
+        if(retireAfterMove) {
+            platform.retired=true;platform.lastSlot=platform.slot;platform.slot=-1;
+        }
+    }
+}
+function world53PlatformContact(g,platform) {
+    local p=g.player;
+    if(p.dead || platform.retired || platform.slot<0 || platform.y<0 || platform.y>=240) return;
+    local small=!p.big || p.crouching;
+    local left=floor(p.x)+(small?3:2),right=floor(p.x)+(small?13:14);
+    local top=floor(p.y)+(small?4:8),bottom=floor(p.y)+p.height;
+    local px=floor(platform.x),py=floor(platform.y);
+    if(right<px || left>px+platform.width || bottom<py || top>py+13) return;
+    local underside=py+13-top;
+    if(underside>=0 && underside<4 && p.nesYSpeed<0) {p.nesYSpeed=1;p.vy=60.0;}
+    local feet=bottom-py;
+    if(feet>=0 && feet<6 && p.nesYSpeed>=0) return;
+    local side=right-px;
+    if(side>=0 && side<8) impedePlayerMove(g,p,1);
+    else {side=px+platform.width-left-1;if(side>=0 && side<9) impedePlayerMove(g,p,2);}
+}
+
+function world53StepBullet(g,b,camera) {
+    b.displayX=b.previousX;b.displayY=b.previousY;b.previousX=b.x;b.previousY=b.y;
+    local p=g.player;
+    if(p.dead || p.transformFrames>0) return;
+    if(!b.dead && (g.nesFrameCounter&1)==0 && b.x-camera>=0 && b.x-camera<248 &&
+       overlaps(floor(p.x)+(p.big?2:3),floor(p.y)+(p.big?8:4),p.big?13:11,p.big?25:13,
+                floor(b.x)+3,b.y+14,11,7)) {
+        if(p.nesYSpeed>0 || (p.y-(p.big?0:16))+12<b.y) {
+            b.dead=true;b.state="flipped";b.verticalY=b.y.tointeger();b.verticalSpeed=0;
+            p.nesYSpeed=-3;p.vy=-3*NES_FRAME_RATE;p.grounded=false;
+            awardStomp(g,b,2);emitSound(g,"stomp");
+        } else hurtPlayer(g);
+        if(p.dead) return;
+    }
+    if(!b.dead) b.x-=1.5;
+    else {world13ImposeGravity(b,0x3d,0,3,false);b.y=b.verticalY.tofloat();}
+    g.world33SlotFractions[b.slot]=floor((b.x-floor(b.x))*256).tointeger();
+    if(b.x<camera-73 || b.y>=256) {b.active=false;b.alive=false;b.slot=-1;}
+}
+function world53SpawnBullet(g,slot,camera) {
+    local s=g.world53;if(!s.frenzy || s.timer>0) return;
+    foreach(b in g.world13Bullets) if(b.active) return;
+    if(s.filter==255) s.filter=0;
+    local index=s.random[slot]&7;while(s.filter&(1<<index)) index=(index+1)&7;
+    s.filter=s.filter|(1<<index);s.timer=32;
+    local y=[0x40,0x30,0x90,0x50,0x20,0x60,0xa0,0x70][index]+8;
+    g.world13Bullets.append({x=camera+287.0+g.world33SlotFractions[slot]/256.0,y=y.tofloat(),
+        previousX=camera+287.0,previousY=y.tofloat(),displayX=camera+287.0,displayY=y.tofloat(),
+        kind="bullet",state="walking",alive=true,verticalY=y,active=true,slot=slot,dead=false,verticalSpeed=0,verticalForce=0,verticalDummy=0});
+    emitSound(g,"blast");
+}
+function world53EnemyPass(g,camera) {
+    local s=g.world53,p=g.player;
+    g.world33OamPhase=(g.world33OamPhase+1)%3;
+    if(!p.dead && p.transformFrames==0 && s.timer>0) s.timer-=1;
+    for(local slot=0;slot<5;slot+=1) {
+        local actor=null;
+        foreach(e in g.goombas) if(e.alive && e.awake && e.slot==slot) {actor=e;break;}
+        if(actor!=null) {yield actor;continue;}
+        foreach(b in g.world13Bullets) if(b.active && b.slot==slot) {actor=b;break;}
+        if(actor!=null) {world53StepBullet(g,actor,camera);continue;}
+        foreach(q in g.platforms) if(q.awake && !q.retired && q.slot==slot) {actor=q;break;}
+        if(actor!=null) {world53StepPlatform(g,actor);continue;}
+        if(p.dead || p.transformFrames>0 || (g.vramAreaParserTask&7)==7) continue;
+        if(s.cursor>=s.commands.len()) {world53SpawnBullet(g,slot,camera);continue;}
+        local c=s.commands[s.cursor];
+        if(c.x<camera+255) {if(c.actor!=null) {if("alive" in c.actor) c.actor.alive=false;else c.actor.retired=true;}s.cursor+=1;continue;}
+        if(c.x>floor((camera+303)/16)*16) {world53SpawnBullet(g,slot,camera);continue;}
+        s.cursor+=1;
+        if(c.id==0x17) {s.frenzy=true;world53SpawnBullet(g,slot,camera);continue;}
+        actor=c.actor;
+        if("alive" in actor) {yield actor;}
+        else {
+            actor.slot=slot;actor.awake=true;
+            actor.verticalDummy=g.world43SlotYDummy[slot];
+            if(actor.motion=="horizontal") actor.fraction=g.world33SlotFractions[slot].tofloat();
+        }
+    }
+}

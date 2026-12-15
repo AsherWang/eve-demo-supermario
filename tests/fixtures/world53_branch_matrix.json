@@ -1,0 +1,118 @@
+{
+  "schema": "world53-branch-matrix-v1",
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "world_area_table": [
+    "0x2a",
+    "0x31",
+    "0x26",
+    "0x62"
+  ],
+  "area_pointer": "0x26",
+  "area_data_header": "0xa6f3",
+  "loaded_area_data": "0xa6f5",
+  "enemy_data": "0x9f1f",
+  "enemy_stream_sha256": "01a58d4eea02b0e20c30659a75ea14a4278f4f24925e97183eb6c53a68929f4f",
+  "independent_bonus_links": [],
+  "enemy_records": [
+    {
+      "column": 18,
+      "row": 11,
+      "id": "0x17",
+      "hard_only": true
+    },
+    {
+      "column": 30,
+      "row": 3,
+      "id": "0x3",
+      "hard_only": false
+    },
+    {
+      "column": 44,
+      "row": 2,
+      "id": "0x6",
+      "hard_only": false
+    },
+    {
+      "column": 46,
+      "row": 2,
+      "id": "0x6",
+      "hard_only": false
+    },
+    {
+      "column": 55,
+      "row": 6,
+      "id": "0x25",
+      "hard_only": false
+    },
+    {
+      "column": 74,
+      "row": 3,
+      "id": "0xf",
+      "hard_only": false
+    },
+    {
+      "column": 80,
+      "row": 3,
+      "id": "0x6",
+      "hard_only": false
+    },
+    {
+      "column": 82,
+      "row": 11,
+      "id": "0x17",
+      "hard_only": true
+    },
+    {
+      "column": 86,
+      "row": 8,
+      "id": "0x28",
+      "hard_only": false
+    },
+    {
+      "column": 94,
+      "row": 9,
+      "id": "0x28",
+      "hard_only": false
+    },
+    {
+      "column": 110,
+      "row": 5,
+      "id": "0x3",
+      "hard_only": false
+    },
+    {
+      "column": 114,
+      "row": 4,
+      "id": "0xf",
+      "hard_only": false
+    },
+    {
+      "column": 131,
+      "row": 6,
+      "id": "0x28",
+      "hard_only": false
+    },
+    {
+      "column": 133,
+      "row": 11,
+      "id": "0x3",
+      "hard_only": false
+    }
+  ],
+  "required_routes": [
+    "main-complete",
+    "powerup-complete"
+  ],
+  "normal_destination": {
+    "world": 5,
+    "level": 4,
+    "area_pointer": "0x62",
+    "controlled_tail_frames": 40
+  },
+  "notes": [
+    "GroundArea7 is shared byte-for-byte with 1-3. No row-$e area links exist.",
+    "SecondaryHardMode activates both $17 frenzy commands and 32px moving platforms.",
+    "The single powerup block is column 59 row 10; collect it on a separate full-course route."
+  ],
+  "strict_accepted": false
+}

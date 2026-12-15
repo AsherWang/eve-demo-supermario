@@ -20,7 +20,7 @@ def main():
     movie = load_movie(args.movie)
     world, stage = require_supported_stage(movie)
     if (world,stage)!=(5,3):
-        parser.error('this diagnostic currently initializes only World 2-3/2-4 reference origins')
+        parser.error('World 5-3 normal entrance required')
     out = args.output.resolve()
     out.mkdir(parents=True, exist_ok=True)
     source = '''eve_init <- function() {};eve_update <- function(dt) {};eve_render <- function() {};eve_quit <- function() {};
@@ -36,6 +36,15 @@ for(local frame=0;frame<PARITY_FRAME_MASKS.len();frame+=1) {
     g.parity.frame=frame;
     parityAdvanceOneFrame(g);
     print("STATE "+parityStateJson(g,frame)+"\\n");
+    if(isWorld53(g)) {
+        local actors="",sep="";
+        foreach(e in g.goombas) if(e.alive && e.awake && e.slot>=0) {
+            actors+=sep+"["+e.slot+","+(e.kind=="goomba"?6:(("paratroopa" in e && e.paratroopa)?15:3))+","+floor(e.x)+","+floor(e.y)+"]";sep=",";
+        }
+        foreach(e in g.world13Bullets) if(e.active) {actors+=sep+"["+e.slot+",8,"+floor(e.x)+","+floor(e.y)+"]";sep=",";}
+        foreach(e in g.platforms) if(e.awake && !e.retired) {actors+=sep+"["+e.slot+","+e.id+","+floor(e.x)+","+floor(e.y)+"]";sep=",";}
+        print("ACTORS ["+frame+",["+actors+"]]\\n");
+    }
     g.parity.awaitingCapture=false;
     g.soundEvents.clear();
 }
@@ -47,7 +56,7 @@ print("STRICT_SIMULATION_COMPLETE\\n");
                             cwd=ROOT, capture_output=True, text=True, timeout=120)
     (out/'engine.log').write_text(result.stdout+'\n'+result.stderr, encoding='utf-8')
     rows = {}
-    for prefix, name in [('STATE ', 'state'), ('PARITY_EVENT ', 'events')]:
+    for prefix, name in [('STATE ', 'state'), ('PARITY_EVENT ', 'events'), ('ACTORS ', 'actors')]:
         rows[name] = [json.loads(line[len(prefix):]) for line in result.stdout.splitlines() if line.startswith(prefix)]
         (out/(name+'.jsonl')).write_text(''.join(json.dumps(row)+'\n' for row in rows[name]), encoding='utf-8')
     complete = (result.returncode == 0 and len(rows['state']) == movie['frames']
