@@ -2,19 +2,25 @@
 import argparse
 import json
 import subprocess
+import shutil
 from pathlib import Path
 from common import load_movie, tool_path
 from run_actual import squirrel_source
 from search_world51_route import PRELUDE, prepare
 
 
-def run(movie_path, output):
+def run(movie_path, output, project=None):
     movie = load_movie(movie_path)
     stage = movie['level']
     if (movie['world'], stage) not in ((5, 1), (5, 2)):
         raise ValueError('World 5-1/5-2 only')
     output.mkdir(parents=True, exist_ok=True)
     runtime = prepare(output/'runtime')
+    if project is not None:
+        shutil.copy2(project/'main.nut',runtime/'main.nut')
+        shutil.copytree(project/'scripts',runtime/'scripts',dirs_exist_ok=True)
+        # A read-only integration snapshot; never edit the parent's worktree.
+        shutil.copy2(Path(__file__).resolve().parents[2]/'scripts/cannons.nut',runtime/'scripts/cannons.nut')
     source = PRELUDE + squirrel_source(movie, output) + f'''
 local g=createGame();startLevel(g,5,{stage});initializeWorld5{stage}Parity(g);
 local random={"[200,173,60,102,30,210,239]" if stage == 1 else "g.world52Random"};
@@ -50,4 +56,5 @@ print("CANNON_REPLAY_COMPLETE\\n");
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--movie',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
-    args=p.parse_args();run(args.movie.resolve(),args.output.resolve())
+    p.add_argument('--project',type=Path)
+    args=p.parse_args();run(args.movie.resolve(),args.output.resolve(),args.project)

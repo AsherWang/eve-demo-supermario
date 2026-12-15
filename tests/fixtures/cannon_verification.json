@@ -1,0 +1,57 @@
+{
+  "scope": "Ground cannon subsystem only; not whole-level acceptance",
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "movie": "tests/parity/movies/cannon-world52-flight.json",
+  "movie_sha256": "48ce111b8d238f5cd0e306d61f25d26b62031eae86bc0868b33623704a9699d0",
+  "frames": 181,
+  "six_gates": {
+    "artifacts": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "frames": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "states": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "events": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "apu": {
+      "passed": true,
+      "exit_code": 0
+    },
+    "audio": {
+      "passed": true,
+      "exit_code": 0
+    }
+  },
+  "pixel_channel_tolerance": 0,
+  "pixel_mismatch_tolerance": 0,
+  "event_frame_tolerance": 0,
+  "normal_route_cannon_ram": {
+    "passed": true,
+    "checked_frames": 181,
+    "active_bullet_frames": 128,
+    "mismatch_count": 0,
+    "first_mismatches": [],
+    "six_gates_passed": false,
+    "scope": "Exact subsystem RAM diagnostic; full movie mismatch is not waived"
+  },
+  "original_routine_differential": {
+    "passed": true,
+    "registration_cases": 25,
+    "registration_passed": true,
+    "fireball_and_lifecycle_passed": true,
+    "cases": 2762,
+    "completed": 2762,
+    "mismatches": 0,
+    "first_mismatches": [],
+    "scope": "Original ROM routine differential, not normal-route evidence"
+  },
+  "reports_directory": "local-parity/cannon-six-final/reports/cannon-world52-flight"
+}

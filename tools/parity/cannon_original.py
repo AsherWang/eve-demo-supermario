@@ -13,6 +13,8 @@ class CannonOriginal(Original):
     def __init__(self,path):
         super().__init__(path)
         self.addresses['cannons']=self.find('a2028608b50f')-5
+        self.addresses['register_cannon']=self.find('9d7704ad')-6
+        self.addresses['fireball_enemy_type_check']=self.find('c908f036c90cf032c915b02e')
 
     def snapshot(self,m):
         return dict(offset=m[0x46a],pages=list(m[0x46b:0x471]),xs=list(m[0x471:0x477]),

@@ -4,9 +4,13 @@
 // parseCannonColumn(g,task): after scrolling, at parser tasks 7/3.
 // processCannons(g,camera): AFTER normal enemies/misc, BEFORE OAM staging.
 // Actors live in g.goombas for shared slot allocation; skip ordinary movement,
-// block, shell, fireball and enemy collision dispatch for kind=="cannonBullet".
+// block, shell and enemy collision dispatch for kind=="cannonBullet"; delegate
+// fireball contact to collideCannonFireball (shot explodes, bullet is immune).
 function isCannonBullet(e) {return e.kind=="cannonBullet";}
-function isCannonArea(g) {return "cannons" in g && g.cannons.enabled && g.area=="main";}
+function isCannonArea(g) {
+    return g.world==5 && (g.level==1 || g.level==2) &&
+        "cannons" in g && g.cannons.enabled && g.area=="main";
+}
 function initializeCannons(g,random,metatiles,firstColumn=0) {
     if(random.len()!=7) throw "Cannons require the shared seven-byte NMI RNG";
     for(local i=g.goombas.len()-1;i>=0;i-=1) if(isCannonBullet(g.goombas[i])) g.goombas.remove(i);
@@ -18,7 +22,7 @@ function initializeCannons(g,random,metatiles,firstColumn=0) {
 function rememberCannonSlotMotion(g,e) {
     if(!isCannonArea(g) || e.slot<0 || e.slot>=5) return;
     local speed="xSpeed" in e?e.xSpeed:floor(e.vx/NES_FRAME_RATE*16).tointeger();
-    local dir="facing" in e?e.facing:(e.vx<0?2:(e.vx>0?1:0));
+    local dir="facing" in e?(e.kind=="hammerBro"?(e.facing<0?2:1):e.facing):(e.vx<0?2:(e.vx>0?1:0));
     g.cannons.slotMotion[e.slot]={speed=speed,dir=dir,timer="frameTimer" in e?e.frameTimer:0};
 }
 function rememberCannonSlots(g) {
@@ -61,7 +65,11 @@ function cannonFrozen(g) {
 function makeCannonBullet(g,n,slot) {
     local s=g.cannons,e=makeEnemyAt((s.pages[n]*256+s.xs[n]).tofloat(),0,"cannonBullet");
     // ProcessCannons writes only flag/id/state/box/X/Y. Physics bytes survive reuse.
+    // The ordinary enemy iterator's retired-slot guard ends with that pass.
+    // ProcessCannons may immediately reuse a slot released earlier this frame.
+    delete e.groupIndex;
     if(!allocateEnemySlot(g,e,slot)) return null;
+    e.groupIndex <- -1;
     e.xForce <- floor((e.x-floor(e.x))*256).tointeger();e.x=floor(e.x);
     if(usesGroundObjectRuntime(g) && "slotYRegisters" in groundObjectState(g)) {
         local r=groundObjectState(g).slotYRegisters[slot];
@@ -72,6 +80,7 @@ function makeCannonBullet(g,n,slot) {
     e.rawState <- 0;e.xSpeed <- 0;e.facing <- 0;e.frameTimer <- 0;
     local retained=s.slotMotion[slot];
     if(retained!=null) {e.xSpeed=retained.speed;e.facing=retained.dir;e.frameTimer=retained.timer;}
+    e.vx=e.xSpeed/16.0*NES_FRAME_RATE;e.vy=e.nesYSpeed*NES_FRAME_RATE;
     e.previousX=e.x;e.preparedX=e.x;e.displayX=e.x;
     e.previousY=e.y;e.preparedY=e.y;e.displayY=e.y;
     e.previousHeight=24.0;e.preparedHeight=24.0;e.displayHeight=24.0;
@@ -93,15 +102,37 @@ function collideCannonFireball(g,e,f) {
        !("fireCollision" in e) || !e.fireCollision.visible) return false;
     local camera=projectedEnemyCameraX(g);
     if(!lakituBoxOverlap(e.fireCollision.box,[floor(f.x)-camera,floor(f.y),9,9])) return false;
-    defeatCannonBullet(g,e,false);explodeFireball(f);return true;
+    // Collision sets Fireball_State bit 7 before the enemy handler rejects
+    // every ID >= $15. Thus $33 is immune, but the fireball still explodes.
+    explodeFireball(f);return true;
+}
+function cannonAxisOverlap(a,b,c,d) {
+    // SpriteObjectCollisionCore compares inclusive 8-bit edges, including wrap.
+    if(c<a) {
+        if(c< b) return b<a || d>=a;
+        if(c==b) return true;
+        return d<c || d>=a;
+    }
+    if(c==a || c<=b) return true;
+    if(c<=d) return false;
+    return d>=a;
+}
+function cannonPlayerOverlap(g,e,camera) {
+    local p=g.player,tall=p.big && !p.crouching;
+    local px=(floor(p.x-camera).tointeger()+(tall?2:3))&255;
+    local pr=(floor(p.x-camera).tointeger()+(tall?14:13))&255;
+    local py=(floor(p.y).tointeger()+(tall?8:4))&255;
+    local pb=(floor(p.y).tointeger()+(tall?32:16))&255;
+    local ex=(e.x.tointeger()-camera.tointeger()+3)&255,er=(e.x.tointeger()-camera.tointeger()+13)&255;
+    if(e.x>=camera+128) {if(er<128) {if(ex<128) ex=255;er=255;}}
+    else if(ex>=160) {if(er>=128) er=0;ex=0;}
+    return cannonAxisOverlap(px,pr,ex,er) && cannonAxisOverlap(py,pb,(e.y.tointeger()+14)&255,(e.y.tointeger()+20)&255);
 }
 function collideCannonPlayer(g,e,camera) {
     local p=g.player;
-    if((e.rawState&32) || (g.nesFrameCounter&1)!=0 || g.state!="playing" || p.dead ||
+    if((e.rawState&32) || (g.nesFrameCounter&1)!=0 || g.state!="playing" || p.dead || p.transformFrames>0 ||
        !lakituCollisionVisible(e,camera) || p.y-(p.big?0:16)>=224) return;
-    local tall=p.big && !p.crouching;
-    local hit=overlaps(floor(p.x)+(tall?2:3),floor(p.y)+(tall?8:4),tall?13:11,tall?25:13,
-        e.x+3,e.y+14,11,7);
+    local hit=cannonPlayerOverlap(g,e,camera);
     if(!hit) {e.playerContact=false;return;}
     if(p.starTimer>0) {defeatCannonBullet(g,e,false);return;}
     if(e.playerContact) return;e.playerContact=true;
@@ -115,7 +146,7 @@ function stepCannonBullet(g,e,camera) {
     if(!cannonFrozen(g)) {
         if(e.rawState==0) {
             local rel=e.x-camera;
-            if(rel<=-16 || rel>=256) {retireCannonBullet(g,e);return;}
+            if(rel<=-8 || rel>=256) {retireCannonBullet(g,e);return;}
             local diff=(e.x.tointeger()-g.player.x.tointeger())&65535;
             e.facing=diff>=32768?1:2;e.xSpeed=e.facing==1?24:-24;
             // PlayerEnemyDiff's high-byte SBC leaves carry set on the right.
@@ -140,6 +171,10 @@ function stepCannonBullet(g,e,camera) {
 function tickCannonFrameTimers(g) {
     if(!isCannonArea(g) || cannonFrozen(g)) return;
     foreach(e in g.goombas) if(isCannonBullet(e) && e.alive && e.frameTimer>0) e.frameTimer-=1;
+    for(local slot=0;slot<5;slot+=1) {
+        local r=g.cannons.slotMotion[slot];
+        if(r!=null && !cannonSlotOccupied(g,slot) && r.timer>0) r.timer-=1;
+    }
 }
 function processCannons(g,camera=null) {
     if(!isCannonArea(g)) return;
@@ -169,8 +204,8 @@ function loadCannonAssets() {
     }
     assets.cannons <- a;
 }
-function drawCannonBullet(g,e) {
-    if(!e.displayGraphicsVisible || (!e.alive && e.erasedDisplayFrames<=0)) return;
+function drawCannonBullet(g,e,behind=false) {
+    if(e.displayBehind!=behind || !e.displayGraphicsVisible || (!e.alive && e.erasedDisplayFrames<=0)) return;
     loadCannonAssets();oamBase=world21OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
     screenOamTexture(assets.cannons[e.displayFacing>0?1:2],e.displayX-visualCameraX(g),e.displayY,16,24);
 }
