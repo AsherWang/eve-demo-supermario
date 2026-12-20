@@ -1,0 +1,36 @@
+{
+  "schema": "smb-world-branch-matrix-v1",
+  "world": 6,
+  "level": 1,
+  "area_pointer": "0x2e",
+  "area_address": "0xa95b",
+  "area_data_base": "0xa95d",
+  "enemy_address": "0x9ff1",
+  "header": [82, 33],
+  "theme": "night-ground",
+  "checkpoint_page": 6,
+  "flagpole_column": 186,
+  "castle_column": 192,
+  "secondary_hard_mode": true,
+  "rom_area_links": [],
+  "reachable_bonus_branches": [],
+  "special_blocks": [
+    {"column": 36, "row": 3, "metatile": "0x55", "kind": "powerup_brick"},
+    {"column": 43, "row": 7, "metatile": "0x58", "kind": "multi_coin_brick"},
+    {"column": 90, "row": 6, "metatile": "0x60", "kind": "hidden_1up"},
+    {"column": 113, "row": 3, "metatile": "0x5f", "kind": "hidden_coin"},
+    {"column": 113, "row": 7, "metatile": "0x5f", "kind": "hidden_coin"},
+    {"column": 130, "row": 6, "metatile": "0xc1", "kind": "powerup_question_block"},
+    {"column": 131, "row": 6, "metatile": "0xc0", "kind": "coin_question_block"},
+    {"column": 152, "row": 7, "metatile": "0x58", "kind": "multi_coin_brick"}
+  ],
+  "enemies": [
+    {"column": 32, "row": 2, "id": "0x11", "kind": "lakitu"},
+    {"column": 112, "row": 2, "id": "0x11", "kind": "lakitu"}
+  ],
+  "stop_frenzy_columns": [184],
+  "required_complete_routes": [
+    "world-6-1-main-complete",
+    "world-6-1-powerup-complete"
+  ]
+}

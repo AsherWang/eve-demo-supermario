@@ -8,12 +8,13 @@ function world61LevelDescriptor() {
     return {world=6,level=1,stage="world61",areaPointer=0x2e,
         metatiles=ROM_WORLD_6_1_METATILES,blocks=ROM_WORLD_6_1_BLOCKS,
         enemies=ROM_WORLD_6_1_ENEMIES,
-        entry={x=40,y=176},goal={flagColumn=186,castleColumn=190},time=400,
+        entry={x=40,y=176},goal={flagColumn=186,castleColumn=192},time=400,
         groundObjectRuntime=true,checkpoint={cameraThreshold=1536,page=6}};
 }
 
 function loadWorld61Assets() {
     loadWorld21Assets();
+    loadWorld43Assets();
     loadLakituAssets();
     if("world61" in assets) return;
     local metatiles={};
@@ -157,7 +158,7 @@ function world61EnemyPass(g,camera) {
         local actor=lakituSlotActor(g,slot);
         if(actor!=null) {yield actor;continue;}
         if(lakituSlotOccupied(g,slot) || (g.vramAreaParserTask&7)==7 ||
-           g.player.dead || g.player.transformFrames>0) continue;
+           g.player.dead) continue;
         if(s.stopFrenzyQueued) {
             endLakituFrenzy(g);s.stopFrenzyQueued=false;continue;
         }

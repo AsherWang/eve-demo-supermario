@@ -728,14 +728,14 @@ function marioTextureFromSet(g, set) {
 
 function marioTexture(g) {
     local p = g.player;
-    if((isWorld43(g) || isWorld53(g)) && !p.dead && !p.fire &&
+    if((isWorld43(g) || isWorld53(g) || isWorld61(g)) && !p.dead && !p.fire &&
        p.displayAnimationFrame<=-30 && p.displayAnimationFrame>=-32)
         return assets.world43.growth[-30-p.displayAnimationFrame][p.displayFacing>0?0:1];
     if(isWaterArea(g) && !p.dead && p.displayAnimationFrame<=-10)
         return (((isWorld52Water(g)?(g.nesFrameCounter+254):(g.nesFrameCounter+255))&4)==0?assets.world22.swimKick:assets.world22.swim)[p.big?"big":"small"][p.displayAnimationFrame<=-10?(-10-p.displayAnimationFrame)%3:0][p.displayFacing>0?0:1];
     if (usesGroundObjectRuntime(g)?p.displayAnimationFrame==-7:p.dead)
         return p.facing > 0 ? assets.mario.deadRight : assets.mario.deadLeft;
-    local visualBig=(isWorld43(g) || isWorld53(g)) && "world43DisplaySize" in p?p.world43DisplaySize==0:p.big;
+    local visualBig=(isWorld43(g) || isWorld53(g) || isWorld61(g)) && "world43DisplaySize" in p?p.world43DisplaySize==0:p.big;
     local palettePhase = playerPalettePhase(g);
     if (palettePhase > 0) {
         local set = visualBig ? assets.marioPalettes[palettePhase].big :
@@ -764,7 +764,7 @@ function drawPlayer(g) {
     local spriteWorldY = p.previousY;
     local drawY = p.big && !p.crouching ? spriteWorldY : spriteWorldY - 16.0;
     local texture = marioTexture(g);
-    if (p.transformFrames > 0 && p.transformKind != "fire" && !isWorld43(g) && !isWorld53(g)) {
+    if (p.transformFrames > 0 && p.transformKind != "fire" && !isWorld43(g) && !isWorld53(g) && !isWorld61(g)) {
         local frame = floor(p.transformFrames / 4).tointeger() % 2;
         if (p.transformKind == "grow" && frame == 0) {
             texture = p.facing > 0 ? assets.mario.standRight : assets.mario.standLeft;
@@ -813,7 +813,7 @@ function drawLevelCoins(g) {
         if (!coin.active && !("visualErasePending" in coin && coin.visualErasePending)) continue;
         local phase = g.displayColorPhase;
         local texture = isWorld32(g)?world32CoinTexture(g):isWaterArea(g)?assets.world22.coins[phase]:isWorld43(g)?assets.world43.coins[phase]:isWorld33(g)?assets.world33.coins[phase]:isWorld54(g)?world54Assets.coins[phase]:isWorld44(g)?world44Assets.coins[phase]:isWorld34(g)?world34Assets.coins[phase]:isWorld24(g)?world24Assets.coins[phase]:isWorld23(g)?assets.world23.coins[phase]:
-            g.level == 3 || (isWorld42(g) && g.stage=="vineWarp") || (isWorld41(g) && g.area=="main") || (isWorld52(g) && g.area=="main") || (usesGroundObjectRuntime(g) && g.area=="sky") ? assets.world13.coins[phase] :
+            g.level == 3 || (isWorld42(g) && g.stage=="vineWarp") || (isWorld41(g) && g.area=="main") || (isWorld52(g) && g.area=="main") || (isWorld61(g) && g.area=="main") || (usesGroundObjectRuntime(g) && g.area=="sky") ? assets.world13.coins[phase] :
             assets.items.undergroundCoins[phase];
         worldTexture(g, texture,
                      floor(coin.x), floor(coin.y), 16.0, 16.0);
@@ -975,7 +975,7 @@ function drawFlag(g) {
     renderOffsetY=0.0;
     // OAM Y is the scanline immediately above a sprite.  EnemyGfxHandler
     // writes the flag at g.flagY, and the PPU exposes its first pixel at +1.
-    if((g.level==3 || usesGroundObjectRuntime(g) || isWorld22(g)) && g.flagX-8.0-visualCameraX(g)<240.0)
+    if((g.level==3 || usesGroundObjectRuntime(g) || isWorld22(g)) && (!isWorld61(g) || g.flagX-8.0-visualCameraX(g)>=0.0) && g.flagX-8.0-visualCameraX(g)<240.0)
         screenOamTexture(assets.scenery.flagpoleFlag,g.flagX-8.0-visualCameraX(g),
             g.displayFlagY+1.0,16.0,16.0,g.flagX-g.cameraX,
             // FlagpoleGfxHandler adds 8 then 12 to relative X for the score
@@ -1100,7 +1100,7 @@ function floatingScoreDrawY(g,score) {
         (score.owner.state=="shell" || score.owner.state=="shellMoving") ?
         score.owner.height-14.0 : 0.0;
     local y=score.displayY+originCorrection;
-    return y-((!isWorld53(g) && !isWorld52(g) && y<24.0)?8.0:7.0);
+    return y-((!isWorld53(g) && !isWorld52(g) && !isWorld61(g) && y<24.0)?8.0:7.0);
 }
 
 function floatingScorePixelCovered(column,row,offset,covers) {
@@ -1169,7 +1169,7 @@ function drawEffects(g) {
         local texture = score.control == 1 ? assets.items.score100 :
                         (score.control == 2 ? assets.items.score200 :
                          (score.control == 3 ? assets.items.flagScores[3] :
-                          ((isWorld43(g) || isWorld53(g)) && score.control==6?assets.world43.score1000:
+                          ((isWorld43(g) || isWorld53(g) || isWorld61(g)) && score.control==6?assets.world43.score1000:
                            (isWorld52(g) && score.control==6?assets.world52.score1000:null))));
         if (texture != null) {
             // The first enemy OAM row is replaced, not an additional pair.
@@ -1201,7 +1201,7 @@ function drawEffects(g) {
                         cover=isWorld42(g)?world42BlockSpriteTexture(g,tile):isWorld52(g)?world52TileTexture(g,g.bump.tx,g.bump.ty,tile):isWorld31(g)?world31TileTexture(g,g.bump.tx,g.bump.ty,tile):
                             world21TileTexture(g,g.bump.tx,g.bump.ty,tile);
                     }
-                    texture=(isWorld31(g) || isWorld52(g)) && oamMasking?
+                    texture=(isWorld31(g) || isWorld52(g) || isWorld61(g)) && oamMasking?
                         floatingScoreOamTexture(texture,score.x,y,offset,cover,dx,dy,leftMask,rightMask):
                         occludedOamTexture(texture,cover,dx,dy,leftMask,rightMask);
                 }
@@ -1212,7 +1212,8 @@ function drawEffects(g) {
     // FlagpoleScore becomes visible after the same two-stage OAM handoff as
     // the other enemy-object sprites.  It is composed before Mario, whose
     // lower OAM index masks the overlapping digits while he changes sides.
-    if (g.flagScoreAge >= 1 && g.flagScoreIndex >= 0 && g.flagScoreIndex < 5)
+    if (g.flagScoreAge >= 1 && g.flagScoreIndex >= 0 && g.flagScoreIndex < 5 &&
+        (!isWorld61(g) || g.flagX - 8.0 - visualCameraX(g) >= 0.0))
         worldTexture(g, assets.items.flagScores[g.flagScoreIndex],
                      g.flagX + 12.0, g.displayFlagScoreY + 1.0, 16.0, 8.0);
 }
@@ -1482,7 +1483,7 @@ function renderGameScene(g) {
             screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;
         }
         if (g.stageLoadFrames <= 3) {
-            if(g.world==3 || isWorld61(g)) screenRect(0,0,256,240,0,0,0);
+            if(g.world==3 || isWorld61(g) || isWorld62(g)) screenRect(0,0,256,240,0,0,0);
             else screenRect(0.0, 0.0, LOGICAL_WIDTH, LOGICAL_HEIGHT,
                        146.0 / 255.0, 144.0 / 255.0, 1.0);
         } else if (g.stageLoadFrames <= (isWorld31(g)?7:8) || g.stageLoadFrames >= 149) {

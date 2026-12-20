@@ -74,19 +74,22 @@ for(local step=0;step<STEPS;step+=1) {
             if(!requirePowerup || p.big) {found={g=g,path=path};break;}
             continue;
         }
-        if(requirePowerup && !p.big && p.x>2200.0) continue;
+        if(requirePowerup && !p.big && p.x>680.0) continue;
         local key=(floor(p.x/4.0))+":"+(floor(p.y/4.0))+":"+(p.grounded?1:0)+":"+
             (p.big?1:0)+":"+(g.input.jumpDown?1:0)+":"+floor(p.nesYSpeed)+":"+floor(p.nesXSpeed/8.0);
         if(key in seen) continue;seen[key]<-true;
         local score=p.x-(p.y>208.0?(p.y-208.0)*2.0:0.0);
         if(requirePowerup) {
-            if(p.big) score+=4000.0;
+            if(p.big) score=5000.0+p.x-(p.y>208.0?(p.y-208.0)*2.0:0.0);
             else {
-                local bumped=getTile(g,36,5)==TILE_USED || getTile(g,130,8)==TILE_USED;
-                if(bumped) score+=600.0;
-                foreach(item in g.powerups) if(item.active) score+=800.0-fabs(p.x-item.x)*0.5;
-                if(!bumped && p.x>480.0 && p.x<660.0) score+=(200.0-p.y)*1.2;
-                if(!bumped && p.x>1980.0 && p.x<2160.0) score+=(200.0-p.y)*1.2;
+                local bumped=getTile(g,36,5)==TILE_USED;
+                if(bumped) {
+                    score=2500.0;
+                    foreach(item in g.powerups) if(item.active) score+=1000.0-fabs(p.x-item.x)*2.0-fabs(p.y-item.y);
+                } else {
+                    score=p.x<576.0?p.x:(576.0-fabs(p.x-576.0)*2.0);
+                    if(p.x>=552.0 && p.x<=608.0) score+=(200.0-p.y)*3.0;
+                }
             }
         }
         candidates.append({g=g,path=path,score=score});
