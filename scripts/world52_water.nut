@@ -202,8 +202,8 @@ function world52WaterAdvanceRandom(bytes) {
     }
 }
 
-function stepWorld52WaterBlooper(e,frame,randomByte,playerX,playerY,playerDirection) {
-    if((randomByte&63)==0) {
+function stepWorld52WaterBlooper(e,frame,randomByte,playerX,playerY,playerDirection,hardMode=false) {
+    if((randomByte&(hardMode?3:63))==0) {
         if(e.slot&1) e.direction=playerDirection;
         else e.direction=e.x>=playerX?2:1;
     }
@@ -335,7 +335,7 @@ function updateWorld52WaterEnemies(g, advanceRandom=false) {
             }
             if(e.dead) e.y+=world52WaterVerticalDelta(e,0x0f,2);
             else if(e.kind=="blooper") stepWorld52WaterBlooper(e,frame,state.random[slot+1],p.x,
-                (p.y-(p.big?0:16)).tointeger()&255,p.movingDir);
+                (p.y-(p.big?0:16)).tointeger()&255,p.movingDir,isWorld62(g));
             else stepWorld52WaterCheep(e);
         }
         if(e.x<camera-73 || e.x>=camera+328) state.enemies[slot]=null;
@@ -348,7 +348,17 @@ function drawWorld52WaterEnemies(g) {
         local e=g.world52Water.enemies[slot];if(e==null || e.kind=="frenzy") continue;
         oamBase=world52WaterOamOffset(g,0x30+slot*24);
         if(e.kind=="platform") {
-            if(e.previousVisible) screenOamTexture(assets.world13.platform,e.x-visualCameraX(g),e.previousY+1,48,8,e.x-visualCameraX(g));
+            if(e.previousVisible) {
+                local baseX=e.x-visualCameraX(g);
+                if(isWorld62(g)) {
+                    for(local i=0;i<4;i+=1) {
+                        local sx=baseX+i*8;
+                        if(sx>0 && sx<256) screenOamTexture(assets.world62.platform8,sx,e.previousY+1,8,8,sx);
+                    }
+                } else {
+                    screenOamTexture(assets.world13.platform,baseX,e.previousY+1,48,8,baseX);
+                }
+            }
             continue;
         }
         local frame=e.displayFrame;

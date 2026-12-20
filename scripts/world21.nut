@@ -386,9 +386,9 @@ function growWorld21Vine(g,tx,ty) {
         if(item.active) item.visualErasePending <- true;
         item.active=false;
     }
-    groundObjectState(g).vines.append({x=tx*16.0,y=ty*16.0,height=0.0,maximum=isWorld42(g)?48:96});
+    groundObjectState(g).vines.append({x=tx*16.0,y=ty*16.0,height=0.0,maximum=(isWorld42(g) || isWorld62(g))?48:96});
     emitSound(g,"bump");parityRecordEvent(g,"gameplay","block_hit");
-    if(isWorld42(g)) emitSound(g,"vine");else emitWorld21VineSound(g);
+    if(isWorld42(g) || isWorld62(g)) emitSound(g,"vine");else emitWorld21VineSound(g);
 }
 
 function world21SpringControl(g) {
@@ -566,7 +566,15 @@ function drawWorld21Actors(g,behind) {
     } else {
         if(g.area=="sky" && groundObjectState(g).cloudPlatform.active) {
             local cloud=groundObjectState(g).cloudPlatform;
-            screenOamTexture(assets.world21.cloud,cloud.displayX-visualCameraX(g),cloud.y+1,48,8);
+            if(isWorld62(g)) {
+                local baseX=cloud.displayX-visualCameraX(g);
+                for(local i=0;i<4;i+=1) {
+                    local sx=baseX+i*8;
+                    if(sx>0 && sx<256) screenOamTexture(assets.world62.cloud8,sx,cloud.y+1,8,8);
+                }
+            } else {
+                screenOamTexture(assets.world21.cloud,cloud.displayX-visualCameraX(g),cloud.y+1,48,8);
+            }
         }
         foreach(spring in groundObjectState(g).springs) if(spring.active) {
             oamBase=world21OamOffset(g,spring.slot);

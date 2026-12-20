@@ -887,7 +887,7 @@ function drawEnemy(g, e) {
         texture = facing < 0 ? assets.enemies.koopaLeft[frame] :
                                assets.enemies.koopaRight[frame];
         if(levelTexture!=null) texture=levelTexture;
-        if(usesGroundObjectRuntime(g) && "greenJump" in e && (isWorld52(g)?e.displayParatroopa:e.greenJump))
+        if(usesGroundObjectRuntime(g) && "greenJump" in e && ((isWorld52(g) || isWorld62(g))?e.displayParatroopa:e.greenJump))
             texture=facing<0?assets.world21.wingsLeft[frame]:assets.world21.wingsRight[frame];
     } else {
         // EnemyGfxHandler sees the counter from the gameplay pass that built
@@ -954,7 +954,7 @@ function drawEnemy(g, e) {
     }
     local overwrittenHead=false;
     if(usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g))
-        foreach(score in g.floatingScores) if(score.owner==e && score.age>=1 && !(isWorld52(g) && e.kind=="koopa" && (e.state=="walking" || e.state=="falling")))
+        foreach(score in g.floatingScores) if(score.owner==e && score.age>=1 && !((isWorld52(g) || isWorld62(g)) && e.kind=="koopa" && (e.state=="walking" || e.state=="falling")))
             overwrittenHead=true;
     if(g.level==3 || usesGroundObjectRuntime(g))
         screenOamTexture(texture,floor(drawX)-visualCameraX(g),floor(drawY),16.0,height,
@@ -988,12 +988,12 @@ function drawFlag(g) {
 }
 
 function drawFireworks(g) {
-    foreach (burst in ((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g)) && "displayFireworks" in g?g.displayFireworks:g.fireworks)) {
+    foreach (burst in ((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g)) && "displayFireworks" in g?g.displayFireworks:g.fireworks)) {
         local frame = floor((24 - burst.frames) / 8).tointeger();
         if (frame < 0) frame = 0;
         if (frame > 2) frame = 2;
         worldTexture(g, assets.items.fireballExplosions[frame],
-                     burst.x-((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g))?4:0), burst.y-((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g))?3:0), 16.0, 16.0);
+                     burst.x-((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g))?4:0), burst.y-((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g))?3:0), 16.0, 16.0);
     }
 }
 
@@ -1102,7 +1102,7 @@ function floatingScoreDrawY(g,score) {
         (score.owner.state=="shell" || score.owner.state=="shellMoving") ?
         score.owner.height-14.0 : 0.0;
     local y=score.displayY+originCorrection;
-    return y-((!isWorld53(g) && !isWorld52(g) && !isWorld61(g) && !isWorld63(g) && y<24.0)?8.0:7.0);
+    return y-((!isWorld53(g) && !isWorld52(g) && !isWorld61(g) && !isWorld62(g) && !isWorld63(g) && y<24.0)?8.0:7.0);
 }
 
 function floatingScorePixelCovered(column,row,offset,covers) {
@@ -1203,7 +1203,7 @@ function drawEffects(g) {
                         cover=isWorld42(g)?world42BlockSpriteTexture(g,tile):isWorld52(g)?world52TileTexture(g,g.bump.tx,g.bump.ty,tile):isWorld31(g)?world31TileTexture(g,g.bump.tx,g.bump.ty,tile):
                             world21TileTexture(g,g.bump.tx,g.bump.ty,tile);
                     }
-                    texture=(isWorld31(g) || isWorld52(g) || isWorld61(g)) && oamMasking?
+                    texture=(isWorld31(g) || isWorld52(g) || isWorld61(g) || isWorld62(g)) && oamMasking?
                         floatingScoreOamTexture(texture,score.x,y,offset,cover,dx,dy,leftMask,rightMask):
                         occludedOamTexture(texture,cover,dx,dy,leftMask,rightMask);
                 }
@@ -1253,8 +1253,10 @@ function drawHud(g) {
     local hudCoinSet = isWorld63(g)?assets.world63.hudCoins:isWaterArea(g)?assets.world22.hudCoins:g.area == "underground" ?
         assets.items.hudCoinsUnderground :
         (g.area == "castle" ? (isWorld64(g)?world64Assets.hudCoins:isWorld54(g)?world54Assets.hudCoins:isWorld44(g)?world44Assets.hudCoins:isWorld34(g)?world34Assets.hudCoins:(isWorld24(g)?world24Assets.hudCoins:world14Assets.hudCoins)) : (g.displayBackgroundYOffset > 0.0 ? assets.items.hudCoinsBg : assets.items.hudCoins));
+    local hudCoinTex = (isWorld63(g) && "world63ColorRotated" in g && !g.world63ColorRotated && "world62" in assets) ?
+        assets.world62.world63HudCoinInit : hudCoinSet[colorPhase];
     screenTexture(g.state=="gameOverScreen"?
-        assets.items.hudCoinLives:hudCoinSet[colorPhase],
+        assets.items.hudCoinLives:hudCoinTex,
         88.0, 24.0, 8.0, 8.0);
     screenTexture(assets.hudFont[0x29], 96.0, 24.0, 8.0, 8.0);
     drawHudNumber(g.displayCoins, 2, 104.0, 24.0);
@@ -1275,7 +1277,7 @@ function drawHud(g) {
         screenRect(0.0, 0.0, LOGICAL_WIDTH, LOGICAL_HEIGHT, 0.0, 0.0, 0.0);
         drawHudGlyphs([0x10, 0x0A, 0x16, 0x0E, 0x24,
                        0x18, 0x1F, 0x0E, 0x1B], 92.0, 112.0);
-    } else if (g.state == "levelComplete" && g.level != 3 && !isWorld22(g) && !isWorld31(g) && !isWorld32(g) && !isWorld41(g) && !isWorld42(g) && !isWorld51(g) && !isWorld52(g) && !isWorld61(g)) {
+    } else if (g.state == "levelComplete" && g.level != 3 && !isWorld22(g) && !isWorld31(g) && !isWorld32(g) && !isWorld41(g) && !isWorld42(g) && !isWorld51(g) && !isWorld52(g) && !isWorld61(g) && !isWorld62(g)) {
         drawHudGlyphs([0x20, 0x18, 0x1B, 0x15, 0x0D], 88.0, 96.0);
         drawHudGlyphs([g.world, 0x28, g.level], 112.0, 112.0);
     } else if (g.state == "warpComplete") {
@@ -1316,7 +1318,8 @@ function areaTransitionOverlay(g) {
                 if(g.areaReloadFrames>=22 && g.areaReloadFrames<=25) return "sky";
                 return "black";
             }
-            if(g.area=="water" && g.areaReloadTarget=="main" && g.areaReloadFrames<=3) return "sky";
+            if((g.area=="water" || ("returnFromWater" in g.world62 && g.world62.returnFromWater)) &&
+                g.areaReloadTarget=="main" && g.areaReloadFrames<=3) return "sky";
             if(g.areaReloadFrames<=25) return "black";
             return null;
         }
@@ -1495,7 +1498,7 @@ function renderGameScene(g) {
             screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;
         }
         if (g.stageLoadFrames <= 3) {
-            if(g.world==3 || isWorld61(g) || isWorld62(g) || (g.world==6 && g.level==4)) screenRect(0,0,256,240,0,0,0);
+            if(g.world==3 || g.world==6) screenRect(0,0,256,240,0,0,0);
             else screenRect(0.0, 0.0, LOGICAL_WIDTH, LOGICAL_HEIGHT,
                        146.0 / 255.0, 144.0 / 255.0, 1.0);
         } else if (g.stageLoadFrames <= (isWorld31(g)?7:8) || g.stageLoadFrames >= 149) {
@@ -1611,7 +1614,7 @@ function renderGameScene(g) {
     if(isWorld42(g) && g.area=="underground") screenTexture(assets.world42.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWaterArea(g)) screenTexture(assets.world22.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld43(g)) screenTexture(assets.world43.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
-    if(isWorld63(g)) screenTexture(assets.world63.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
+    if(isWorld63(g) && !("world63ColorRotated" in g && !g.world63ColorRotated)) screenTexture(assets.world63.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld64(g) && hudBeforeSprites && !("loadingHideHud" in g && g.loadingHideHud))
         screenTexture(world64Assets.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(!hudBeforeSprites) drawHud(g);

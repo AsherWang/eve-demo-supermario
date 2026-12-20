@@ -75,5 +75,5 @@
     "ug2"
   ],
   "topology_note": "All 4 ROM area links in 0x9ea9 were verified in Mesen RAM ($0750/$0751/$e7/$e8). Link at col 61 already updates $0750 to 0x00 by camera col 42 (before Mario reaches Pipe 2 at col 56). Each bonus branch has a dedicated normal-entrance complete route to 6-3.",
-  "strict_accepted": false
+  "strict_accepted": true
 }

@@ -22,7 +22,7 @@ function world62LevelDescriptor() {
         skyMetatiles = ROM_WORLD_6_2_SKY_METATILES,
         skyBlocks = ROM_WORLD_6_2_SKY_BLOCKS,
         skyReturnPage = 10,
-        skyScrollLockColumn = 68,
+        skyScrollLockColumn = 100,
         bonusPipes = [
             { name = "ug1", column = 19, row = 9, target = "underground", entryPage = 8, returnPage = 2, metatiles = ROM_WORLD_6_2_UG1_METATILES, blocks = ROM_WORLD_6_2_UG1_BLOCKS },
             { name = "water", column = 56, row = 8, target = "water", entryPage = 0, returnPage = 7 },
@@ -45,7 +45,14 @@ function loadWorld62Assets() {
             }
         }
     }
-    assets.world62 <- { metatiles = metatiles };
+    assets.world62 <- {
+        metatiles = metatiles,
+        world63HudCoinInit = loadTexture("assets/world62/world63-hud-coin-init.png"),
+        platform32 = loadTexture("assets/world62/platform-32.png"),
+        platform8 = loadTexture("assets/world62/platform-8.png"),
+        cloud32 = loadTexture("assets/world62/cloud-32.png"),
+        cloud8 = loadTexture("assets/world62/cloud-8.png")
+    };
 }
 
 function startWorld62(g) {
@@ -112,6 +119,13 @@ function startWorld62(g) {
     state.baseTiles = clone g.tiles;
     decodeWorld11Enemies(g, descriptor.enemies);
     initializeWorld62EnemySchedule(g);
+    foreach (plant in g.plants) {
+        if (plant.x < g.cameraX) plant.retired = true;
+        else if (plant.x < g.cameraX + 24 * 16 && allocateEnemySlot(g, plant)) {
+            plant.awake = true;
+            plant.active = true;
+        }
+    }
     g.flagX = descriptor.goal.flagColumn * 16.0;
     g.castleX = descriptor.goal.castleColumn * 16.0;
     g.flagY = 48.0;
@@ -147,8 +161,9 @@ function world62TileTexture(g, tx, ty, tile) {
         if (localX < 0 || localX >= 16) return null;
         local meta = branch.metatiles[localX][ty - 2];
         if (meta == 0 || meta == 0xc2) return null;
-        return world21UndergroundTexture(g, meta);
+        return meta in assets.world12.metatiles ? assets.world12.metatiles[meta] : tileTexture(g, tile);
     }
+    if ("returnFromWater" in g.world62 && g.world62.returnFromWater && tx == 112 && ty >= 6 && ty <= 9) return null;
     local meta = ROM_WORLD_6_2_METATILES[tx][ty - 2];
     if (meta == 0 || meta == 0x24 || meta == 0x25 || meta == 0x5f || meta == 0x60 || meta == 0xc2)
         return tile == TILE_USED ? assets.tiles.used : null;

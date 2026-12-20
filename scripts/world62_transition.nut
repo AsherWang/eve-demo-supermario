@@ -169,6 +169,7 @@ function restoreWorld62Main(g, page) {
     g.cameraX = page * 256.0;
     g.displayCameraX = g.cameraX;
     g.goombas = [];
+    g.powerups = [];
     decodeWorld11Enemies(g, g.world62.descriptor.enemies);
     initializeWorld62EnemySchedule(g);
     foreach (plant in g.plants) {
@@ -187,8 +188,17 @@ function restoreWorld62Main(g, page) {
     }
     g.world62.slotXFractions = [0.0, 0.0, 0.0, 0.0, 0.0];
     g.world62.slotYRegisters <- array(5, null);
+    g.world62.slot5YDummy <- 0;
     local checkpoint = g.checkpointPage;
     initializeWorld21Checkpoint(g, page, 0);
+    foreach (plant in g.plants) {
+        plant.y = plant.baseY;
+        plant.direction = 1;
+        plant.moving = false;
+        plant.timer = 0;
+        if ("previousY" in plant) plant.previousY = plant.baseY;
+        if ("displayY" in plant) plant.displayY = plant.baseY;
+    }
     g.checkpointPage = checkpoint;
 }
 
@@ -220,10 +230,12 @@ function updateWorld62BonusReload(g) {
             loadWorld62Sky(g);
         } else {
             local fromSky = g.area == "sky";
+            local fromWater = g.area == "water";
             local page = fromSky ? g.world62.descriptor.skyReturnPage : g.world62ActiveBranch.returnPage;
             restoreWorld62Main(g, page);
             g.world62.returnPage <- page;
             g.world62.returnFromSky <- fromSky;
+            g.world62.returnFromWater <- fromWater;
         }
         g.world62.hudTimeHidden <- true;
         resetWorld21SpriteShuffle(g);
@@ -277,6 +289,7 @@ function updateWorld62BonusReload(g) {
             g.state = "areaEntrance";
         } else {
             resetPlayerForArea(g, returnPage * 256 + 56, 240);
+            g.player.playerAnimTimerSet = 0;
             g.player.parityOriginFriction = true;
             g.player.fallForce = 0x28;
             g.areaEntranceFrames = 0;
@@ -288,5 +301,5 @@ function updateWorld62BonusReload(g) {
     else if (frame == 21 && g.areaReloadTarget == "underground") g.vramBufferAddrCtrl = 3;
     else if (frame == 21) g.vramBufferAddrCtrl = 2;
     else if (frame >= 9 && frame <= 20) g.vramBufferAddrCtrl = 6;
-    else if (frame == 22 && g.area == "main") g.vramBufferAddrCtrl = 9;
+    else if (frame == 22 && g.area == "sky") g.vramBufferAddrCtrl = 10;
 }

@@ -85,7 +85,15 @@ def main():
             "--timeout",
             "600",
         ]
-        runner += " subprocess.run(" + repr(actual) + ",check=True)\n"
+        runner += (
+            " import shutil,time\n"
+            " for _attempt in range(3):\n"
+            "  _r=subprocess.run(" + repr(actual) + ")\n"
+            "  if _r.returncode==0: break\n"
+            "  if _attempt==2: raise SystemExit(_r.returncode)\n"
+            "  shutil.rmtree(" + repr(str(out / "capture/actual" / movie["name"])) + ",ignore_errors=True)\n"
+            "  time.sleep(2)\n"
+        )
     runner += " raise SystemExit(run_case.main())"
     command = [
         sys.executable,

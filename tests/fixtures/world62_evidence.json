@@ -1,0 +1,314 @@
+{
+  "schema": "world62-whole-route-evidence-v1",
+  "whole_level_accepted": true,
+  "routes": {
+    "main": {
+      "passed": true,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa58c",
+        "0xa8f8"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world62-a644b615\\local-parity\\strict-main-run7",
+      "movie_sha256": "efb6c05f4068361d4eb8fba37683dd7648adc9fc9feadf2ceda39a5dc888e764",
+      "frozen_manifest_sha256": "7bd2609fb3cc1335606d50032949e13965a3f185461a8417756f881dbc0d9bf4",
+      "report_sha256": {
+        "apu-report.json": "d466831181624aeaf2b1de0636c29a781fb8e0a33689527c7e7591c2df593f0a",
+        "artifact-report.json": "25e5cd3ae4f5e7cf57d14d8fa4e53c04537280424ac9e17e5e93a4704295efeb",
+        "audio-report.json": "c77cdd1fcf4995d2e3c21390e2b0335193ad3ec74ce713e269ef701b2fcecd50",
+        "event-report.json": "73f761b5d609682ffc9b7ece7a571ee222b131e59ae281db78c7297613aaab00",
+        "report.json": "5ce285b4c3a4a9f6b90d85f6350fba898dcf3079197cf00aff4112e64b5bfe34",
+        "state-report.json": "50d4154d547f060a8b860bcb11d48c63c4c0a97d61eeed4e8dc31e4747dd7641",
+        "summary.json": "5d73e2dd3d702d59ab9f1891005eded4b7044ac1e1f0275bbd5421422fa240c4"
+      }
+    },
+    "ug1": {
+      "passed": true,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa58c",
+        "0xad7b",
+        "0xa58c",
+        "0xa8f8"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world62-a644b615\\local-parity\\strict-ug1-run4",
+      "movie_sha256": "e5113b05c80d5de3fd4de94f02cd87c84645e927e57fee4d42592bd1f2b517a3",
+      "frozen_manifest_sha256": "2160b26113fbc5851733c6913f24fb43ac88c80c35abebbfd1beccc9d8e7bd53",
+      "report_sha256": {
+        "apu-report.json": "aa60289ba41f0808ee3deda9a44e4685ee6803781b80aec6150e0708eb9f33fe",
+        "artifact-report.json": "ae71bd5c28ccf99b173494a6390b4c8ffaf10e4c27dee76c375e90c2c8fd301d",
+        "audio-report.json": "9a0afa30433138d1770c1e13413dcedd0892e43431d80489581676edd59f5a35",
+        "event-report.json": "5dd93d8194063354865e94c67b5685051b0bdf28f4e7b30e38c3172b5188ab4f",
+        "report.json": "2526543064fa55f5e04e1389d0f4b82e825fb335c978a27749c2c483b41d2c11",
+        "state-report.json": "cf1f3276c71d8f7ddf3dff33dffe3a7937d88bba38dbabe59385d7f4e14097aa",
+        "summary.json": "32822a5e3fb541eeb142dc37433c6ac4878c14b899d0936eb1b0f638de2cb0b2"
+      }
+    },
+    "water": {
+      "passed": true,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa58c",
+        "0xae08",
+        "0xa58c",
+        "0xa8f8"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world62-a644b615\\local-parity\\strict-water-run5",
+      "movie_sha256": "4f2364b8c1b78e28a521417c62394788c43455e9d8b530b25064b404239dbdf0",
+      "frozen_manifest_sha256": "09dbe01d7bc056701ae6a56832e6202a8334e3e2edc19ff3f6c433ab40fd5436",
+      "report_sha256": {
+        "apu-report.json": "636f1d36c76108bfa03ab8853e9ee8ff26557b8e519015318826d65388e15936",
+        "artifact-report.json": "b7bfba962293e8bc1c0ab9d8f2fa66cb2255421b8dd5fdd9137714fefbe4c644",
+        "audio-report.json": "b59d2b5733f9f976170f48a554c2727121788aec9176398a1c3a37e06d28a026",
+        "event-report.json": "d831654c1ffe02b609f000f6584a2f09ee7b32c79b11008145cf2542d17e77eb",
+        "report.json": "c2a94c261948932f7a4f464f7867a2d855db9b8ae41bff1fde38ad97ab2ec7c6",
+        "state-report.json": "3aed26a43d66cffe4567d6802fb59373a561ba0d237bc4b21164c646d7cc3211",
+        "summary.json": "5eef88c11d7e06ff33322d022c53c7b94611e0e2d6fc0dab7a114842793a3c7a"
+      }
+    },
+    "sky": {
+      "passed": true,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa58c",
+        "0xabd9",
+        "0xa58c",
+        "0xa8f8"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world62-a644b615\\local-parity\\strict-sky-run4",
+      "movie_sha256": "fbf3595b1fdaf53d80a3d52a58bd5b815af84579f4d7b5d7ffd1e7bb75f19709",
+      "frozen_manifest_sha256": "742a5934ea86965bc46c94f53b7604dba458cc6eea71eef63ab751ed66ce4443",
+      "report_sha256": {
+        "apu-report.json": "df768a3987b01f16b9062bba13ff57cbe9ec5e270fbcbfacc2b0ffe5e0dd37e9",
+        "artifact-report.json": "c11002324da676bccf91687a31588b7fef8713826b062d55327e6f98e60a3c83",
+        "audio-report.json": "ba2c8eadc53ee1cf3bd46d30940323a9af4f08f7dd68efeedee186ee32281ed0",
+        "event-report.json": "36e88ba1b1435869a6eb1c5de48f9c7588be860d54c3819a6ebbd898be06cf26",
+        "report.json": "c441e560cf0fdd92e9c0851ba12e241e2d93c89f11afe2db1d9141f6f3f64bb7",
+        "state-report.json": "c514f601bf9f562ee685e6a62897324e1d48e8df271ec1ff82fd0b2ec01b7acc",
+        "summary.json": "63ee5b4a08387ab0e99c6f4764573c928f6dce3fcbaaa7660cf5bd223d56fcf1"
+      }
+    },
+    "ug2": {
+      "passed": true,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa58c",
+        "0xad7b",
+        "0xa58c",
+        "0xa8f8"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world62-a644b615\\local-parity\\strict-ug2-run5",
+      "movie_sha256": "36a4d42b550b112d93a16cbbf3dbea8ce0a671529b9936c2cb159104774ac47f",
+      "frozen_manifest_sha256": "2160b26113fbc5851733c6913f24fb43ac88c80c35abebbfd1beccc9d8e7bd53",
+      "report_sha256": {
+        "apu-report.json": "98603dafff6b580b8a83c7811bd31752284fc8bd514d93eee51423ec93961fa1",
+        "artifact-report.json": "1783ff520841b958b8bcfa6e7bd7e05864d3c465a90b1820d6c9b11f6b34c3ec",
+        "audio-report.json": "dd7fa83716450c24ef9e2bb0a42e796ee820e260d93eaea720d1b6903622da8c",
+        "event-report.json": "6ab92576ee30e812a96ad8fadf3ab4671d9a426bf9fc13d4622c9a6104c476bb",
+        "report.json": "4f3b6937594445ed29cf05cb199ebd7f88fda02917ce4386d6f52314491c154c",
+        "state-report.json": "e42c903a7a62fbebee6938e3e0bafa289097ff436ab957245742821d640116d0",
+        "summary.json": "6e416b27267eccd9caa203a1368b1c43f88ad07b65ab97ee378b388288b713f2"
+      }
+    }
+  }
+}

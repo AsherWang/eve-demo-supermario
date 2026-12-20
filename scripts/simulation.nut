@@ -346,7 +346,14 @@ function updateAreaEntrance(g) {
         local p=g.player, canonicalY=p.y-(p.big?0:16);
         if(frame==1) {p.grounded=false;p.entranceFalling=true;}
         else if(canonicalY>=48) g.state="playing";
-        else {p.y+=nesVerticalDelta(p,false);p.previousY=p.y;p.vy=p.nesYSpeed*NES_FRAME_RATE;}
+        else {
+            p.y+=nesVerticalDelta(p,false);p.previousY=p.y;p.vy=p.nesYSpeed*NES_FRAME_RATE;
+            local footRow=floor((p.y+p.height)/16).tointeger();
+            if(isWorld62(g) && (isSolidAt(g,floor((p.x+3)/16).tointeger(),footRow) || isSolidAt(g,floor((p.x+12)/16).tointeger(),footRow))) {
+                p.y=footRow*16-p.height;p.previousY=p.y;
+                p.grounded=true;p.entranceFalling=false;p.nesYSpeed=0;p.nesYMoveForce=0;p.vy=0;
+            }
+        }
         return;
     }
     // The first entrance frame is stationary.  Frames 2..16 apply the normal
@@ -1061,7 +1068,7 @@ function updateNesHorizontalPhysics(g, p, direction) {
     }
 
     local inputPresent = direction != 0;
-    local inputAllowed = (isWorld52(g) && !swimming && oldSign != 0 && direction != 0 && direction != oldSign) ||
+    local inputAllowed = ((isWorld52(g) || isWorld62(g)) && !swimming && oldSign != 0 && direction != 0 && direction != oldSign) ||
         (direction > 0 ? (p.collisionBits & 0x01) != 0 :
         (direction < 0 ? (p.collisionBits & 0x02) != 0 : false));
     local physicsDirection = inputAllowed ? direction : 0;
@@ -1075,7 +1082,7 @@ function updateNesHorizontalPhysics(g, p, direction) {
         if (!p.grounded && !inputPresent) return;
         if (oldSign != 0) {
             applyNesXAcceleration(p, -oldSign,
-                (isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld53(g) || isWorld63(g)) && facingAgainstMotion ? force*2 : force);
+                (isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld53(g) || isWorld62(g) || isWorld63(g)) && facingAgainstMotion ? force*2 : force);
             if ((oldSign > 0 && p.nesXSpeed < 0) ||
                 (oldSign < 0 && p.nesXSpeed > 0)) {
                 p.nesXSpeed = 0;
@@ -2079,7 +2086,7 @@ function updateFloatingScores(g) {
         // two prepared OAM passes after the owning slot is released.
         if(!floating.owner.alive) floating.erasedAge += 1;
         floating.displayY = floating.y;
-        if(floating.y>=((isWorld53(g) || isWorld52(g) || isWorld61(g) || isWorld63(g))?23.0:24.0)) floating.y -= 1.0;
+        if(floating.y>=((isWorld53(g) || isWorld52(g) || isWorld61(g) || isWorld62(g) || isWorld63(g))?23.0:24.0)) floating.y -= 1.0;
         floating.timer -= 1;
         if (!floating.awarded) floating.frames -= 1;
         if (!floating.awarded && floating.frames <= 0) {
@@ -2560,7 +2567,7 @@ function updateGoombasFrame(g, dt) {
                 // carry the preceding half-pixel phase for one more image.
                 e.stompDisplayLead = e.x > floor(e.x) ? 1.0 : 0.0;
                 if(!demotedParatroopa && !usesGroundObjectRuntime(g) && !isWorld53(g)) e.x = floor(e.x).tofloat();
-                if(demotedParatroopa && isWorld52(g)) {
+                if(demotedParatroopa && (isWorld52(g) || isWorld62(g))) {
                     e.x += e.vx * dt;
                     if(e.slot>=0) {groundObjectState(g).slotXFractions[e.slot]=e.x-floor(e.x);rememberWorld21EnemyMotion(g,e);}
                     if(!isSolidAt(g,floor((e.x+8.0)/16.0).tointeger(),floor((e.y+e.height)/16.0).tointeger())) {
@@ -2686,8 +2693,9 @@ function updateCamera(g) {
         g.displayCameraX=g.cameraX;g.previousScrollAmount=0;return;
     }
     if (g.area == "underground" && !((g.level == 2 || isWorld42(g)) && g.stage == "underground")) {
-        local page=usesGroundObjectRuntime(g) && "undergroundEntrancePage" in groundObjectState(g).descriptor?
-            groundObjectState(g).descriptor.undergroundEntrancePage:0;
+        local gs=usesGroundObjectRuntime(g)?groundObjectState(g):null;
+        local page=gs!=null && "activeBranch" in gs && "entryPage" in gs.activeBranch?gs.activeBranch.entryPage:
+            (gs!=null && "undergroundEntrancePage" in gs.descriptor?gs.descriptor.undergroundEntrancePage:0);
         g.cameraX = g.state=="areaReload" && g.areaReloadFrames==1?0.0:page*256.0;
         g.displayCameraX = g.cameraX;
         g.previousScrollAmount = 0.0;
@@ -3053,7 +3061,7 @@ function updateCourseClear(g, dt) {
                 y = yPositions[index].tofloat(),
                 // The integrated clear dispatcher has already consumed the first
                 // explosion pass (ROM counter 8 -> 7) when this is queued.
-                frames = (isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g))?23:24
+                frames = (isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g))?23:24
             });
             g.fireworkSpawnFrames = 32;
             // The star flag sees the exhausted counter on the next pass.
@@ -3117,7 +3125,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
         // (downward) Y speed.  The US ROM trace therefore reloads $04 while
         // FlagpoleSlide forces down input. ProcessPlayerAction advances
         // AnimCtrl over the exclusive upper bound $02.
-        p.playerAnimTimerSet = (isWorld31(g) || isWorld51(g) || isWorld52(g) || isWorld32(g) || isWorld42(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g))?world32FlagAnimationTimer(g):4;
+        p.playerAnimTimerSet = (isWorld31(g) || isWorld51(g) || isWorld52(g) || isWorld32(g) || isWorld42(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld62(g) || isWorld63(g))?world32FlagAnimationTimer(g):4;
         if (p.nesYSpeed == 0) {
             p.animationFrame = -5;
             p.playerAnimCtrl = 0;
@@ -3152,7 +3160,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
         p.playerAnimCtrl = 0;
         return;
     }
-    if (p.skidding || ((usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld63(g) || isWorld44(g) || isWorld54(g) || isWorld64(g)) && p.grounded && p.nesXSpeedAbsolute>=((isWorld42(g) || isWorld52(g))?0x09:0x0b) &&
+    if (p.skidding || ((usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld63(g) || isWorld44(g) || isWorld54(g) || isWorld64(g)) && p.grounded && p.nesXSpeedAbsolute>=((isWorld42(g) || isWorld52(g) || isWorld62(g))?0x09:0x0b) &&
         p.facing!=(p.movingDir==1?1:-1))) {
         p.animationFrame = -4;
         p.playerAnimCtrl = 0;
@@ -3188,7 +3196,7 @@ function updateFireworks(g, dt) {
         if (g.fireworks[i].frames <= 0) {
             g.fireworks.remove(i);
             g.score += 500;
-            if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld53(g) || isWorld61(g) || isWorld63(g)) g.queuedScore=g.score;
+            if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld53(g) || isWorld61(g) || isWorld62(g) || isWorld63(g)) g.queuedScore=g.score;
             emitSound(g, "blast");
         }
     }
@@ -3400,9 +3408,9 @@ function updateNextStageLoad(g) {
     else if (g.stageLoadFrames == 160)
         g.vramBufferAddrCtrl = g.level==4?4:2;
     if(g.stageLoadFrames==162 && isWorld43(g)) g.vramBufferAddrCtrl=11;
-    if (g.stageLoadFrames == 161 && (isWorld31(g) || isWorld32(g) || isWorld51(g) || isWorld52(g) ||
+    if (g.stageLoadFrames == 161 && (isWorld31(g) || isWorld32(g) || isWorld51(g) || isWorld52(g) || isWorld63(g) ||
         (isWarpDestinationEntry(g) && g.world==7)))
-        g.vramBufferAddrCtrl=(isWorld51(g) || isWorld52(g) || g.world==7)?9:10; // Alternate entrance palette packet.
+        g.vramBufferAddrCtrl=isWorld63(g)?4:((isWorld51(g) || isWorld52(g) || g.world==7)?9:10); // Alternate entrance palette packet.
     if (g.stageLoadFrames == 164) {
         parityRecordEvent(g, "music", isWorld42(g)?"pipe_intro":(g.level==4?"castle":"overworld"));
         g.soundEvents.append("resume_music");
@@ -3427,6 +3435,7 @@ function updateNextStageLoad(g) {
         g.pendingColorPhase = 0;
         g.displayColorPhase = 0;
         g.colorPhasePending = false;
+        if(isWorld63(g)) g.world63ColorRotated <- false;
         g.state = "nextStageLoad";
         g.stageLoadFrames = 165;
         if("loadingRenderWorld" in g && g.loadingRenderWorld==4 && g.loadingRenderLevel==2 ||
@@ -3510,7 +3519,7 @@ function simulateFixed(g, dt) {
     if(isWorld41(g) || isWorld61(g)) hammerBrosAdvanceRandom(world41SharedRandom(g));
     if(isWorld53(g) && !(g.state=="nextStageLoad" && g.stageLoadFrames==1 && "world52Random" in g)) advanceWorld53Random(g);
     if(isWorld63(g)) advanceWorld63Random(g);
-    if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld63(g)) {
+    if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld63(g)) {
         g.displayFireworks <- [];foreach(burst in g.fireworks) g.displayFireworks.append(clone burst);
     }
     g.simTime += dt;
@@ -3581,7 +3590,7 @@ function simulateFixed(g, dt) {
         g.bump.backgroundErasePending=false;
     g.displayBackgroundYOffset = 0.0;
     g.displayScanlineEnableDot <- 0;
-    if((g.level==3 || isWorld51(g)) && !secondaryBufferWasSelected && g.vramPrimaryBytes>=64) {
+    if((g.level==3 || isWorld51(g) || isWorld62(g)) && !secondaryBufferWasSelected && g.vramPrimaryBytes>=64) {
         g.displayBackgroundYOffset=1.0;
         if(g.vramPrimaryBytes>=67) g.displayScanlineEnableDot <- 76;
     }
@@ -3610,6 +3619,7 @@ function simulateFixed(g, dt) {
         if (!secondaryBufferWasSelected) {
             g.displayColorPhase = g.pendingColorPhase;
             g.colorPhasePending = false;
+            if("world63ColorRotated" in g) g.world63ColorRotated = true;
         }
     }
     // Status-bar VRAM is prepared before RunGameTimer mutates the RAM digits.
@@ -3868,7 +3878,7 @@ function simulateFixed(g, dt) {
     g.preparedFlagScoreY = g.flagScoreY;
     // ColorRotation reads FrameCounter before the common end-of-frame
     // increment.  Area initialization/lives display skip the routine.
-    if(g.level==3 || isWorld51(g)) {
+    if(g.level==3 || isWorld51(g) || isWorld62(g)) {
         if(g.score!=scoreBeforeVram) g.vramPrimaryBytes+=9;
         // Coin digits add a separate two-byte HUD payload plus three-byte
         // header. Scale rope writes stop once the primary buffer reaches $20.
@@ -3877,8 +3887,8 @@ function simulateFixed(g, dt) {
     }
     if (ranGameEngine && !(usesGroundObjectRuntime(g) && g.state=="areaReload" && g.areaReloadFrames==0) &&
         ((g.nesFrameCounter+(hasPipeAreaTasks(g)?1:0)) & 0x07) == 0 &&
-        (!(g.level==3 || isWorld51(g)) || g.vramPrimaryBytes<0x31)) {
-        if(g.level==3 || isWorld51(g)) g.vramPrimaryBytes+=7;
+        (!(g.level==3 || isWorld51(g) || isWorld62(g)) || g.vramPrimaryBytes<0x31)) {
+        if(g.level==3 || isWorld51(g) || isWorld62(g)) g.vramPrimaryBytes+=7;
         g.pendingColorPhase = g.colorRotateOffset;
         g.colorPhasePending = true;
         g.colorRotateOffset += 1;
