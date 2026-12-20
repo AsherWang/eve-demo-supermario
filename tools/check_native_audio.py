@@ -5,10 +5,10 @@ import argparse
 import hashlib
 import json
 import shutil
-import subprocess
 import wave
 from pathlib import Path
 from tool_paths import tool_path
+from parity.window_guard import run_guarded
 
 PROJECT = Path(__file__).resolve().parents[1]
 
@@ -96,8 +96,8 @@ eve_update = function(dt) {
 """
     (stage / "main.nut").write_text(main_source, encoding="utf-8")
     with (output / "stdout.log").open("w", encoding="utf-8") as stdout, (output / "stderr.log").open("w", encoding="utf-8") as stderr:
-        result = subprocess.run([str(args.eve.resolve()), "run", "-l", str(output / "eve.log"), str(stage)],
-                                cwd=stage, stdout=stdout, stderr=stderr, timeout=seconds + 60)
+        result = run_guarded([str(args.eve.resolve()), "run", "-l", str(output / "eve.log"), str(stage)],
+                             cwd=stage, stdout=stdout, stderr=stderr, timeout=seconds + 60)
     log = (output / "stdout.log").read_text(encoding="utf-8")
     status = [line for line in log.splitlines() if line.startswith("NATIVE_AUDIO_CAPTURE ")]
     if result.returncode or not status:
