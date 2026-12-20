@@ -485,6 +485,7 @@ function drawBackground(g) {
     if(isWorld23(g)) {drawWorld23Background(g);return;}
     if(isWorld31(g)) {screenRect(0,0,256,240,0,0,0);return;}
     if(isWorld43(g)) {drawWorld43Background(g);return;}
+    if(isWorld63(g)) {drawWorld63Background(g);return;}
     if(isWorld33(g)) {drawWorld33Background(g);return;}
     if(isWorld64(g)) {drawWorld64Background(g);return;}
     if(isWorld54(g)) {drawWorld54Background(g);return;}
@@ -618,9 +619,9 @@ function drawTiles(g) {
                 continue;
             }
             if(g.level>=3) {
-                if(((isWorld43(g) || isWorld53(g)) && g.bump.frame>1 || isWorld64(g) && g.bump.frame>1 && g.bump.frame<16) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty)
+                if(((isWorld43(g) || isWorld53(g) || isWorld63(g)) && g.bump.frame>1 || isWorld64(g) && g.bump.frame>1 && g.bump.frame<16) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty)
                     continue; // Moving block OAM is composed after HUD background.
-                local texture=isWorld43(g)?world43TileTexture(g,tx,ty,tile):isWorld33(g)?world33TileTexture(g,tx,ty,tile):isWorld64(g)?world64TileTexture(g,tx,ty,tile):isWorld54(g)?world54TileTexture(g,tx,ty,tile):isWorld44(g)?world44TileTexture(g,tx,ty,tile):isWorld34(g)?world34TileTexture(g,tx,ty,tile):isWorld23(g)?world23TileTexture(g,tx,ty,tile):
+                local texture=isWorld63(g)?world63TileTexture(g,tx,ty,tile):isWorld43(g)?world43TileTexture(g,tx,ty,tile):isWorld33(g)?world33TileTexture(g,tx,ty,tile):isWorld64(g)?world64TileTexture(g,tx,ty,tile):isWorld54(g)?world54TileTexture(g,tx,ty,tile):isWorld44(g)?world44TileTexture(g,tx,ty,tile):isWorld34(g)?world34TileTexture(g,tx,ty,tile):isWorld23(g)?world23TileTexture(g,tx,ty,tile):
                     (isWorld24(g)?world24TileTexture(g,tx,ty,tile):
                     (g.level==3?world13TileTexture(g,tx,ty,tile):world14TileTexture(g,tx,ty,tile)));
                 local offsetY=0.0;
@@ -1249,7 +1250,7 @@ function drawHud(g) {
     drawHudGlyphs([0x16, 0x0A, 0x1B, 0x12, 0x18], 24.0, 16.0); // MARIO
     drawHudNumber(g.displayScore, 6, 24.0, 24.0);
     local colorPhase = g.displayColorPhase;
-    local hudCoinSet = isWaterArea(g)?assets.world22.hudCoins:g.area == "underground" ?
+    local hudCoinSet = isWorld63(g)?assets.world63.hudCoins:isWaterArea(g)?assets.world22.hudCoins:g.area == "underground" ?
         assets.items.hudCoinsUnderground :
         (g.area == "castle" ? (isWorld64(g)?world64Assets.hudCoins:isWorld54(g)?world54Assets.hudCoins:isWorld44(g)?world44Assets.hudCoins:isWorld34(g)?world34Assets.hudCoins:(isWorld24(g)?world24Assets.hudCoins:world14Assets.hudCoins)) : (g.displayBackgroundYOffset > 0.0 ? assets.items.hudCoinsBg : assets.items.hudCoins));
     screenTexture(g.state=="gameOverScreen"?
@@ -1509,7 +1510,8 @@ function renderGameScene(g) {
     drawPowerUps(g, true);
     drawFireballs(g);
     if ((g.world==1 || isWorld22(g)) && g.level == 2) drawWorld12Actors(g, true);
-    if(isWorld53(g)) drawWorld53Actors(g,true);
+    if(isWorld63(g)) drawWorld63Actors(g,true);
+    else if(isWorld53(g)) drawWorld53Actors(g,true);
     else if(isWorld43(g)) drawWorld43Actors(g,true);
     else if(isWorld33(g)) drawWorld33Actors(g,true);
     else if (g.world==1 && g.level == 3) drawWorld13Actors(g, true);
@@ -1555,6 +1557,7 @@ function renderGameScene(g) {
     if(isWorld42(g)) drawWorld42MovingBlock(g);
     if(isWorld43(g)) drawWorld43MovingBlock(g);
     if(isWorld53(g)) drawWorld53MovingBlock(g);
+    if(isWorld63(g)) drawWorld63MovingBlock(g);
     if(isWorld64(g)) drawWorld64MovingBlock(g);
     // Foreground star sprites cover the HUD background, like other OAM actors.
     if(usesGroundObjectRuntime(g)) drawPowerUps(g,false,true);
@@ -1578,7 +1581,8 @@ function renderGameScene(g) {
     drawEffects(g);
     if(isWorld31(g) || isWorld52(g)) drawHammerBroProjectiles(g);
     if (g.world==1 && g.level == 2) drawWorld12Actors(g, false);
-    if(isWorld53(g)) drawWorld53Actors(g,false);
+    if(isWorld63(g)) drawWorld63Actors(g,false);
+    else if(isWorld53(g)) drawWorld53Actors(g,false);
     else if(isWorld43(g)) drawWorld43Actors(g,false);
     else if(isWorld33(g)) drawWorld33Actors(g,false);
     else if (g.world==1 && g.level == 3) drawWorld13Actors(g, false);
@@ -1598,6 +1602,7 @@ function renderGameScene(g) {
     if(isWorld42(g) && g.area=="underground") screenTexture(assets.world42.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWaterArea(g)) screenTexture(assets.world22.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld43(g)) screenTexture(assets.world43.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
+    if(isWorld63(g)) screenTexture(assets.world63.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld64(g) && hudBeforeSprites && !("loadingHideHud" in g && g.loadingHideHud))
         screenTexture(world64Assets.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(!hudBeforeSprites) drawHud(g);

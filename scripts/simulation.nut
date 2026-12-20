@@ -2332,7 +2332,7 @@ function updateGoombasFrame(g, dt) {
     if(usesGroundObjectRuntime(g)) groundObjectState(g).gfxDeathSlot <- p.dead?-1:5;
     if(!usesGroundObjectRuntime(g)) updateNormalEnemyCollisions(g);
     local scheduledWorld31=isWorld31(g) && g.area=="main" && "enemyCommands" in g.world31;
-    local enemyPass=isWorld53(g)?world53EnemyPass(g,projectedCameraX):isWorld62(g) && g.area=="main"?world62EnemyPass(g,projectedCameraX):isWorld51(g) && g.area=="main"?world51EnemyPass(g,projectedCameraX):isWorld52(g) && g.area=="main"?world52EnemyPass(g,projectedCameraX):isWorld42(g)?world42EnemyPass(g,projectedCameraX):(scheduledWorld31?world31EnemyPass(g,projectedCameraX):g.goombas);
+    local enemyPass=isWorld63(g)?world63EnemyPass(g,projectedCameraX):isWorld53(g)?world53EnemyPass(g,projectedCameraX):isWorld62(g) && g.area=="main"?world62EnemyPass(g,projectedCameraX):isWorld51(g) && g.area=="main"?world51EnemyPass(g,projectedCameraX):isWorld52(g) && g.area=="main"?world52EnemyPass(g,projectedCameraX):isWorld42(g)?world42EnemyPass(g,projectedCameraX):(scheduledWorld31?world31EnemyPass(g,projectedCameraX):g.goombas);
     if("lakitu" in g && isLakituArea(g) && g.lakitu.enemyPass!=null)
         enemyPass=g.lakitu.enemyPass(g,projectedCameraX);
     foreach (e in enemyPass) {
@@ -3689,7 +3689,7 @@ function simulateFixed(g, dt) {
         if(isWorld42(g)) world42FilterController(g);
         updatePlayer(g, dt);
         if (g.state == "playing" && !tryStartAreaTransition(g)) {
-            if(!isWorld43(g) && !isWorld53(g) && !isWorld61(g) && !isWorld64(g)) updatePowerUps(g, dt);
+            if(!isWorld43(g) && !isWorld53(g) && !isWorld61(g) && !isWorld63(g) && !isWorld64(g)) updatePowerUps(g, dt);
             updateFireballs(g, dt);
             updateGoombas(g, dt);
             updateLevelCoins(g);
@@ -3699,6 +3699,7 @@ function simulateFixed(g, dt) {
             else if (isWorld23(g)) updateWorld23Actors(g);
             else if(isWorld53(g)) {updateWorld53Actors(g);updatePowerUps(g,dt);}
             else if(isWorld61(g)) updatePowerUps(g,dt);
+            else if(isWorld63(g)) {updateWorld63Actors(g);updatePowerUps(g,dt);}
             else if (g.level == 3) updateWorld13Actors(g);
             if (isWorld64(g)) {updateWorld64Actors(g);updatePowerUps(g,dt);}
             else if (isWorld54(g)) updateWorld54Actors(g);

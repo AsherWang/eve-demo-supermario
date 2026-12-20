@@ -53,6 +53,7 @@ dofile("scripts/world62.nut");
 dofile("scripts/title.nut");
 dofile("scripts/world53.nut");
 dofile("scripts/world61.nut");
+dofile("scripts/world63.nut");
 dofile("scripts/level_data.nut");
 dofile("scripts/levels.nut");
 dofile("scripts/render.nut");

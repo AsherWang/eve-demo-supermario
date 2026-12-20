@@ -224,6 +224,9 @@ def build_movie_origin_lua(movie: dict) -> str:
     if movie.get("world")==6 and movie.get("level")==1:
         from world61_reference import build_world61_origin_lua
         return build_world61_origin_lua(movie.get("checkpoint_page",0))
+    if movie.get("world")==6 and movie.get("level")==3:
+        from world63_reference import build_world63_origin_lua
+        return build_world63_origin_lua()
     if movie.get("world")==6 and movie.get("level")==4:
         from world64_reference import build_world64_origin_lua
         return build_world64_origin_lua(movie.get("checkpoint_page",0))
