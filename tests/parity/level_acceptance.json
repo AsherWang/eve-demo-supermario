@@ -572,41 +572,146 @@
       "id": "6-1",
       "world": 6,
       "stage": 1,
-      "required_cases": [],
+      "required_cases": [
+        "world-6-1-main-complete",
+        "world-6-1-powerup-complete"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
+      "route_review": {
+        "case": "world-6-1-main-complete",
+        "movie_sha256": "5d127b0d4714b19e5c13285dbd2650174ba8cd84a240613196021f5fd5410204",
+        "entrance_frame": 0,
+        "exit_frame": 2038,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Reviewed normal entrance, Lakitu/Spiny/SecondaryHardMode ground course (0xa95d), flagpole, castle settlement, and real 6-2 control 2038 with 40 directional frames. Main (2078f) and powerup (2242f, Super Mushroom from (36,3) retained into 6-2) routes both pass all six zero-tolerance gates with three lives and zero deaths. Full proof: tests/fixtures/world61_evidence.json."
+      },
       "required_branches": [],
-      "branch_review": null
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Original 6-1 area (0xa95d) has no bonus-area or warp links; see tests/fixtures/world61_branch_matrix.json. Super Mushroom collection route (world-6-1-powerup-complete) is included as a mandatory required case.",
+        "branches": []
+      }
     },
     {
       "id": "6-2",
       "world": 6,
       "stage": 2,
-      "required_cases": [],
+      "required_cases": [
+        "world-6-2-main-complete",
+        "world-6-2-branch-ug1",
+        "world-6-2-branch-water",
+        "world-6-2-branch-sky",
+        "world-6-2-branch-ug2"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
-      "required_branches": [],
-      "branch_review": null
+      "route_review": {
+        "case": "world-6-2-main-complete",
+        "movie_sha256": "efb6c05f4068361d4eb8fba37683dd7648adc9fc9feadf2ceda39a5dc888e764",
+        "entrance_frame": 0,
+        "exit_frame": 2521,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Reviewed normal entrance, main overworld course (0xa58c), flagpole, castle settlement, and real 6-3 control 2521 with 40 directional frames. Main (2562f) and all four bonus round-trip routes (ug1 2672f, water 3068f, sky 3278f, ug2 2804f) pass all six zero-tolerance gates with three lives and zero deaths. Full proof: tests/fixtures/world62_evidence.json."
+      },
+      "required_branches": [
+        "ug1-roundtrip",
+        "water-roundtrip",
+        "sky-roundtrip",
+        "ug2-roundtrip"
+      ],
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Original 6-2 area/enemy streams contain four physically reachable bonus areas (ug1 0xc2/0xad7b p8->p2, water 0x00/0xae08 p0->p7, sky 0xb4/0xabd9 p0->p10, ug2 0x42/0xad7b p6->p11), all returning to main 0xa58c and finishing into 6-3; see tests/fixtures/world62_branch_matrix.json.",
+        "branches": [
+          {
+            "id": "ug1-roundtrip",
+            "case": "world-6-2-branch-ug1",
+            "frame": 518,
+            "movie_sha256": "e5113b05c80d5de3fd4de94f02cd87c84645e927e57fee4d42592bd1f2b517a3",
+            "evidence": "Normal-entrance pipe into first underground bonus (0xad7b p8), room traversal, return to main (0xa58c p2) at frame 518 and completion into 6-3 with 40 controlled movement frames. All 2672 frames and six gates pass; zero deaths, three lives."
+          },
+          {
+            "id": "water-roundtrip",
+            "case": "world-6-2-branch-water",
+            "frame": 1386,
+            "movie_sha256": "4f2364b8c1b78e28a521417c62394788c43455e9d8b530b25064b404239dbdf0",
+            "evidence": "Normal-entrance pipe into water bonus (0xae08), underwater traversal, return to main (0xa58c p7) at frame 1386 and completion into 6-3 with 40 controlled movement frames. All 3068 frames and six gates pass; zero deaths, three lives."
+          },
+          {
+            "id": "sky-roundtrip",
+            "case": "world-6-2-branch-sky",
+            "frame": 2060,
+            "movie_sha256": "fbf3595b1fdaf53d80a3d52a58bd5b815af84579f4d7b5d7ffd1e7bb75f19709",
+            "evidence": "Normal-entrance vine into sky bonus (0xabd9), cloud traversal, fall return to main (0xa58c p10) at frame 2060 and completion into 6-3 with 40 controlled movement frames. All 3278 frames and six gates pass; zero deaths, three lives."
+          },
+          {
+            "id": "ug2-roundtrip",
+            "case": "world-6-2-branch-ug2",
+            "frame": 1532,
+            "movie_sha256": "36a4d42b550b112d93a16cbbf3dbea8ce0a671529b9936c2cb159104774ac47f",
+            "evidence": "Normal-entrance pipe into second underground bonus (0xad7b p6), room traversal, return to main (0xa58c p11) at frame 1532 and completion into 6-3 with 40 controlled movement frames. All 2804 frames and six gates pass; zero deaths, three lives."
+          }
+        ]
+      }
     },
     {
       "id": "6-3",
       "world": 6,
       "stage": 3,
-      "required_cases": [],
+      "required_cases": [
+        "world-6-3-main-complete",
+        "world-6-3-powerup-complete"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
+      "route_review": {
+        "case": "world-6-3-main-complete",
+        "movie_sha256": "d8ce88d4bbbc9927adf331378e91a3153771256cd17a40808ee058271af50b53",
+        "entrance_frame": 0,
+        "exit_frame": 1807,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Reviewed normal entrance, monochrome treetop athletic course (0xa8f8) with 32px SecondaryHardMode platforms, red springs, Bullet Bill frenzy, flagpole, castle settlement, and real 6-4 control 1807 with 40 directional frames. Main (1869f) and powerup (2138f, Super Mushroom from (55,1) retained into 6-4) routes both pass all six zero-tolerance gates with three lives and zero deaths. Full proof: tests/fixtures/world63_evidence.json."
+      },
       "required_branches": [],
-      "branch_review": null
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Original 6-3 area (0xa8f8) has no bonus-area or warp links; see tests/fixtures/world63_branch_matrix.json. Super Mushroom collection route (world-6-3-powerup-complete) is included as a mandatory required case.",
+        "branches": []
+      }
     },
     {
       "id": "6-4",
       "world": 6,
       "stage": 4,
-      "required_cases": [],
+      "required_cases": [
+        "world-6-4-main-complete",
+        "world-6-4-powerup-complete"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
+      "route_review": {
+        "case": "world-6-4-main-complete",
+        "movie_sha256": "e6dd0720f84264a2b9f8bb657c16376b2104f4492a744ba8c7ab02c603dd7b76",
+        "entrance_frame": 0,
+        "exit_frame": 1806,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Reviewed normal castle entrance (0xa1b1), SecondaryHardMode=1, firebars/Podoboo, hammer-throwing Bowser, axe bridge, retainer rescue, and real 7-1 control 1806 with 40 directional frames. Main (1847f) and powerup (1968f, Super Mushroom from (30,4) retained into 7-1) routes both pass all six zero-tolerance gates with three lives and zero deaths. Full proof: tests/fixtures/world64_evidence.json. 7-1 is entry/control coverage only."
+      },
       "required_branches": [],
-      "branch_review": null
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Original 6-4 castle area (0xa1b1) has no optional bonus area, warp branch, or maze loop; see tests/fixtures/world64_branch_matrix.json. Super Mushroom collection route (world-6-4-powerup-complete) is included as a mandatory required case.",
+        "branches": []
+      }
     },
     {
       "id": "7-1",

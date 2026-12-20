@@ -29,10 +29,12 @@ def apply(folder):
             'local original=isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,g.bump.tile):isWorld42(g)?world42TileTexture')
     replace(root/'scripts/render.nut','function drawEnemy(g, e) {',
         'function drawEnemy(g, e) {\n    if(isWarpEntryBeetle(e)) {drawWarpEntryBeetle(g,e);return;}')
-    replace(root/'scripts/render.nut','(isWorld41(g) || isWorld51(g)) && "loadingWorldTransition"',
-        '(isWorld41(g) || isWorld51(g) || isWarpDestinationEntry(g)) && "loadingWorldTransition"')
-    replace(root/'scripts/render.nut','if(g.stageLoadFrames>=162) screenRect(0,0,256,240,146.0/255,144.0/255,1.0);',
-        'if(g.stageLoadFrames>=162) {if(isWarpDestinationEntry(g)) drawWarpDestinationBackground(g);else screenRect(0,0,256,240,146.0/255,144.0/255,1.0);}')
+    if 'isWarpDestinationEntry(g)) && "loadingWorldTransition"' not in (root/'scripts/render.nut').read_text(encoding='utf-8'):
+        replace(root/'scripts/render.nut','(isWorld41(g) || isWorld51(g)) && "loadingWorldTransition"',
+            '(isWorld41(g) || isWorld51(g) || isWarpDestinationEntry(g)) && "loadingWorldTransition"')
+    if 'if(isWarpDestinationEntry(g)) drawWarpDestinationBackground(g)' not in (root/'scripts/render.nut').read_text(encoding='utf-8'):
+        replace(root/'scripts/render.nut','if(g.stageLoadFrames>=162) screenRect(0,0,256,240,146.0/255,144.0/255,1.0);',
+            'if(g.stageLoadFrames>=162) {if(isWarpDestinationEntry(g)) drawWarpDestinationBackground(g);else screenRect(0,0,256,240,146.0/255,144.0/255,1.0);}')
     replace(root/'scripts/simulation.nut','function simulateFixed(g, dt) {',
         'function simulateFixed(g, dt) {\n    if(isWarpDestinationEntry(g) && "warpEntryRandom" in g) hammerBrosAdvanceRandom(g.warpEntryRandom);')
     simulation=root/'scripts/simulation.nut'
