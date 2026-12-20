@@ -48,6 +48,7 @@ dofile("scripts/world54.nut");
 dofile("scripts/world44_entry51.nut");
 dofile("scripts/warp_entries.nut");
 dofile("scripts/world52.nut");
+dofile("scripts/world62.nut");
 dofile("scripts/title.nut");
 dofile("scripts/world53.nut");
 dofile("scripts/world61.nut");
@@ -141,6 +142,7 @@ eve_init = function() {
     if(parityIsEnabled() && "PARITY_START_WORLD" in getroottable() && PARITY_START_WORLD==6) {
         startLevel(game,6,PARITY_START_LEVEL);
         if(PARITY_START_LEVEL==1) initializeWorld61Parity(game);
+        if(PARITY_START_LEVEL==2) initializeWorld62Parity(game);
     }
     if(config.previewScenario=="world23-route") startLevel(game,2,3);
     if(config.previewScenario=="world24-route") startLevel(game,2,4);

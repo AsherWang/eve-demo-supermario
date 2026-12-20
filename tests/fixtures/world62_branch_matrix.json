@@ -1,0 +1,79 @@
+{
+  "schema": "world62-route-matrix-v1",
+  "main": {
+    "pointer": 35,
+    "address": "0xa58c",
+    "goal_column": 216,
+    "destination": [
+      6,
+      3
+    ]
+  },
+  "branches": [
+    {
+      "name": "ug1",
+      "trigger": {
+        "kind": "down-pipe",
+        "column": 19,
+        "row": 9
+      },
+      "pointer": 194,
+      "address": "0xad7b",
+      "entry_page": 8,
+      "return_pointer": 35,
+      "return_page": 2,
+      "verified_ram_750_at_entrance": "0xc2"
+    },
+    {
+      "name": "water",
+      "trigger": {
+        "kind": "down-pipe",
+        "column": 56,
+        "row": 8
+      },
+      "pointer": 0,
+      "address": "0xae08",
+      "entry_page": 0,
+      "return_pointer": 35,
+      "return_page": 7,
+      "verified_ram_750_at_entrance": "0x00"
+    },
+    {
+      "name": "sky",
+      "trigger": {
+        "kind": "vine-brick",
+        "column": 81,
+        "row": 5
+      },
+      "pointer": 180,
+      "address": "0xabd9",
+      "entry_page": 0,
+      "return_pointer": 35,
+      "return_page": 10,
+      "verified_ram_750_at_entrance": "0xb4"
+    },
+    {
+      "name": "ug2",
+      "trigger": {
+        "kind": "down-pipe",
+        "column": 153,
+        "row": 10
+      },
+      "pointer": 66,
+      "address": "0xad7b",
+      "entry_page": 6,
+      "return_pointer": 35,
+      "return_page": 11,
+      "verified_ram_750_at_entrance": "0x42"
+    }
+  ],
+  "required_routes": [
+    "main",
+    "ug1",
+    "water",
+    "sky",
+    "ug2"
+  ],
+  "topology_note": "All 4 ROM area links in 0x9ea9 were verified in Mesen RAM ($0750/$0751/$e7/$e8). Link at col 61 already updates $0750 to 0x00 by camera col 42 (before Mario reaches Pipe 2 at col 56). Each bonus branch has a dedicated normal-entrance complete route to 6-3.",
+  "strict_accepted": false
+}

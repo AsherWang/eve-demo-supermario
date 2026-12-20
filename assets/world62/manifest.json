@@ -1,0 +1,190 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "palette": [
+    15,
+    41,
+    26,
+    15,
+    15,
+    54,
+    23,
+    15,
+    15,
+    48,
+    33,
+    15,
+    15,
+    39,
+    23,
+    15,
+    15,
+    22,
+    39,
+    24,
+    15,
+    26,
+    48,
+    39,
+    15,
+    22,
+    48,
+    39,
+    15,
+    15,
+    54,
+    23
+  ],
+  "areas": [
+    {
+      "name": "main",
+      "area_pointer": 35,
+      "streams": {
+        "area": {
+          "address": "0xa58a",
+          "length": 143,
+          "sha256": "b1c3e680d2801edb1105293744c257d829fba39f3d4cc84024006a8cd155094d"
+        },
+        "enemies": {
+          "address": "0x9ea9",
+          "length": 39,
+          "sha256": "4a129564f6a775411b56f3c41e6b2cf5e6550c58149d084586e3b15267f474fb"
+        }
+      },
+      "links": [
+        {
+          "offset": 0,
+          "column": 16,
+          "destination": 194,
+          "entrance_page": 8
+        },
+        {
+          "offset": 9,
+          "column": 61,
+          "destination": 0,
+          "entrance_page": 0
+        },
+        {
+          "offset": 16,
+          "column": 83,
+          "destination": 180,
+          "entrance_page": 0
+        },
+        {
+          "offset": 23,
+          "column": 119,
+          "destination": 66,
+          "entrance_page": 6
+        }
+      ]
+    },
+    {
+      "name": "ug1",
+      "area_pointer": 194,
+      "streams": {
+        "area": {
+          "address": "0xad79",
+          "length": 141,
+          "sha256": "95a65bbdc2351f0cfc630edf4a551f32fec91a19d83b9ffa5a9a9eec94e1cc39"
+        },
+        "enemies": {
+          "address": "0xa133",
+          "length": 45,
+          "sha256": "715cb8c2a50e8e686c0d4619234a647c406078f6787a59a4104f2706125e056f"
+        }
+      },
+      "links": [
+        {
+          "offset": 27,
+          "column": 114,
+          "destination": 35,
+          "entrance_page": 11
+        },
+        {
+          "offset": 38,
+          "column": 146,
+          "destination": 35,
+          "entrance_page": 2
+        }
+      ]
+    },
+    {
+      "name": "water",
+      "area_pointer": 0,
+      "streams": {
+        "area": {
+          "address": "0xae06",
+          "length": 63,
+          "sha256": "977d298c18f9d8789cc90b0ce1d147ea3b0c1b401cf88cb72a753c060444ea90"
+        },
+        "enemies": {
+          "address": "0xa160",
+          "length": 17,
+          "sha256": "8667a3070bc6653079485e10f189ee86ee8b99c8fcb28237e29cb6a4caffa337"
+        }
+      },
+      "links": [
+        {
+          "offset": 9,
+          "column": 30,
+          "destination": 35,
+          "entrance_page": 7
+        }
+      ]
+    },
+    {
+      "name": "sky",
+      "area_pointer": 180,
+      "streams": {
+        "area": {
+          "address": "0xabd7",
+          "length": 43,
+          "sha256": "56b57c57c74558ba310edf8718479b179d65d3bb04f9fafb46ff233713799803"
+        },
+        "enemies": {
+          "address": "0xa0aa",
+          "length": 9,
+          "sha256": "2771bd67f9823b8ec7398a9187e3cc49afe3dec155619c914a6b45bd2e161312"
+        }
+      },
+      "links": [
+        {
+          "offset": 5,
+          "column": 17,
+          "destination": 35,
+          "entrance_page": 10
+        }
+      ]
+    },
+    {
+      "name": "ug2",
+      "area_pointer": 66,
+      "streams": {
+        "area": {
+          "address": "0xad79",
+          "length": 141,
+          "sha256": "95a65bbdc2351f0cfc630edf4a551f32fec91a19d83b9ffa5a9a9eec94e1cc39"
+        },
+        "enemies": {
+          "address": "0xa133",
+          "length": 45,
+          "sha256": "715cb8c2a50e8e686c0d4619234a647c406078f6787a59a4104f2706125e056f"
+        }
+      },
+      "links": [
+        {
+          "offset": 27,
+          "column": 114,
+          "destination": 35,
+          "entrance_page": 11
+        },
+        {
+          "offset": 38,
+          "column": 146,
+          "destination": 35,
+          "entrance_page": 2
+        }
+      ]
+    }
+  ],
+  "strict_accepted": false
+}

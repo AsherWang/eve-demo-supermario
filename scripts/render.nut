@@ -481,7 +481,7 @@ function drawBackground(g) {
     if(isWarpDestinationEntry(g)) {drawWarpDestinationBackground(g);return;}
     if(isWorld42(g)) return;
     if(isWaterArea(g) || (isWorld22(g) && g.stage=="intro")) return;
-    if(usesGroundObjectRuntime(g)) {if(g.world==3 || isWorld61(g)) screenRect(0,0,256,240,0,0,0);else if(g.area=="main") drawWorld13Background(g);return;}
+    if(usesGroundObjectRuntime(g)) {if(g.world==3 || isWorld61(g) || isWorld62(g)) screenRect(0,0,256,240,0,0,0);else if(g.area=="main") drawWorld13Background(g);return;}
     if(isWorld23(g)) {drawWorld23Background(g);return;}
     if(isWorld31(g)) {screenRect(0,0,256,240,0,0,0);return;}
     if(isWorld43(g)) {drawWorld43Background(g);return;}
@@ -595,7 +595,7 @@ function drawTiles(g) {
             if(usesGroundObjectRuntime(g)) {
                 if(world21BlockRestorationPending(g,tx,ty) &&
                    !(g.bump.active && g.bump.tx==tx && g.bump.ty==ty)) continue;
-                local texture=isWorld61(g)?world61TileTexture(g,tx,ty,tile):isWorld51(g)?world51TileTexture(g,tx,ty,tile):isWorld52(g)?world52TileTexture(g,tx,ty,tile):isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,tile):isWorld42(g)?world42TileTexture(g,tx,ty,tile):isWorld41(g)?world41TileTexture(g,tx,ty,tile):isWorld31(g)?world31TileTexture(g,tx,ty,tile):(isWorld32(g)?world32TileTexture(g,tx,ty,tile):world21TileTexture(g,tx,ty,tile));
+                local texture=isWorld62(g)?world62TileTexture(g,tx,ty,tile):isWorld61(g)?world61TileTexture(g,tx,ty,tile):isWorld51(g)?world51TileTexture(g,tx,ty,tile):isWorld52(g)?world52TileTexture(g,tx,ty,tile):isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,tile):isWorld42(g)?world42TileTexture(g,tx,ty,tile):isWorld41(g)?world41TileTexture(g,tx,ty,tile):isWorld31(g)?world31TileTexture(g,tx,ty,tile):(isWorld32(g)?world32TileTexture(g,tx,ty,tile):world21TileTexture(g,tx,ty,tile));
                 local vineBump=g.bump.active && g.bump.tile==TILE_BRICK_VINE &&
                     g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1;
                 local offsetY=0.0;
@@ -606,7 +606,7 @@ function drawTiles(g) {
                 if(!vineBump && g.bump.active && g.bump.tx==tx && g.bump.ty==ty &&
                    g.bump.frame>1 && "backgroundErasePending" in g.bump &&
                    g.bump.backgroundErasePending) {
-                    local original=isWorld61(g)?world61TileTexture(g,tx,ty,g.bump.tile):isWorld51(g)?world51TileTexture(g,tx,ty,g.bump.tile):isWorld52(g)?world52TileTexture(g,tx,ty,g.bump.tile):isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,g.bump.tile):isWorld42(g)?world42TileTexture(g,tx,ty,g.bump.tile):isWorld41(g)?world41TileTexture(g,tx,ty,g.bump.tile):isWorld31(g)?world31TileTexture(g,tx,ty,g.bump.tile):
+                    local original=isWorld62(g)?world62TileTexture(g,tx,ty,g.bump.tile):isWorld61(g)?world61TileTexture(g,tx,ty,g.bump.tile):isWorld51(g)?world51TileTexture(g,tx,ty,g.bump.tile):isWorld52(g)?world52TileTexture(g,tx,ty,g.bump.tile):isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,g.bump.tile):isWorld42(g)?world42TileTexture(g,tx,ty,g.bump.tile):isWorld41(g)?world41TileTexture(g,tx,ty,g.bump.tile):isWorld31(g)?world31TileTexture(g,tx,ty,g.bump.tile):
                         world21TileTexture(g,tx,ty,g.bump.tile);
                     if(original!=null) worldTexture(g,original,tx*16.0,ty*16.0,16,16);
                 }
@@ -967,11 +967,11 @@ function drawEnemy(g, e) {
 function drawFlag(g) {
     renderOffsetY=g.displayBackgroundYOffset;
     for (local y = 48.0; y <= 176.0; y += 16.0)
-        worldTexture(g, (isWorld61(g)?assets.world61.metatiles[0x25]:isWorld51(g)?assets.world51.metatiles[0x25]:isWorld52(g)?assets.world52.metatiles[0x25]:isWorld43(g)?assets.world43.metatiles[0x25]:isWorld31(g)?assets.world31.metatiles[0x25]:(isWorld32(g)?world32FlagpoleTexture(false):assets.scenery.flagShaft)), g.flagX, y, 16.0, 16.0);
+        worldTexture(g, (isWorld62(g)?assets.world62.metatiles[0x25]:isWorld61(g)?assets.world61.metatiles[0x25]:isWorld51(g)?assets.world51.metatiles[0x25]:isWorld52(g)?assets.world52.metatiles[0x25]:isWorld43(g)?assets.world43.metatiles[0x25]:isWorld31(g)?assets.world31.metatiles[0x25]:(isWorld32(g)?world32FlagpoleTexture(false):assets.scenery.flagShaft)), g.flagX, y, 16.0, 16.0);
     // The flagpole-ball metatile stores its eight visible scanlines in the
     // lower half of a 16px canvas.  FlagpoleObject places that metatile at
     // row 2, so its visible outline starts at y=40.
-    worldTexture(g, (isWorld61(g)?assets.world61.metatiles[0x24]:isWorld51(g)?assets.world51.metatiles[0x24]:isWorld52(g)?assets.world52.metatiles[0x24]:isWorld43(g)?assets.world43.metatiles[0x24]:isWorld31(g)?assets.world31.metatiles[0x24]:(isWorld32(g)?world32FlagpoleTexture(true):assets.scenery.flagBall)), g.flagX, 32.0, 16.0, 16.0);
+    worldTexture(g, (isWorld62(g)?assets.world62.metatiles[0x24]:isWorld61(g)?assets.world61.metatiles[0x24]:isWorld51(g)?assets.world51.metatiles[0x24]:isWorld52(g)?assets.world52.metatiles[0x24]:isWorld43(g)?assets.world43.metatiles[0x24]:isWorld31(g)?assets.world31.metatiles[0x24]:(isWorld32(g)?world32FlagpoleTexture(true):assets.scenery.flagBall)), g.flagX, 32.0, 16.0, 16.0);
     renderOffsetY=0.0;
     // OAM Y is the scanline immediately above a sprite.  EnemyGfxHandler
     // writes the flag at g.flagY, and the PPU exposes its first pixel at +1.
