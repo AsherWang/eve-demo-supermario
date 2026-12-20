@@ -221,6 +221,13 @@ def main() -> int:
                 "name": "enemy_stomp",
                 "source": "stomp queue after gameplay queue-clear phase",
             })
+        if (event["type"] == "audio" and event["name"] == "powerup"
+                and event.get("address") == 0xFE and event.get("raw_bit") == 0x20):
+            synthesized.append({
+                "frame": event["frame"], "sequence": event["sequence"],
+                "type": "gameplay", "name": "powerup_collect",
+                "source": "PowerUpGrab sound queue after gameplay queue-clear phase",
+            })
     previous_subroutine = None
     previous_ram = None
     for frame, ram in ram_trace:

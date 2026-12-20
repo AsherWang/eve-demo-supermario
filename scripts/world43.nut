@@ -397,7 +397,7 @@ function collectWorld43Mushroom(g,item) {
     p.transformFrames=59;p.transformTimer=59*FIXED_DT;
     p.transformKind="grow";p.transformToBig=true;
     p.world43GrowthJump <- g.input.jumpDown;p.world43GrowthFlag <- false;
-    local owner={kind="powerup",state="walking",x=item.x,y=item.romY+11,
+    local owner={kind="powerup",state="walking",x=item.x,y=item.romY+(isWorld53(g)?10:11),
                  alive=true,slot=5,erasedSlot=5};
     awardStomp(g,owner,6);
     g.floatingScores.top().x=floor(item.x-projectedEnemyCameraX(g)).tofloat();

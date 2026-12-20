@@ -1,23 +1,20 @@
 dofile("scripts/generated/world53_map.nut");
+dofile("scripts/generated/world53_oam.nut");
 // World 5-3 uses GroundArea7 with SecondaryHardMode enabled.
 function isWorld53(g) {return g.world==5 && g.level==3;}
 function loadWorld53Assets() {
-    loadWorld13Assets();if("world53" in assets) return;
-    assets.world53 <- {platform=loadTexture("assets/world53/platform.png")};
+    loadWorld13Assets();loadWorld43Assets();if("world53" in assets) return;
+    foreach(entry in WORLD53_OAM_CELLS) OAM_TEXTURE_CELLS.append(entry);
+    assets.world53 <- {platform=loadTexture("assets/world53/platform.png"),bulletBill=loadTexture("assets/world53/bullet-bill.png")};
 }
 function decodeWorld53Enemies(g) {
     local data=ROM_WORLD_1_3_ENEMIES,page=0,cursor=0;
-    local horizontalPlatformCount=0;
-    local horizontalMoveFractions=[0x80,0x00,0x60];
     g.world13BulletSources=[];
     g.world13Bullets=[];
     while(cursor+1<data.len() && data[cursor]!=255) {
         local a=data[cursor],b=data[cursor+1],row=a&15;
         if((b&128)!=0) page+=1;
         if(row==14) {cursor+=3;continue;}
-        // Secondary-hard-mode objects remain in the stream but are not
-        // instantiated during a normal game. Both World 1-3 Bullet Bill
-        // frenzy sources carry this bit.
         // Secondary hard mode keeps the two frenzy records.
         local id=b&63;
         local x=(page*16+(a>>4))*16.0;
@@ -50,19 +47,12 @@ function decodeWorld53Enemies(g) {
                 width=32.0,awake=false,retired=false,slot=-1,lastSlot=-1,
                 speed=up?-240.0/256.0:240.0/256.0});
         } else if(id==0x28) {
-            // InitHoriPlatform clears the secondary counter but intentionally
-            // preserves Enemy_X_MoveForce. These three platforms inherit $80,
-            // $00 and $60 from their verified ROM object-slot history. The
-            // force is at $0401+slot because MoveEnemyHorizontally increments
-            // X before calling MoveObjectHorizontally.
-            local moveFraction=horizontalPlatformCount<horizontalMoveFractions.len() ?
-                horizontalMoveFractions[horizontalPlatformCount] : 0;
+            // Enemy_X_MoveForce is inherited when the actual slot is allocated.
             g.platforms.append({x=x,y=row*16.0,initialY=row*16.0,
                 previousX=x,previousY=row*16.0,id=id,motion="horizontal",
                 width=32.0,awake=false,retired=false,slot=-1,lastSlot=-1,
                 fraction=0.0,verticalDummy=0,
                 secondaryCounter=0,primaryCounter=0});
-            horizontalPlatformCount+=1;
         } else if(id==0x17) {
             g.world13BulletSources.append({x=x,y=row*16.0,awake=false,timer=0});
         }
@@ -127,6 +117,7 @@ function world53LevelDescriptor() {
         checkpoint={page=4,cameraThreshold=1024},time=300,branches=[]};
 }
 function updateWorld53Actors(g) {
+    if(g.player.transformFrames>0) return;
     // Slot fractions are retained in stream order by world53EnemyPass.
     foreach(e in g.goombas) {
         if(!e.alive || !("paratroopa" in e) || !e.paratroopa) continue;
@@ -141,6 +132,13 @@ function updateWorld53Actors(g) {
         e.y=e.verticalY.tofloat();e.vy=0;e.grounded=false;
     }
 }
+function drawWorld53MovingBlock(g) {
+    if(!g.bump.active || g.bump.frame<=1 || g.bump.frame>=16) return;
+    local offsets=[-1,-3,-5,-6,-6,-7,-7,-7,-6,-5,-4,-3,-1,1,0];
+    local index=g.bump.frame-2;if(index>=offsets.len()) index=offsets.len()-1;
+    local texture=world13TileTexture(g,g.bump.tx,g.bump.ty,getTile(g,g.bump.tx,g.bump.ty));
+    if(texture!=null) worldTexture(g,texture,g.bump.tx*16.0,g.bump.ty*16.0+offsets[index],16,16);
+}
 function drawWorld53Actors(g,behind) {
     if(behind) return;
     foreach(p in g.platforms) if(p.awake && !p.retired && p.slot>=0) {
@@ -149,10 +147,11 @@ function drawWorld53Actors(g,behind) {
     }
     foreach(b in g.world13Bullets) if(b.active) {
         oamBase=world33OamOffset(g,b.slot);
-        screenOamTexture(assets.world13.bulletBill,floor(b.displayX)-visualCameraX(g),b.displayY-4,16,24,floor(b.displayX)-visualCameraX(g));
+        screenOamTexture(assets.world53.bulletBill,floor(b.displayX)-visualCameraX(g),b.displayY+1,16,24,floor(b.displayX)-visualCameraX(g));
     }
 }
 function world53StepPlatform(g,selected) {
+    if(g.player.dead || g.player.transformFrames>0) {selected.previousX=selected.x;selected.previousY=selected.y;return;}
     local p=g.player;
     local projectedCameraX=g.cameraX+(p.nesXScroll>0?p.nesXScroll:0);
     foreach(platform in [selected]) {
@@ -180,6 +179,7 @@ function world53StepPlatform(g,selected) {
                 // InitVStf resets speed/force, but retains the slot Y fraction.
                 platform.verticalDummy=g.world43SlotYDummy[slot];
                 if(platform.motion=="horizontal") platform.fraction=g.world33SlotFractions[slot].tofloat();
+                else if(platform.motion=="vertical") g.world33SlotFractions[slot]=platform.initialY.tointeger()&255;
                 break;
             }
         }
@@ -293,16 +293,26 @@ function world53StepBullet(g,b,camera) {
        overlaps(floor(p.x)+(p.big?2:3),floor(p.y)+(p.big?8:4),p.big?13:11,p.big?25:13,
                 floor(b.x)+3,b.y+14,11,7)) {
         if(p.nesYSpeed>0 || (p.y-(p.big?0:16))+12<b.y) {
-            b.dead=true;b.state="flipped";b.verticalY=b.y.tointeger();b.verticalSpeed=0;
+            awardStomp(g,b,2);g.floatingScores.top().x=floor(b.x-projectedEnemyCameraX(g)).tofloat();
+            b.dead=true;b.state="flipped";b.y-=2;b.verticalY=b.y.tointeger();b.verticalSpeed=0;b.verticalForce=0;
             p.nesYSpeed=-3;p.vy=-3*NES_FRAME_RATE;p.grounded=false;
-            awardStomp(g,b,2);emitSound(g,"stomp");
+            parityRecordEvent(g,"gameplay","enemy_stomp",",\"kind\":\"bullet\"");emitSound(g,"stomp");
         } else hurtPlayer(g);
         if(p.dead) return;
     }
+    local oldY=b.y;
     if(!b.dead) b.x-=1.5;
-    else {world13ImposeGravity(b,0x3d,0,3,false);b.y=b.verticalY.tofloat();}
+    else {
+        // MoveJ_EnemyVertically clamps only once the fractional force reaches $80.
+        local sum=b.verticalDummy+b.verticalForce;b.verticalDummy=sum&255;
+        b.verticalY+=b.verticalSpeed+(sum>>8);
+        sum=b.verticalForce+0x1c;b.verticalForce=sum&255;b.verticalSpeed+=sum>>8;
+        if(b.verticalSpeed>=3 && b.verticalForce>=0x80) {b.verticalSpeed=3;b.verticalForce=0;}
+        b.y=b.verticalY.tofloat();
+    }
     g.world33SlotFractions[b.slot]=floor((b.x-floor(b.x))*256).tointeger();
-    if(b.x<camera-73 || b.y>=256) {b.active=false;b.alive=false;b.slot=-1;}
+    g.world43SlotYDummy[b.slot]=b.verticalDummy;
+    if(b.x<camera-73 || oldY>=256) {b.active=false;b.alive=false;b.slot=-1;}
 }
 function world53SpawnBullet(g,slot,camera) {
     local s=g.world53;if(!s.frenzy || s.timer>0) return false;
@@ -359,6 +369,7 @@ function world53EnemyPass(g,camera) {
             actor.slot=slot;actor.awake=true;
             actor.verticalDummy=g.world43SlotYDummy[slot];
             if(actor.motion=="horizontal") actor.fraction=g.world33SlotFractions[slot].tofloat();
+            else if(actor.motion=="vertical") g.world33SlotFractions[slot]=actor.initialY.tointeger()&255;
         }
     }
 }

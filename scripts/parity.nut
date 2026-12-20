@@ -258,7 +258,7 @@ function parityStateJson(g, frame) {
         operModeTask=pipeAreaTaskState(g).operTask;
         engineSubroutine=pipeAreaTaskState(g).engineTask;
     }
-    if(isWorld43(g) && p.transformFrames>0 && p.transformKind=="grow") engineSubroutine=9;
+    if((isWorld43(g) || isWorld53(g)) && p.transformFrames>0 && p.transformKind=="grow") engineSubroutine=9;
     local playerStateRaw = 0;
     if(g.state=="areaReload" && g.area=="sky" && g.areaReloadFrames<=1) {
         playerStateRaw=2;

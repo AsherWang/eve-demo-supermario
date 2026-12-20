@@ -17,7 +17,9 @@ function world53SearchCopy(v,seen) {
     return out;
 }
 local g=createGame();startLevel(g,5,3);parityInitialize(g);
-parityApplyMask(g,0);simulateFixed(g,FIXED_DT);
+// Match the observation-only normal entrance used by parityAdvanceOneFrame.
+parityApplyMask(g,0);g.player.parityOriginFriction=true;
+g.nesFrameCounter=(g.nesFrameCounter+1)&255;
 local needPower=("WORLD53_SEARCH_POWERUP" in getroottable()) && WORLD53_SEARCH_POWERUP;
 local needCoins=("WORLD53_SEARCH_ALL_COINS" in getroottable()) && WORLD53_SEARCH_ALL_COINS;
 local frontier=[{g=g,masks=[0],value=0.0,collected=false}],best=0.0;
@@ -33,7 +35,7 @@ for(local depth=0;depth<(needCoins?480:260);depth+=1) {
             if(h.player.big) collected=true;
             if(h.player.dead || h.lives!=3) break;
         }
-        if(h.player.dead || h.lives!=3 || h.player.y>240) continue;
+        if(h.player.dead || h.lives!=3 || h.player.y>240 || (needPower && collected && !h.player.big)) continue;
         local remainingCoins=0,coinKey="",nextCoin=null;
         foreach(c in h.levelCoins) {
             coinKey+=c.active?"1":"0";
@@ -64,7 +66,7 @@ for(local depth=0;depth<(needCoins?480:260);depth+=1) {
                 value=1200-fabs(p.x-956)*0.5-fabs(p.y-192)*0.25;
                 foreach(item in h.powerups) if(item.active)
                     value=1200-fabs(p.x-item.x)-fabs(p.y-item.y)*0.6;
-            } else if(p.x>876) value=700-fabs(p.x-944)-fabs(p.y-192)*0.5;
+            } else if(p.x>876) value=1000-fabs(p.x-944)-fabs(p.y-192)*0.5;
         }
         next.append({g=h,masks=masks,value=value,collected=collected});
         if(p.x>best) best=p.x;

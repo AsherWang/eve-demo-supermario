@@ -609,7 +609,7 @@ function drawTiles(g) {
                 continue;
             }
             if(g.level>=3) {
-                if(isWorld43(g) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1)
+                if((isWorld43(g) || isWorld53(g)) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1)
                     continue; // Moving block OAM is composed after HUD background.
                 local texture=isWorld43(g)?world43TileTexture(g,tx,ty,tile):isWorld33(g)?world33TileTexture(g,tx,ty,tile):isWorld54(g)?world54TileTexture(g,tx,ty,tile):isWorld44(g)?world44TileTexture(g,tx,ty,tile):isWorld34(g)?world34TileTexture(g,tx,ty,tile):isWorld23(g)?world23TileTexture(g,tx,ty,tile):
                     (isWorld24(g)?world24TileTexture(g,tx,ty,tile):
@@ -720,14 +720,14 @@ function marioTextureFromSet(g, set) {
 
 function marioTexture(g) {
     local p = g.player;
-    if(isWorld43(g) && !p.dead && !p.fire &&
+    if((isWorld43(g) || isWorld53(g)) && !p.dead && !p.fire &&
        p.displayAnimationFrame<=-30 && p.displayAnimationFrame>=-32)
         return assets.world43.growth[-30-p.displayAnimationFrame][p.displayFacing>0?0:1];
     if(isWorld22Water(g) && !p.dead && p.displayAnimationFrame<=-10)
         return (((g.nesFrameCounter+255)&4)==0?assets.world22.swimKick:assets.world22.swim)[p.big?"big":"small"][p.displayAnimationFrame<=-10?(-10-p.displayAnimationFrame)%3:0][p.displayFacing>0?0:1];
     if (usesGroundObjectRuntime(g)?p.displayAnimationFrame==-7:p.dead)
         return p.facing > 0 ? assets.mario.deadRight : assets.mario.deadLeft;
-    local visualBig=isWorld43(g) && "world43DisplaySize" in p?p.world43DisplaySize==0:p.big;
+    local visualBig=(isWorld43(g) || isWorld53(g)) && "world43DisplaySize" in p?p.world43DisplaySize==0:p.big;
     local palettePhase = playerPalettePhase(g);
     if (palettePhase > 0) {
         local set = visualBig ? assets.marioPalettes[palettePhase].big :
@@ -756,7 +756,7 @@ function drawPlayer(g) {
     local spriteWorldY = p.previousY;
     local drawY = p.big && !p.crouching ? spriteWorldY : spriteWorldY - 16.0;
     local texture = marioTexture(g);
-    if (p.transformFrames > 0 && p.transformKind != "fire" && !isWorld43(g)) {
+    if (p.transformFrames > 0 && p.transformKind != "fire" && !isWorld43(g) && !isWorld53(g)) {
         local frame = floor(p.transformFrames / 4).tointeger() % 2;
         if (p.transformKind == "grow" && frame == 0) {
             texture = p.facing > 0 ? assets.mario.standRight : assets.mario.standLeft;
@@ -1085,7 +1085,7 @@ function floatingScoreDrawY(g,score) {
         (score.owner.state=="shell" || score.owner.state=="shellMoving") ?
         score.owner.height-14.0 : 0.0;
     local y=score.displayY+originCorrection;
-    return y-(y<24.0?8.0:7.0);
+    return y-((!isWorld53(g) && y<24.0)?8.0:7.0);
 }
 
 function floatingScorePixelCovered(column,row,offset,covers) {
@@ -1154,11 +1154,11 @@ function drawEffects(g) {
         local texture = score.control == 1 ? assets.items.score100 :
                         (score.control == 2 ? assets.items.score200 :
                          (score.control == 3 ? assets.items.flagScores[3] :
-                          (isWorld43(g) && score.control==6?assets.world43.score1000:null)));
+                          ((isWorld43(g) || isWorld53(g)) && score.control==6?assets.world43.score1000:null)));
         if (texture != null) {
             // The first enemy OAM row is replaced, not an additional pair.
             local y=floatingScoreDrawY(g,score);
-            if(usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g)) {
+            if(usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld53(g)) {
                 local slot=score.owner.slot>=0?score.owner.slot:score.owner.erasedSlot;
                 if(slot>=0) {
                     local offset=(isWorld33(g) || isWorld43(g) || isWorld53(g))?world33OamOffset(g,slot):world21OamOffset(g,slot);
@@ -1523,6 +1523,7 @@ function renderGameScene(g) {
     }
     if(isWorld42(g)) drawWorld42MovingBlock(g);
     if(isWorld43(g)) drawWorld43MovingBlock(g);
+    if(isWorld53(g)) drawWorld53MovingBlock(g);
     // Foreground star sprites cover the HUD background, like other OAM actors.
     if(usesGroundObjectRuntime(g)) drawPowerUps(g,false,true);
     // Lower OAM indexes win sprite-over-sprite priority on the PPU.  Draw

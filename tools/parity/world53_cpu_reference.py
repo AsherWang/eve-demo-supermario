@@ -45,7 +45,7 @@ def run(movie_path,output,rom):
         successful_normal_route=transition is not None and min(r['lives'] for r in rows)==3,
         exit_code=result.returncode,summary=summaries[-1] if summaries else None,
         strict_parity_accepted=False,
-        limitation='Continuous diagnostic; audio includes bootstrap and is not normalized for the strict audio gate.')
+        limitation='CPU-only continuous diagnostic, with no PNG or audio artifacts; not strict acceptance.')
     (output/'summary.json').write_text(json.dumps(summary,indent=2)+'\n',encoding='utf-8', newline='\n')
     print(json.dumps(summary,indent=2))
     return summary

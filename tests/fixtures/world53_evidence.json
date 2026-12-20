@@ -1,0 +1,164 @@
+{
+  "schema": "world53-whole-route-evidence-v1",
+  "whole_level_accepted": true,
+  "routes": {
+    "main": {
+      "passed": true,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa6f5",
+        "0xa291"
+      ],
+      "traces": {
+        "reference": {
+          "passed": true,
+          "normal_entrance_x": 40,
+          "powerup_collected": false,
+          "death_frames": [],
+          "controlled_tail_frames": 40,
+          "destination": [
+            5,
+            4
+          ],
+          "tail_x": [
+            40,
+            72
+          ]
+        },
+        "actual": {
+          "passed": true,
+          "normal_entrance_x": 40,
+          "powerup_collected": false,
+          "death_frames": [],
+          "controlled_tail_frames": 40,
+          "destination": [
+            5,
+            4
+          ],
+          "tail_x": [
+            40,
+            72
+          ]
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world53-ea6df8b7\\local-parity\\strict-main-02",
+      "movie_sha256": "67003548ad2df6279192883ca987be45dd22ff62dd4dc035d7b567385e3b97fd",
+      "frozen_manifest_sha256": "999d0b84681a1fffe877660b6ff7d0de476bf76f49bf758af0988a32b49e4afe",
+      "report_sha256": {
+        "apu-report.json": "13fd68c6f737d046941bbbcd7bcbf1738ad8878e5fb67d8b71c962e8072725d4",
+        "artifact-report.json": "cc1db16962140b1ee8c587b3e2a0f008be9ad45e9a3e422c6805e1debd461039",
+        "audio-report.json": "358da92356fd8c79ad41f22a86351e17a35be7009a428adaa46db3fac33b4572",
+        "event-report.json": "5b56451a790b7f7f57a035ffb23b63bc50c919e86242f8378f073f092937c104",
+        "report.json": "d1ffd200ee020122cb0fedf48d9b9527d7521523240e9b81182dd59c0c3a54f6",
+        "state-report.json": "20698a4ae1064ca5009887f6d72d22cf3e14b930c3df6e46825fa0c30ffa2051",
+        "summary.json": "a65c1b08d9766b3f31cd6b14dc589b609af882b642c602300116b149a87e14c3"
+      }
+    },
+    "powerup": {
+      "passed": true,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa6f5",
+        "0xa291"
+      ],
+      "traces": {
+        "reference": {
+          "passed": true,
+          "normal_entrance_x": 40,
+          "powerup_collected": true,
+          "death_frames": [],
+          "controlled_tail_frames": 40,
+          "destination": [
+            5,
+            4
+          ],
+          "tail_x": [
+            40,
+            69
+          ]
+        },
+        "actual": {
+          "passed": true,
+          "normal_entrance_x": 40,
+          "powerup_collected": true,
+          "death_frames": [],
+          "controlled_tail_frames": 40,
+          "destination": [
+            5,
+            4
+          ],
+          "tail_x": [
+            40,
+            69
+          ]
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world53-ea6df8b7\\local-parity\\strict-powerup-04",
+      "movie_sha256": "130ee241bc2a4c406e4cc43b6d0fe1fa8010b3326bfa2f7f6a4d0bd423be1b07",
+      "frozen_manifest_sha256": "999d0b84681a1fffe877660b6ff7d0de476bf76f49bf758af0988a32b49e4afe",
+      "report_sha256": {
+        "apu-report.json": "9c2db0c11c64e328df133cbee9bf0b5668f73ba4690f72150f4bdc731b3a5ea0",
+        "artifact-report.json": "90ad4fc611b75069c78784bed0176a978207936725f9544ddd9ed8fc466f060d",
+        "audio-report.json": "4b37c401d3863fccb25f2aa88c63751a1c892392afd793d88c16be9b5359e7f4",
+        "event-report.json": "f64930073622d9bb085e6e8424b0e054d7e17fe0edf2101a86903cfa063ea55c",
+        "report.json": "64462bbc15302e3f90b4f07c05bf0f5f21b968b53576ee6ea88e2c51709866af",
+        "state-report.json": "21228d83a813137f564a0aba035e7beb5dfda38c39ed32b041e9202514f9e92c",
+        "summary.json": "f713a6cd1010bbf98159e5906594ed3a472997bff11004fa48975c9b3af74976"
+      }
+    }
+  }
+}

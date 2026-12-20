@@ -114,5 +114,5 @@
     "SecondaryHardMode activates both $17 frenzy commands and 32px moving platforms.",
     "The single powerup block is column 59 row 10; collect it on a separate full-course route."
   ],
-  "strict_accepted": false
+  "strict_accepted": true
 }
