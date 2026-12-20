@@ -7,7 +7,11 @@ from ctypes import wintypes as wt
 import json
 from pathlib import Path
 import subprocess
+import sys
 import time
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / 'parity'))
+from window_guard import guarded_popen
 
 
 class ProcessEntry(ctypes.Structure):
@@ -71,93 +75,93 @@ def main() -> int:
     package = args.package.resolve()
     log = package / 'game.log'
     old_log = (log.stat().st_mtime_ns, log.stat().st_size) if log.exists() else None
-    process = subprocess.Popen([str(package / 'SuperMario.exe')], cwd=package)
-    begin = time.monotonic()
-    result = {'passed': False, 'visible_before_present': False,
-              'first_present_ms': None, 'visible_ms': None, 'error_dialog': False}
-    seen_fresh_log = False
-    game_window = None
-    try:
-        while time.monotonic() - begin < 35:
-            owned = descendants(process.pid)
-            if log.exists():
-                signature = (log.stat().st_mtime_ns, log.stat().st_size)
-                seen_fresh_log |= signature != old_log
-            text = log.read_text(encoding='utf-8', errors='replace') if seen_fresh_log else ''
-            ready = '[startup] first present - window shows content' in text
-            if ready and result['first_present_ms'] is None:
-                result['first_present_ms'] = round((time.monotonic() - begin) * 1000)
-            windows = []
+    with guarded_popen([str(package / 'SuperMario.exe')], cwd=package, use_hidden_desktop=False) as process:
+        begin = time.monotonic()
+        result = {'passed': False, 'visible_before_present': False,
+                  'first_present_ms': None, 'visible_ms': None, 'error_dialog': False}
+        seen_fresh_log = False
+        game_window = None
+        try:
+            while time.monotonic() - begin < 35:
+                owned = descendants(process.pid)
+                if log.exists():
+                    signature = (log.stat().st_mtime_ns, log.stat().st_size)
+                    seen_fresh_log |= signature != old_log
+                text = log.read_text(encoding='utf-8', errors='replace') if seen_fresh_log else ''
+                ready = '[startup] first present - window shows content' in text
+                if ready and result['first_present_ms'] is None:
+                    result['first_present_ms'] = round((time.monotonic() - begin) * 1000)
+                windows = []
 
-            @callback_type
-            def visit(window, _):
-                owner = wt.DWORD()
-                user.GetWindowThreadProcessId(window, ctypes.byref(owner))
-                if owner.value in owned and user.IsWindowVisible(window):
-                    name = ctypes.create_unicode_buffer(64)
-                    user.GetClassNameW(window, name, len(name))
-                    windows.append((window, owner.value, name.value))
-                return True
+                @callback_type
+                def visit(window, _):
+                    owner = wt.DWORD()
+                    user.GetWindowThreadProcessId(window, ctypes.byref(owner))
+                    if owner.value in owned and user.IsWindowVisible(window):
+                        name = ctypes.create_unicode_buffer(64)
+                        user.GetClassNameW(window, name, len(name))
+                        windows.append((window, owner.value, name.value))
+                    return True
 
-            user.EnumWindows(visit, 0)
-            for window, owner, name in windows:
-                if name == 'SDL_app':
-                    game_window = window
-                    # Re-read after enumeration to avoid racing the log write.
-                    current = log.read_text(encoding='utf-8', errors='replace')
-                    result['visible_before_present'] |= (
-                        '[startup] first present - window shows content' not in current
-                    )
-                    if result['visible_ms'] is None:
-                        result['visible_ms'] = round((time.monotonic() - begin) * 1000)
-                elif name == '#32770' and owner == process.pid:
-                    result['error_dialog'] = True
-                    user.PostMessageW(window, 0x0010, 0, 0)  # Close only this test's dialog.
-            if args.expect_failure and result['error_dialog'] and process.poll() is not None:
-                result['passed'] = (process.returncode != 0 and result['visible_ms'] is None
-                                    and owned == {process.pid}
-                                    and (not args.expected_error or args.expected_error in text))
-                break
-            if not args.expect_failure and result['visible_ms'] is not None:
-                result['passed'] = ready and not result['visible_before_present'] and not result['error_dialog']
-                break
-            if process.poll() is not None:
-                break
-            time.sleep(.01)
-        if result['passed'] and not args.expect_failure and game_window is not None:
-            # The pinned SDK ignores quit during its first 45 frames. Test
-            # normal close after that guard, not immediately at first present.
-            time.sleep(1)
-            title = ctypes.create_unicode_buffer(256)
-            user.GetWindowTextW(game_window, title, len(title))
-            result['window_title'] = title.value
-            result['small_icon'] = bool(user.SendMessageW(game_window, 0x007F, 0, 0))
-            result['large_icon'] = bool(user.SendMessageW(game_window, 0x007F, 1, 0))
-            shell = ctypes.WinDLL('shell32', use_last_error=True)
-            shell.ExtractIconExW.argtypes = [wt.LPCWSTR, ctypes.c_int,
-                                            ctypes.POINTER(wt.HICON), ctypes.POINTER(wt.HICON), wt.UINT]
-            shell.ExtractIconExW.restype = wt.UINT
-            result['exe_icon_count'] = shell.ExtractIconExW(str(package / 'SuperMario.exe'), -1, None, None, 0)
-            result['passed'] &= (title.value == args.expected_title and result['small_icon']
-                                 and result['large_icon'] and result['exe_icon_count'] > 0)
-            user.PostMessageW(game_window, 0x0112, 0xF060, 0)  # Native title-bar SC_CLOSE.
-            try:
-                process.wait(timeout=5)
-                result['close_exit_code'] = process.returncode
-                result['passed'] &= process.returncode == 0
-            except subprocess.TimeoutExpired:
-                result['passed'] = False
-                result['close_exit_code'] = 'timeout'
-    finally:
-        # Terminate only descendants of this test's launcher, never other games.
-        for pid in descendants(process.pid) - {process.pid}:
-            handle = kernel.OpenProcess(1, False, pid)
-            if handle:
-                kernel.TerminateProcess(handle, 1)
-                kernel.CloseHandle(handle)
-        if process.poll() is None:
-            process.terminate()
-        process.wait(timeout=10)
+                user.EnumWindows(visit, 0)
+                for window, owner, name in windows:
+                    if name == 'SDL_app':
+                        game_window = window
+                        # Re-read after enumeration to avoid racing the log write.
+                        current = log.read_text(encoding='utf-8', errors='replace')
+                        result['visible_before_present'] |= (
+                            '[startup] first present - window shows content' not in current
+                        )
+                        if result['visible_ms'] is None:
+                            result['visible_ms'] = round((time.monotonic() - begin) * 1000)
+                    elif name == '#32770' and owner == process.pid:
+                        result['error_dialog'] = True
+                        user.PostMessageW(window, 0x0010, 0, 0)  # Close only this test's dialog.
+                if args.expect_failure and result['error_dialog'] and process.poll() is not None:
+                    result['passed'] = (process.returncode != 0 and result['visible_ms'] is None
+                                        and owned == {process.pid}
+                                        and (not args.expected_error or args.expected_error in text))
+                    break
+                if not args.expect_failure and result['visible_ms'] is not None:
+                    result['passed'] = ready and not result['visible_before_present'] and not result['error_dialog']
+                    break
+                if process.poll() is not None:
+                    break
+                time.sleep(.01)
+            if result['passed'] and not args.expect_failure and game_window is not None:
+                # The pinned SDK ignores quit during its first 45 frames. Test
+                # normal close after that guard, not immediately at first present.
+                time.sleep(1)
+                title = ctypes.create_unicode_buffer(256)
+                user.GetWindowTextW(game_window, title, len(title))
+                result['window_title'] = title.value
+                result['small_icon'] = bool(user.SendMessageW(game_window, 0x007F, 0, 0))
+                result['large_icon'] = bool(user.SendMessageW(game_window, 0x007F, 1, 0))
+                shell = ctypes.WinDLL('shell32', use_last_error=True)
+                shell.ExtractIconExW.argtypes = [wt.LPCWSTR, ctypes.c_int,
+                                                ctypes.POINTER(wt.HICON), ctypes.POINTER(wt.HICON), wt.UINT]
+                shell.ExtractIconExW.restype = wt.UINT
+                result['exe_icon_count'] = shell.ExtractIconExW(str(package / 'SuperMario.exe'), -1, None, None, 0)
+                result['passed'] &= (title.value == args.expected_title and result['small_icon']
+                                     and result['large_icon'] and result['exe_icon_count'] > 0)
+                user.PostMessageW(game_window, 0x0112, 0xF060, 0)  # Native title-bar SC_CLOSE.
+                try:
+                    process.wait(timeout=5)
+                    result['close_exit_code'] = process.returncode
+                    result['passed'] &= process.returncode == 0
+                except subprocess.TimeoutExpired:
+                    result['passed'] = False
+                    result['close_exit_code'] = 'timeout'
+        finally:
+            # Terminate only descendants of this test's launcher, never other games.
+            for pid in descendants(process.pid) - {process.pid}:
+                handle = kernel.OpenProcess(1, False, pid)
+                if handle:
+                    kernel.TerminateProcess(handle, 1)
+                    kernel.CloseHandle(handle)
+            if process.poll() is None:
+                process.terminate()
+            process.wait(timeout=10)
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(result, indent=2) + '\n', encoding='utf-8')
     print(json.dumps(result))

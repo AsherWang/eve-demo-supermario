@@ -1,14 +1,17 @@
 # Super Mario Bros. — EVEngine
 
-Personal-study, ROM-data-driven reconstruction in EVEngine. Worlds 1–4 are
-playable through their stage transitions. World 4 has passed all 17 required
-main, bonus, power-up and maze/warp recovery routes: 43,116 frames with all six
-strict original-ROM comparison gates passing. Later-world warp destinations
-cover entrance/control only; they are not complete courses.
+Personal-study, ROM-data-driven reconstruction in EVEngine. Worlds 1–5 are
+playable through their stage transitions. World 5 has passed all 9 required
+main, bonus (underground, water, sky), power-up, and castle corridor routes:
+19,332 frames with all six strict original-ROM comparison gates passing
+(formal inventory: **15/32** levels complete, `2-2..5-4`). World 4 passed all
+17 required routes (43,116 frames). Later-world warp/stage destinations (6-1,
+7-1, 8-1) cover entrance/control only; they are not complete courses.
 Playable coverage and strict original-ROM acceptance are tracked separately in
-[`docs/ROADMAP.md`](docs/ROADMAP.md) and
-[`docs/WORLD_3_INTEGRATION.md`](docs/WORLD_3_INTEGRATION.md), and
-[`docs/WORLD_4_INTEGRATION.md`](docs/WORLD_4_INTEGRATION.md).
+[`docs/ROADMAP.md`](docs/ROADMAP.md),
+[`docs/WORLD_3_INTEGRATION.md`](docs/WORLD_3_INTEGRATION.md),
+[`docs/WORLD_4_INTEGRATION.md`](docs/WORLD_4_INTEGRATION.md), and
+[`docs/WORLD_5_INTEGRATION.md`](docs/WORLD_5_INTEGRATION.md).
 The packaged game does not include a ROM. Runtime assets were extracted locally
 from a user-provided ROM for this study build.
 
@@ -66,9 +69,14 @@ Whole-level acceptance evidence for all 32 stages is tracked using
 - Start World 1-3 / World 1-4: F3 / F4
 - Start World 2-1: F5
 
-For development, add `startWorld = 4` and set `startLevel = 1` in `config.nut`
-to start World 4-1 directly. Set `startWorld = 3` for World 3-1. For World 1-2, set `startLevel = 2` in `config.nut`; `startArea` accepts
+For development, add `startWorld = 5` and set `startLevel = 1` in `config.nut`
+to start World 5-1 directly (or `startWorld = 4` / `3` for World 4-1 / 3-1). For World 1-2, set `startLevel = 2` in `config.nut`; `startArea` accepts
 `intro`, `underground`, `bonus`, or `exit` to inspect that World 1-2 area.
+
+On Windows, visual/audio parity captures (`tools/parity/run_actual.py`,
+`tools/check_native_audio.py`) and startup checks (`tools/check_windows_startup.py`)
+use `tools/parity/window_guard.py` by default to prevent EVEngine windows from
+stealing foreground focus (set `SMB_ALLOW_WINDOW_FOCUS=1` to opt out).
 
 ## Run from source
 

@@ -1,8 +1,16 @@
 # 项目整体 Roadmap
 
-更新日期：2026-12-14。
+更新日期：2026-12-21。
 
-## 当前状态（2026-12-14）
+## 当前状态（2026-12-21）
+
+**第五大关 5-1～5-4 主线及全部奖励/变大/上下层路线已完成严格整关验收。** 共 9 条固定输入路线、19,332 帧，文件完整性、逐像素零容差画面、状态、事件、有序 APU 写入、音频六项门禁全部通过；统一 `main` 合并后全部 9 条路线与旧关基线 `world-4-1-main-complete` 交叉验证零回归。完整证据见 [World 5 集成记录](WORLD_5_INTEGRATION.md) 和 `tests/fixtures/world5*_evidence.json`。
+
+正式清单更新为 **15/32（2-2～5-4）**。第五大关连续固定输入回放 7,895 帧无死亡进入 6-1 并恢复操作（`tests/fixtures/world5_campaign_gameplay_evidence.json`）；四关起点及中点死亡复活 8 种情况（`tools/regression/world5_lifecycle.nut`）与 5-2 组件测试通过；音画/启动自动化测试已接入 `tools/parity/window_guard.py` 避免 Windows 前台窗口抢焦点。版本保持 0.0.7，本次交付第五大关 Windows 包（`dist/super-mario-world5-20261221-win64/SuperMario.exe` 与 `.zip`），交付证据见 `tests/fixtures/world5_delivery_evidence.json`。
+
+后续依次补齐 1-1～2-1 严格整关证据，并推进 6-1～8-4。现有 6-1 入口实现只验证 5-4 出口，不算第六大关整关完成。
+
+## 历史状态（2026-12-14）
 
 **第四大关4-1～4-4主线及所有奖励、跳关、迷宫恢复路线已完成严格整关验收。** 共17条固定输入路线、43116帧，文件完整性、画面、状态、事件、有序APU写入、音频六项全部通过；画面零像素容差。4-2最后的warp7路线2879帧通过，正常加载7-1并恢复操作。完整证据见 [World 4 集成记录](WORLD_4_INTEGRATION.md) 和各关`tests/fixtures/world4*_evidence.json`。
 

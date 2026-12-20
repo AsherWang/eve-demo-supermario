@@ -27,6 +27,7 @@ import ctypes
 import os
 from pathlib import Path
 import subprocess
+_REAL_SUBPROCESS_POPEN = subprocess.Popen
 import sys
 import threading
 import time
@@ -883,7 +884,8 @@ def guarded_popen(
     """Spawn a subprocess with no-focus protection and clean up on exit."""
     prepared_kwargs, enabled = prepare_popen_kwargs(popen_kwargs)
 
-    if enabled and use_hidden_desktop and sys.platform == "win32" and _can_use_hidden_desktop(popen_kwargs):
+    popen_is_patched = subprocess.Popen is not _REAL_SUBPROCESS_POPEN
+    if enabled and use_hidden_desktop and not popen_is_patched and sys.platform == "win32" and _can_use_hidden_desktop(popen_kwargs):
         hidden_proc: HiddenDesktopProcess | None = None
         try:
             hidden_proc = HiddenDesktopProcess(
@@ -907,14 +909,14 @@ def guarded_popen(
         target_classes=target_classes,
         offscreen_pos=offscreen_pos,
         poll_interval=poll_interval,
-        enabled=enabled,
+        enabled=enabled and not popen_is_patched,
     )
-    if enabled:
+    if guard.enabled:
         guard.lock_foreground()
     process: subprocess.Popen[Any] | None = None
     try:
         process = subprocess.Popen(command, **prepared_kwargs)
-        if enabled:
+        if guard.enabled and isinstance(getattr(process, "pid", None), int):
             guard.attach_pid(process.pid)
             guard.start()
         yield process

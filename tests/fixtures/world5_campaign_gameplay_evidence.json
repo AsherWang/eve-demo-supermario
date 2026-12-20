@@ -1,0 +1,114 @@
+{
+  "passed": true,
+  "reasons": [],
+  "frames": 7895,
+  "start": {
+    "frame": 0,
+    "world": 5,
+    "level": 1,
+    "area": "main",
+    "state": "playing",
+    "x": 40,
+    "y": 192,
+    "lives": 3,
+    "dead": false
+  },
+  "end": {
+    "frame": 7895,
+    "world": 6,
+    "level": 1,
+    "area": "main",
+    "state": "playing",
+    "x": 85,
+    "y": 192,
+    "lives": 3,
+    "dead": false
+  },
+  "stages": [
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      6,
+      1
+    ]
+  ],
+  "first_control": [
+    {
+      "frame": 0,
+      "world": 5,
+      "level": 1,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false
+    },
+    {
+      "frame": 2226,
+      "world": 5,
+      "level": 2,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false
+    },
+    {
+      "frame": 4347,
+      "world": 5,
+      "level": 3,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false
+    },
+    {
+      "frame": 6049,
+      "world": 5,
+      "level": 4,
+      "area": "castle",
+      "state": "playing",
+      "x": 40,
+      "y": 96,
+      "lives": 3,
+      "dead": false
+    },
+    {
+      "frame": 7855,
+      "world": 6,
+      "level": 1,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false
+    }
+  ],
+  "death_frames": [],
+  "scope": "continuous fixed-controller normal-entry host gameplay only; not original-ROM strict gates",
+  "campaign_validator_sha256": "71c45241e19b372e595286bd992fe485b2719bab2fbf204029036d1717fb8625",
+  "movie_sha256": "fd350e6b412aa2248e8d23bd508b76fb6c5416c1171ce050ee4aa894a447115f",
+  "runner_sha256": "82c27cdbc8f11761be8a61f8cd16f1529d89d1504344c7d97ccddf3990d01352",
+  "replay_sha256": "86ea8cc9ea3759296492802e8b2fb26d2f20073433c99f529d582b0175bcd656",
+  "exit_code": 0,
+  "runtime_sources_sha256": "9b1aec237ff5078ca6ab6057eed9f620e956293f7ad8bdb8d1ab04e7c25217ac"
+}
