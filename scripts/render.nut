@@ -486,6 +486,7 @@ function drawBackground(g) {
     if(isWorld31(g)) {screenRect(0,0,256,240,0,0,0);return;}
     if(isWorld43(g)) {drawWorld43Background(g);return;}
     if(isWorld33(g)) {drawWorld33Background(g);return;}
+    if(isWorld64(g)) {drawWorld64Background(g);return;}
     if(isWorld54(g)) {drawWorld54Background(g);return;}
     else if(isWorld44(g)) {drawWorld44Background(g);return;}
     if(isWorld34(g)) {drawWorld34Background(g);return;}
@@ -619,11 +620,11 @@ function drawTiles(g) {
             if(g.level>=3) {
                 if((isWorld43(g) || isWorld53(g)) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1)
                     continue; // Moving block OAM is composed after HUD background.
-                local texture=isWorld43(g)?world43TileTexture(g,tx,ty,tile):isWorld33(g)?world33TileTexture(g,tx,ty,tile):isWorld54(g)?world54TileTexture(g,tx,ty,tile):isWorld44(g)?world44TileTexture(g,tx,ty,tile):isWorld34(g)?world34TileTexture(g,tx,ty,tile):isWorld23(g)?world23TileTexture(g,tx,ty,tile):
+                local texture=isWorld43(g)?world43TileTexture(g,tx,ty,tile):isWorld33(g)?world33TileTexture(g,tx,ty,tile):isWorld64(g)?world64TileTexture(g,tx,ty,tile):isWorld54(g)?world54TileTexture(g,tx,ty,tile):isWorld44(g)?world44TileTexture(g,tx,ty,tile):isWorld34(g)?world34TileTexture(g,tx,ty,tile):isWorld23(g)?world23TileTexture(g,tx,ty,tile):
                     (isWorld24(g)?world24TileTexture(g,tx,ty,tile):
                     (g.level==3?world13TileTexture(g,tx,ty,tile):world14TileTexture(g,tx,ty,tile)));
                 local offsetY=0.0;
-                if((isWorld24(g) || isWorld34(g) || isWorld44(g) || isWorld54(g) || isWorld43(g)) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1) {
+                if((isWorld24(g) || isWorld34(g) || isWorld44(g) || isWorld54(g) || isWorld64(g) || isWorld43(g)) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1) {
                     local offsets=[-1,-3,-5,-6,-6,-7,-7,-7,-6,-5,-4,-3,-1,1,0];
                     local index=g.bump.frame-2;if(index>=offsets.len()) index=offsets.len()-1;
                     offsetY=offsets[index].tofloat();
@@ -812,7 +813,7 @@ function drawLevelCoins(g) {
     foreach (coin in g.levelCoins) {
         if (!coin.active && !("visualErasePending" in coin && coin.visualErasePending)) continue;
         local phase = g.displayColorPhase;
-        local texture = isWorld32(g)?world32CoinTexture(g):isWaterArea(g)?assets.world22.coins[phase]:isWorld43(g)?assets.world43.coins[phase]:isWorld33(g)?assets.world33.coins[phase]:isWorld54(g)?world54Assets.coins[phase]:isWorld44(g)?world44Assets.coins[phase]:isWorld34(g)?world34Assets.coins[phase]:isWorld24(g)?world24Assets.coins[phase]:isWorld23(g)?assets.world23.coins[phase]:
+        local texture = isWorld32(g)?world32CoinTexture(g):isWaterArea(g)?assets.world22.coins[phase]:isWorld43(g)?assets.world43.coins[phase]:isWorld33(g)?assets.world33.coins[phase]:isWorld64(g)?world64Assets.coins[phase]:isWorld54(g)?world54Assets.coins[phase]:isWorld44(g)?world44Assets.coins[phase]:isWorld34(g)?world34Assets.coins[phase]:isWorld24(g)?world24Assets.coins[phase]:isWorld23(g)?assets.world23.coins[phase]:
             g.level == 3 || (isWorld42(g) && g.stage=="vineWarp") || (isWorld41(g) && g.area=="main") || (isWorld52(g) && g.area=="main") || (isWorld61(g) && g.area=="main") || (usesGroundObjectRuntime(g) && g.area=="sky") ? assets.world13.coins[phase] :
             assets.items.undergroundCoins[phase];
         worldTexture(g, texture,
@@ -1238,6 +1239,7 @@ function drawHudNumber(value, digits, x, y, blankLeading = false) {
 
 function drawHud(g) {
     if("loadingHideHud" in g && g.loadingHideHud) {
+        if(isWorld64(g)) screenTexture(world64Assets.spriteZero,88,25,8,8);
         if(isWorld54(g)) screenTexture(world54Assets.spriteZero,88,25,8,8);
         else if(isWorld44(g)) screenTexture(world44Assets.spriteZero,88,25,8,8);
         else if(isWorld34(g)) screenTexture(world34Assets.spriteZero,88,25,8,8);
@@ -1249,7 +1251,7 @@ function drawHud(g) {
     local colorPhase = g.displayColorPhase;
     local hudCoinSet = isWaterArea(g)?assets.world22.hudCoins:g.area == "underground" ?
         assets.items.hudCoinsUnderground :
-        (g.area == "castle" ? (isWorld54(g)?world54Assets.hudCoins:isWorld44(g)?world44Assets.hudCoins:isWorld34(g)?world34Assets.hudCoins:(isWorld24(g)?world24Assets.hudCoins:world14Assets.hudCoins)) : (g.displayBackgroundYOffset > 0.0 ? assets.items.hudCoinsBg : assets.items.hudCoins));
+        (g.area == "castle" ? (isWorld64(g)?world64Assets.hudCoins:isWorld54(g)?world54Assets.hudCoins:isWorld44(g)?world44Assets.hudCoins:isWorld34(g)?world34Assets.hudCoins:(isWorld24(g)?world24Assets.hudCoins:world14Assets.hudCoins)) : (g.displayBackgroundYOffset > 0.0 ? assets.items.hudCoinsBg : assets.items.hudCoins));
     screenTexture(g.state=="gameOverScreen"?
         assets.items.hudCoinLives:hudCoinSet[colorPhase],
         88.0, 24.0, 8.0, 8.0);
@@ -1334,7 +1336,7 @@ function areaTransitionOverlay(g) {
 }
 
 function renderGame(g) {
-    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld33(g) || isWorld43(g)) && g.area=="main" && (g.state=="playing" || g.state=="areaExitEntrance") || isWaterArea(g) || isWorld42(g) && g.state=="playing" || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld54(g) && (g.state=="playing" || g.state=="world54Axe" || g.state=="world54VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
+    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld33(g) || isWorld43(g)) && g.area=="main" && (g.state=="playing" || g.state=="areaExitEntrance") || isWaterArea(g) || isWorld42(g) && g.state=="playing" || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld54(g) && (g.state=="playing" || g.state=="world54Axe" || g.state=="world54VictoryWalk") || isWorld64(g) && (g.state=="playing" || g.state=="world64Axe" || g.state=="world64VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
         try {
             oamEntries={};oamEntries[0] <- {y=25}; // fixed HUD sprite zero
             oamCollecting=true;
@@ -1387,7 +1389,7 @@ function renderGameScene(g) {
     if(g.state=="nextStageLoad" && "loadingWorldTransition" in g && g.loadingWorldTransition && g.stageLoadFrames<=2) {
         local scene=g.loadingScene;
         if(g.stageLoadFrames>=1) {
-            if(isWorld54(scene)) scene.world54.hideRetainer <- true;else if(isWorld44(scene)) scene.world44.hideRetainer <- true;else if(isWorld34(scene)) scene.world34.hideRetainer <- true;else scene.world24.hideRetainer <- true;
+            if(isWorld64(scene)) scene.world64.hideRetainer <- true;else if(isWorld54(scene)) scene.world54.hideRetainer <- true;else if(isWorld44(scene)) scene.world44.hideRetainer <- true;else if(isWorld34(scene)) scene.world34.hideRetainer <- true;else scene.world24.hideRetainer <- true;
         }
         scene.loadingHideHud <- g.stageLoadFrames==2;
         renderGame(scene);return;
@@ -1405,7 +1407,7 @@ function renderGameScene(g) {
         g.level = "loadingRenderLevel" in g?g.loadingRenderLevel:3;
         local worldTransition="loadingWorldTransition" in g && g.loadingWorldTransition;
         if(worldTransition) g.world=g.loadingRenderWorld;
-        g.state = worldTransition?(isWorld54(g)?"world54EndWorld":isWorld44(g)?"world44EndWorld":isWorld34(g)?"world34EndWorld":"world24EndWorld"):"postClearDelay";
+        g.state = worldTransition?(isWorld64(g)?"world64EndWorld":isWorld54(g)?"world54EndWorld":isWorld44(g)?"world44EndWorld":isWorld34(g)?"world34EndWorld":"world24EndWorld"):"postClearDelay";
         g.cameraX = g.loadingRenderCameraX;
         g.displayCameraX = g.loadingRenderCameraX;
         g.player.dead = true;
@@ -1511,7 +1513,8 @@ function renderGameScene(g) {
     else if(isWorld43(g)) drawWorld43Actors(g,true);
     else if(isWorld33(g)) drawWorld33Actors(g,true);
     else if (g.world==1 && g.level == 3) drawWorld13Actors(g, true);
-    if (isWorld54(g)) drawWorld54Actors(g, true);
+    if (isWorld64(g)) drawWorld64Actors(g, true);
+    else if (isWorld54(g)) drawWorld54Actors(g, true);
     else if (isWorld44(g)) drawWorld44Actors(g, true);
     else if (isWorld34(g)) drawWorld34Actors(g, true);
     else if (isWorld24(g)) drawWorld24Actors(g, true);
@@ -1527,7 +1530,7 @@ function renderGameScene(g) {
             (pipeAreaTaskState(g).behindPipe || pipeAreaTaskState(g).phase=="rise"));
     if((usesGroundObjectRuntime(g) || hasPipeAreaTasks(g)) && "displayBehindBackground" in g.player)
         playerBehindBackground=g.player.displayBehindBackground;
-    local playerHidden = g.state == "areaReload" || (usesGroundObjectRuntime(g) && g.state=="deathEntrance") || ("displayVisible" in g.player && !g.player.displayVisible) || (isWorld44(g) && g.world44.drawAllHidden) || (isWorld54(g) && g.world54.drawAllHidden) || (isWorld34(g) && g.world34.drawAllHidden) || (isWorld24(g) && g.world24.drawAllHidden);
+    local playerHidden = g.state == "areaReload" || (usesGroundObjectRuntime(g) && g.state=="deathEntrance") || ("displayVisible" in g.player && !g.player.displayVisible) || (isWorld44(g) && g.world44.drawAllHidden) || (isWorld54(g) && g.world54.drawAllHidden) || (isWorld64(g) && g.world64.drawAllHidden) || (isWorld34(g) && g.world34.drawAllHidden) || (isWorld24(g) && g.world24.drawAllHidden);
     if (playerBehindBackground && !playerHidden) drawPlayer(g);
     foreach(e in g.goombas) if(isCannonBullet(e)) drawCannonBullet(g,e,true);
     // DrawStarFlag uses OAM attribute $22: opaque castle metatiles
@@ -1578,7 +1581,8 @@ function renderGameScene(g) {
     else if(isWorld43(g)) drawWorld43Actors(g,false);
     else if(isWorld33(g)) drawWorld33Actors(g,false);
     else if (g.world==1 && g.level == 3) drawWorld13Actors(g, false);
-    if (isWorld54(g)) drawWorld54Actors(g, false);
+    if (isWorld64(g)) drawWorld64Actors(g, false);
+    else if (isWorld54(g)) drawWorld54Actors(g, false);
     else if (isWorld44(g)) drawWorld44Actors(g, false);
     else if (isWorld34(g)) drawWorld34Actors(g, false);
     else if (isWorld24(g)) drawWorld24Actors(g, false);
