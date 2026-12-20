@@ -132,8 +132,33 @@ def main() -> None:
         chr_data, prg[gfx + 39 * 6 : gfx + 40 * 6], sprite_palettes[3], 3
     ).transpose(Image.Transpose.FLIP_LEFT_RIGHT).save(out / "bullet-bill.png")
 
+    # Bumped used-block OAM uses monochrome gray palette (0x10 light gray body, 0x00 dark gray shadow).
+    used_start = graphics_offset + sum(METATILE_COUNTS[:3]) * 4 + 4 * 4
+    compose_metatile(chr_data, prg[used_start : used_start + 4], background_palettes[0]).save(
+        out / "used-bump.png"
+    )
+
+    # Flagpole flag & score OAM use SPR1 (night teal / peach / brown in 6-3).
+    flag = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    flag.alpha_composite(tile_image(chr_data, 0x7E, sprite_palettes[1], 0, True), (0, 0))
+    flag.alpha_composite(tile_image(chr_data, 0x7F, sprite_palettes[1], 0, True), (8, 0))
+    flag.alpha_composite(tile_image(chr_data, 0x7E, sprite_palettes[1], 0, True), (8, 8))
+    flag.save(out / "flag.png")
+
+    for score, left_tile, right_tile in (
+        (5000, 0xF9, 0x50),
+        (2000, 0xF7, 0x50),
+        (800, 0xFA, 0xFB),
+        (400, 0xF8, 0xFB),
+        (100, 0xF6, 0xFB),
+    ):
+        sc = Image.new("RGBA", (16, 8), (0, 0, 0, 0))
+        sc.alpha_composite(tile_image(chr_data, left_tile, sprite_palettes[1], 0, True), (0, 0))
+        sc.alpha_composite(tile_image(chr_data, right_tile, sprite_palettes[1], 0, True), (8, 0))
+        sc.save(out / f"flag-score-{score}.png")
+
     entries = []
-    for name in ["platform", "bullet-bill"]:
+    for name in ["platform", "bullet-bill", "flag"]:
         path = out / (name + ".png")
         im = Image.open(path)
         columns, rows = im.width // 8, im.height // 8

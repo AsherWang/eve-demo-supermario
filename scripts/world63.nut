@@ -8,6 +8,7 @@ function isWorld63(g) {return g.world==6 && g.level==3;}
 
 function loadWorld63Assets() {
     loadWorld13Assets();
+    loadWorld21Assets();
     loadWorld43Assets();
     if("world63" in assets) return;
     foreach(entry in WORLD63_OAM_CELLS) {
@@ -36,6 +37,15 @@ function loadWorld63Assets() {
         spriteZeroMasks=spriteZeroMasks,
         platform=loadTexture("assets/world63/platform.png"),
         bulletBill=loadTexture("assets/world63/bullet-bill.png"),
+        usedBump=loadTexture("assets/world63/used-bump.png"),
+        flag=loadTexture("assets/world63/flag.png"),
+        flagScores=[
+            loadTexture("assets/world63/flag-score-5000.png"),
+            loadTexture("assets/world63/flag-score-2000.png"),
+            loadTexture("assets/world63/flag-score-800.png"),
+            loadTexture("assets/world63/flag-score-400.png"),
+            loadTexture("assets/world63/flag-score-100.png")
+        ],
         ropes=[metatiles[0x44], loadTexture("assets/world63/rope-top.png"),
                loadTexture("assets/world63/rope-bottom.png"), metatiles[0x40]]
     };
@@ -74,8 +84,9 @@ function decodeWorld63Enemies(g) {
         local x=(page*16+(a>>4))*16.0;
         if(id==0x24 || id==0x29) {
             local py=row*16-(id==0x24?2:0);
-            g.platforms.append({x=x,y=py.tofloat(),initialY=py.tofloat(),
-                previousX=x,previousY=py.tofloat(),id=id,motion=id==0x24?"balance":"drop",
+            local px=id==0x24?x+8.0:x;
+            g.platforms.append({x=px,y=py.tofloat(),initialY=py.tofloat(),
+                previousX=px,previousY=py.tofloat(),id=id,motion=id==0x24?"balance":"drop",
                 width=32.0,awake=false,retired=false,slot=-1,lastSlot=-1,
                 verticalY=py,verticalSpeed=0,verticalForce=0,verticalDummy=0,
                 partner=null,falling=false,rider=false});
@@ -122,6 +133,12 @@ function startWorld63(g) {
         }
         g.world43RopeRows[col] <- rows;
     }
+    local springs=[];
+    local mapWidth=ROM_WORLD_6_3_METATILES.len();
+    for(local x=0;x<mapWidth;x+=1) for(local row=0;row<13;row+=1)
+        if(ROM_WORLD_6_3_METATILES[x][row]==0x67)
+            springs.append({x=x*16.0,y=(row+2)*16.0,control=0,timer=0,force=0,
+                slot=-1,awake=false,active=false,retired=false});
     resetPlayerForArea(g,40,176);
     g.player.big=big;g.player.fire=fire;
     g.player.height=big?32.0:16.0;
@@ -135,8 +152,9 @@ function startWorld63(g) {
     g.vramAreaParserTask=0;g.vramBufferAddrCtrl=0;
     g.world33SlotFractions <- array(5,0);
     g.world43SlotYDummy <- array(5,0);
-    g.world33OamPhase <- 1;
-    g.world63 <- {random=[145,90,120,204,61,165,222],timer=0,filter=0,frenzy=false,cursor=0,commands=[]};
+    g.world33OamPhase <- 2;
+    g.world63 <- {random=[200,173,60,102,30,210,239],timer=0,filter=0,frenzy=false,
+        cursor=0,commands=[],springs=springs,parserColumn=0,slot5YDummy=0};
     local data=ROM_WORLD_6_3_ENEMIES,page=0,platform=0;
     for(local i=0;i<data.len()-1;i+=2) {
         local a=data[i],b=data[i+1],row=a&15;
@@ -160,8 +178,52 @@ function world63LevelDescriptor() {
         checkpoint={page=6,cameraThreshold=1536},time=300,branches=[]};
 }
 
+function world63SpringControl(g) {
+    if(!isWorld63(g) || !("world63" in g)) return 0;
+    foreach(spring in g.world63.springs) if(spring.control>0) return spring.control;
+    return 0;
+}
+
+function world63AnimatedSpringTile(g,tx,ty) {
+    if(!isWorld63(g) || !("world63" in g)) return false;
+    foreach(spring in g.world63.springs)
+        if(spring.control>0 && tx==floor(spring.x/16).tointeger() &&
+           (ty==floor(spring.y/16).tointeger() || ty==floor(spring.y/16).tointeger()+1)) return true;
+    return false;
+}
+
+function world63SlotOccupied(g,slot) {
+    foreach(p in g.platforms) if(p.awake && !p.retired && p.slot==slot) return true;
+    foreach(b in g.world13Bullets) if(b.active && b.slot==slot) return true;
+    foreach(sp in g.world63.springs) if(sp.active && sp.slot==slot) return true;
+    return false;
+}
+
+function parseWorld63Column(g,task) {
+    if(!isWorld63(g) || !("world63" in g)) return;
+    if(task==7) g.world63.parserColumn = floor(g.cameraX/32).tointeger()*2+22;
+    if(task!=7 && task!=3) return;
+    local column=g.world63.parserColumn+(task==3?1:0);
+    if(column==104) g.world63.frenzy=true;
+    if(column==137) g.world63.frenzy=false;
+    foreach(spring in g.world63.springs) if(!spring.awake && !spring.retired &&
+        floor(spring.x/16).tointeger()==column) {
+        spring.retired=true;
+        for(local slot=0;slot<5;slot+=1) if(!world63SlotOccupied(g,slot)) {
+            spring.slot=slot;spring.awake=true;spring.active=true;spring.retired=false;
+            break;
+        }
+    }
+}
+
 function drawWorld63Background(g) {
     screenRect(0.0,0.0,LOGICAL_WIDTH,LOGICAL_HEIGHT,0.0,0.0,0.0);
+}
+
+function world63FlagStep(g) {
+    local sum=g.world63.slot5YDummy+0xff;
+    g.world63.slot5YDummy=sum&255;
+    return 1.0+(sum>=256?1.0:0.0);
 }
 
 function world63TileTexture(g,tx,ty,tile) {
@@ -184,12 +246,18 @@ function drawWorld63MovingBlock(g) {
     if(!g.bump.active || g.bump.frame<=1 || g.bump.frame>=16) return;
     local offsets=[-1,-3,-5,-6,-6,-7,-7,-7,-6,-5,-4,-3,-1,1,0];
     local index=g.bump.frame-2;if(index>=offsets.len()) index=offsets.len()-1;
-    local texture=world63TileTexture(g,g.bump.tx,g.bump.ty,getTile(g,g.bump.tx,g.bump.ty));
-    if(texture!=null) worldTexture(g,texture,g.bump.tx*16.0,g.bump.ty*16.0+offsets[index],16,16);
+    worldTexture(g,assets.world63.usedBump,g.bump.tx*16.0,g.bump.ty*16.0+offsets[index],16,16);
 }
 
 function drawWorld63Actors(g,behind) {
     if(behind) return;
+    foreach(spring in g.world63.springs) if(spring.active && spring.slot>=0) {
+        oamBase=world33OamOffset(g,spring.slot);
+        local frame="displayFrame" in spring?spring.displayFrame:0;
+        local offset="displayOffset" in spring?spring.displayOffset:0;
+        screenOamTexture(assets.world21.springs[frame],
+            spring.x-visualCameraX(g),spring.y+offset+1,16,24);
+    }
     foreach(p in g.platforms) if(p.awake && !p.retired && p.slot>=0) {
         oamBase=world33OamOffset(g,p.slot);
         screenOamTexture(assets.world63.platform,p.previousX-visualCameraX(g),p.previousY+1,32,8,p.previousX-visualCameraX(g));
@@ -200,33 +268,195 @@ function drawWorld63Actors(g,behind) {
     }
 }
 
+function world63SpawnBullet(g,slot,camera) {
+    local s=g.world63;if(!s.frenzy || s.timer>0) return false;
+    foreach(b in g.world13Bullets) if(b.active) return false;
+    if(s.filter==255) s.filter=0;
+    local index=s.random[slot]&7;while(s.filter&(1<<index)) index=(index+1)&7;
+    s.filter=s.filter|(1<<index);s.timer=32;
+    local y=[0x40,0x30,0x90,0x50,0x20,0x60,0xa0,0x70][index]+8;
+    g.world13Bullets.append({x=camera+287.0,y=y.tofloat(),
+        previousX=camera+287.0,previousY=y.tofloat(),displayX=camera+287.0,displayY=y.tofloat(),
+        kind="bullet",state="walking",alive=true,verticalY=y,active=true,slot=slot,dead=false,
+        verticalSpeed=0,verticalForce=0,verticalDummy=0});
+    emitSound(g,"blast");return true;
+}
+
+function world63QueueRope(g,p,up,filled) {
+    local row=floor((p.y+(up?8:0))/8).tointeger();
+    if(row<0 || row>=30) return;
+    local col=floor((p.x+16)/16).tointeger();
+    if(col in g.world43RopeRows)
+        g.world43RopeQueued.append({column=col,row=row,filled=filled});
+}
+
+function world63StepPlatform(g,selected) {
+    if(selected.motion!="vertical") {world53StepPlatform(g,selected);return;}
+    if(g.player.dead || g.player.transformFrames>0) {selected.previousX=selected.x;selected.previousY=selected.y;return;}
+    local p=g.player;
+    local projectedCameraX=g.cameraX+(p.nesXScroll>0?p.nesXScroll:0);
+    if(selected.retired) return;
+    local retireAfterMove=selected.awake && selected.x<=projectedCameraX-73.0;
+    if(selected.slot<0) return;
+    world53PlatformContact(g,selected);
+    selected.previousX=selected.x;selected.previousY=selected.y;
+    local oldX=selected.x,oldY=selected.y;
+    local center=selected.initialY>=128.0?selected.initialY-64.0:selected.initialY+64.0;
+    local topBound=selected.initialY>=128.0?selected.initialY-128.0:selected.initialY;
+    if((selected.verticalSpeed|selected.verticalForce)==0) {
+        selected.verticalDummy=0;
+        if(selected.verticalY<topBound.tointeger()) {
+            if((g.nesFrameCounter&7)==0) selected.verticalY+=1;
+        } else {
+            world13ImposeGravity(selected,5,10,3,selected.verticalY>=center);
+        }
+    } else {
+        world13ImposeGravity(selected,5,10,3,selected.verticalY>=center);
+    }
+    local newY=selected.verticalY.tofloat();
+    selected.y=newY;
+    retireAfterMove=selected.x<=projectedCameraX-73.0;
+    world33PlatformRider(g,selected,oldX,oldY,oldX,newY);
+    g.world43SlotYDummy[selected.slot]=selected.verticalDummy;
+    if(retireAfterMove) {
+        selected.retired=true;selected.lastSlot=selected.slot;selected.slot=-1;
+    }
+}
+
+function world63ImposeDropGravity(actor) {
+    local forceBefore=actor.verticalForce;
+    local dummySum=actor.verticalDummy+forceBefore;
+    local yCarry=dummySum>>8;
+    actor.verticalDummy=dummySum&0xff;
+    local forceSum=forceBefore+0x7f;
+    local speedCarry=forceSum>>8;
+    actor.verticalY+=world13SignedByte(actor.verticalSpeed)+yCarry;
+    actor.verticalForce=forceSum&0xff;
+    actor.verticalSpeed=(actor.verticalSpeed+speedCarry)&0xff;
+    if(world13SignedByte(actor.verticalSpeed)>=2 && actor.verticalForce>=0x80) {
+        actor.verticalSpeed=2;
+        actor.verticalForce=0;
+    }
+}
+
+function world63UpdateScales(g) {
+    foreach(p in g.platforms) {
+        if(!p.awake || p.retired) continue;
+        if(p.motion=="drop") {
+            local riding=world33Riding(g,p),old=p.y;
+            if(riding) world63ImposeDropGravity(p);
+            world33Carry(g,p,old);
+            if(p.y>=512) {p.retired=true;p.slot=-1;}
+        } else if(p.motion=="balance") {
+            local q=p.partner;
+            if(q==null || p.x<q.x || !q.awake || q.retired) continue;
+            local onP=world33Riding(g,p),onQ=world33Riding(g,q),old=p.y,otherOld=q.y;
+            if(!p.falling && ((p.y<=45 && onQ) || (q.y<=45 && onP))) {
+                p.falling=true;q.falling=true;world33StopPlatform(p);world33StopPlatform(q);
+                g.floatingScores.append({frames=5,timer=47,control=6,awarded=false,age=0,
+                    owner={alive=true},erasedAge=0,x=floor(g.player.x-g.cameraX).tofloat(),
+                    y=g.player.y,displayY=g.player.y});
+            }
+            if(p.falling) {
+                world13ImposeGravity(p,0x20,0,3,false);
+                world13ImposeGravity(q,0x20,0,3,false);
+            } else if(p.y<=45 || q.y<=45) {
+                if(p.y<=45) p.verticalY=47;else q.verticalY=47;
+                world33StopPlatform(p);world33StopPlatform(q);
+            } else {
+                local up=onQ;
+                local stop=false;
+                if(!onP && !onQ) {
+                    local sum=p.verticalForce+5;
+                    local speed=world13SignedByte((p.verticalSpeed+(sum>>8))&255);
+                    stop=speed==0 && (sum&255)<11;up=speed>=0;
+                }
+                if(stop) world33StopPlatform(p);else world13ImposeGravity(p,5,10,3,up);
+                q.verticalY+=(old-p.verticalY).tointeger();
+            }
+            world33Carry(g,p,old);world33Carry(g,q,otherOld);
+            if(p.y>=512) {p.retired=true;p.slot=-1;}
+            if(q.y>=512) {q.retired=true;q.slot=-1;}
+        }
+    }
+}
+
 function world63EnemyPass(g,camera) {
     local s=g.world63,p=g.player;
     g.world33OamPhase=(g.world33OamPhase+1)%3;
     if(!p.dead && p.transformFrames==0 && s.timer>0) s.timer-=1;
     for(local slot=0;slot<5;slot+=1) {
+        local springOccupied=false;
+        foreach(sp in s.springs) if(sp.active && sp.slot==slot) {springOccupied=true;break;}
+        if(springOccupied) continue;
         local actor=null;
         foreach(b in g.world13Bullets) if(b.active && b.slot==slot) {actor=b;break;}
         if(actor!=null) {world53StepBullet(g,actor,camera);continue;}
         foreach(q in g.platforms) if(q.awake && !q.retired && q.slot==slot) {actor=q;break;}
-        if(actor!=null) {world53StepPlatform(g,actor);continue;}
+        if(actor!=null) {world63StepPlatform(g,actor);continue;}
         if(p.dead || p.transformFrames>0 || (g.vramAreaParserTask&7)==7) continue;
-        if(s.cursor>=s.commands.len()) continue;
+        if(s.cursor>=s.commands.len()) {world63SpawnBullet(g,slot,camera);continue;}
         local c=s.commands[s.cursor];
         if(c.x<camera+255) {if(c.actor!=null) c.actor.retired=true;s.cursor+=1;continue;}
-        if(c.x>floor((camera+303)/16)*16) continue;
+        if(c.x>floor((camera+303)/16)*16) {world63SpawnBullet(g,slot,camera);continue;}
         s.cursor+=1;
         actor=c.actor;
         if(actor!=null) {
             actor.slot=slot;actor.awake=true;
             actor.verticalDummy=g.world43SlotYDummy[slot];
             if(actor.motion=="horizontal") actor.fraction=g.world33SlotFractions[slot].tofloat();
-            else if(actor.motion=="vertical") g.world33SlotFractions[slot]=actor.initialY.tointeger()&255;
+            else if(actor.motion=="vertical") g.world33SlotFractions[slot]=(actor.initialY>=128.0?(256-actor.initialY.tointeger()):actor.initialY.tointeger())&255;
         }
+    }
+    if(!p.dead && p.transformFrames==0) {
+        world63UpdateScales(g);
+        foreach(q in g.platforms) if(q.motion=="balance" && q.awake && !q.retired && !q.falling) {
+            local partner=q.partner;
+            if(partner==null || q.x<partner.x || !partner.awake || partner.retired ||
+               (q.verticalSpeed|q.verticalForce)==0 || g.vramPrimaryBytes>=0x20) continue;
+            local up=world13SignedByte(q.verticalSpeed)<0;
+            world63QueueRope(g,q,up,!up);
+            world63QueueRope(g,partner,!up,up);
+            g.vramPrimaryBytes+=10;
+        }
+        foreach(q in g.platforms) if(q.awake && q.slot>=0)
+            g.world43SlotYDummy[q.slot]=q.verticalDummy;
     }
     return [];
 }
 
 function updateWorld63Actors(g) {
-    if(g.player.transformFrames>0) return;
+    local p=g.player;
+    foreach(spring in g.world63.springs) if(spring.active && spring.x<g.cameraX-72) {
+        spring.active=false;spring.slot=-1;spring.retired=true;
+    }
+    if(p.transformFrames>0) return;
+    foreach(spring in g.world63.springs) {
+        spring.displayFrame <- "preparedFrame" in spring?spring.preparedFrame:0;
+        spring.displayOffset <- "preparedOffset" in spring?spring.preparedOffset:0;
+        if(p.dead) continue;
+        local started=false;
+        if(spring.control==0 && p.grounded && p.nesYSpeed>=0 &&
+           abs(p.y+p.height-spring.y)<1.0 &&
+           p.x+12>spring.x && p.x<spring.x+16) {
+            spring.control=1;spring.timer=3;spring.force=-7;started=true;
+            p.jumpForce=0x70;
+        }
+        local frames=[0,1,2,1,0],offsets=[0,8,16,8,0];
+        spring.preparedFrame <- frames[spring.control];
+        spring.preparedOffset <- offsets[spring.control];
+        if(spring.control==0) continue;
+        if(!started && spring.timer>0) spring.timer-=1;
+        p.y+=spring.control<=2?2.0:-2.0;
+        if(spring.control>=2 && g.input.jumpQueued) spring.force=-12;
+        if(spring.control==4) {
+            spring.control=0;p.nesYSpeed=spring.force;
+            p.springReleasePending <- true;
+            p.jumpGravityActive=false;p.vy=p.nesYSpeed*NES_FRAME_RATE;
+        } else if(spring.timer==0) {spring.control+=1;spring.timer=4;}
+    }
+}
+
+function advanceWorld63Random(g) {
+    if("world63" in g) hammerBrosAdvanceRandom(g.world63.random);
 }

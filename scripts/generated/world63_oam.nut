@@ -23,5 +23,16 @@ WORLD63_OAM_CELLS <- [
       "assets/world63/oam-cells/bullet-bill/2-0.png",
       "assets/world63/oam-cells/bullet-bill/2-1.png"
     ]
+  ],
+  [
+    "assets/world63/flag.png",
+    2,
+    2,
+    [
+      "assets/world63/oam-cells/flag/0-0.png",
+      "assets/world63/oam-cells/flag/0-1.png",
+      "assets/world63/oam-cells/flag/1-0.png",
+      "assets/world63/oam-cells/flag/1-1.png"
+    ]
   ]
 ];

@@ -74,6 +74,12 @@
     "coin-3.png": "7a69a49ea4b53d46baad52a022316625ef9f6eed1aac8f51f4d4aa59e50dc12a",
     "coin-4.png": "d713c3a3b32b4e543530a90d43f9f327b3bb2fdd5af3a0a624749beaf8738ccb",
     "coin-5.png": "7a69a49ea4b53d46baad52a022316625ef9f6eed1aac8f51f4d4aa59e50dc12a",
+    "flag-score-100.png": "e46f2ce0c8358d421d437f2c8112b5730ce9462d858850a8b9315f5662c7b26a",
+    "flag-score-2000.png": "8920bd3aea004ec7aa0dfaf6e84b1c527bd682fbf72d9de3c0d14a346b81913d",
+    "flag-score-400.png": "08643a7480cd9d45fc7cf7d515a3a288c48a1ab55a118aa3f8397c1bd75d3588",
+    "flag-score-5000.png": "accd5e412077f6ec78d0917ae882bf7bfefd4e0aca638bf7e62aaeecc7b9827d",
+    "flag-score-800.png": "78b59c70c2d12b640ce3abc1d59c03ab0189e0cfd240a57f7a012be0483c95f1",
+    "flag.png": "92f9af6a8998433ffa42ae4c110312973078c6b2b33e863e2f83921695af6894",
     "hud-coin-0.png": "b51389a033cd2444e8e78ca938621872901394a55ef97c15be5ce02660cf3445",
     "hud-coin-1.png": "b51389a033cd2444e8e78ca938621872901394a55ef97c15be5ce02660cf3445",
     "hud-coin-2.png": "b51389a033cd2444e8e78ca938621872901394a55ef97c15be5ce02660cf3445",
@@ -193,6 +199,10 @@
     "oam-cells/bullet-bill/1-1.png": "358fca02a29dfccd6817bff0f171ea58efc7074e5b69d4d8c71fc3ed9ef85c55",
     "oam-cells/bullet-bill/2-0.png": "9e8100f030439033f774b38cfc3dfc4a40dac65ad3d9d9d228ad0221f5df311b",
     "oam-cells/bullet-bill/2-1.png": "b39049c4b70a3567129b1c00877c3f20e3e455559d530f5f9e32f7a9b708dcab",
+    "oam-cells/flag/0-0.png": "158b3f89fb6d028f5ee669bb3f4a438bc4f4db5b6c630a3c22fbcb28875aa9f4",
+    "oam-cells/flag/0-1.png": "593cd0c4a9fa971700846fd33a606211bceef2cfb6c8fd4a20749bf2706d330d",
+    "oam-cells/flag/1-0.png": "a54ddc4b657b5217f40ee975d30077fa269b6628960cf372a159d634f3e84c1e",
+    "oam-cells/flag/1-1.png": "158b3f89fb6d028f5ee669bb3f4a438bc4f4db5b6c630a3c22fbcb28875aa9f4",
     "oam-cells/platform/0-0.png": "dc55dcb206d7ac99acf1c0abdfea1c93551412a7e530f3c21eeb489f0ccc3c79",
     "oam-cells/platform/0-1.png": "dc55dcb206d7ac99acf1c0abdfea1c93551412a7e530f3c21eeb489f0ccc3c79",
     "oam-cells/platform/0-2.png": "dc55dcb206d7ac99acf1c0abdfea1c93551412a7e530f3c21eeb489f0ccc3c79",
@@ -205,6 +215,7 @@
     "question-4.png": "cb9d30597ade9a3c5f5564878e9745eea7adcf7ebbcb960a3aa1a774548f2ad7",
     "question-5.png": "4ca3ede699abccf0c15ecedbb09fca368fc69263655c18aeb08c59e995b5c234",
     "rope-bottom.png": "47106d8ec75fcc04ffea6106f146808cd0b165445f4657f616dd7145c343da8a",
-    "rope-top.png": "7d778c15e26ea7ab3a1b13e4b2118c5a019c0a359dde70f24d13f24430b52e44"
+    "rope-top.png": "7d778c15e26ea7ab3a1b13e4b2118c5a019c0a359dde70f24d13f24430b52e44",
+    "used-bump.png": "5fa61822ce2ffc48030dcc187ef0a34152eb48ddb2579da1636431123305214a"
   }
 }

@@ -730,14 +730,14 @@ function marioTextureFromSet(g, set) {
 
 function marioTexture(g) {
     local p = g.player;
-    if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld64(g)) && !p.dead && !p.fire &&
+    if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g)) && !p.dead && !p.fire &&
        p.displayAnimationFrame<=-30 && p.displayAnimationFrame>=-32)
         return assets.world43.growth[-30-p.displayAnimationFrame][p.displayFacing>0?0:1];
     if(isWaterArea(g) && !p.dead && p.displayAnimationFrame<=-10)
         return (((isWorld52Water(g)?(g.nesFrameCounter+254):(g.nesFrameCounter+255))&4)==0?assets.world22.swimKick:assets.world22.swim)[p.big?"big":"small"][p.displayAnimationFrame<=-10?(-10-p.displayAnimationFrame)%3:0][p.displayFacing>0?0:1];
     if (usesGroundObjectRuntime(g)?p.displayAnimationFrame==-7:p.dead)
         return p.facing > 0 ? assets.mario.deadRight : assets.mario.deadLeft;
-    local visualBig=(isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld64(g)) && "world43DisplaySize" in p?p.world43DisplaySize==0:p.big;
+    local visualBig=(isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g)) && "world43DisplaySize" in p?p.world43DisplaySize==0:p.big;
     local palettePhase = playerPalettePhase(g);
     if (palettePhase > 0) {
         local set = visualBig ? assets.marioPalettes[palettePhase].big :
@@ -766,7 +766,7 @@ function drawPlayer(g) {
     local spriteWorldY = p.previousY;
     local drawY = p.big && !p.crouching ? spriteWorldY : spriteWorldY - 16.0;
     local texture = marioTexture(g);
-    if (p.transformFrames > 0 && p.transformKind != "fire" && !isWorld43(g) && !isWorld53(g) && !isWorld61(g) && !isWorld64(g)) {
+    if (p.transformFrames > 0 && p.transformKind != "fire" && !isWorld43(g) && !isWorld53(g) && !isWorld61(g) && !isWorld63(g) && !isWorld64(g)) {
         local frame = floor(p.transformFrames / 4).tointeger() % 2;
         if (p.transformKind == "grow" && frame == 0) {
             texture = p.facing > 0 ? assets.mario.standRight : assets.mario.standLeft;
@@ -969,16 +969,16 @@ function drawEnemy(g, e) {
 function drawFlag(g) {
     renderOffsetY=g.displayBackgroundYOffset;
     for (local y = 48.0; y <= 176.0; y += 16.0)
-        worldTexture(g, (isWorld62(g)?assets.world62.metatiles[0x25]:isWorld61(g)?assets.world61.metatiles[0x25]:isWorld51(g)?assets.world51.metatiles[0x25]:isWorld52(g)?assets.world52.metatiles[0x25]:isWorld43(g)?assets.world43.metatiles[0x25]:isWorld31(g)?assets.world31.metatiles[0x25]:(isWorld32(g)?world32FlagpoleTexture(false):assets.scenery.flagShaft)), g.flagX, y, 16.0, 16.0);
+        worldTexture(g, (isWorld63(g)?assets.world63.metatiles[0x25]:isWorld62(g)?assets.world62.metatiles[0x25]:isWorld61(g)?assets.world61.metatiles[0x25]:isWorld51(g)?assets.world51.metatiles[0x25]:isWorld52(g)?assets.world52.metatiles[0x25]:isWorld43(g)?assets.world43.metatiles[0x25]:isWorld31(g)?assets.world31.metatiles[0x25]:(isWorld32(g)?world32FlagpoleTexture(false):assets.scenery.flagShaft)), g.flagX, y, 16.0, 16.0);
     // The flagpole-ball metatile stores its eight visible scanlines in the
     // lower half of a 16px canvas.  FlagpoleObject places that metatile at
     // row 2, so its visible outline starts at y=40.
-    worldTexture(g, (isWorld62(g)?assets.world62.metatiles[0x24]:isWorld61(g)?assets.world61.metatiles[0x24]:isWorld51(g)?assets.world51.metatiles[0x24]:isWorld52(g)?assets.world52.metatiles[0x24]:isWorld43(g)?assets.world43.metatiles[0x24]:isWorld31(g)?assets.world31.metatiles[0x24]:(isWorld32(g)?world32FlagpoleTexture(true):assets.scenery.flagBall)), g.flagX, 32.0, 16.0, 16.0);
+    worldTexture(g, (isWorld63(g)?assets.world63.metatiles[0x24]:isWorld62(g)?assets.world62.metatiles[0x24]:isWorld61(g)?assets.world61.metatiles[0x24]:isWorld51(g)?assets.world51.metatiles[0x24]:isWorld52(g)?assets.world52.metatiles[0x24]:isWorld43(g)?assets.world43.metatiles[0x24]:isWorld31(g)?assets.world31.metatiles[0x24]:(isWorld32(g)?world32FlagpoleTexture(true):assets.scenery.flagBall)), g.flagX, 32.0, 16.0, 16.0);
     renderOffsetY=0.0;
     // OAM Y is the scanline immediately above a sprite.  EnemyGfxHandler
     // writes the flag at g.flagY, and the PPU exposes its first pixel at +1.
     if((g.level==3 || usesGroundObjectRuntime(g) || isWorld22(g)) && (!isWorld61(g) || g.flagX-8.0-visualCameraX(g)>=0.0) && g.flagX-8.0-visualCameraX(g)<240.0)
-        screenOamTexture(assets.scenery.flagpoleFlag,g.flagX-8.0-visualCameraX(g),
+        screenOamTexture(isWorld63(g)?assets.world63.flag:assets.scenery.flagpoleFlag,g.flagX-8.0-visualCameraX(g),
             g.displayFlagY+1.0,16.0,16.0,g.flagX-g.cameraX,
             // FlagpoleGfxHandler adds 8 then 12 to relative X for the score
             // baseline. ADC #8 for the third sprite retains that carry.
@@ -1102,7 +1102,7 @@ function floatingScoreDrawY(g,score) {
         (score.owner.state=="shell" || score.owner.state=="shellMoving") ?
         score.owner.height-14.0 : 0.0;
     local y=score.displayY+originCorrection;
-    return y-((!isWorld53(g) && !isWorld52(g) && !isWorld61(g) && y<24.0)?8.0:7.0);
+    return y-((!isWorld53(g) && !isWorld52(g) && !isWorld61(g) && !isWorld63(g) && y<24.0)?8.0:7.0);
 }
 
 function floatingScorePixelCovered(column,row,offset,covers) {
@@ -1171,15 +1171,15 @@ function drawEffects(g) {
         local texture = score.control == 1 ? assets.items.score100 :
                         (score.control == 2 ? assets.items.score200 :
                          (score.control == 3 ? assets.items.flagScores[3] :
-                          ((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld64(g)) && score.control==6?assets.world43.score1000:
+                          ((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g)) && score.control==6?assets.world43.score1000:
                            (isWorld52(g) && score.control==6?assets.world52.score1000:null))));
         if (texture != null) {
             // The first enemy OAM row is replaced, not an additional pair.
             local y=floatingScoreDrawY(g,score);
-            if(usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld64(g)) {
+            if(usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld63(g) || isWorld64(g)) {
                 local slot=score.owner.slot>=0?score.owner.slot:score.owner.erasedSlot;
                 if(slot>=0) {
-                    local offset=isWorld64(g)?world64OamOffset(g,slot):(isWorld33(g) || isWorld43(g) || isWorld53(g))?world33OamOffset(g,slot):
+                    local offset=isWorld64(g)?world64OamOffset(g,slot):(isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld63(g))?world33OamOffset(g,slot):
                         (isWorld52(g)?world21ShuffledOamOffset(g,0xd8+slot*8):world21OamOffset(g,slot));
                     if(oamCollecting) {
                         if(isWorld52(g) && texture in oamTextureCells) {
@@ -1216,7 +1216,7 @@ function drawEffects(g) {
     // lower OAM index masks the overlapping digits while he changes sides.
     if (g.flagScoreAge >= 1 && g.flagScoreIndex >= 0 && g.flagScoreIndex < 5 &&
         (!isWorld61(g) || g.flagX - 8.0 - visualCameraX(g) >= 0.0))
-        worldTexture(g, assets.items.flagScores[g.flagScoreIndex],
+        worldTexture(g, isWorld63(g)?assets.world63.flagScores[g.flagScoreIndex]:assets.items.flagScores[g.flagScoreIndex],
                      g.flagX + 12.0, g.displayFlagScoreY + 1.0, 16.0, 8.0);
 }
 
@@ -1337,7 +1337,7 @@ function areaTransitionOverlay(g) {
 }
 
 function renderGame(g) {
-    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld33(g) || isWorld43(g)) && g.area=="main" && (g.state=="playing" || g.state=="areaExitEntrance") || isWaterArea(g) || isWorld42(g) && g.state=="playing" || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld54(g) && (g.state=="playing" || g.state=="world54Axe" || g.state=="world54VictoryWalk") || isWorld64(g) && (g.state=="playing" || g.state=="world64Axe" || g.state=="world64VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
+    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld33(g) || isWorld43(g) || isWorld63(g)) && g.area=="main" && (g.state=="playing" || g.state=="areaExitEntrance") || isWaterArea(g) || isWorld42(g) && g.state=="playing" || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld54(g) && (g.state=="playing" || g.state=="world54Axe" || g.state=="world54VictoryWalk") || isWorld64(g) && (g.state=="playing" || g.state=="world64Axe" || g.state=="world64VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
         try {
             oamEntries={};oamEntries[0] <- {y=25}; // fixed HUD sprite zero
             oamCollecting=true;
@@ -1486,7 +1486,7 @@ function renderGameScene(g) {
             screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;
         }
         if (g.stageLoadFrames <= 3) {
-            if(g.world==3 || isWorld61(g) || isWorld62(g)) screenRect(0,0,256,240,0,0,0);
+            if(g.world==3 || isWorld61(g) || isWorld62(g) || (g.world==6 && g.level==4)) screenRect(0,0,256,240,0,0,0);
             else screenRect(0.0, 0.0, LOGICAL_WIDTH, LOGICAL_HEIGHT,
                        146.0 / 255.0, 144.0 / 255.0, 1.0);
         } else if (g.stageLoadFrames <= (isWorld31(g)?7:8) || g.stageLoadFrames >= 149) {

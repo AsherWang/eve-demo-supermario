@@ -427,6 +427,7 @@ function spawnPowerUp(g, tx, ty, kind) {
             item.nesXSpeed=state.slot5Motion.xSpeed;
         }
     }
+    if(isWorld63(g)) g.powerups[g.powerups.len()-1].nesXSpeed <- 0;
     parityRecordEvent(g, "gameplay", "powerup_spawn",
         ",\"kind\":\"" + kind + "\",\"tile_x\":" + tx + ",\"tile_y\":" + ty);
 }
@@ -775,7 +776,7 @@ function movePlayerY(g, p, dt, fallingOrStationary = false) {
             p.vy = 0.0;
             p.headCollision = true;
             if(g.romBackgroundCollision && (tile==TILE_SOLID || tile==TILE_GROUND ||
-                ((isWorld43(g) || isWorld53(g) || isWorld54(g) || isWorld64(g)) && tile==TILE_USED))) {
+                ((isWorld43(g) || isWorld53(g) || isWorld63(g) || isWorld54(g) || isWorld64(g)) && tile==TILE_USED))) {
                 // SolidOrClimb sets +1 rather than PlayerHeadCollision's 0.
                 p.headCollisionSpeed=1;
                 parityRecordEvent(g,"gameplay","block_hit",
@@ -844,7 +845,7 @@ function handlePlayerBackgroundSides(g, p) {
                    (isWorld42(g)?p.facing>0:g.input.right) &&
                    ty>=g.world12SidePipeBottomRow-1 &&
                    ty<=g.world12SidePipeBottomRow) return;
-                if(world21AnimatedSpringTile(g,tx,ty)) continue;
+                if(world21AnimatedSpringTile(g,tx,ty) || world63AnimatedSpringTile(g,tx,ty)) continue;
                 local sideTile=getTile(g,tx,ty);
                 // A hidden metatile terminates DoPlayerSideCheck, including
                 // the opposite-side probe; it is not an empty sample.
@@ -1072,7 +1073,7 @@ function updateNesHorizontalPhysics(g, p, direction) {
         if (!p.grounded && !inputPresent) return;
         if (oldSign != 0) {
             applyNesXAcceleration(p, -oldSign,
-                (isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld53(g)) && facingAgainstMotion ? force*2 : force);
+                (isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld53(g) || isWorld63(g)) && facingAgainstMotion ? force*2 : force);
             if ((oldSign > 0 && p.nesXSpeed < 0) ||
                 (oldSign < 0 && p.nesXSpeed > 0)) {
                 p.nesXSpeed = 0;
@@ -1200,7 +1201,7 @@ function updatePlayer(g, dt) {
         if (p.throwingTimer < 0.0) p.throwingTimer = 0.0;
     }
     if (p.transformFrames > 0) {
-        if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld64(g)) && p.transformKind=="grow") {
+        if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g)) && p.transformKind=="grow") {
             updateWorld43Growth(g);
             return;
         }
@@ -1247,7 +1248,7 @@ function updatePlayer(g, dt) {
     if (g.input.left) direction -= 1;
     if (g.input.right) direction += 1;
     if (p.crouching) direction = 0;
-    local springActive=world21SpringAnimating(g);
+    local springActive=world21SpringAnimating(g) || world63SpringControl(g)>0;
     local springReleased=("springReleasePending" in p) && p.springReleasePending;
     if (g.input.jumpQueued && p.grounded && !p.crouching && !springActive && !springReleased) {
         beginNesJump(p);
@@ -1283,7 +1284,7 @@ function updatePlayer(g, dt) {
     // A horizontal moving platform writes Platform_X_Scroll after this
     // frame's ScrollHandler, so its pixel displacement is added to the next
     // frame's Player_X_Scroll.
-    p.nesXScroll = (springActive?world21SpringControl(g):deltaX) + pendingPlatformXScroll;
+    p.nesXScroll = (springActive?(isWorld63(g)?world63SpringControl(g):world21SpringControl(g)):deltaX) + pendingPlatformXScroll;
     p.vx = deltaX / dt;
     movePlayerX(g, p, dt);
     if(isWorld42(g) || isWorld51(g)) {
@@ -1317,7 +1318,7 @@ function updatePlayer(g, dt) {
         p.grounded = false;
         // Player_Active_Gravity switches permanently to falling on release
         // or at the apex. A stomp changes speed but must retain that gravity.
-        if (p.nesYSpeed >= 0 || !g.input.jumpDown || (isWorld53(g) && p.entranceFalling))
+        if (p.nesYSpeed >= 0 || !g.input.jumpDown || ((isWorld53(g) || isWorld63(g)) && p.entranceFalling))
             p.jumpGravityActive = false;
         local deltaY = nesVerticalDelta(p, p.jumpGravityActive);
         p.vy = deltaY / dt;
@@ -1383,7 +1384,7 @@ function updateLevelCoins(g) {
 }
 
 function collectPowerUp(g, item) {
-    if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld64(g)) && !g.player.big && item.kind=="mushroom") {
+    if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g)) && !g.player.big && item.kind=="mushroom") {
         // EraseEnemyObject for slot 5 clears EnemyFrameTimer[5] ($078f), which
         // Lakitu shares as its Spiny throw timer.
         if("lakitu" in g && isLakituArea(g)) g.lakitu.timer=0;
@@ -1514,7 +1515,7 @@ function movePowerUp(g, item, dt) {
         // GrowThePowerUp uses the global four-frame phase in World 2-1.
         // Keep established World 1 timing until its other phases are verified.
         item.emergeFrame += 1;
-        if ((((usesGroundObjectRuntime(g) || isWorld43(g) || isWorld53(g) || isWorld64(g)) ? g.nesFrameCounter : item.emergeFrame) & 3) == 0) {
+        if ((((usesGroundObjectRuntime(g) || isWorld43(g) || isWorld53(g) || isWorld63(g) || isWorld64(g)) ? g.nesFrameCounter : item.emergeFrame) & 3) == 0) {
             item.y -= 1.0;
             item.romY -= 1.0;
             item.emergePixels += 1;
@@ -1528,12 +1529,12 @@ function movePowerUp(g, item, dt) {
             item.romY = item.targetY;
             item.emerging = false;
             item.settleFrame = 0;
-            if(usesGroundObjectRuntime(g) || isWorld64(g)) {item.nesXSpeed=16;item.vx=NES_FRAME_RATE;}
+            if(usesGroundObjectRuntime(g) || isWorld63(g) || isWorld64(g)) {item.nesXSpeed=16;item.vx=NES_FRAME_RATE;}
         }
         return;
     }
 
-    if((usesGroundObjectRuntime(g) || isWorld64(g)) && (item.kind=="mushroom" || item.kind=="oneup")) {
+    if((usesGroundObjectRuntime(g) || isWorld63(g) || isWorld64(g)) && (item.kind=="mushroom" || item.kind=="oneup")) {
         moveWorld21Mushroom(g,item,dt);
         return;
     }
@@ -1611,6 +1612,7 @@ function updatePowerUps(g, dt) {
         }
         if (!item.active) continue;
         movePowerUp(g, item, dt);
+        if(isWorld63(g)) g.world63.slot5YDummy = item.nesYDummy;
         if(usesGroundObjectRuntime(g)) {
             if(!item.emerging) item.nesXSpeed <- floor(item.vx/NES_FRAME_RATE*16).tointeger();
             groundObjectState(g).slot5YDummy <- item.nesYDummy;
@@ -1627,7 +1629,7 @@ function updatePowerUps(g, dt) {
         if (g.bump.active && g.bump.powerupPending &&
             bumpPowerUpAbove(g, item, g.bump.tx, g.bump.ty))
             g.bump.powerupPending = false;
-        if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld64(g)) && item.visible && !p.dead) {
+        if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g)) && item.visible && !p.dead) {
             local left=p.x+3,top=p.y+(p.big?8:4);
             // ROM bounding boxes include both endpoints, including edge contact.
             if((g.nesFrameCounter&1)==0 && left<=item.x+14 && left+10>=item.x+2 &&
@@ -2075,7 +2077,7 @@ function updateFloatingScores(g) {
         // two prepared OAM passes after the owning slot is released.
         if(!floating.owner.alive) floating.erasedAge += 1;
         floating.displayY = floating.y;
-        if(floating.y>=((isWorld53(g) || isWorld52(g) || isWorld61(g))?23.0:24.0)) floating.y -= 1.0;
+        if(floating.y>=((isWorld53(g) || isWorld52(g) || isWorld61(g) || isWorld63(g))?23.0:24.0)) floating.y -= 1.0;
         floating.timer -= 1;
         if (!floating.awarded) floating.frames -= 1;
         if (!floating.awarded && floating.frames <= 0) {
@@ -2363,7 +2365,7 @@ function updateGoombasFrame(g, dt) {
             e.world43PreviousClipX <- floor(e.x)-projectedCameraX;
             e.world43PreviousFrozen <- p.transformFrames>0;
         }
-        if (p.dead || (isWorld43(g) || isWorld53(g) || isWorld61(g)) && p.transformFrames>0) continue;
+        if (p.dead || (isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g)) && p.transformFrames>0) continue;
         e.previousX=e.x;e.previousY=e.y;e.previousHeight=e.height;
         if(!usesGroundObjectRuntime(g)) e.previousFacing=e.vx<0?-1:(e.vx>0?1:
             (("world13Facing" in e)?e.world13Facing:-1));
@@ -2776,6 +2778,7 @@ function updateVramAreaParserScheduler(g) {
     else if(isWorld44(g)) parseWorld44AreaColumn(g,completedTask);
     else if(isWorld34(g)) parseWorld34AreaColumn(g,completedTask);
     else if(isWorld24(g)) parseWorld24AreaColumn(g,completedTask);
+    if(isWorld63(g)) parseWorld63Column(g,completedTask);
     if(usesGroundObjectRuntime(g)) {
         parseWorld21PlantColumn(g,completedTask);
         local sky=groundObjectState(g);
@@ -2826,7 +2829,7 @@ function beginFlagSequence(g) {
         // The collision-frame FlagpoleRoutine performs the first fixed-point
         // flag step. Its floatey score moves two pixels in the opposite
         // direction and both values enter the ordinary OAM staging pipeline.
-        g.flagY += usesGroundObjectRuntime(g)?world21FlagStep(g):1.0;
+        g.flagY += isWorld63(g)?world63FlagStep(g):(usesGroundObjectRuntime(g)?world21FlagStep(g):1.0);
         g.flagScoreY -= 2.0;
     }
     if (lowGrab) {
@@ -2910,6 +2913,9 @@ function updateCourseClear(g, dt) {
                 p.nesYSpeed = 0;
                 p.nesYMoveForce = 0;
                 p.endLevelFirstFrame = false;
+            } else {
+                p.nesYSpeed = 0;
+                p.nesYMoveForce = 0;
             }
             if (p.climbSideFrames > 0) p.climbSideFrames -= 1;
             if (p.climbSideFrames == 0) {
@@ -2971,12 +2977,12 @@ function updateCourseClear(g, dt) {
         if (!flagWasAtBottom) {
             // FlagpoleRoutine adds $ff to the slot's Y dummy, then one
             // plus carry. Keep the established World 1 cadence unchanged.
-            g.flagY += usesGroundObjectRuntime(g)?world21FlagStep(g):2.0;
+            g.flagY += isWorld63(g)?world63FlagStep(g):(usesGroundObjectRuntime(g)?world21FlagStep(g):2.0);
             g.flagScoreY -= 2.0;
             if (g.flagY > 171.0) g.flagY = 171.0;
             if (g.flagScoreY < 52.0) g.flagScoreY = 52.0;
         }
-        if (p.y >= targetY && flagWasAtBottom) {
+        if ((p.y >= targetY || isWorld63(g)) && flagWasAtBottom) {
             // FlagpoleRoutine advances to PlayerEndLevel. Its first forced-
             // right climbing pass switches Mario to the pole's far side;
             // a second switch 24 frames later releases him to fall/walk.
@@ -3084,7 +3090,7 @@ function updateTimer(g) {
 
 function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
     local p = g.player;
-    if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld64(g)) && world43GrowthAnimation(g)) return;
+    if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g)) && world43GrowthAnimation(g)) return;
 
     if (p.dead) return;
     if(isWaterArea(g) && !p.grounded) {
@@ -3109,7 +3115,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
         // (downward) Y speed.  The US ROM trace therefore reloads $04 while
         // FlagpoleSlide forces down input. ProcessPlayerAction advances
         // AnimCtrl over the exclusive upper bound $02.
-        p.playerAnimTimerSet = (isWorld31(g) || isWorld51(g) || isWorld52(g) || isWorld32(g) || isWorld42(g) || isWorld43(g) || isWorld53(g) || isWorld61(g))?world32FlagAnimationTimer(g):4;
+        p.playerAnimTimerSet = (isWorld31(g) || isWorld51(g) || isWorld52(g) || isWorld32(g) || isWorld42(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g))?world32FlagAnimationTimer(g):4;
         if (p.nesYSpeed == 0) {
             p.animationFrame = -5;
             p.playerAnimCtrl = 0;
@@ -3144,7 +3150,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
         p.playerAnimCtrl = 0;
         return;
     }
-    if (p.skidding || ((usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld44(g) || isWorld54(g) || isWorld64(g)) && p.grounded && p.nesXSpeedAbsolute>=((isWorld42(g) || isWorld52(g))?0x09:0x0b) &&
+    if (p.skidding || ((usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld63(g) || isWorld44(g) || isWorld54(g) || isWorld64(g)) && p.grounded && p.nesXSpeedAbsolute>=((isWorld42(g) || isWorld52(g))?0x09:0x0b) &&
         p.facing!=(p.movingDir==1?1:-1))) {
         p.animationFrame = -4;
         p.playerAnimCtrl = 0;
@@ -3180,7 +3186,7 @@ function updateFireworks(g, dt) {
         if (g.fireworks[i].frames <= 0) {
             g.fireworks.remove(i);
             g.score += 500;
-            if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld53(g) || isWorld61(g)) g.queuedScore=g.score;
+            if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld53(g) || isWorld61(g) || isWorld63(g)) g.queuedScore=g.score;
             emitSound(g, "blast");
         }
     }
@@ -3447,7 +3453,7 @@ function updateNextStageLoad(g) {
 }
 
 function preparePlayerPresentation(g) {
-    if(isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld64(g)) {
+    if(isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g)) {
         local p=g.player;
         p.world43DisplaySize <- "world43PreparedSize" in p?p.world43PreparedSize:(p.big?0:1);
         p.world43PreparedSize <- "romSizeRaw" in p?p.romSizeRaw:(p.big?0:1);
@@ -3500,7 +3506,8 @@ function simulateFixed(g, dt) {
     // NMI's LFSR continues through pipes, TimerControl and loading screens.
     if(isWorld41(g) || isWorld61(g)) hammerBrosAdvanceRandom(world41SharedRandom(g));
     if(isWorld53(g) && !(g.state=="nextStageLoad" && g.stageLoadFrames==1 && "world52Random" in g)) advanceWorld53Random(g);
-    if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g)) {
+    if(isWorld63(g)) advanceWorld63Random(g);
+    if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld63(g)) {
         g.displayFireworks <- [];foreach(burst in g.fireworks) g.displayFireworks.append(clone burst);
     }
     g.simTime += dt;
@@ -3565,7 +3572,7 @@ function simulateFixed(g, dt) {
     if(isWorld64(g)) world64ConsumeTimerPresentation(g,secondaryBufferWasSelected,g.vramBufferAddrCtrl==8);
     else if(isWorld54(g)) world54ConsumeTimerPresentation(g,secondaryBufferWasSelected,g.vramBufferAddrCtrl==8);
     else if(isWorld44(g)) world44ConsumeTimerPresentation(g,secondaryBufferWasSelected,g.vramBufferAddrCtrl==8);
-    if(isWorld43(g)) consumeWorld43Ropes(g,secondaryBufferWasSelected);
+    if(isWorld43(g) || isWorld63(g)) consumeWorld43Ropes(g,secondaryBufferWasSelected);
     if(usesGroundObjectRuntime(g)) consumeWorld21BlockRestorations(g,secondaryBufferWasSelected);
     if(usesGroundObjectRuntime(g) && !secondaryBufferWasSelected && "backgroundErasePending" in g.bump)
         g.bump.backgroundErasePending=false;
@@ -3617,7 +3624,7 @@ function simulateFixed(g, dt) {
          animationState == "pipeSide" || animationState == "areaEntrance" ||
           animationState == "areaExitEntrance" || animationState == "skyEntrance" || animationState == "endLevel" ||
           animationState == "flagSlide" || animationState == "autoWalk");
-    if (processPlayerAnimation && !((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld64(g)) && g.player.transformFrames>0) && g.player.playerAnimTimer > 0)
+    if (processPlayerAnimation && !((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g)) && g.player.transformFrames>0) && g.player.playerAnimTimer > 0)
         g.player.playerAnimTimer -= 1;
     if (g.input.resetQueued) {
         if (g.state == "gameOver") {
@@ -3645,12 +3652,12 @@ function simulateFixed(g, dt) {
         ((g.state=="playing" && g.player.dead) ||
          (g.state=="deathReload" && (g.deathReloadFrames==0 || g.deathReloadFrames==2)) ||
          (g.state=="gameOver" && "masterTimer" in groundObjectState(g) && groundObjectState(g).masterTimer>0));
-    if (!freezeWorld21Death && !((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld64(g)) && g.player.transformFrames>0) && g.gameTimerControl > 0) g.gameTimerControl -= 1;
+    if (!freezeWorld21Death && !((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g)) && g.player.transformFrames>0) && g.gameTimerControl > 0) g.gameTimerControl -= 1;
     // IntervalTimerControl is a 21-frame divider shared by the enemy interval
     // timers. ScreenRoutineTask leaves TimerControl at one for the first area
     // loading pass, freezing both timer banks for exactly that frame.
     local freezeIntervalTimers = (g.state == "areaReload" &&
-        g.areaReloadFrames == 1) || ((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld64(g)) && g.player.transformFrames>0);
+        g.areaReloadFrames == 1) || ((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g)) && g.player.transformFrames>0);
     // RunningTimer ($0783) belongs to NMI's frame-timer bank, not horizontal
     // movement. In particular it expires while FlagpoleSlide/ClimbingMovement
     // bypass PlayerPhysicsSub, before the forced-right walk resumes.
@@ -3763,7 +3770,7 @@ function simulateFixed(g, dt) {
     // Entrance handlers may select normal control during this same frame.
     // RunGameTimer therefore observes the expired control slot immediately,
     // as seen at underground-entry, pipe-exit, and death-respawn boundaries.
-    if (g.state == "playing" && !g.player.dead && !((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld64(g)) && g.player.transformFrames>0) &&
+    if (g.state == "playing" && !g.player.dead && !((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g)) && g.player.transformFrames>0) &&
         !(usesGroundObjectRuntime(g) && (("vineAuto" in g.player && g.player.vineAuto) ||
           (g.area=="sky" && g.player.y-(g.player.big?0:16)>=256)))) updateTimer(g);
     if (processPlayerAnimation) {

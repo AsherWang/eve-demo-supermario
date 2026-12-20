@@ -1,0 +1,130 @@
+{
+  "schema": "world63-branch-matrix-v1",
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "world_area_table": [
+    "0x2e",
+    "0x27",
+    "0x2d",
+    "0x60"
+  ],
+  "area_pointer": "0x2d",
+  "area_data_header": "0xa8f6",
+  "loaded_area_data": "0xa8f8",
+  "enemy_data": "0x9fce",
+  "enemy_stream_sha256": "c05cd9f745787dfc540df35dcd25f3850c256f6f9b1bd277ded71faf9bb72b94",
+  "independent_bonus_links": [],
+  "enemy_records": [
+    {
+      "column": 28,
+      "row": 13,
+      "id": "0x25",
+      "hard_only": false
+    },
+    {
+      "column": 43,
+      "row": 5,
+      "id": "0x28",
+      "hard_only": false
+    },
+    {
+      "column": 48,
+      "row": 7,
+      "id": "0x28",
+      "hard_only": false
+    },
+    {
+      "column": 55,
+      "row": 6,
+      "id": "0x28",
+      "hard_only": false
+    },
+    {
+      "column": 60,
+      "row": 12,
+      "id": "0x25",
+      "hard_only": false
+    },
+    {
+      "column": 70,
+      "row": 5,
+      "id": "0x24",
+      "hard_only": false
+    },
+    {
+      "column": 74,
+      "row": 9,
+      "id": "0x24",
+      "hard_only": false
+    },
+    {
+      "column": 78,
+      "row": 5,
+      "id": "0x24",
+      "hard_only": false
+    },
+    {
+      "column": 81,
+      "row": 9,
+      "id": "0x24",
+      "hard_only": false
+    },
+    {
+      "column": 121,
+      "row": 5,
+      "id": "0x28",
+      "hard_only": false
+    },
+    {
+      "column": 126,
+      "row": 6,
+      "id": "0x24",
+      "hard_only": false
+    },
+    {
+      "column": 129,
+      "row": 9,
+      "id": "0x24",
+      "hard_only": false
+    },
+    {
+      "column": 141,
+      "row": 7,
+      "id": "0x29",
+      "hard_only": false
+    },
+    {
+      "column": 145,
+      "row": 6,
+      "id": "0x29",
+      "hard_only": false
+    },
+    {
+      "column": 149,
+      "row": 8,
+      "id": "0x29",
+      "hard_only": false
+    },
+    {
+      "column": 153,
+      "row": 7,
+      "id": "0x29",
+      "hard_only": false
+    }
+  ],
+  "required_routes": [
+    "main-complete",
+    "powerup-complete"
+  ],
+  "normal_destination": {
+    "world": 6,
+    "level": 4,
+    "area_pointer": "0x60",
+    "controlled_tail_frames": 40
+  },
+  "notes": [
+    "World 6-3 (area ) uses the monochrome gray/white/black treetop palette override with zero bonus links.",
+    "SecondaryHardMode activates 32px platforms (0x25 vertical, 0x28 horizontal, 0x24 balance, 0x29 drop) and row-13 Bullet Bill frenzy (col 104  .. col 137 ).",
+    "Two red springs () sit at columns 38 and 116 row 9; the single powerup Q-block sits at column 55 row 1."
+  ],
+  "strict_accepted": true
+}
