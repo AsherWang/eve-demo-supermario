@@ -1,0 +1,25 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "parser_cpu_address": "0x88ae",
+  "captures": [
+    {
+      "name": "water",
+      "area_pointer": 0,
+      "area_data_address": "0xae08",
+      "width": 72,
+      "height": 13,
+      "entrance_page": 0,
+      "observed_columns": 72,
+      "cloud_override": 0,
+      "columns_sha256": "95da830363599c570ef089a60f3ebea70b057731578c2277ff3ddee95da4e7d9",
+      "stdout_sha256": "f8db2062eed02cf5ca4ebeb0d86600906f3e0d891a32ac92f41c9a757c34342a",
+      "script_sha256": "8ad44ade5e2631147c88a0623e3029934934998ff7e50e45e5e02b4c609b9279",
+      "scope": "Complete water room through the ROM scroll-lock column 71"
+    }
+  ],
+  "fixture_player_above_terrain": true,
+  "fixture_collision_disabled": true,
+  "fixture_enemy_contact_immunity": true,
+  "runtime_connected": false,
+  "output_sha256": "000240ddceabae764a01f17f179d1509d0aa98eb6ebecee0713dc5c3b11b341b"
+}

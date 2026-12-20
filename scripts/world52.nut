@@ -14,13 +14,25 @@ function world52LevelDescriptor() {
         bonusPipeColumn=55,bonusPipeRow=10,bonusReturnPage=7,skyReturnPage=8,skyScrollLockColumn=84};
 }
 function loadWorld52Assets() {
-    loadWorld21Assets();
-    loadHammerBrosAssets();
+    loadWorld21Assets();loadWorld13Assets();
+    loadHammerBrosAssets();loadBuzzyBeetleAssets();
     if("world52" in assets) return;
     local metatiles={};
     foreach(map in [ROM_WORLD_5_2_METATILES,ROM_WORLD_5_2_SKY_METATILES]) foreach(column in map) foreach(meta in column)
         if(meta!=0 && !(meta in metatiles)) metatiles[meta] <- loadTexture("assets/world52/metatile-"+meta+".png");
-    assets.world52 <- {metatiles=metatiles};
+    local redShell=[];
+    for(local idx=0;idx<2;idx+=1) {
+        local prefix="assets/world52/red-shell-"+idx,tex=loadTexture(prefix+".png"),cells=[];
+        for(local cell=0;cell<6;cell+=1) cells.append(loadTexture(prefix+"-cell-"+cell+".png"));
+        oamTextureCells[tex] <- {columns=2,rows=3,cells=cells};
+        redShell.append(tex);
+    }
+    local score1000=loadTexture("assets/world43/score-1000.png");
+    oamTextureCells[score1000] <- {columns=2,rows=1,cells=[
+        loadTexture("assets/world52/score-1000-cell-0.png"),
+        loadTexture("assets/world52/score-1000-cell-1.png")]};
+    assets.world52 <- {metatiles=metatiles,score1000=score1000,
+        redShell=redShell};
 }
 function startWorld52(g) {
     loadWorld52Assets();
@@ -57,6 +69,7 @@ function startWorld52(g) {
     state.baseTiles=clone g.tiles;
     decodeWorld11Enemies(g,descriptor.enemies);
     initializeWorld52EnemySchedule(g);
+    initializeCannons(g,g.world52Random,ROM_WORLD_5_2_METATILES);
     g.flagX=descriptor.goal.flagColumn*16.0;g.castleX=descriptor.goal.castleColumn*16.0;g.flagY=48.0;
     g.preparedFlagY=48.0;g.displayFlagY=48.0;g.castleFlagVisible=false;
     g.preparedCastleFlagY=144.0;g.displayCastleFlagY=144.0;
@@ -74,8 +87,9 @@ function world52TileTexture(g,tx,ty,tile) {
         if(meta==0 || meta==0xc2) return null;
         return meta in assets.world52.metatiles?assets.world52.metatiles[meta]:null;
     }
+    if("returnFromSky" in g.world52 && g.world52.returnFromSky && tx==128 && (ty==13 || ty==14)) return assets.world52.metatiles[0x54];
     local meta=ROM_WORLD_5_2_METATILES[tx][ty-2];
-    if(meta==0 || meta==0x24 || meta==0x25 || meta==0x5f || meta==0x60) return tile==TILE_USED?assets.tiles.used:null;
+    if(meta==0 || meta==0x24 || meta==0x25 || meta==0x5f || meta==0x60 || meta==0xc2) return tile==TILE_USED?assets.tiles.used:null;
     if(tile!=g.world52.baseTiles[tileIndex(tx,ty)]) return tileTexture(g,tile);
     if(meta==0xc0 || meta==0xc1) return assets.tiles.questions[g.displayColorPhase];
     return meta in assets.world52.metatiles?assets.world52.metatiles[meta]:null;
@@ -85,7 +99,7 @@ function world52TileTexture(g,tx,ty,tile) {
 // This is only called by the parity adapter, never during campaign loading.
 function initializeWorld52Parity(g) {
     g.world52Random <- [200,173,60,102,30,210,239];
-    g.hammerBros.random=g.world52Random;
+    g.hammerBros.random=g.world52Random;g.cannons.random=g.world52Random;
     g.nesFrameCounter=0x1a;g.intervalTimerControl=1;g.gameTimerControl=23;
     g.colorRotateOffset=1;g.displayColorPhase=0;g.pendingColorPhase=0;
     g.colorPhasePending=false;g.player.movingDir=0;
@@ -111,6 +125,12 @@ function initializeWorld52EnemySchedule(g) {
         if(!(b&64)) {
             if(id==5) entries.append(s.enemies[hi++]);
             else if(id==0 || id==6 || id==14) entries.append(normal[ni++]);
+            else if(id==2 || id==3) {
+                local e=makeEnemy(page*16+(a>>4),row+1,"koopa");
+                if(id==2) e.buzzyBeetle <- true;
+                if(id==3) e.red <- true;
+                entries.append(e);
+            }
             else if(id>=0x37 && id<0x3f) {
                 local count=((id-0x37)&1)?3:2;
                 for(local n=0;n<count;n+=1) entries.append(normal[ni++]);
@@ -219,4 +239,31 @@ function deactivateWorld52HammerBros(g) {
     if(!isWorld52(g) || !("hammerBros" in g)) return;
     g.hammerBros.enabled=false;g.hammerBros.hammers=array(9,null);
     g.hammerBros.preparedHammers=[];g.hammerBros.displayHammers=[];
+}
+
+dofile("scripts/world52_water.nut");
+dofile("scripts/world52_transition.nut");
+
+function world52EnemyTexture(g,e,state) {
+    if(e.kind!="koopa" || !("red" in e) || !e.red) return null;
+    if(state=="shell" || state=="shellMoving" || state=="flipped")
+        return assets.world52.redShell[state=="shell"?e.displayShellFrame:0];
+    return e.displayFacing<0?assets.world13.redKoopaLeft[e.displayGfxFrame]:assets.world13.redKoopaRight[e.displayGfxFrame];
+}
+
+// PlayerHammerCollision consumes the preceding misc bounding box, before
+// GetMiscBoundBox refreshes it. SMB small-Mario box is [3,20,13,32].
+function world52HammerContact(g,x,y) {
+    local p=g.player,small=!p.big || p.crouching,canonical=p.y-(small?16:0);
+    local left=p.x+(small?3:2),right=p.x+(small?13:14);
+    local top=canonical+(small?20:8),bottom=canonical+32;
+    return x<=right && x+8>=left && y<=bottom && y+8>=top;
+}
+
+// Hammer Bro BoundBoxCtrl $0b is [4,4,12,28] inclusive against Mario's box.
+function world52HammerBroContact(g,e) {
+    local p=g.player,small=!p.big || p.crouching,canonical=p.y-(small?16:0);
+    local left=p.x+(small?3:2),right=p.x+(small?13:14);
+    local top=canonical+(small?20:8),bottom=canonical+32;
+    return e.x+4<=right && e.x+12>=left && e.y+4<=bottom && e.y+28>=top;
 }

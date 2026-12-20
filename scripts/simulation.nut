@@ -158,6 +158,7 @@ function restoreMainArea(g) {
 }
 
 function tryStartAreaTransition(g) {
+    if(isWorld52(g)) return tryWorld52BonusPipe(g);
     if(isWorld42(g)) return tryWorld42Pipe(g);
     if(usesGroundObjectRuntime(g)) return tryWorld21BonusPipe(g);
     if(g.level>=3) return false;
@@ -243,6 +244,7 @@ function updateAreaTransition(g, dt) {
 }
 
 function updateAreaReload(g) {
+    if(isWorld52(g)) {updateWorld52BonusReload(g);return;}
     if(usesGroundObjectRuntime(g)) {updateWorld21BonusReload(g);return;}
     g.areaReloadFrames += 1;
     local frame = g.areaReloadFrames;
@@ -335,6 +337,7 @@ function updateAreaExitEntrance(g) {
 }
 
 function updateAreaEntrance(g) {
+    if(isWorld52Water(g)) {updateWorld52WaterEntrance(g);return;}
     g.areaEntranceFrames += 1;
     local frame = g.areaEntranceFrames;
     if(usesGroundObjectRuntime(g) && g.area=="main" && world21ReturningFromSky(g)) {
@@ -490,7 +493,7 @@ function retainOldTileForPpu(g, tx, ty, tile) {
     // than the ordinary coin/brick paths in the captured World 1-1 trace.
     local frames = tile == TILE_POWERUP_BLOCK ? 1 : 2;
     if(usesGroundObjectRuntime(g) && (tile==TILE_QUESTION || tile==TILE_BRICK_STAR ||
-                         tile==TILE_BRICK_POWERUP)) frames=1;
+                         tile==TILE_BRICK_POWERUP || tile==TILE_HIDDEN_COIN)) frames=1;
     g.displayTileOverrides.append({ tx = tx, ty = ty, tile = tile, frames = frames });
 }
 
@@ -610,9 +613,8 @@ function hitBlock(g, tx, ty) {
         ",\"tile_x\":" + tx + ",\"tile_y\":" + ty + ",\"tile\":" + tile);
 
     collectCoinAboveBlock(g,tx,ty);
-    bumpEnemiesAbove(g, tx, ty);
-
     if (tile == TILE_BRICK && g.player.big) {
+        bumpEnemiesAbove(g, tx, ty);
         foreach (item in g.powerups) bumpPowerUpAbove(g, item, tx, ty);
         breakBrick(g, tx, ty);
         return;
@@ -626,6 +628,7 @@ function hitBlock(g, tx, ty) {
     g.bump.frame = 0;
     g.bump.powerupPending = true;
     emitSound(g, "bump");
+    bumpEnemiesAbove(g, tx, ty);
 
     if (tile == TILE_HIDDEN_ONEUP) {
         setTile(g, tx, ty, TILE_USED);
@@ -717,7 +720,7 @@ function movePlayerY(g, p, dt, fallingOrStationary = false) {
 
     // Castle maze jumps can reach a ceiling on the exact gravity apex.
     // ROM collision uses the updated speed, not the preceding displacement.
-    local world44VerticalDirection=isWorld44(g) || isWorld54(g);
+    local world44VerticalDirection=isWorld44(g) || isWorld54(g) || isWorld52Water(g);
     if (world44VerticalDirection ? fallingOrStationary :
         (p.vy > 0.0 || (p.vy == 0.0 && fallingOrStationary))) {
         local ty = floor((nextY + p.height) / TILE_SIZE).tointeger();
@@ -990,7 +993,7 @@ function updateNesHorizontalPhysics(g, p, direction) {
         }
         return;
     }
-    local swimming=isWorld22Water(g);
+    local swimming=isWaterArea(g);
     if (!swimming && g.input.run && p.grounded && direction != 0) p.runningTimer = 10;
 
     // PlayerPhysicsSub chooses three distinct ROM table paths.  Running is
@@ -1055,8 +1058,9 @@ function updateNesHorizontalPhysics(g, p, direction) {
     }
 
     local inputPresent = direction != 0;
-    local inputAllowed = direction > 0 ? (p.collisionBits & 0x01) != 0 :
-        (direction < 0 ? (p.collisionBits & 0x02) != 0 : false);
+    local inputAllowed = (isWorld52(g) && !swimming && oldSign != 0 && direction != 0 && direction != oldSign) ||
+        (direction > 0 ? (p.collisionBits & 0x01) != 0 :
+        (direction < 0 ? (p.collisionBits & 0x02) != 0 : false));
     local physicsDirection = inputAllowed ? direction : 0;
     // Animation speed handling can stop a slow skid before friction runs.
     oldSign = p.nesXSpeed > 0 ? 1 : (p.nesXSpeed < 0 ? -1 : 0);
@@ -1068,7 +1072,7 @@ function updateNesHorizontalPhysics(g, p, direction) {
         if (!p.grounded && !inputPresent) return;
         if (oldSign != 0) {
             applyNesXAcceleration(p, -oldSign,
-                (isWorld42(g) || isWorld43(g) || isWorld53(g)) && facingAgainstMotion ? force*2 : force);
+                (isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld53(g)) && facingAgainstMotion ? force*2 : force);
             if ((oldSign > 0 && p.nesXSpeed < 0) ||
                 (oldSign < 0 && p.nesXSpeed > 0)) {
                 p.nesXSpeed = 0;
@@ -1221,7 +1225,7 @@ function updatePlayer(g, dt) {
         p.vy = p.nesYSpeed * NES_FRAME_RATE;
         // Verified ROM trace: death at comparison frame 191, PlayerLoseLife
         // at frame 399 (208 subsequent death-routine frames).
-        if(usesGroundObjectRuntime(g) || isWorld22Water(g)) {
+        if(usesGroundObjectRuntime(g) || isWaterArea(g)) {
             // ROM event music has 180 frames (rom-music-manifest.json),
             // starts on the next sound pass and must finish before life loss.
             // PlayerControl also requires Y high byte $04: three full screen
@@ -1232,7 +1236,7 @@ function updatePlayer(g, dt) {
         return;
     }
 
-    if(isWorld22Water(g)) {updateWorld22Swimming(g,dt);return;}
+    if(isWaterArea(g)) {updateWaterAreaSwimming(g,dt);return;}
     if(usesGroundObjectRuntime(g) && updateWorld21Climbing(g)) return;
     if (g.input.fireQueued && p.fire) spawnFireball(g);
 
@@ -1367,7 +1371,7 @@ function updateLevelCoins(g) {
             if (floor(coin.x / TILE_SIZE).tointeger() == tx &&
                 floor(coin.y / TILE_SIZE).tointeger() == ty) {
                 coin.active = false;
-                if(g.level==3 || usesGroundObjectRuntime(g) || isWorld24(g) || isWorld34(g) || isWorld44(g) || isWorld54(g) || isWorld22Water(g)) coin.visualErasePending <- true;
+                if(g.level==3 || usesGroundObjectRuntime(g) || isWorld24(g) || isWorld34(g) || isWorld44(g) || isWorld54(g) || isWaterArea(g)) coin.visualErasePending <- true;
                 // EraseCoinMetatile writes through the second VRAM buffer.
                 g.vramBufferAddrCtrl = 6;
                 awardCoin(g);
@@ -1875,7 +1879,7 @@ function moveEnemyBody(g, e, dt) {
     local wallRow = top;
     for (local ty = top; ty <= bottom; ty += 1)
         if (isSolidAt(g, tx, ty)) {hitWall = true;wallRow = ty;}
-    if (hitWall && !landedGroundWalker) {
+    if (hitWall && !landedGroundWalker && !(isWorld52(g) && e.y >= 192.0)) {
         if (g.level == 2 && g.area == "underground" && !isWorld42(g)) {
             // Group spawns can start inside a two-column pipe. A direction
             // flip alone leaves the probe embedded and flips it back next
@@ -2041,7 +2045,7 @@ function awardStomp(g, enemy, scoreControl=-1) {
     // The reference capture has already run the first routine pass at the
     // collision boundary: timer $2f and Y one pixel above Enemy_Y_Position.
     local walkingKoopa=(enemy.kind=="koopa" && enemy.state!="shell" &&
-        enemy.state!="shellMoving") || enemy.kind=="bullet";
+        enemy.state!="shellMoving") || enemy.kind=="bullet" || enemy.kind=="hammerBro";
     local scoreY = enemy.y - (walkingKoopa ? 1.0 : 11.0);
     g.floatingScores.append({
         frames = 5,
@@ -2065,7 +2069,7 @@ function updateFloatingScores(g) {
         // two prepared OAM passes after the owning slot is released.
         if(!floating.owner.alive) floating.erasedAge += 1;
         floating.displayY = floating.y;
-        if(floating.y>=(isWorld53(g)?23.0:24.0)) floating.y -= 1.0;
+        if(floating.y>=((isWorld53(g) || isWorld52(g))?23.0:24.0)) floating.y -= 1.0;
         floating.timer -= 1;
         if (!floating.awarded) floating.frames -= 1;
         if (!floating.awarded && floating.frames <= 0) {
@@ -2244,10 +2248,11 @@ function updateNormalEnemyCollisions(g, actor = null) {
                 local firstKoopa=first.kind=="koopa",secondKoopa=second.kind=="koopa";
                 local firstShell=firstKoopa && (first.state=="shell" || first.state=="shellMoving");
                 local secondShell=secondKoopa && (second.state=="shell" || second.state=="shellMoving");
+                local koopaH=isWorld52(g)?13:25;
                 touching=overlaps(floor(first.x)+(firstKoopa?2:3),
-                    floor(first.y)-(firstShell?10:0)+(firstKoopa?8:4),firstKoopa?13:11,firstKoopa?25:7,
+                    floor(first.y)-(firstShell?10:0)+(firstKoopa?8:4),firstKoopa?13:11,firstKoopa?koopaH:7,
                     floor(second.previousX)+(secondKoopa?2:3),
-                    floor(second.previousY)-(secondShell?10:0)+(secondKoopa?8:4),secondKoopa?13:11,secondKoopa?25:7);
+                    floor(second.previousY)-(secondShell?10:0)+(secondKoopa?8:4),secondKoopa?13:11,secondKoopa?koopaH:7);
             }
             if(first.kind=="spiny" || second.kind=="spiny")
                 touching=lakituBoxOverlap(lakituCombatBox(first),lakituCombatBox(second,true));
@@ -2356,7 +2361,7 @@ function updateGoombasFrame(g, dt) {
         e.previousX=e.x;e.previousY=e.y;e.previousHeight=e.height;
         if(!usesGroundObjectRuntime(g)) e.previousFacing=e.vx<0?-1:(e.vx>0?1:
             (("world13Facing" in e)?e.world13Facing:-1));
-        e.previousParatroopa=("paratroopa" in e) && e.paratroopa;
+        e.previousParatroopa=(("paratroopa" in e) && e.paratroopa) || (("greenJump" in e) && e.greenJump);
         // Sample before player collision, then retain OAM presentation latency.
         e.queuedShellFrame = koopaShellAnimationFrame(e.state,e.intervalTimer,g.nesFrameCounter);
         local playerWasDead = p.dead;
@@ -2396,6 +2401,7 @@ function updateGoombasFrame(g, dt) {
                     if(e.slot>=0) groundObjectState(g).slotXFractions[e.slot]=e.x-floor(e.x);
                 }
                 if(e.x<projectedCameraX-73) {e.alive=false;releaseEnemySlot(e,g);}
+                if(isWorld52(g) && e.alive) updateNormalEnemyCollisions(g,e);
             }
             continue;
         }
@@ -2510,7 +2516,9 @@ function updateGoombasFrame(g, dt) {
                 } else if (e.state == "walking") {
                     if("greenJump" in e && e.greenJump) {
                         e.greenJump=false;demotedParatroopa=true;e.nesYSpeed=0;
-                        e.nesYMoveForce=0;e.vy=0.0;
+                        e.nesYMoveForce=0;e.vy=0.0;e.grounded=true;
+                        local direction=floor(e.x)>=floor(g.player.x)?1:-1;
+                        e.vx=direction*KOOPA_WALK_SPEED;e.shellDirection=direction;
                     } else demotedParatroopa=g.level==3 && demoteWorld13Paratroopa(g,e);
                     if(!demotedParatroopa) enterKoopaShell(e);
                 } else if (e.state == "shellMoving") {
@@ -2542,7 +2550,14 @@ function updateGoombasFrame(g, dt) {
                 // carry the preceding half-pixel phase for one more image.
                 e.stompDisplayLead = e.x > floor(e.x) ? 1.0 : 0.0;
                 if(!demotedParatroopa && !usesGroundObjectRuntime(g) && !isWorld53(g)) e.x = floor(e.x).tofloat();
-                stompedThisFrame = true;
+                if(demotedParatroopa && isWorld52(g)) {
+                    e.x += e.vx * dt;
+                    if(e.slot>=0) {groundObjectState(g).slotXFractions[e.slot]=e.x-floor(e.x);rememberWorld21EnemyMotion(g,e);}
+                    if(!isSolidAt(g,floor((e.x+8.0)/16.0).tointeger(),floor((e.y+e.height)/16.0).tointeger())) {
+                        e.grounded=false;e.state="falling";
+                    }
+                    stompedThisFrame=true;
+                } else if(!demotedParatroopa || !usesGroundObjectRuntime(g)) stompedThisFrame = true;
             } else if (e.kind == "koopa" || e.collisionCooldown <= 0.0) {
                 hurtPlayer(g, e);
             } else {
@@ -2580,7 +2595,7 @@ function updateGoombasFrame(g, dt) {
         }
     }
     updateShellEnemyCollisions(g);
-    if(scheduledWorld31 && !p.dead && p.transformFrames<=0) updateHammerBroProjectiles(g);
+    if((scheduledWorld31 || (isWorld52(g) && g.area=="main")) && !p.dead && p.transformFrames<=0) updateHammerBroProjectiles(g);
 }
 
 function updateCoinEffect(g, effect, dt) {
@@ -2609,7 +2624,8 @@ function updateCoinEffect(g, effect, dt) {
             // Empty-slot question coins start one pixel above SetupJumpCoin;
             // preserve that origin instead of applying its extra half-step.
             effect.scorePhaseOffset <- isWorld42(g)?
-                phase+1+((phase==0 && effect.spawnCarryYOffset!=0)?2:0):phase;
+                phase+1+((phase==0 && effect.spawnCarryYOffset!=0)?2:0):
+                (isWorld52(g)?(phase==0?2:1):phase);
         }
     } else {
         // ProcJumpCoin keeps floatey-number objects screen-relative by adding
@@ -2656,7 +2672,7 @@ function updateEffects(g, dt) {
 }
 
 function updateCamera(g) {
-    if(isWorld22Water(g) && g.world22.scrollLocked) {
+    if(isWaterArea(g) && waterAreaState(g).scrollLocked) {
         g.displayCameraX=g.cameraX;g.previousScrollAmount=0;return;
     }
     if (g.area == "underground" && !((g.level == 2 || isWorld42(g)) && g.stage == "underground")) {
@@ -2686,7 +2702,7 @@ function updateCamera(g) {
             floor(p.x + 0.5).tofloat() : p.previousX) - g.cameraX;
         // Water's late whirlpool pass changes X after PlayerGraphics stores
         // Player_Pos_ForScroll. Preserve that pre-pull relative coordinate.
-        if(isWorld22Water(g)) positionForScroll=p.preparedRelX;
+        if(isWaterArea(g)) positionForScroll=p.preparedRelX;
         if (g.state == "pipeDown" && g.areaTransitionFrames == 1 && !usesGroundObjectRuntime(g)) {
             scrollAmount = p.nesXScroll;
         } else if (positionForScroll >= 80.0) {
@@ -2747,7 +2763,7 @@ function updateVramAreaParserScheduler(g) {
     g.vramAreaParserTask -= 1;
     local completedTask = g.vramAreaParserTask;
     parseCannonColumn(g,completedTask);
-    if(isWorld22Water(g)) parseWorld22AreaColumn(g,completedTask);
+    if(isWaterArea(g)) parseWaterAreaColumn(g,completedTask);
     if(isWorld42(g)) world42ParseAreaColumn(g,completedTask);
     if(isWorld54(g)) parseWorld54AreaColumn(g,completedTask);
     else if(isWorld44(g)) parseWorld44AreaColumn(g,completedTask);
@@ -3064,7 +3080,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
     if((isWorld43(g) || isWorld53(g)) && world43GrowthAnimation(g)) return;
 
     if (p.dead) return;
-    if(isWorld22Water(g) && !p.grounded) {
+    if(isWaterArea(g) && !p.grounded) {
         p.animationFrame=-10-p.playerAnimCtrl;
         if((p.swimTimer>0 || p.playerAnimCtrl>0 || g.input.jumpDown) && p.playerAnimTimer==0) {
             p.playerAnimTimer=p.playerAnimTimerSet;
@@ -3121,7 +3137,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
         p.playerAnimCtrl = 0;
         return;
     }
-    if (p.skidding || ((usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld44(g) || isWorld54(g)) && p.grounded && p.nesXSpeedAbsolute>=(isWorld42(g)?0x09:0x0b) &&
+    if (p.skidding || ((usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld44(g) || isWorld54(g)) && p.grounded && p.nesXSpeedAbsolute>=((isWorld42(g) || isWorld52(g))?0x09:0x0b) &&
         p.facing!=(p.movingDir==1?1:-1))) {
         p.animationFrame = -4;
         p.playerAnimCtrl = 0;
@@ -3471,11 +3487,11 @@ function preparePlayerPresentation(g) {
 function simulateFixed(g, dt) {
     if(isWorld51(g) && "cannons" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.cannons.random);
     if(isWarpDestinationEntry(g) && "warpEntryRandom" in g) hammerBrosAdvanceRandom(g.warpEntryRandom);
-    if(isWorld52(g) && "world52Random" in g) hammerBrosAdvanceRandom(g.world52Random);
+    if(isWorld52(g) && "world52Random" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.world52Random);
     if(isWorld31(g) && "world31Random" in g) hammerBrosAdvanceRandom(g.world31Random);
     // NMI's LFSR continues through pipes, TimerControl and loading screens.
     if(isWorld41(g)) hammerBrosAdvanceRandom(world41SharedRandom(g));
-    if(isWorld53(g)) advanceWorld53Random(g);
+    if(isWorld53(g) && !(g.state=="nextStageLoad" && g.stageLoadFrames==1 && "world52Random" in g)) advanceWorld53Random(g);
     if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g)) {
         g.displayFireworks <- [];foreach(burst in g.fireworks) g.displayFireworks.append(clone burst);
     }
@@ -3511,7 +3527,7 @@ function simulateFixed(g, dt) {
         return;
     }
     if(isWorld42(g) && updateWorld42Transition(g)) return;
-    if (g.level == 2 && updateWorld12Transition(g)) {
+    if (g.level == 2 && !isWorld52(g) && updateWorld12Transition(g)) {
         if(isWorld22(g)) {
             if(g.player.playerAnimTimer>0) g.player.playerAnimTimer-=1;
             updatePlayerAnimationState(g,false);preparePlayerPresentation(g);
@@ -3680,9 +3696,9 @@ function simulateFixed(g, dt) {
             else if (isWorld24(g)) updateWorld24Actors(g);
             else if (g.level == 4) updateWorld14Actors(g);
             if(usesGroundObjectRuntime(g)) updateWorld21Actors(g);
-            if(isWorld22Water(g)) updateWorld22Enemies(g);
-        } else if(isWorld22Water(g) && g.state=="world12Pipe") {
-            updateWorld22Enemies(g);
+            if(isWaterArea(g)) updateWaterAreaEnemies(g);
+        } else if(isWaterArea(g) && (g.state=="world12Pipe" || g.state=="pipeSide")) {
+            updateWaterAreaEnemies(g);
         } else if (g.state == "pipeDown" || g.state == "pipeSide" || (isWorld42(g) && g.state=="world12Pipe")) {
             // Pipe-entry player control is a game-engine subroutine; normal
             // enemy objects still run on the transition's first frame.
@@ -3701,6 +3717,7 @@ function simulateFixed(g, dt) {
         local finalWorld21PipePass=usesGroundObjectRuntime(g) &&
             g.areaTransitionFrames+1>=(g.state=="pipeSide"?sidePipeTransitionLimit(g):48);
         if(!finalWorld21PipePass) updateGoombas(g, dt);
+        if(isWaterArea(g)) updateWaterAreaEnemies(g);
         updateAreaTransition(g, dt);
         if(usesGroundObjectRuntime(g) && g.state!="areaReload") updateWorld21Actors(g);
     } else if(usesGroundObjectRuntime(g) && g.state=="skyEntrance") {
@@ -3816,7 +3833,7 @@ function simulateFixed(g, dt) {
     // lockstep with the ROM instead of lagging alternating 2/3px scrolls.
     updateEffects(g, dt);
     preparePlayerPresentation(g);
-    if(isWorld22Water(g)) updateWorld22Whirlpools(g);
+    if(isWaterArea(g)) updateWaterAreaWhirlpools(g);
     // Flagpole sprites use the same object-OAM handoff as Mario. Keep the raw
     // object coordinates separate from the DMA page currently being shown.
     g.displayFlagY = g.preparedFlagY;

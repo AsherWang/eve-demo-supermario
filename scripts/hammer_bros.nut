@@ -9,6 +9,7 @@ function initializeHammerBros(g, enemyStream) {
         if(g.goombas[i].kind=="hammerBro") g.goombas.remove(i);
     g.hammerBros <- {enabled=(isWorld31(g) || isWorld52(g)), enemies=[],
         hammers=array(9,null), random=[0xa5,0,0,0,0,0,0],
+        slotJumpTimers=array(5,0),
         externalRandom=false, hard=false, miscAvailable=null, oamOffset=null,
         integrated=false, preparedHammers=[], displayHammers=[]};
     if(!g.hammerBros.enabled) return;
@@ -64,14 +65,24 @@ function spawnHammerBroHammer(g,e) {
 
 function defeatHammerBro(g,e,cause="fireball",scoreControl=6) {
     if(!e.alive || (e.hbState&32)) return false;
+    local prevHbState=e.hbState;
     e.hbState=32;e.state="flipped";e.grounded=false;
     e.nesYMoveForce=0;e.nesYSpeed=0;e.xSpeed=0;
+    if(cause=="stomp") parityRecordEvent(g,"gameplay","enemy_stomp",",\"enemy\":\"hammerBro\",\"enemy_state\":\"walking\"");
+    if(cause!="stomp") e.y-=2;
+    local savedCam=g.cameraX;
+    if(isWorld52(g)) g.cameraX=hammerBrosProjectedCamera(g);
+    awardStomp(g,e,scoreControl);
+    g.cameraX=savedCam;
+    emitSound(g,cause=="stomp"?"stomp":"kick");
+    if(cause=="stomp") e.y-=2;
     if(cause!="stomp") {
-        e.y-=2;e.nesYSpeed=cause=="block"?-4:-3;
+        e.nesYSpeed=cause=="block"?-4:-3;
         e.xSpeed=e.x>=g.player.x?16:-16;
+        if(cause=="block" && isWorld52(g)) {e.pendingFacing <- e.xSpeed<0?-1:1;e.blockDefeatDelay <- {y=e.y+2,hbState=prevHbState};}
+        else e.facing=e.xSpeed<0?-1:1;
     }
     e.vx=e.xSpeed/16.0*NES_FRAME_RATE;e.vy=e.nesYSpeed*NES_FRAME_RATE;
-    awardStomp(g,e,scoreControl);emitSound(g,cause=="stomp"?"stomp":"kick");
     if(cause=="stomp") {
         g.player.nesYSpeed=-3;g.player.vy=-3.0*NES_FRAME_RATE;
         g.player.grounded=false;
@@ -94,7 +105,7 @@ function collideHammerBro(g,e) {
         }
     }
     if((g.nesFrameCounter&1)!=0) return;
-    local contact=hammerBrosPlayerOverlap(g,e.x+4,e.y+4,8,24);
+    local contact=isWorld52(g)?world52HammerBroContact(g,e):hammerBrosPlayerOverlap(g,e.x+4,e.y+4,8,24);
     if(!contact) {e.playerContact=false;return;}
     if(g.player.starTimer>0) {defeatHammerBro(g,e,"star");return;}
     if(e.playerContact) return;
@@ -128,11 +139,14 @@ function hammerBrosProjectedCamera(g) {
 function stepHammerBro(g,e,cameraX=null) {
     if(cameraX==null) cameraX=g.cameraX;
     local s=g.hammerBros,frame=g.nesFrameCounter;
-    e.previousX=e.x;e.previousY=e.y;e.previousHeight=24.0;
+    e.previousX=e.x;e.previousY=("blockDefeatDelay" in e)?e.blockDefeatDelay.y:e.y;e.previousHeight=24.0;
     e.previousFacing=e.facing;e.previousGraphicsVisible=e.awake && e.alive;
-    e.previousGfxFrame=((e.hbState&8)!=0?2:0)+
-        ((e.hbState==0 || (e.hbState&8)!=0) && (frame&8)==0?1:0);
-    e.queuedState=e.state;
+    if("pendingFacing" in e) {e.facing=e.pendingFacing;delete e.pendingFacing;}
+    local gfxHbState=("blockDefeatDelay" in e)?e.blockDefeatDelay.hbState:e.hbState;
+    e.previousGfxFrame=((gfxHbState&8)!=0?2:0)+
+        ((gfxHbState==0 || (gfxHbState&8)!=0) && (frame&8)==0?1:0);
+    e.queuedState=("blockDefeatDelay" in e)?"walking":e.state;
+    if("blockDefeatDelay" in e) delete e.blockDefeatDelay;
     if(e.frameTimer>0) e.frameTimer-=1;
     if(!(e.hbState&32)) {
         // HammerBroBGColl: ignore platforms until EnemyFrameTimer expires.
@@ -145,11 +159,13 @@ function stepHammerBro(g,e,cameraX=null) {
             if(isSolidAt(g,floor(side/16).tointeger(),floor((e.y+12)/16).tointeger())) {
                 e.nesYSpeed=-6;e.hbState=e.hbState|1;
                 e.frameTimer=32;e.jumpTimer=s.random[e.slot+1]|0xc0;
+                if(s.integrated && e.slot>=0) s.slotJumpTimers[e.slot]=e.jumpTimer;
             }
         } else {e.hbState=e.hbState|1;e.grounded=false;}
         collideHammerBro(g,e);
     }
     if(!(e.hbState&32)) {
+        if(s.integrated && e.slot>=0) e.jumpTimer=s.slotJumpTimers[e.slot];
         if(e.jumpTimer==0) {
             if((e.hbState&7)!=1) {
                 local mask=0,speed=-6;
@@ -161,9 +177,11 @@ function stepHammerBro(g,e,cameraX=null) {
                 e.nesYSpeed=speed;e.hbState=e.hbState|1;
                 e.frameTimer=s.hard && (mask&s.random[e.slot+2])!=0?0x37:0x20;
                 e.jumpTimer=s.random[e.slot+1]|0xc0;
+                if(s.integrated && e.slot>=0) s.slotJumpTimers[e.slot]=e.jumpTimer;
             }
         } else {
             e.jumpTimer-=1;
+            if(s.integrated && e.slot>=0) s.slotJumpTimers[e.slot]=e.jumpTimer;
             // Enemy processing follows this frame's scroll in the ROM.
             if(hammerBroCanThrow(e.x,cameraX)) {
                 if(e.throwTimer==0) {
@@ -199,7 +217,7 @@ function updateHammerBroProjectiles(g) {
     if(s.integrated) {s.displayHammers=s.preparedHammers;s.preparedHammers=[];}
     for(local i=0;i<9;i+=1) {
         local h=s.hammers[i];if(h==null) continue;
-        local phase=h.state&127;
+        local phase=h.state&127,oldX=h.x,oldY=h.y;
         if(phase>=2) {
             if(phase==2) {
                 h.nesYSpeed=-2;h.xSpeed=h.owner.facing;
@@ -209,7 +227,7 @@ function updateHammerBroProjectiles(g) {
         } else {
             hammerBrosGravity(h,0x10,4);h.x+=h.xSpeed;
             if(g.state=="playing" && !g.player.dead && (g.nesFrameCounter&1)!=0 && h.x>=g.cameraX && h.x+8<=g.cameraX+256 && h.y>=0) {
-                local contact=hammerBrosPlayerOverlap(g,h.x,h.y,8,8);
+                local contact=isWorld52(g)?world52HammerContact(g,oldX,oldY):hammerBrosPlayerOverlap(g,h.x,h.y,8,8);
                 if(contact && !h.contact) {
                     h.xSpeed=-h.xSpeed;
                     if(g.player.starTimer<=0) hurtPlayer(g);
@@ -219,8 +237,8 @@ function updateHammerBroProjectiles(g) {
         }
         // DrawHammer nullifies Misc_State when Misc_OffscreenBits & $fc is
         // nonzero, hiding BOTH cells even if one still overlaps the viewport.
-        if(!hammerBroCanThrow(h.x,cameraX) || h.y<0 || h.y>=224) s.hammers[i]=null;
-        else if(s.integrated) s.preparedHammers.append({slot=i,x=h.x,y=h.y,
+        if(!hammerBroCanThrow(h.x,cameraX) || h.y>=224) s.hammers[i]=null;
+        else if(s.integrated && h.y>=-8) s.preparedHammers.append({slot=i,x=h.x,y=h.y,
             frame=(h.state&127)==1?(g.nesFrameCounter>>2)&3:0});
     }
 }

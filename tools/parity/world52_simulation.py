@@ -29,6 +29,9 @@ for(local f=0;f<masks.len();f+=1) {
  ADVANCE
  g.input.jumpQueued=false;g.input.fireQueued=false;g.input.resetQueued=false;
  print("STATE "+parityStateJson(g,f)+"\\n");
+ foreach(e in g.goombas) if(e.alive && e.awake) print("ACTOR "+f+" "+e.slot+" "+e.kind+" "+e.x+" "+e.y+" "+e.state+" "+e.nesYSpeed+" "+e.nesYMoveForce+" "+("streamOffset" in e?e.streamOffset:-1)+"\\n");
+ if("hammerBros" in g) foreach(i,h in g.hammerBros.hammers) if(h!=null) print("HAMMER "+f+" "+i+" "+h.state+" "+h.x+" "+h.y+" "+h.nesYSpeed+" "+h.nesYMoveForce+" "+h.nesYDummy+"\\n");
+ if(isWorld52Water(g)) foreach(i,e in g.world52Water.enemies) if(e!=null) print("WATER "+f+" "+i+" "+e.kind+" "+e.x+" "+e.y+" "+(e.kind=="platform"?0:e.phase)+" "+(e.kind=="platform"?0:e.timer)+"\\n");
  print("ROUTE "+f+" "+g.state+" "+g.world+" "+g.level+" "+g.lives+" "+(g.player.dead?1:0)+"\\n");
 }
 print("SIMULATION_COMPLETE\\n");

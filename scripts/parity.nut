@@ -265,7 +265,7 @@ function parityStateJson(g, frame) {
     } else if ("vineClimbing" in p && p.vineClimbing) {
         playerStateRaw = 3;
     } else if (g.state == "areaEntrance") {
-        playerStateRaw = g.areaEntranceFrames == 0 ? 0 : 2;
+        playerStateRaw = g.areaEntranceFrames == 0 ? 0 : (isWorld52Water(g)?1:2);
     } else if (g.state == "areaExitEntrance") {
         playerStateRaw = 0;
     } else if (g.state != "areaReload") {

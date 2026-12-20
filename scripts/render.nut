@@ -480,7 +480,7 @@ function positiveModulo(value, divisor) {
 function drawBackground(g) {
     if(isWarpDestinationEntry(g)) {drawWarpDestinationBackground(g);return;}
     if(isWorld42(g)) return;
-    if(isWorld22Water(g) || (isWorld22(g) && g.stage=="intro")) return;
+    if(isWaterArea(g) || (isWorld22(g) && g.stage=="intro")) return;
     if(usesGroundObjectRuntime(g)) {if(g.world==3) screenRect(0,0,256,240,0,0,0);else if(g.area=="main") drawWorld13Background(g);return;}
     if(isWorld23(g)) {drawWorld23Background(g);return;}
     if(isWorld31(g)) {screenRect(0,0,256,240,0,0,0);return;}
@@ -587,8 +587,8 @@ function drawTiles(g) {
                 if(texture!=null) worldTexture(g,texture,tx*16.0,ty*16.0,16,16);
                 continue;
             }
-            if(isWorld22Water(g)) {
-                local texture=world22TileTexture(g,tx,ty);
+            if(isWaterArea(g)) {
+                local texture=waterAreaTileTexture(g,tx,ty);
                 if(texture!=null) worldTexture(g,texture,tx*16.0,ty*16.0,16,16);
                 continue;
             }
@@ -731,8 +731,8 @@ function marioTexture(g) {
     if((isWorld43(g) || isWorld53(g)) && !p.dead && !p.fire &&
        p.displayAnimationFrame<=-30 && p.displayAnimationFrame>=-32)
         return assets.world43.growth[-30-p.displayAnimationFrame][p.displayFacing>0?0:1];
-    if(isWorld22Water(g) && !p.dead && p.displayAnimationFrame<=-10)
-        return (((g.nesFrameCounter+255)&4)==0?assets.world22.swimKick:assets.world22.swim)[p.big?"big":"small"][p.displayAnimationFrame<=-10?(-10-p.displayAnimationFrame)%3:0][p.displayFacing>0?0:1];
+    if(isWaterArea(g) && !p.dead && p.displayAnimationFrame<=-10)
+        return (((isWorld52Water(g)?(g.nesFrameCounter+254):(g.nesFrameCounter+255))&4)==0?assets.world22.swimKick:assets.world22.swim)[p.big?"big":"small"][p.displayAnimationFrame<=-10?(-10-p.displayAnimationFrame)%3:0][p.displayFacing>0?0:1];
     if (usesGroundObjectRuntime(g)?p.displayAnimationFrame==-7:p.dead)
         return p.facing > 0 ? assets.mario.deadRight : assets.mario.deadLeft;
     local visualBig=(isWorld43(g) || isWorld53(g)) && "world43DisplaySize" in p?p.world43DisplaySize==0:p.big;
@@ -812,8 +812,8 @@ function drawLevelCoins(g) {
     foreach (coin in g.levelCoins) {
         if (!coin.active && !("visualErasePending" in coin && coin.visualErasePending)) continue;
         local phase = g.displayColorPhase;
-        local texture = isWorld32(g)?world32CoinTexture(g):isWorld22Water(g)?assets.world22.coins[phase]:isWorld43(g)?assets.world43.coins[phase]:isWorld33(g)?assets.world33.coins[phase]:isWorld54(g)?world54Assets.coins[phase]:isWorld44(g)?world44Assets.coins[phase]:isWorld34(g)?world34Assets.coins[phase]:isWorld24(g)?world24Assets.coins[phase]:isWorld23(g)?assets.world23.coins[phase]:
-            g.level == 3 || (isWorld42(g) && g.stage=="vineWarp") || (isWorld41(g) && g.area=="main") || (usesGroundObjectRuntime(g) && g.area=="sky") ? assets.world13.coins[phase] :
+        local texture = isWorld32(g)?world32CoinTexture(g):isWaterArea(g)?assets.world22.coins[phase]:isWorld43(g)?assets.world43.coins[phase]:isWorld33(g)?assets.world33.coins[phase]:isWorld54(g)?world54Assets.coins[phase]:isWorld44(g)?world44Assets.coins[phase]:isWorld34(g)?world34Assets.coins[phase]:isWorld24(g)?world24Assets.coins[phase]:isWorld23(g)?assets.world23.coins[phase]:
+            g.level == 3 || (isWorld42(g) && g.stage=="vineWarp") || (isWorld41(g) && g.area=="main") || (isWorld52(g) && g.area=="main") || (usesGroundObjectRuntime(g) && g.area=="sky") ? assets.world13.coins[phase] :
             assets.items.undergroundCoins[phase];
         worldTexture(g, texture,
                      floor(coin.x), floor(coin.y), 16.0, 16.0);
@@ -852,7 +852,7 @@ function drawEnemy(g, e) {
     // OAM writer has already hidden.
     if (e.x < g.cameraX && g.level!=3 && !usesGroundObjectRuntime(g)) return;
     local visualState = e.displayState;
-    local levelTexture=isWorld42(g)?world42EnemyTexture(g,e,visualState):g.level==3?world13EnemyTexture(g,e,visualState):null;
+    local levelTexture=isWorld52(g)?world52EnemyTexture(g,e,visualState):isWorld42(g)?world42EnemyTexture(g,e,visualState):g.level==3?world13EnemyTexture(g,e,visualState):null;
     local texture = null;
     // Shell collision bounds shorten while keeping the same feet position.
     // Recover the invariant sprite origin instead of mixing a delayed pose
@@ -885,7 +885,7 @@ function drawEnemy(g, e) {
         texture = facing < 0 ? assets.enemies.koopaLeft[frame] :
                                assets.enemies.koopaRight[frame];
         if(levelTexture!=null) texture=levelTexture;
-        if(usesGroundObjectRuntime(g) && "greenJump" in e && e.greenJump)
+        if(usesGroundObjectRuntime(g) && "greenJump" in e && (isWorld52(g)?e.displayParatroopa:e.greenJump))
             texture=facing<0?assets.world21.wingsLeft[frame]:assets.world21.wingsRight[frame];
     } else {
         // EnemyGfxHandler sees the counter from the gameplay pass that built
@@ -952,7 +952,7 @@ function drawEnemy(g, e) {
     }
     local overwrittenHead=false;
     if(usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g))
-        foreach(score in g.floatingScores) if(score.owner==e && score.age>=1)
+        foreach(score in g.floatingScores) if(score.owner==e && score.age>=1 && !(isWorld52(g) && e.kind=="koopa" && (e.state=="walking" || e.state=="falling")))
             overwrittenHead=true;
     if(g.level==3 || usesGroundObjectRuntime(g))
         screenOamTexture(texture,floor(drawX)-visualCameraX(g),floor(drawY),16.0,height,
@@ -967,11 +967,11 @@ function drawEnemy(g, e) {
 function drawFlag(g) {
     renderOffsetY=g.displayBackgroundYOffset;
     for (local y = 48.0; y <= 176.0; y += 16.0)
-        worldTexture(g, (isWorld51(g)?assets.world51.metatiles[0x25]:isWorld43(g)?assets.world43.metatiles[0x25]:isWorld31(g)?assets.world31.metatiles[0x25]:(isWorld32(g)?world32FlagpoleTexture(false):assets.scenery.flagShaft)), g.flagX, y, 16.0, 16.0);
+        worldTexture(g, (isWorld51(g)?assets.world51.metatiles[0x25]:isWorld52(g)?assets.world52.metatiles[0x25]:isWorld43(g)?assets.world43.metatiles[0x25]:isWorld31(g)?assets.world31.metatiles[0x25]:(isWorld32(g)?world32FlagpoleTexture(false):assets.scenery.flagShaft)), g.flagX, y, 16.0, 16.0);
     // The flagpole-ball metatile stores its eight visible scanlines in the
     // lower half of a 16px canvas.  FlagpoleObject places that metatile at
     // row 2, so its visible outline starts at y=40.
-    worldTexture(g, (isWorld51(g)?assets.world51.metatiles[0x24]:isWorld43(g)?assets.world43.metatiles[0x24]:isWorld31(g)?assets.world31.metatiles[0x24]:(isWorld32(g)?world32FlagpoleTexture(true):assets.scenery.flagBall)), g.flagX, 32.0, 16.0, 16.0);
+    worldTexture(g, (isWorld51(g)?assets.world51.metatiles[0x24]:isWorld52(g)?assets.world52.metatiles[0x24]:isWorld43(g)?assets.world43.metatiles[0x24]:isWorld31(g)?assets.world31.metatiles[0x24]:(isWorld32(g)?world32FlagpoleTexture(true):assets.scenery.flagBall)), g.flagX, 32.0, 16.0, 16.0);
     renderOffsetY=0.0;
     // OAM Y is the scanline immediately above a sprite.  EnemyGfxHandler
     // writes the flag at g.flagY, and the PPU exposes its first pixel at +1.
@@ -1078,9 +1078,16 @@ function drawCoinEffect(g, effect) {
                          effect.x,
                          coinEffectDrawY(effect), 8.0, 16.0);
         } else {
-            worldTexture(g, assets.items.score200,
+            local texture = assets.items.score200;
+            local sy = coinEffectDrawY(effect);
+            if(isWorld52(g) && oamMasking && "miscSlot" in effect && effect.miscSlot>=0) {
+                local sx = floor(effect.displayX - visualCameraX(g));
+                local offset = world21ShuffledOamOffset(g, 0x90 + effect.miscSlot * 8);
+                texture = floatingScoreOamTexture(texture, sx, floor(sy), offset, null, 0, 0, 255, 255);
+            }
+            worldTexture(g, texture,
                          effect.displayX,
-                         coinEffectDrawY(effect), 16.0, 8.0);
+                         sy, 16.0, 8.0);
         }
     }
 }
@@ -1093,7 +1100,7 @@ function floatingScoreDrawY(g,score) {
         (score.owner.state=="shell" || score.owner.state=="shellMoving") ?
         score.owner.height-14.0 : 0.0;
     local y=score.displayY+originCorrection;
-    return y-((!isWorld53(g) && y<24.0)?8.0:7.0);
+    return y-((!isWorld53(g) && !isWorld52(g) && y<24.0)?8.0:7.0);
 }
 
 function floatingScorePixelCovered(column,row,offset,covers) {
@@ -1162,17 +1169,25 @@ function drawEffects(g) {
         local texture = score.control == 1 ? assets.items.score100 :
                         (score.control == 2 ? assets.items.score200 :
                          (score.control == 3 ? assets.items.flagScores[3] :
-                          ((isWorld43(g) || isWorld53(g)) && score.control==6?assets.world43.score1000:null)));
+                          ((isWorld43(g) || isWorld53(g)) && score.control==6?assets.world43.score1000:
+                           (isWorld52(g) && score.control==6?assets.world52.score1000:null))));
         if (texture != null) {
             // The first enemy OAM row is replaced, not an additional pair.
             local y=floatingScoreDrawY(g,score);
             if(usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld53(g)) {
                 local slot=score.owner.slot>=0?score.owner.slot:score.owner.erasedSlot;
                 if(slot>=0) {
-                    local offset=(isWorld33(g) || isWorld43(g) || isWorld53(g))?world33OamOffset(g,slot):world21OamOffset(g,slot);
+                    local offset=(isWorld33(g) || isWorld43(g) || isWorld53(g))?world33OamOffset(g,slot):
+                        (isWorld52(g)?world21ShuffledOamOffset(g,0xd8+slot*8):world21OamOffset(g,slot));
                     if(oamCollecting) {
-                        oamEntries[offset] <- {y=floor(y).tointeger()};
-                        oamEntries[offset+4] <- {y=floor(y).tointeger()};
+                        if(isWorld52(g) && texture in oamTextureCells) {
+                            local cells=oamTextureCells[texture].cells;
+                            oamEntries[offset] <- {x=floor(score.x).tointeger(),y=floor(y).tointeger(),texture=cells[0]};
+                            oamEntries[(offset+4)&255] <- {x=floor(score.x).tointeger()+8,y=floor(y).tointeger(),texture=cells[1]};
+                        } else {
+                            oamEntries[offset] <- {y=floor(y).tointeger()};
+                            oamEntries[offset+4] <- {y=floor(y).tointeger()};
+                        }
                         continue;
                     }
                     local leftMask=oamMasking && offset in oamLineMasks?oamLineMasks[offset]:255;
@@ -1183,10 +1198,10 @@ function drawEffects(g) {
                         dx=floor(g.bump.tx*16.0-visualCameraX(g)-score.x).tointeger();
                         dy=floor(g.bump.ty*16.0+world21BlockBumpOffset(g)-y).tointeger();
                         local tile=getTile(g,g.bump.tx,g.bump.ty);
-                        cover=isWorld42(g)?world42BlockSpriteTexture(g,tile):isWorld31(g)?world31TileTexture(g,g.bump.tx,g.bump.ty,tile):
+                        cover=isWorld42(g)?world42BlockSpriteTexture(g,tile):isWorld52(g)?world52TileTexture(g,g.bump.tx,g.bump.ty,tile):isWorld31(g)?world31TileTexture(g,g.bump.tx,g.bump.ty,tile):
                             world21TileTexture(g,g.bump.tx,g.bump.ty,tile);
                     }
-                    texture=isWorld31(g) && oamMasking?
+                    texture=(isWorld31(g) || isWorld52(g)) && oamMasking?
                         floatingScoreOamTexture(texture,score.x,y,offset,cover,dx,dy,leftMask,rightMask):
                         occludedOamTexture(texture,cover,dx,dy,leftMask,rightMask);
                 }
@@ -1231,7 +1246,7 @@ function drawHud(g) {
     drawHudGlyphs([0x16, 0x0A, 0x1B, 0x12, 0x18], 24.0, 16.0); // MARIO
     drawHudNumber(g.displayScore, 6, 24.0, 24.0);
     local colorPhase = g.displayColorPhase;
-    local hudCoinSet = isWorld22Water(g)?assets.world22.hudCoins:g.area == "underground" ?
+    local hudCoinSet = isWaterArea(g)?assets.world22.hudCoins:g.area == "underground" ?
         assets.items.hudCoinsUnderground :
         (g.area == "castle" ? (isWorld54(g)?world54Assets.hudCoins:isWorld44(g)?world44Assets.hudCoins:isWorld34(g)?world34Assets.hudCoins:(isWorld24(g)?world24Assets.hudCoins:world14Assets.hudCoins)) : (g.displayBackgroundYOffset > 0.0 ? assets.items.hudCoinsBg : assets.items.hudCoins));
     screenTexture(g.state=="gameOverScreen"?
@@ -1256,7 +1271,7 @@ function drawHud(g) {
         screenRect(0.0, 0.0, LOGICAL_WIDTH, LOGICAL_HEIGHT, 0.0, 0.0, 0.0);
         drawHudGlyphs([0x10, 0x0A, 0x16, 0x0E, 0x24,
                        0x18, 0x1F, 0x0E, 0x1B], 92.0, 112.0);
-    } else if (g.state == "levelComplete" && g.level != 3 && !isWorld22(g) && !isWorld31(g) && !isWorld32(g) && !isWorld41(g) && !isWorld42(g) && !isWorld51(g)) {
+    } else if (g.state == "levelComplete" && g.level != 3 && !isWorld22(g) && !isWorld31(g) && !isWorld32(g) && !isWorld41(g) && !isWorld42(g) && !isWorld51(g) && !isWorld52(g)) {
         drawHudGlyphs([0x20, 0x18, 0x1B, 0x15, 0x0D], 88.0, 96.0);
         drawHudGlyphs([g.world, 0x28, g.level], 112.0, 112.0);
     } else if (g.state == "warpComplete") {
@@ -1293,10 +1308,14 @@ function drawIntermediateLives(g) {
 function areaTransitionOverlay(g) {
     if (g.state == "areaReload") {
         if(usesGroundObjectRuntime(g) && g.areaReloadTarget=="main" &&
-            (g.area=="sky" || world21ReturningFromSky(g)) &&
+            (g.area=="sky" || world21ReturningFromSky(g) || isWorld52(g)) &&
             g.areaReloadFrames<=3) return isWorld31(g)?"black":"sky";
         if(usesGroundObjectRuntime(g) && g.areaReloadTarget=="sky" && g.areaReloadFrames<=3)
             return isWorld31(g)?"black":"sky";
+        if(isWorld52(g) && g.areaReloadTarget=="water") {
+            if(g.areaReloadFrames<=3 || (g.areaReloadFrames>=22 && g.areaReloadFrames<=25)) return "sky";
+            return "black";
+        }
         if (g.areaReloadTarget == "underground") {
             if (g.areaReloadFrames <= 3)
                 return isWorld31(g)?"black":"sky";
@@ -1314,7 +1333,7 @@ function areaTransitionOverlay(g) {
 }
 
 function renderGame(g) {
-    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld33(g) || isWorld43(g)) && g.area=="main" && (g.state=="playing" || g.state=="areaExitEntrance") || isWorld22Water(g) || isWorld42(g) && g.state=="playing" || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld54(g) && (g.state=="playing" || g.state=="world54Axe" || g.state=="world54VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
+    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld33(g) || isWorld43(g)) && g.area=="main" && (g.state=="playing" || g.state=="areaExitEntrance") || isWaterArea(g) || isWorld42(g) && g.state=="playing" || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld54(g) && (g.state=="playing" || g.state=="world54Axe" || g.state=="world54VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
         try {
             oamEntries={};oamEntries[0] <- {y=25}; // fixed HUD sprite zero
             oamCollecting=true;
@@ -1459,7 +1478,7 @@ function renderGameScene(g) {
             return;
         }
 
-        if(isWorld23(g) && "loadingRenderLevel" in g && g.loadingRenderLevel==2 && g.stageLoadFrames>=162) {
+        if((isWorld23(g) || isWorld53(g)) && "loadingRenderLevel" in g && g.loadingRenderLevel==2 && g.stageLoadFrames>=162) {
             screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;
         }
         if (g.stageLoadFrames <= 3) {
@@ -1474,7 +1493,7 @@ function renderGameScene(g) {
         }
         return;
     }
-    if(isWorld22Water(g)) {
+    if(isWaterArea(g)) {
         screenRect(0,0,256,36,146.0/255,144.0/255,1.0);
         screenRect(0,36,256,204,146.0/255,144.0/255,1.0);
     }
@@ -1565,13 +1584,13 @@ function renderGameScene(g) {
     else if (g.level == 4) drawWorld14Actors(g, false);
     if(usesGroundObjectRuntime(g)) drawWorld21Actors(g,false);
     if(isWorld42(g)) drawWorld42Actors(g);
-    if(isWorld22Water(g)) drawWorld22Enemies(g);
+    if(isWaterArea(g)) drawWaterAreaEnemies(g);
     if(isWorld23(g)) drawWorld23Actors(g);
     if (!playerBehindBackground && !playerHidden) drawPlayer(g);
     if(usesGroundObjectRuntime(g) && g.area!="underground" && g.displayBackgroundYOffset==0.0)
         screenTexture(assets.world21.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld42(g) && g.area=="underground") screenTexture(assets.world42.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
-    if(isWorld22Water(g)) screenTexture(assets.world22.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
+    if(isWaterArea(g)) screenTexture(assets.world22.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld43(g)) screenTexture(assets.world43.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(!hudBeforeSprites) drawHud(g);
     if("displayScanlineEnableDot" in g && g.displayScanlineEnableDot>0) {
