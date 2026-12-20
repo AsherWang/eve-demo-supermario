@@ -3038,7 +3038,7 @@ function updateCourseClear(g, dt) {
                 y = yPositions[index].tofloat(),
                 // The integrated clear dispatcher has already consumed the first
                 // explosion pass (ROM counter 8 -> 7) when this is queued.
-                frames = (isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g))?23:24
+                frames = (isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g))?23:24
             });
             g.fireworkSpawnFrames = 32;
             // The star flag sees the exhausted counter on the next pass.
@@ -3102,7 +3102,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
         // (downward) Y speed.  The US ROM trace therefore reloads $04 while
         // FlagpoleSlide forces down input. ProcessPlayerAction advances
         // AnimCtrl over the exclusive upper bound $02.
-        p.playerAnimTimerSet = (isWorld31(g) || isWorld51(g) || isWorld52(g) || isWorld32(g) || isWorld42(g) || isWorld43(g) || isWorld53(g))?world32FlagAnimationTimer(g):4;
+        p.playerAnimTimerSet = (isWorld31(g) || isWorld51(g) || isWorld52(g) || isWorld32(g) || isWorld42(g) || isWorld43(g) || isWorld53(g) || isWorld61(g))?world32FlagAnimationTimer(g):4;
         if (p.nesYSpeed == 0) {
             p.animationFrame = -5;
             p.playerAnimCtrl = 0;
@@ -3173,7 +3173,7 @@ function updateFireworks(g, dt) {
         if (g.fireworks[i].frames <= 0) {
             g.fireworks.remove(i);
             g.score += 500;
-            if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld53(g)) g.queuedScore=g.score;
+            if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld53(g) || isWorld61(g)) g.queuedScore=g.score;
             emitSound(g, "blast");
         }
     }
@@ -3418,7 +3418,7 @@ function updateNextStageLoad(g) {
         if(isWorld42(g)) {finishWorld42NextStageLoad(g,frameCounter);return;}
         g.time += 1; // InitializeGameTimer uses the selected stage's time limit.
         g.displayTime = g.time;
-        if(isWorld32(g) || isWorld51(g) || isWorld52(g) || isWorld53(g) || isWarpDestinationEntry(g)) {
+        if(isWorld32(g) || isWorld51(g) || isWorld52(g) || isWorld53(g) || isWorld61(g) || isWarpDestinationEntry(g)) {
             // InitializeGame and PlayerEntrance still dispatch enemy slots.
             // The first pass admits the Koopa before normal input resumes.
             local counter=g.nesFrameCounter;g.nesFrameCounter=(counter+255)&255;
@@ -3431,7 +3431,7 @@ function updateNextStageLoad(g) {
         g.time -= 1;
         g.displayTime = g.time;
         g.gameTimerControl = 24;
-        if(isWorld32(g) || isWorld51(g) || isWorld52(g) || isWorld53(g) || isWarpDestinationEntry(g)) {
+        if(isWorld32(g) || isWorld51(g) || isWorld52(g) || isWorld53(g) || isWorld61(g) || isWarpDestinationEntry(g)) {
             local counter=g.nesFrameCounter;g.nesFrameCounter=(counter+255)&255;
             updateGoombas(g,FIXED_DT);g.nesFrameCounter=counter;
         }
@@ -3490,9 +3490,9 @@ function simulateFixed(g, dt) {
     if(isWorld52(g) && "world52Random" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.world52Random);
     if(isWorld31(g) && "world31Random" in g) hammerBrosAdvanceRandom(g.world31Random);
     // NMI's LFSR continues through pipes, TimerControl and loading screens.
-    if(isWorld41(g)) hammerBrosAdvanceRandom(world41SharedRandom(g));
+    if(isWorld41(g) || isWorld61(g)) hammerBrosAdvanceRandom(world41SharedRandom(g));
     if(isWorld53(g) && !(g.state=="nextStageLoad" && g.stageLoadFrames==1 && "world52Random" in g)) advanceWorld53Random(g);
-    if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g)) {
+    if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g)) {
         g.displayFireworks <- [];foreach(burst in g.fireworks) g.displayFireworks.append(clone burst);
     }
     g.simTime += dt;

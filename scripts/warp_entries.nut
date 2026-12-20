@@ -6,7 +6,7 @@ dofile("scripts/generated/warp_entry71_data.nut");
 dofile("scripts/generated/warp_entry71_map.nut");
 dofile("scripts/generated/warp_entry81_data.nut");
 dofile("scripts/generated/warp_entry81_map.nut");
-function isWarpDestinationEntry(g) {return g.world>=6 && g.world<=8 && g.level==1 && !isWorld42(g);}
+function isWarpDestinationEntry(g) {return g.world>=7 && g.world<=8 && g.level==1 && !isWorld42(g);}
 function warpDestinationDescriptor(world) {
     if(world<6 || world>8) throw "Unsupported warp entry";
     local root=getroottable(),prefix="ROM_WARP_ENTRY_"+world+"1_";

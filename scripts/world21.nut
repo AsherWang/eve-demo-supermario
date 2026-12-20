@@ -581,6 +581,7 @@ function drawWorld21Actors(g,behind) {
 function updateWorld21DeathReload(g) {
     if(isWorld31(g) && g.deathReloadFrames==0) deactivateWorld31HammerBros(g);
     if(isWorld41(g) && g.deathReloadFrames==0) deactivateWorld41Enemies(g);
+    if(isWorld61(g) && g.deathReloadFrames==0) deactivateWorld61Enemies(g);
     g.deathReloadFrames+=1;
     local frame=g.deathReloadFrames;
     if(frame==1) {

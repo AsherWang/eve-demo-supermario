@@ -342,6 +342,7 @@ function drawWorld42WarpLoad(g) {
     }
     else if(frame>=162) {
         if(isWarpDestinationEntry(g)) drawWarpDestinationBackground(g);
+        else if(isWorld61(g)) screenRect(0,0,256,240,0,0,0);
         else screenRect(0,0,256,240,146.0/255,144.0/255,1.0);
     } else if(frame>=8 && frame<149 && !("world42WarpLoading" in g && g.world42WarpLoading.firstLifeScreen)) drawIntermediateLives(g);
     else screenRect(0,0,256,240,0,0,0);
