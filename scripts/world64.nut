@@ -91,10 +91,35 @@ function loadWorld64Assets() {
                    loadTexture("assets/world44/firebar-1.png")],
         bowserFlame = loadTexture("assets/world44/bowser-flame.png"),
         bowserFlameFlipped=loadTexture("assets/world44/bowser-flame-flipped.png"),
+        hammers = null,
         audio = world64AudioAssets,
         manifest = "assets/world44/manifest.json"
     };
-    if("assets" in getroottable() && assets != null) assets.world64 <- world64Assets;
+    local hammers = [];
+    for(local frame = 0; frame < 4; frame += 1) {
+        local cells = [];
+        for(local cell = 0; cell < 2; cell += 1) {
+            local tex = loadTexture("assets/world64/hammer-" + frame + "-sprite-" + cell + ".png");
+            oamTextureCells[tex] <- {columns = 1, rows = 1, cells = [tex]};
+            cells.append(tex);
+        }
+        hammers.append(cells);
+    }
+    world64Assets.hammers = hammers;
+    local bumpedBlock = loadTexture("assets/world64/bumped-block.png");
+    local bumpedCells = [];
+    for(local cell = 0; cell < 4; cell += 1)
+        bumpedCells.append(loadTexture("assets/world64/bumped-block-cell-" + cell + ".png"));
+    oamTextureCells[bumpedBlock] <- {columns = 2, rows = 2, cells = bumpedCells};
+    world64Assets.bumpedBlock <- bumpedBlock;
+    local szMasks = [];
+    for(local phase = 0; phase < 6; phase += 1)
+        szMasks.append(loadTexture("assets/world64/sprite-zero-mask-" + phase + ".png"));
+    world64Assets.spriteZeroMasks <- szMasks;
+    if("assets" in getroottable() && assets != null) {
+        assets.world64 <- world64Assets;
+        if(!("world43" in assets)) loadWorld43Assets();
+    }
     return world64Assets;
 }
 
@@ -213,8 +238,8 @@ function startWorld64(g) {
         baseMetatiles = ROM_WORLD_6_4_METATILES,
         firebars = [], bowser = null, retainer = null, podoboos = [],
         flameSourceX=-1.0, ambientFlameTimer=0, random=[65,97,227,32,230,167,106], interval=0,
-        oamPhase=0,drawGameplay=true,drawAllHidden=false,firebarSlots = array(5,null), firebarSlotHigh = array(5,0), slotVerticalDummy=array(5,0),slotXForce=array(5,0),
-        projectiles = [], flames = [], bridgeRight = 140,
+        oamPhase=0,drawGameplay=true,drawAllHidden=false,wasTransforming=false,firebarSlots = array(5,null), firebarSlotHigh = array(5,0), slotVerticalDummy=array(5,0),slotXForce=array(5,0),
+        projectiles = [], flames = [], hammers = array(9, null), preparedHammers = [], displayHammers = [], bridgeRight = 140,
         axeX = 141.0 * 16.0, stateFrames = 0, clearStarted = false,
         rescued = false, completeFrames = 0, axeSparkle = 0,
         bridgeOffset = 0, axeGone = false, chainGone = false,
@@ -273,7 +298,6 @@ function world64TileTexture(g, tx, ty, tile) {
     local row = ty - 2, meta = g.world64.metatiles[tx][row];
     if((tx*13+row) in g.world64.drawClearedFootCells) return null;
     if(meta == 0 || meta==0xC2) return null;
-    if(g.bump.active && g.bump.frame>=16 && g.bump.tx==tx && g.bump.ty==ty) return null;
     if(meta==0x52 && tile==TILE_EMPTY) return null;
     if(g.world64.drawAxeGone && meta == 0xC5) return null;
     if(g.world64.drawChainGone && meta == 0x0C) return null;
@@ -398,15 +422,24 @@ function updateWorld64Actors(g) {
     w.loopDrawActors=null;
     world64PrepareActorGraphics(g);
     world64ProcessLoopCommand(g);
-    // Same seven-byte LFSR as the ROM. Exact bootstrap/slot phase remains a parity gate.
+    // Same seven-byte LFSR as the ROM. Advances every NMI, including during TimerControl != 0 (PlayerChangeSize).
     local feedback=((w.random[0]&2)^(w.random[1]&2))!=0?128:0;
     for(local i=0;i<7;i+=1) {
         local next=(w.random[i]&1)*128;
         w.random[i]=(w.random[i]>>1)|feedback;feedback=next;
     }
-    w.interval-=1;
-    local intervalTick=w.interval<0;
-    if(intervalTick) w.interval=20;
+    local wasTransforming = w.wasTransforming;
+    w.wasTransforming = p.transformFrames > 0;
+    if(p.transformFrames > 0) {
+        foreach(pod in w.podoboos) {pod.previousY=pod.y;pod.previousSpeed=pod.verticalSpeed;}
+        return;
+    }
+    local intervalTick = false;
+    if(!wasTransforming) {
+        w.interval-=1;
+        intervalTick=w.interval<0;
+        if(intervalTick) w.interval=20;
+    }
     if(world64CheckAxeContact(g)) return;
     world64CheckAxeSides(g);
     local actorCamera=g.cameraX;
@@ -532,18 +565,12 @@ function updateWorld64Actors(g) {
                 }
             } else {
                 world64ImposeGravity(b,15,2);b.y=b.verticalY.tofloat();
+                // World 6-8 Bowser throws hammers while airborne on every 4th frame (ROM $d117..$d126).
+                if((frame & 3) == 0) world64SpawnBowserHammer(g, b);
                 if(b.y>=128.0) {
                     b.jumpTimer=[33,65,17,49][w.random[b.slot]&3];}
             }
-            b.fireTimer -= 1;
-            if(b.fireTimer <= 0) {
-                b.fireTimer = 32;
-                b.bodyControls = world64ToggleBit(b.bodyControls, 0x80);
-                if((b.bodyControls & 0x80) == 0) {
-                    b.fireTimer = world64NextFlameTimer(b)-16;
-                    world64SpawnBowserFlame(g);
-                }
-            }
+            // ROM $d149..$d153: World 6 (WorldNumber==5) skips BowserFireBreathTimer.
             if(world64BowserHitsPlayer(g,b)) {
                 hurtPlayer(g, {kind="bowser", x=b.x});
                 if(p.dead) return;
@@ -606,11 +633,12 @@ function updateWorld64Actors(g) {
             pod.timer=(random&15)|6;
         }
         world64ImposeGravity(pod,28,3);pod.y=pod.verticalY.tofloat();
-        if(pod.y<240.0 && world64OverlapPlayer(g,pod.x,pod.y,pod.width,pod.height)) {
+        if(pod.y<240.0 && (g.nesFrameCounter&1)==0 && world64OverlapPlayer(g,pod.x+2.0,pod.y+8.0,12.0,16.0)) {
             hurtPlayer(g,{kind="podoboo",x=pod.x});if(p.dead) return;
         }
     }
     updateWorld64Platforms(g,actorCamera);
+    world64UpdateHammers(g,actorCamera);
 
     // ROM metatiles $86/$87 are lava. Falling through their body is fatal.
     local column = floor((p.x + p.width * 0.5) / TILE_SIZE).tointeger();
@@ -684,7 +712,7 @@ function updateWorld64Transition(g) {
             if(b!=null) {b.hidden=true;b.falling=false;}
             w.victoryTask=1;
             g.soundEvents.append("silence_music");parityRecordEvent(g,"music","silence");
-            w.firebarSlots=array(5,null);w.projectiles=[];
+            w.firebarSlots=array(5,null);w.projectiles=[];w.hammers=array(9,null);w.preparedHammers=[];w.displayHammers=[];
             foreach(bar in w.firebars) bar.retired=true;
             foreach(pod in w.podoboos) {pod.retired=true;pod.awake=false;}
             return true;
@@ -851,6 +879,7 @@ function drawWorld64Actors(g, behind) {
         screenOamTexture(pod.drawSpeed<128?world64Assets.podobooDown:world64Assets.podoboo,
             pod.x-visualCameraX(g),pod.drawY+9.0,16.0,16.0);
     }
+    if(w.drawGameplay) world64DrawHammers(g);
     if(g.state == "world64Rescue" || g.state == "world64EndWorld" ||
        g.state == "worldComplete") {
         // Nametable addresses $2548, $25c5 and $2605 in the original ROM.
@@ -1109,6 +1138,7 @@ function world64PrepareActorGraphics(g) {
     foreach(pod in w.podoboos) {pod.drawY=pod.previousY;pod.drawSpeed=pod.previousSpeed;}
     foreach(shot in w.projectiles) {shot.drawX=shot.x;shot.drawY=shot.y;}
     foreach(platform in g.platforms) platform.drawY=platform.previousY;
+    w.displayHammers = w.preparedHammers;
 }
 
 function world64OamOffset(g,slot) {
@@ -1212,5 +1242,97 @@ function world64CollectPodobooBlankRow(g,pod) {
     foreach(column in [0,1]) {
         local x=floor(pod.x-visualCameraX(g)).tointeger()+column*8;
         if(x>0 && x<256) oamEntries[(world64OamOffset(g,pod.slot)+column*4)&255] <- {y=pod.drawY+1};
+    }
+}
+
+function world64SpawnBowserHammer(g, b) {
+    local w = g.world64, r = w.random[1], slot = r & 7;
+    if(slot == 0) slot = r & 8;
+    if(w.hammers[slot] != null) return false;
+    // Misc slots 0..2 alias enemy slot 4; 3..5 alias slot 5 (powerup/special); 6..8 alias slot 6.
+    local alias = 4 + (slot / 3).tointeger();
+    if(alias < 5 && w.firebarSlots[alias] != null) return false;
+    local puActive = false;
+    foreach(pu in g.powerups) if(pu.active) puActive = true;
+    if(alias == 5 && puActive) return false;
+    w.hammers[slot] = {
+        owner = b, state = 0x90, x = b.x + 2.0, y = b.y - 10.0,
+        xSpeed = 0, nesYSpeed = 0, nesYMoveForce = 0, nesYDummy = 0, contact = false
+    };
+    return true;
+}
+
+function world64HammerCanDraw(x, cameraX) {
+    local screenRight = cameraX + 255.0;
+    return x >= cameraX && x + 8.0 <= screenRight;
+}
+
+function world64UpdateHammers(g, actorCamera) {
+    local w = g.world64, p = g.player;
+    w.preparedHammers = [];
+    for(local i = 0; i < 9; i += 1) {
+        local h = w.hammers[i];
+        if(h == null) continue;
+        local phase = h.state & 127;
+        if(phase >= 2) {
+            if(phase == 2) {
+                h.nesYSpeed = -2;
+                h.xSpeed = (h.owner.movingDir == 1) ? 1 : -1;
+            }
+            h.state -= 1;
+            h.x = h.owner.x + 2.0;
+            h.y = h.owner.y - 10.0;
+        } else {
+            hammerBrosGravity(h, 0x10, 4);
+            h.x += h.xSpeed;
+            if(g.state == "playing" && !p.dead && (g.nesFrameCounter & 1) != 0 &&
+               h.x >= g.cameraX && h.x + 8.0 <= g.cameraX + 256.0 && h.y >= 0.0) {
+                local contact = hammerBrosPlayerOverlap(g, h.x, h.y, 8.0, 8.0);
+                if(contact && !h.contact) {
+                    h.xSpeed = -h.xSpeed;
+                    if(p.starTimer <= 0.0) hurtPlayer(g, {kind="hammer", x=h.x});
+                }
+                h.contact = contact;
+            }
+        }
+        if(!world64HammerCanDraw(h.x, actorCamera) || h.y >= 224.0) {
+            w.hammers[i] = null;
+        } else if(h.y >= -8.0) {
+            w.preparedHammers.append({
+                slot = i, x = h.x, y = h.y,
+                frame = (h.state & 127) == 1 ? ((g.nesFrameCounter >> 2) & 3) : 0
+            });
+        }
+    }
+}
+
+function drawWorld64MovingBlock(g) {
+    if(!g.bump.active || g.bump.frame <= 1 || g.bump.frame >= 16) return;
+    local offsets = [-1,-3,-5,-6,-6,-7,-7,-7,-6,-5,-4,-3,-1,1,0];
+    local index = g.bump.frame - 2;
+    if(index >= offsets.len()) index = offsets.len() - 1;
+    local blockOffsets = [0xd8, 0x58, 0xa0];
+    oamBase = blockOffsets[(g.world64.oamPhase + 2) % 3];
+    screenOamTexture(world64Assets.bumpedBlock, g.bump.tx * 16.0 - visualCameraX(g), g.bump.ty * 16.0 + offsets[index], 16.0, 16.0);
+}
+
+function world64DrawHammers(g) {
+    local w = g.world64;
+    if(w.displayHammers.len() == 0) return;
+    if(!("hammerBros" in assets)) loadHammerBrosAssets();
+    local xs = [[4,4],[0,8],[4,4],[0,8]];
+    local ys = [[0,8],[4,4],[0,8],[4,4]];
+    local hammerSet = ("hammers" in world64Assets && world64Assets.hammers != null) ? world64Assets.hammers : assets.hammerBros.hammers;
+    foreach(h in w.displayHammers) {
+        local rawOffset = 0x90 + h.slot * 8;
+        local offsets = [0, 0x58, 0xa0];
+        local shifted = rawOffset + offsets[(w.oamPhase + 2) % 3];
+        local oamOff = shifted >= 256 ? ((shifted + 0x28) & 255) : shifted;
+        for(local cell = 0; cell < 2; cell += 1) {
+            oamBase = (oamOff + cell * 4) & 255;
+            screenOamTexture(hammerSet[h.frame][cell],
+                h.x - visualCameraX(g) + xs[h.frame][cell],
+                h.y + ys[h.frame][cell] + 1.0, 8.0, 8.0);
+        }
     }
 }

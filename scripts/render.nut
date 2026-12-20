@@ -618,7 +618,7 @@ function drawTiles(g) {
                 continue;
             }
             if(g.level>=3) {
-                if((isWorld43(g) || isWorld53(g)) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1)
+                if(((isWorld43(g) || isWorld53(g)) && g.bump.frame>1 || isWorld64(g) && g.bump.frame>1 && g.bump.frame<16) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty)
                     continue; // Moving block OAM is composed after HUD background.
                 local texture=isWorld43(g)?world43TileTexture(g,tx,ty,tile):isWorld33(g)?world33TileTexture(g,tx,ty,tile):isWorld64(g)?world64TileTexture(g,tx,ty,tile):isWorld54(g)?world54TileTexture(g,tx,ty,tile):isWorld44(g)?world44TileTexture(g,tx,ty,tile):isWorld34(g)?world34TileTexture(g,tx,ty,tile):isWorld23(g)?world23TileTexture(g,tx,ty,tile):
                     (isWorld24(g)?world24TileTexture(g,tx,ty,tile):
@@ -729,14 +729,14 @@ function marioTextureFromSet(g, set) {
 
 function marioTexture(g) {
     local p = g.player;
-    if((isWorld43(g) || isWorld53(g) || isWorld61(g)) && !p.dead && !p.fire &&
+    if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld64(g)) && !p.dead && !p.fire &&
        p.displayAnimationFrame<=-30 && p.displayAnimationFrame>=-32)
         return assets.world43.growth[-30-p.displayAnimationFrame][p.displayFacing>0?0:1];
     if(isWaterArea(g) && !p.dead && p.displayAnimationFrame<=-10)
         return (((isWorld52Water(g)?(g.nesFrameCounter+254):(g.nesFrameCounter+255))&4)==0?assets.world22.swimKick:assets.world22.swim)[p.big?"big":"small"][p.displayAnimationFrame<=-10?(-10-p.displayAnimationFrame)%3:0][p.displayFacing>0?0:1];
     if (usesGroundObjectRuntime(g)?p.displayAnimationFrame==-7:p.dead)
         return p.facing > 0 ? assets.mario.deadRight : assets.mario.deadLeft;
-    local visualBig=(isWorld43(g) || isWorld53(g) || isWorld61(g)) && "world43DisplaySize" in p?p.world43DisplaySize==0:p.big;
+    local visualBig=(isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld64(g)) && "world43DisplaySize" in p?p.world43DisplaySize==0:p.big;
     local palettePhase = playerPalettePhase(g);
     if (palettePhase > 0) {
         local set = visualBig ? assets.marioPalettes[palettePhase].big :
@@ -765,7 +765,7 @@ function drawPlayer(g) {
     local spriteWorldY = p.previousY;
     local drawY = p.big && !p.crouching ? spriteWorldY : spriteWorldY - 16.0;
     local texture = marioTexture(g);
-    if (p.transformFrames > 0 && p.transformKind != "fire" && !isWorld43(g) && !isWorld53(g) && !isWorld61(g)) {
+    if (p.transformFrames > 0 && p.transformKind != "fire" && !isWorld43(g) && !isWorld53(g) && !isWorld61(g) && !isWorld64(g)) {
         local frame = floor(p.transformFrames / 4).tointeger() % 2;
         if (p.transformKind == "grow" && frame == 0) {
             texture = p.facing > 0 ? assets.mario.standRight : assets.mario.standLeft;
@@ -800,8 +800,8 @@ function drawPowerUps(g, behindTiles, afterHud=false) {
         if (item.kind == "oneup") texture = assets.items.oneUp;
         if (item.kind == "star") texture = usesGroundObjectRuntime(g)?
             assets.world21.starPalettes[item.displayPalette]:assets.items.star;
-        if(usesGroundObjectRuntime(g)) {
-            oamBase=world21OamOffset(g,5);
+        if(usesGroundObjectRuntime(g) || isWorld64(g)) {
+            oamBase=isWorld64(g)?world64OamOffset(g,5):world21OamOffset(g,5);
             screenOamTexture(texture,floor(item.displayX-visualCameraX(g)),
                 floor(item.displayRomY+POWERUP_DRAW_Y_OFFSET),16,16);
         } else worldTexture(g, texture, floor(item.displayX),
@@ -1170,15 +1170,15 @@ function drawEffects(g) {
         local texture = score.control == 1 ? assets.items.score100 :
                         (score.control == 2 ? assets.items.score200 :
                          (score.control == 3 ? assets.items.flagScores[3] :
-                          ((isWorld43(g) || isWorld53(g) || isWorld61(g)) && score.control==6?assets.world43.score1000:
+                          ((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld64(g)) && score.control==6?assets.world43.score1000:
                            (isWorld52(g) && score.control==6?assets.world52.score1000:null))));
         if (texture != null) {
             // The first enemy OAM row is replaced, not an additional pair.
             local y=floatingScoreDrawY(g,score);
-            if(usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld53(g)) {
+            if(usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld64(g)) {
                 local slot=score.owner.slot>=0?score.owner.slot:score.owner.erasedSlot;
                 if(slot>=0) {
-                    local offset=(isWorld33(g) || isWorld43(g) || isWorld53(g))?world33OamOffset(g,slot):
+                    local offset=isWorld64(g)?world64OamOffset(g,slot):(isWorld33(g) || isWorld43(g) || isWorld53(g))?world33OamOffset(g,slot):
                         (isWorld52(g)?world21ShuffledOamOffset(g,0xd8+slot*8):world21OamOffset(g,slot));
                     if(oamCollecting) {
                         if(isWorld52(g) && texture in oamTextureCells) {
@@ -1555,6 +1555,7 @@ function renderGameScene(g) {
     if(isWorld42(g)) drawWorld42MovingBlock(g);
     if(isWorld43(g)) drawWorld43MovingBlock(g);
     if(isWorld53(g)) drawWorld53MovingBlock(g);
+    if(isWorld64(g)) drawWorld64MovingBlock(g);
     // Foreground star sprites cover the HUD background, like other OAM actors.
     if(usesGroundObjectRuntime(g)) drawPowerUps(g,false,true);
     // Lower OAM indexes win sprite-over-sprite priority on the PPU.  Draw
@@ -1597,6 +1598,8 @@ function renderGameScene(g) {
     if(isWorld42(g) && g.area=="underground") screenTexture(assets.world42.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWaterArea(g)) screenTexture(assets.world22.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld43(g)) screenTexture(assets.world43.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
+    if(isWorld64(g) && hudBeforeSprites && !("loadingHideHud" in g && g.loadingHideHud))
+        screenTexture(world64Assets.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(!hudBeforeSprites) drawHud(g);
     if("displayScanlineEnableDot" in g && g.displayScanlineEnableDot>0) {
         local dot=g.displayScanlineEnableDot;

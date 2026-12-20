@@ -1,0 +1,25 @@
+{
+  "schema": "world64-branch-matrix-v1",
+  "world": 6,
+  "stage": 4,
+  "area_pointer": "0x60",
+  "area_data_address": "0xa1af",
+  "enemy_data_address": "0x9d70",
+  "checkpoint_page": 0,
+  "secondary_hard_mode": 1,
+  "bonus_links": [],
+  "maze_loops": [],
+  "destination": [7, 1],
+  "routes": [
+    {
+      "id": "main",
+      "movie": "tests/parity/movies/world-6-4-main-complete.json",
+      "description": "Normal entrance (X=40) through SecondaryHardMode CastleArea1 and hammer-throwing Bowser to axe/bridge/retainer and 40 controlled movement frames in 7-1."
+    },
+    {
+      "id": "powerup",
+      "movie": "tests/parity/movies/world-6-4-powerup-complete.json",
+      "description": "Normal entrance (X=40) collecting Super Mushroom from Q-block at (col=30, row=4), finishing SecondaryHardMode CastleArea1 and hammer-throwing Bowser with powerup retained through 40 controlled movement frames in 7-1."
+    }
+  ]
+}
