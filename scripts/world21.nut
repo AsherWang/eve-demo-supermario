@@ -73,7 +73,7 @@ function initializeWorld21Checkpoint(g,page,entryCounter=null) {
     g.cameraX=page*256.0;g.displayCameraX=g.cameraX;
     resetPlayerForArea(g,page*256+40,176);g.player.grounded=true;
     g.player.movingDir=0;g.checkpointPage=page;
-    foreach(e in g.goombas) {
+    if(!isWorld51(g)) foreach(e in g.goombas) {
         local trigger=e.groupIndex>=0?e.groupCommandX:e.x;
         // The enemy stream skips commands left of ScreenRight, not just
         // those left of the camera, when loading a checkpoint.
@@ -320,6 +320,7 @@ function updateWorld21BonusReload(g) {
     else if(frame==21) g.vramBufferAddrCtrl=2;
     else if(frame>=9 && frame<=20) g.vramBufferAddrCtrl=6;
     else if(frame==22 && isWorld31(g) && g.area!="underground") g.vramBufferAddrCtrl=10;
+    else if(frame==22 && isWorld51(g) && g.area!="underground") g.vramBufferAddrCtrl=9;
 }
 
 function beginWorld21Block(g) {

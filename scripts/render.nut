@@ -243,6 +243,14 @@ function loadAssets() {
                 loadTexture("assets/items/hud-coin-4.png"),
                 loadTexture("assets/items/hud-coin-5.png")
             ],
+            hudCoinsBg = [
+                loadTexture("assets/items/hud-coin-bg-0-4x.png"),
+                loadTexture("assets/items/hud-coin-bg-1-4x.png"),
+                loadTexture("assets/items/hud-coin-bg-2-4x.png"),
+                loadTexture("assets/items/hud-coin-bg-3-4x.png"),
+                loadTexture("assets/items/hud-coin-bg-4-4x.png"),
+                loadTexture("assets/items/hud-coin-bg-5-4x.png")
+            ],
             hudCoinsUnderground = [
                 loadTexture("assets/items/hud-coin-underground-0.png"),
                 loadTexture("assets/items/hud-coin-underground-1.png"),
@@ -959,11 +967,11 @@ function drawEnemy(g, e) {
 function drawFlag(g) {
     renderOffsetY=g.displayBackgroundYOffset;
     for (local y = 48.0; y <= 176.0; y += 16.0)
-        worldTexture(g, (isWorld43(g)?assets.world43.metatiles[0x25]:isWorld31(g)?assets.world31.metatiles[0x25]:(isWorld32(g)?world32FlagpoleTexture(false):assets.scenery.flagShaft)), g.flagX, y, 16.0, 16.0);
+        worldTexture(g, (isWorld51(g)?assets.world51.metatiles[0x25]:isWorld43(g)?assets.world43.metatiles[0x25]:isWorld31(g)?assets.world31.metatiles[0x25]:(isWorld32(g)?world32FlagpoleTexture(false):assets.scenery.flagShaft)), g.flagX, y, 16.0, 16.0);
     // The flagpole-ball metatile stores its eight visible scanlines in the
     // lower half of a 16px canvas.  FlagpoleObject places that metatile at
     // row 2, so its visible outline starts at y=40.
-    worldTexture(g, (isWorld43(g)?assets.world43.metatiles[0x24]:isWorld31(g)?assets.world31.metatiles[0x24]:(isWorld32(g)?world32FlagpoleTexture(true):assets.scenery.flagBall)), g.flagX, 32.0, 16.0, 16.0);
+    worldTexture(g, (isWorld51(g)?assets.world51.metatiles[0x24]:isWorld43(g)?assets.world43.metatiles[0x24]:isWorld31(g)?assets.world31.metatiles[0x24]:(isWorld32(g)?world32FlagpoleTexture(true):assets.scenery.flagBall)), g.flagX, 32.0, 16.0, 16.0);
     renderOffsetY=0.0;
     // OAM Y is the scanline immediately above a sprite.  EnemyGfxHandler
     // writes the flag at g.flagY, and the PPU exposes its first pixel at +1.
@@ -978,12 +986,12 @@ function drawFlag(g) {
 }
 
 function drawFireworks(g) {
-    foreach (burst in ((isWorld22(g) || g.world==3 || isWorld43(g)) && "displayFireworks" in g?g.displayFireworks:g.fireworks)) {
+    foreach (burst in ((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g)) && "displayFireworks" in g?g.displayFireworks:g.fireworks)) {
         local frame = floor((24 - burst.frames) / 8).tointeger();
         if (frame < 0) frame = 0;
         if (frame > 2) frame = 2;
         worldTexture(g, assets.items.fireballExplosions[frame],
-                     burst.x-((isWorld22(g) || g.world==3 || isWorld43(g))?4:0), burst.y-((isWorld22(g) || g.world==3 || isWorld43(g))?3:0), 16.0, 16.0);
+                     burst.x-((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g))?4:0), burst.y-((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g))?3:0), 16.0, 16.0);
     }
 }
 
@@ -1225,7 +1233,7 @@ function drawHud(g) {
     local colorPhase = g.displayColorPhase;
     local hudCoinSet = isWorld22Water(g)?assets.world22.hudCoins:g.area == "underground" ?
         assets.items.hudCoinsUnderground :
-        (g.area == "castle" ? (isWorld54(g)?world54Assets.hudCoins:isWorld44(g)?world44Assets.hudCoins:isWorld34(g)?world34Assets.hudCoins:(isWorld24(g)?world24Assets.hudCoins:world14Assets.hudCoins)) : assets.items.hudCoins);
+        (g.area == "castle" ? (isWorld54(g)?world54Assets.hudCoins:isWorld44(g)?world44Assets.hudCoins:isWorld34(g)?world34Assets.hudCoins:(isWorld24(g)?world24Assets.hudCoins:world14Assets.hudCoins)) : (g.displayBackgroundYOffset > 0.0 ? assets.items.hudCoinsBg : assets.items.hudCoins));
     screenTexture(g.state=="gameOverScreen"?
         assets.items.hudCoinLives:hudCoinSet[colorPhase],
         88.0, 24.0, 8.0, 8.0);
@@ -1248,7 +1256,7 @@ function drawHud(g) {
         screenRect(0.0, 0.0, LOGICAL_WIDTH, LOGICAL_HEIGHT, 0.0, 0.0, 0.0);
         drawHudGlyphs([0x10, 0x0A, 0x16, 0x0E, 0x24,
                        0x18, 0x1F, 0x0E, 0x1B], 92.0, 112.0);
-    } else if (g.state == "levelComplete" && g.level != 3 && !isWorld22(g) && !isWorld31(g) && !isWorld32(g) && !isWorld41(g) && !isWorld42(g)) {
+    } else if (g.state == "levelComplete" && g.level != 3 && !isWorld22(g) && !isWorld31(g) && !isWorld32(g) && !isWorld41(g) && !isWorld42(g) && !isWorld51(g)) {
         drawHudGlyphs([0x20, 0x18, 0x1B, 0x15, 0x0D], 88.0, 96.0);
         drawHudGlyphs([g.world, 0x28, g.level], 112.0, 112.0);
     } else if (g.state == "warpComplete") {
@@ -1306,7 +1314,7 @@ function areaTransitionOverlay(g) {
 }
 
 function renderGame(g) {
-    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld33(g) || isWorld43(g)) && g.area=="main" && g.state=="playing" || isWorld22Water(g) || isWorld42(g) && g.state=="playing" || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld54(g) && (g.state=="playing" || g.state=="world54Axe" || g.state=="world54VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
+    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld33(g) || isWorld43(g)) && g.area=="main" && (g.state=="playing" || g.state=="areaExitEntrance") || isWorld22Water(g) || isWorld42(g) && g.state=="playing" || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld54(g) && (g.state=="playing" || g.state=="world54Axe" || g.state=="world54VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
         try {
             oamEntries={};oamEntries[0] <- {y=25}; // fixed HUD sprite zero
             oamCollecting=true;
@@ -1439,7 +1447,7 @@ function renderGameScene(g) {
         return;
     }
     if (g.state == "nextStageLoad" && g.stageLoadFrames < 165) {
-        if((isWorld42(g) || isWorld43(g)) && g.stageLoadFrames>=162) {
+        if((isWorld42(g) || isWorld43(g) || isWorld52(g)) && g.stageLoadFrames>=162) {
             screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;
         }
         // Castle-to-daylight loading first blanks with the old black palette;
@@ -1560,10 +1568,14 @@ function renderGameScene(g) {
     if(isWorld22Water(g)) drawWorld22Enemies(g);
     if(isWorld23(g)) drawWorld23Actors(g);
     if (!playerBehindBackground && !playerHidden) drawPlayer(g);
-    if(usesGroundObjectRuntime(g) && g.area!="underground")
+    if(usesGroundObjectRuntime(g) && g.area!="underground" && g.displayBackgroundYOffset==0.0)
         screenTexture(assets.world21.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld42(g) && g.area=="underground") screenTexture(assets.world42.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld22Water(g)) screenTexture(assets.world22.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld43(g)) screenTexture(assets.world43.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(!hudBeforeSprites) drawHud(g);
+    if("displayScanlineEnableDot" in g && g.displayScanlineEnableDot>0) {
+        local dot=g.displayScanlineEnableDot;
+        screenRect(dot.tofloat(),1.0,(8-(dot&7)).tofloat(),1.0,1.0,254.0/255.0,1.0);
+    }
 }

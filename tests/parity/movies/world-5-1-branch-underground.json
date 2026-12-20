@@ -1,0 +1,574 @@
+{
+  "schema": "smb-parity-movie-v1",
+  "name": "world-5-1-branch-underground",
+  "level_id": "5-1",
+  "world": 5,
+  "level": 1,
+  "frames": 1485,
+  "branch_target": "underground",
+  "description": "Normal World 5-1 entrance -> col 156 row 7 pipe -> 0x42 underground room traversal -> side-pipe exit to main page 10 -> 40 0x82 frames.",
+  "reference_bootstrap": {
+    "frames": 800,
+    "inputs": [
+      {
+        "start": 40,
+        "end": 46,
+        "buttons": [
+          "start"
+        ]
+      }
+    ]
+  },
+  "inputs": [
+    {
+      "start": 1,
+      "end": 56,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 57,
+      "end": 80,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 81,
+      "end": 112,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 113,
+      "end": 128,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 129,
+      "end": 136,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 137,
+      "end": 144,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 145,
+      "end": 160,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 161,
+      "end": 168,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 169,
+      "end": 176,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 177,
+      "end": 200,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 201,
+      "end": 208,
+      "buttons": [
+        "b"
+      ]
+    },
+    {
+      "start": 209,
+      "end": 216,
+      "buttons": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "start": 217,
+      "end": 248,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 249,
+      "end": 256,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 257,
+      "end": 264,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 265,
+      "end": 280,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 281,
+      "end": 332,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 333,
+      "end": 348,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 349,
+      "end": 364,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 365,
+      "end": 396,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 397,
+      "end": 404,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 405,
+      "end": 428,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 429,
+      "end": 452,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 453,
+      "end": 468,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 469,
+      "end": 476,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 477,
+      "end": 508,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 509,
+      "end": 548,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 549,
+      "end": 572,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 573,
+      "end": 596,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 597,
+      "end": 628,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 629,
+      "end": 636,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 637,
+      "end": 652,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 653,
+      "end": 660,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 661,
+      "end": 676,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 677,
+      "end": 724,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 725,
+      "end": 740,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 741,
+      "end": 764,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 765,
+      "end": 780,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 781,
+      "end": 812,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 813,
+      "end": 828,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 829,
+      "end": 852,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 853,
+      "end": 860,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 861,
+      "end": 876,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 877,
+      "end": 900,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 901,
+      "end": 908,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 909,
+      "end": 916,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 917,
+      "end": 932,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 933,
+      "end": 940,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 941,
+      "end": 980,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 981,
+      "end": 988,
+      "buttons": [
+        "a",
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 989,
+      "end": 989,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 990,
+      "end": 1005,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1006,
+      "end": 1013,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1014,
+      "end": 1017,
+      "buttons": [
+        "a",
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 1018,
+      "end": 1025,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1026,
+      "end": 1029,
+      "buttons": [
+        "a",
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 1030,
+      "end": 1033,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1034,
+      "end": 1037,
+      "buttons": [
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 1038,
+      "end": 1041,
+      "buttons": [
+        "a",
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 1042,
+      "end": 1049,
+      "buttons": [
+        "b",
+        "left"
+      ]
+    },
+    {
+      "start": 1050,
+      "end": 1057,
+      "buttons": [
+        "a",
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1058,
+      "end": 1077,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1078,
+      "end": 1080,
+      "buttons": [
+        "down"
+      ]
+    },
+    {
+      "start": 1172,
+      "end": 1270,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    },
+    {
+      "start": 1445,
+      "end": 1484,
+      "buttons": [
+        "b",
+        "right"
+      ]
+    }
+  ]
+}

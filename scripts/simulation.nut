@@ -3086,7 +3086,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
         // (downward) Y speed.  The US ROM trace therefore reloads $04 while
         // FlagpoleSlide forces down input. ProcessPlayerAction advances
         // AnimCtrl over the exclusive upper bound $02.
-        p.playerAnimTimerSet = (isWorld31(g) || isWorld52(g) || isWorld32(g) || isWorld42(g) || isWorld43(g) || isWorld53(g))?world32FlagAnimationTimer(g):4;
+        p.playerAnimTimerSet = (isWorld31(g) || isWorld51(g) || isWorld52(g) || isWorld32(g) || isWorld42(g) || isWorld43(g) || isWorld53(g))?world32FlagAnimationTimer(g):4;
         if (p.nesYSpeed == 0) {
             p.animationFrame = -5;
             p.playerAnimCtrl = 0;
@@ -3469,14 +3469,14 @@ function preparePlayerPresentation(g) {
 }
 
 function simulateFixed(g, dt) {
-    if(isWorld51(g) && "cannons" in g) hammerBrosAdvanceRandom(g.cannons.random);
+    if(isWorld51(g) && "cannons" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.cannons.random);
     if(isWarpDestinationEntry(g) && "warpEntryRandom" in g) hammerBrosAdvanceRandom(g.warpEntryRandom);
     if(isWorld52(g) && "world52Random" in g) hammerBrosAdvanceRandom(g.world52Random);
     if(isWorld31(g) && "world31Random" in g) hammerBrosAdvanceRandom(g.world31Random);
     // NMI's LFSR continues through pipes, TimerControl and loading screens.
     if(isWorld41(g)) hammerBrosAdvanceRandom(world41SharedRandom(g));
     if(isWorld53(g)) advanceWorld53Random(g);
-    if(isWorld22(g) || g.world==3 || isWorld43(g)) {
+    if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g)) {
         g.displayFireworks <- [];foreach(burst in g.fireworks) g.displayFireworks.append(clone burst);
     }
     g.simTime += dt;
@@ -3545,8 +3545,11 @@ function simulateFixed(g, dt) {
     if(usesGroundObjectRuntime(g) && !secondaryBufferWasSelected && "backgroundErasePending" in g.bump)
         g.bump.backgroundErasePending=false;
     g.displayBackgroundYOffset = 0.0;
-    if(g.level==3 && !secondaryBufferWasSelected && g.vramPrimaryBytes>=64)
+    g.displayScanlineEnableDot <- 0;
+    if((g.level==3 || isWorld51(g)) && !secondaryBufferWasSelected && g.vramPrimaryBytes>=64) {
         g.displayBackgroundYOffset=1.0;
+        if(g.vramPrimaryBytes>=67) g.displayScanlineEnableDot <- 76;
+    }
     if(!secondaryBufferWasSelected) g.vramPrimaryBytes=0;
     local scoreBeforeVram=g.score,timeBeforeVram=g.time,coinsBeforeVram=g.coins;
     g.vramBufferAddrCtrl = 0;
@@ -3704,6 +3707,7 @@ function simulateFixed(g, dt) {
         updateWorld21SkyEntrance(g);updateWorld21Actors(g);
     } else if (g.state == "areaReload") {
         updateAreaReload(g);
+        if(isWorld51(g) && g.state=="areaExitEntrance") updateGoombas(g, dt);
     } else if (g.state == "areaEntrance") {
         updateAreaEntrance(g);
         if(usesGroundObjectRuntime(g)) updateWorld21Actors(g);
@@ -3712,7 +3716,7 @@ function simulateFixed(g, dt) {
         // Normal enemy processing resumes on the second pipe-exit entrance
         // frame.  The World 1-1 group therefore allocates at parity frame 765
         // and has already walked for 166 frames when Mario stomps it.
-        if (g.areaEntranceFrames >= 2) updateGoombas(g, dt);
+        if (g.areaEntranceFrames >= 2 || isWorld51(g)) updateGoombas(g, dt);
         if(usesGroundObjectRuntime(g)) updateWorld21Actors(g);
     } else if (g.state == "deathReload") {
         updateDeathReload(g);
@@ -3724,7 +3728,8 @@ function simulateFixed(g, dt) {
     }
     if(isCannonArea(g) && (animationState=="playing" || animationState=="pipeDown" ||
        animationState=="pipeSide" || animationState=="pipeUp" || animationState=="endLevel" ||
-       animationState=="flagSlide" || animationState=="autoWalk" || animationState=="areaExitEntrance"))
+       animationState=="flagSlide" || animationState=="autoWalk" || animationState=="areaExitEntrance" ||
+       g.state=="areaExitEntrance"))
         processCannons(g);
     // Entrance handlers may select normal control during this same frame.
     // RunGameTimer therefore observes the expired control slot immediately,
@@ -3824,7 +3829,7 @@ function simulateFixed(g, dt) {
     g.preparedFlagScoreY = g.flagScoreY;
     // ColorRotation reads FrameCounter before the common end-of-frame
     // increment.  Area initialization/lives display skip the routine.
-    if(g.level==3) {
+    if(g.level==3 || isWorld51(g)) {
         if(g.score!=scoreBeforeVram) g.vramPrimaryBytes+=9;
         // Coin digits add a separate two-byte HUD payload plus three-byte
         // header. Scale rope writes stop once the primary buffer reaches $20.
@@ -3833,8 +3838,8 @@ function simulateFixed(g, dt) {
     }
     if (ranGameEngine && !(usesGroundObjectRuntime(g) && g.state=="areaReload" && g.areaReloadFrames==0) &&
         ((g.nesFrameCounter+(hasPipeAreaTasks(g)?1:0)) & 0x07) == 0 &&
-        (g.level!=3 || g.vramPrimaryBytes<0x31)) {
-        if(g.level==3) g.vramPrimaryBytes+=7;
+        (!(g.level==3 || isWorld51(g)) || g.vramPrimaryBytes<0x31)) {
+        if(g.level==3 || isWorld51(g)) g.vramPrimaryBytes+=7;
         g.pendingColorPhase = g.colorRotateOffset;
         g.colorPhasePending = true;
         g.colorRotateOffset += 1;

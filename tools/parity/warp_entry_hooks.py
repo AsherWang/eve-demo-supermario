@@ -21,10 +21,12 @@ def apply(folder):
     replace(root/'scripts/level_data.nut','LEVEL_DATA <- [','LEVEL_DATA <- [\n'+registrations)
     replace(root/'scripts/render.nut','function drawBackground(g) {',
         'function drawBackground(g) {\n    if(isWarpDestinationEntry(g)) {drawWarpDestinationBackground(g);return;}')
-    replace(root/'scripts/render.nut','local texture=isWorld42(g)?world42TileTexture',
-        'local texture=isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,tile):isWorld42(g)?world42TileTexture')
-    replace(root/'scripts/render.nut','local original=isWorld42(g)?world42TileTexture',
-        'local original=isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,g.bump.tile):isWorld42(g)?world42TileTexture')
+    if 'isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,tile)' not in (root/'scripts/render.nut').read_text(encoding='utf-8'):
+        replace(root/'scripts/render.nut','local texture=isWorld42(g)?world42TileTexture',
+            'local texture=isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,tile):isWorld42(g)?world42TileTexture')
+    if 'isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,g.bump.tile)' not in (root/'scripts/render.nut').read_text(encoding='utf-8'):
+        replace(root/'scripts/render.nut','local original=isWorld42(g)?world42TileTexture',
+            'local original=isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,g.bump.tile):isWorld42(g)?world42TileTexture')
     replace(root/'scripts/render.nut','function drawEnemy(g, e) {',
         'function drawEnemy(g, e) {\n    if(isWarpEntryBeetle(e)) {drawWarpEntryBeetle(g,e);return;}')
     replace(root/'scripts/render.nut','(isWorld41(g) || isWorld51(g)) && "loadingWorldTransition"',

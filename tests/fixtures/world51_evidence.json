@@ -1,0 +1,139 @@
+{
+  "schema": "world51-whole-route-evidence-v1",
+  "whole_level_accepted": true,
+  "routes": {
+    "main": {
+      "passed": true,
+      "frames": 2247,
+      "movie_sha256": "d774dcbb9317ff1ef539f15b0b605392464909c1e5e4fa87b9ad2ebca29d5a37",
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world51-9223c524\\local-parity\\ma1",
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "frozen_manifest_sha256": "c04a83ded280d9fcb03a6c96cb11cae8ee006d17409e2d3f51d03257424f856e",
+      "report_sha256": {
+        "apu-report.json": "80ab0ecfe3c12c1d0058ef3f4cca018c2ea93a0d76e82418d9cbc4859c5bc8ad",
+        "artifact-report.json": "5a9c2c0cddc50f3cd4ce7a80bfcca43dbc9b66e81ebeb8b334d276d9751a0f03",
+        "audio-report.json": "119dc037ca8d8d1d70fa4bb26221e266ddcee8b5b29ebc3fe866b99bc3c8ef86",
+        "event-report.json": "2d98f265c078af4f6570cbfbac312bb79d13321b0c7cb275b9482d8c09ffc9ab",
+        "report.json": "dabb17384af127268751c8f9273a9853e61b8c54320594f08b3224057e315fc7",
+        "state-report.json": "4129dc7becefcf114aa915e3cd33373f6be2f04c3435891268f448b5f0655f84",
+        "summary.json": "da750b021f1a1ef805659f0e2ca9a44498511311da5fe1c12f0bc3439f5ac391"
+      },
+      "route": {
+        "schema": "world51-main-route-v1",
+        "movie_sha256": "d774dcbb9317ff1ef539f15b0b605392464909c1e5e4fa87b9ad2ebca29d5a37",
+        "frames": 2247,
+        "passed": true,
+        "traces": {
+          "reference": {
+            "passed": true,
+            "flag_frame": 1315,
+            "restored_control_frame": 2206,
+            "post_control_frames": 40,
+            "post_control_displacement": 45,
+            "death_or_life_loss_frames": []
+          },
+          "actual": {
+            "passed": true,
+            "flag_frame": 1315,
+            "restored_control_frame": 2206,
+            "post_control_frames": 40,
+            "post_control_displacement": 45,
+            "death_or_life_loss_frames": []
+          }
+        },
+        "strict_six_gates_claimed": false
+      }
+    },
+    "underground": {
+      "passed": true,
+      "frames": 1485,
+      "movie_sha256": "5b3d2ca816c804c1ac03b4e27140c1864df38995e5c508241c338fc75b61bce6",
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world51-9223c524\\local-parity\\ua1",
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "frozen_manifest_sha256": "c04a83ded280d9fcb03a6c96cb11cae8ee006d17409e2d3f51d03257424f856e",
+      "report_sha256": {
+        "apu-report.json": "c8dc1ec8728b2572b080fba75b77591d16704cf36749d191aaa81cab31dcfb37",
+        "artifact-report.json": "bc947d8ab7c82fb9486ec9ceb9d81008438a6252eb00b692cc93290d052fbc78",
+        "audio-report.json": "9ed281a5ec27df80e353674bbbf8ac664858debedf4010ad54b93cfecfa5bb49",
+        "event-report.json": "5bca974a3b48a1beed65b6b05376adbeddcb9878ddbe588fcb3bc87e031e92ed",
+        "report.json": "58071cadbfff7d9f3f6888c49fa7d5f157278feaa52d796a1942b57d44f352b2",
+        "state-report.json": "4a515d125be86bcaa92e58eefb8310154c79ca5edfef59b471be73bdf880f420",
+        "summary.json": "219d9202a5c9369ba9a751a0869a98435c1e77078ff0c8f7fa04b6e8e0825318"
+      },
+      "route": {
+        "traversed": true,
+        "maximum_branch_x": 2256,
+        "frames": 1485,
+        "branch": "underground",
+        "entered_control": 1171,
+        "returned_control": 1444,
+        "first_death": null,
+        "final": {
+          "frame": 1484,
+          "area_data": 43069,
+          "engine": 8,
+          "task": 3,
+          "lives": 3,
+          "x": 2661,
+          "world": 5,
+          "level": 1
+        },
+        "passed": true,
+        "scope": "Original controller-only roundtrip; separate from six comparison gates",
+        "post_return_frames": 40,
+        "post_return_displacement": 45,
+        "actual_roundtrip_passed": true
+      }
+    }
+  }
+}
