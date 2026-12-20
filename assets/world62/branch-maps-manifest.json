@@ -1,0 +1,62 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "parser_cpu_address": "0x88ae",
+  "captures": [
+    {
+      "name": "ug1",
+      "area_pointer": 194,
+      "area_data_address": "0xad7b",
+      "width": 24,
+      "height": 13,
+      "entrance_page": 8,
+      "observed_columns": 24,
+      "cloud_override": 0,
+      "columns_sha256": "ad20f8bdb479e7602fcb6123cdd85f5bf391dbde213406a291db6dc2e4fd0ba0",
+      "stdout_sha256": "c961cc3835e57f1b8360819807f970d5b031dbce17ad51c4f23e50472c477f92",
+      "script_sha256": "041b838fe6beb6f2e99d2ae33636b960214969a270065a1540c6464286aec16c"
+    },
+    {
+      "name": "ug2",
+      "area_pointer": 66,
+      "area_data_address": "0xad7b",
+      "width": 24,
+      "height": 13,
+      "entrance_page": 6,
+      "observed_columns": 24,
+      "cloud_override": 0,
+      "columns_sha256": "18a8fc4a3ac319daa863ad24b67d8d70a55249c55e218b3abbf57563a8bbb068",
+      "stdout_sha256": "953b909a05903234bb53e98f142c7555014e98779c1ec0d301b545a0b809d1e5",
+      "script_sha256": "17cc62549fc2419335f5eac1dc11db82cfed582e2b1f83dcdb7dca2bd393139e"
+    },
+    {
+      "name": "water",
+      "area_pointer": 0,
+      "area_data_address": "0xae08",
+      "width": 72,
+      "height": 13,
+      "entrance_page": 0,
+      "observed_columns": 72,
+      "cloud_override": 0,
+      "columns_sha256": "95da830363599c570ef089a60f3ebea70b057731578c2277ff3ddee95da4e7d9",
+      "stdout_sha256": "216cc1671820740e2b76fcd5cafa77a2075ce59a395197af6a632f99c3a026a8",
+      "script_sha256": "21c8687218854e2e0b9432c41d3b2c2ed4074332eaab73a244bfce91a43f35b9"
+    },
+    {
+      "name": "sky",
+      "area_pointer": 180,
+      "area_data_address": "0xabd9",
+      "width": 102,
+      "height": 13,
+      "entrance_page": 0,
+      "observed_columns": 102,
+      "cloud_override": 1,
+      "columns_sha256": "e42f5aca3d9df74d4bf2ca21944d92e818758ee52b9f936ed4266e117c0cbbcd",
+      "stdout_sha256": "d2dab76a87a905f99a8de82525f9d0b2220045c5e44af8923d969c3e2e9288dc",
+      "script_sha256": "3ea4b5a400f4f7a594e66f6604e500de0c3db477acacb1682def682ea83b1023"
+    }
+  ],
+  "fixture_player_above_terrain": true,
+  "fixture_collision_disabled": true,
+  "fixture_enemy_contact_immunity": true,
+  "output_sha256": "67f1e66ba2079e2f5f60c199aeae485fd303c761a55ad2d97b12070d8f4fc13a"
+}

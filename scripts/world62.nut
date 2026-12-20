@@ -1,6 +1,7 @@
 // World 6-2 main course (night ground) and ROM-derived bonus topology.
 dofile("scripts/generated/world62_data.nut");
 dofile("scripts/generated/world62_map.nut");
+dofile("scripts/generated/world62_branch_maps.nut");
 
 function isWorld62(g) { return g.world == 6 && g.level == 2; }
 
@@ -17,7 +18,16 @@ function world62LevelDescriptor() {
         time = 400,
         groundObjectRuntime = true,
         areaPointer = 0x23,
-        checkpoint = { cameraThreshold = 1536, page = 6 }
+        checkpoint = { cameraThreshold = 1536, page = 6 },
+        skyMetatiles = ROM_WORLD_6_2_SKY_METATILES,
+        skyBlocks = ROM_WORLD_6_2_SKY_BLOCKS,
+        skyReturnPage = 10,
+        skyScrollLockColumn = 68,
+        bonusPipes = [
+            { name = "ug1", column = 19, row = 9, target = "underground", entryPage = 8, returnPage = 2, metatiles = ROM_WORLD_6_2_UG1_METATILES, blocks = ROM_WORLD_6_2_UG1_BLOCKS },
+            { name = "water", column = 56, row = 8, target = "water", entryPage = 0, returnPage = 7 },
+            { name = "ug2", column = 153, row = 10, target = "underground", entryPage = 6, returnPage = 11, metatiles = ROM_WORLD_6_2_UG2_METATILES, blocks = ROM_WORLD_6_2_UG2_BLOCKS }
+        ]
     };
 }
 
@@ -27,10 +37,12 @@ function loadWorld62Assets() {
     loadBuzzyBeetleAssets();
     if ("world62" in assets) return;
     local metatiles = {};
-    foreach (column in ROM_WORLD_6_2_METATILES) {
-        foreach (meta in column) {
-            if (meta != 0 && !(meta in metatiles))
-                metatiles[meta] <- loadTexture("assets/world62/metatile-" + meta + ".png");
+    foreach (map in [ROM_WORLD_6_2_METATILES, ROM_WORLD_6_2_SKY_METATILES]) {
+        foreach (column in map) {
+            foreach (meta in column) {
+                if (meta != 0 && !(meta in metatiles))
+                    metatiles[meta] <- loadTexture("assets/world62/metatile-" + meta + ".png");
+            }
         }
     }
     assets.world62 <- { metatiles = metatiles };
@@ -124,6 +136,19 @@ function startWorld62(g) {
 
 function world62TileTexture(g, tx, ty, tile) {
     if (ty < 2 || ty >= 15 || tx < 0 || tx >= g.areaWidth) return null;
+    if (g.area == "sky") {
+        local meta = ROM_WORLD_6_2_SKY_METATILES[tx][ty - 2];
+        if (meta == 0 || meta == 0xc2) return null;
+        return meta in assets.world62.metatiles ? assets.world62.metatiles[meta] : null;
+    }
+    if (g.area == "underground") {
+        local branch = g.world62.activeBranch;
+        local localX = tx - branch.entryPage * 16;
+        if (localX < 0 || localX >= 16) return null;
+        local meta = branch.metatiles[localX][ty - 2];
+        if (meta == 0 || meta == 0xc2) return null;
+        return world21UndergroundTexture(g, meta);
+    }
     local meta = ROM_WORLD_6_2_METATILES[tx][ty - 2];
     if (meta == 0 || meta == 0x24 || meta == 0x25 || meta == 0x5f || meta == 0x60 || meta == 0xc2)
         return tile == TILE_USED ? assets.tiles.used : null;
@@ -231,3 +256,5 @@ function world62EnemyPass(g, camera) {
         }
     }
 }
+
+dofile("scripts/world62_transition.nut");

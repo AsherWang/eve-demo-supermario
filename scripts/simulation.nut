@@ -158,6 +158,7 @@ function restoreMainArea(g) {
 }
 
 function tryStartAreaTransition(g) {
+    if(isWorld62(g)) return tryWorld62BonusPipe(g);
     if(isWorld52(g)) return tryWorld52BonusPipe(g);
     if(isWorld42(g)) return tryWorld42Pipe(g);
     if(usesGroundObjectRuntime(g)) return tryWorld21BonusPipe(g);
@@ -244,6 +245,7 @@ function updateAreaTransition(g, dt) {
 }
 
 function updateAreaReload(g) {
+    if(isWorld62(g)) {updateWorld62BonusReload(g);return;}
     if(isWorld52(g)) {updateWorld52BonusReload(g);return;}
     if(usesGroundObjectRuntime(g)) {updateWorld21BonusReload(g);return;}
     g.areaReloadFrames += 1;
@@ -3501,6 +3503,7 @@ function preparePlayerPresentation(g) {
 function simulateFixed(g, dt) {
     if(isWorld51(g) && "cannons" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.cannons.random);
     if(isWarpDestinationEntry(g) && "warpEntryRandom" in g) hammerBrosAdvanceRandom(g.warpEntryRandom);
+    if(isWorld62(g) && "world62Random" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.world62Random);
     if(isWorld52(g) && "world52Random" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.world52Random);
     if(isWorld31(g) && "world31Random" in g) hammerBrosAdvanceRandom(g.world31Random);
     // NMI's LFSR continues through pipes, TimerControl and loading screens.

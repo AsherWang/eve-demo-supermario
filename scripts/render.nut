@@ -1311,6 +1311,15 @@ function drawIntermediateLives(g) {
 // staged area spawn leaks onto the screen as a one-frame teleport.
 function areaTransitionOverlay(g) {
     if (g.state == "areaReload") {
+        if(isWorld62(g)) {
+            if(g.areaReloadTarget=="water") {
+                if(g.areaReloadFrames>=22 && g.areaReloadFrames<=25) return "sky";
+                return "black";
+            }
+            if(g.area=="water" && g.areaReloadTarget=="main" && g.areaReloadFrames<=3) return "sky";
+            if(g.areaReloadFrames<=25) return "black";
+            return null;
+        }
         if(usesGroundObjectRuntime(g) && g.areaReloadTarget=="main" &&
             (g.area=="sky" || world21ReturningFromSky(g) || isWorld52(g)) &&
             g.areaReloadFrames<=3) return isWorld31(g)?"black":"sky";
