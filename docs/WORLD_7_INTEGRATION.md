@@ -20,7 +20,7 @@
 
 ## 关卡拓扑与核心机制
 
-- **7-1**（区域 `0x22` / `0xab80`，中点页 6，1 条奖励支线）：接入 `SecondaryHardMode=1` Bullet Bill 大炮、Hammer Bros. 与第 93 列管道进入地下奖励房（`0xad7b` 第 0 页→主区第 7 页 `x=1848`），通关衔接 7-2 管道开场与水下真实控制尾；同时将 `isWarpDestinationEntry` 收窄至仅 `8-1`（`g.world==8 && g.level==1 && !isWorld42(g)`），并通过 `world-6-4-main-complete`（1,847 帧）与 `world-4-2-warp-7`（2,879 帧）向后兼容验证。
+- **7-1**（区域 `0x33` / `0xab80`，中点页 6，1 条奖励支线）：接入 `SecondaryHardMode=1` Bullet Bill 大炮、Hammer Bros. 与第 93 列管道进入地下奖励房（`0xad7b` 第 0 页→主区第 7 页 `x=1848`），通关衔接 7-2 管道开场与水下真实控制尾；同时将 `isWarpDestinationEntry` 收窄至仅 `8-1`（`g.world==8 && g.level==1 && !isWorld42(g)`），并通过 `world-6-4-main-complete`（1,847 帧）与 `world-4-2-warp-7`（2,879 帧）向后兼容验证。
 - **7-2**（入口 `0x29` / `0xa834` → 水下 `0x01` / `0xae47` → 出口 `0x25` / `0xa690`，中点页 5，无可选奖励支线）：共享水下拓扑与 `SecondaryHardMode=1` 鱿鱼/红鱼群参数，顺利出水触旗衔接 7-3 控制尾，并保持 `world-2-2-strict-clear`（3,800 帧）零回归。
 - **7-3**（区域 `0x27` / `0xa74a`，中点页 7，无奖励支线）：桥梁飞鱼关卡，`SecondaryHardMode=1` 飞鱼/绿红乌龟与 `(102,3)` 超级蘑菇变大并保留至 7-4 城堡控制尾，同时保持 `world-2-3-strict-clear`（2,132 帧）零回归。
 - **7-4**（区域 `0x64` / `0xa371` CastleArea5，中点页 0，无奖励支线）：三步双迷宫城堡（Maze 1 下→中→上、Maze 2 上→中→上），接入原版 `MultiLoopPassCntr`/`MultiLoopCorrectCntr` 回环重置、下落平台 `0x29`、Podoboo `0x0c`、火棒 `0x1b`、环境火焰 `0x15`、World 7 抛锤库巴、斧头断桥、侍从救援与 8-1 入口控制尾；四条路线覆盖正确通关、Maze 1 回环恢复、Maze 2 回环恢复及连续双回环重置恢复。

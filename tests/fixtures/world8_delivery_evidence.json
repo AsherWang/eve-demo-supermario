@@ -1,0 +1,52 @@
+{
+  "schema": "world8-delivery-evidence-v1",
+  "date": "2026-12-21",
+  "build": {
+    "version": "0.0.7",
+    "source_commit": "ee30977e7ffd150a07f82c8057394d953603e5df",
+    "start_world": 8,
+    "start_level": 1,
+    "strict_world8_routes": 9,
+    "strict_world8_frames": 28701,
+    "scope": "World 8 routes accepted through Final Princess Peach Ending (OperMode=2/task=4, WorldEndTimer=0)"
+  },
+  "exe": "dist/super-mario-world8-20261221-win64/SuperMario.exe",
+  "archive": {
+    "archive": "dist/super-mario-world8-20261221-win64.zip",
+    "files": 6835,
+    "bytes": 106665486,
+    "sha256": "b42862d10f7c2d3b6eee42aafaa4977063f388fe46d322aee54faabc6870d80b",
+    "exe_sha256": "c466f2cf2473cbdae4899290be210a9646282fb46ac67d1c3057ef11946c2e61"
+  },
+  "startup": {
+    "passed": true,
+    "visible_before_present": false,
+    "first_present_ms": 3359,
+    "visible_ms": 3390,
+    "error_dialog": false,
+    "window_title": "Super Mario Bros. - EVEngine",
+    "small_icon": true,
+    "large_icon": true,
+    "exe_icon_count": 1,
+    "close_exit_code": 0
+  },
+  "validation": {
+    "strict_routes": 9,
+    "strict_frames": 28701,
+    "formal_complete_levels": 27,
+    "formal_total_levels": 32,
+    "python_tests_run": 151,
+    "python_tests_skipped": 2,
+    "python_suite_passed": true,
+    "native_audio_ctest_passed": true,
+    "world8_lifecycle_passed": true,
+    "unified_main_cross_stage_routes_passed": 9,
+    "prior_world_baselines_passed": [
+      "world-7-4-correct-clear",
+      "world-4-2-warp-8",
+      "world-7-1-main-complete"
+    ],
+    "continuous_gameplay_frames": 11458,
+    "continuous_gameplay_passed": true
+  }
+}

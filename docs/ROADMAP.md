@@ -4,11 +4,17 @@
 
 ## 当前状态（2026-12-21）
 
+**第八大关 8-1～8-4 主线、地下奖励支线、变大路线、水下子区域、错管/回环恢复路线及碧琪公主最终通关结局已完成严格整关验收。** 共 9 条固定输入路线、28,701 帧，文件完整性、逐像素零容差画面、状态、事件、有序 APU 写入、音频六项门禁全部通过；统一 `main` 合并后全部 9 条路线与旧关基线 `world-7-4-correct-clear`、`world-4-2-warp-8`、`world-7-1-main-complete` 交叉验证零回归（12/12）。完整证据见 [World 8 集成记录](WORLD_8_INTEGRATION.md) 和 `tests/fixtures/world8*_evidence.json`。
+
+正式清单更新为 **27/32（2-2～8-4）**。第八大关连续固定输入回放 11,458 帧无死亡通关 8-1～8-4 并到达碧琪公主最终结局（`OperMode=2/task=4`、`WorldEndTimer=0`，`tests/fixtures/world8_campaign_gameplay_evidence.json`）；四关起点/越过第 6 页与第 10 页死亡复活 12 种情况（`tools/regression/world8_lifecycle.nut`，验证原版无中途检查点 `[0, 0, 0, 0]`）与全量 151 项 Python 单元测试（2 项跳过）通过。版本保持 0.0.7，本次交付第八大关 Windows 包（`dist/super-mario-world8-20261221-win64/SuperMario.exe` 与 `.zip`），交付证据见 `tests/fixtures/world8_delivery_evidence.json`。
+
+后续仅余补齐 1-1～2-1 五关的严格整关证据，并建立从 1-1 新游戏至 8-4 碧琪公主最终通关的全程连续回放。
+
+## 历史状态（2026-12-21 — World 7）
+
 **第七大关 7-1～7-4 主线及全部奖励/变大/双迷宫回环恢复路线已完成严格整关验收。** 共 9 条固定输入路线、24,469 帧，文件完整性、逐像素零容差画面、状态、事件、有序 APU 写入、音频六项门禁全部通过；统一 `main` 合并后全部 9 条路线与旧关基线 `world-6-4-main-complete`、`world-4-2-warp-7`、`world-2-2-strict-clear`、`world-2-3-strict-clear` 交叉验证零回归（13/13）。完整证据见 [World 7 集成记录](WORLD_7_INTEGRATION.md) 和 `tests/fixtures/world7*_evidence.json`。
 
-正式清单更新为 **23/32（2-2～7-4）**。第七大关连续固定输入回放 9,995 帧无死亡进入 8-1 并恢复操作（`tests/fixtures/world7_campaign_gameplay_evidence.json`）；四关起点及中点死亡复活 8 种情况（`tools/regression/world7_lifecycle.nut`，原版中点页 `[6, 5, 7, 0]`）与全量 149 项 Python 单元测试（2 项跳过）通过。版本保持 0.0.7，本次交付第七大关 Windows 包（`dist/super-mario-world7-20261221-win64/SuperMario.exe` 与 `.zip`），交付证据见 `tests/fixtures/world7_delivery_evidence.json`。
-
-后续依次补齐 1-1～2-1 严格整关证据，并推进 8-1～8-4。现有 8-1 入口实现只验证 7-4/4-2 出口，不算第八大关整关完成。
+正式清单更新为 **23/32（2-2～7-4）**。第七大关连续固定输入回放 9,995 帧无死亡进入 8-1 并恢复操作（`tests/fixtures/world7_campaign_gameplay_evidence.json`）；四关起点及中点死亡复活 8 种情况（`tools/regression/world7_lifecycle.nut`，原版中点页 `[6, 5, 7, 0]`）与全量 149 项 Python 单元测试（2 项跳过）通过。版本保持 0.0.7，交付第七大关 Windows 包（`dist/super-mario-world7-20261221-win64/SuperMario.exe` 与 `.zip`），交付证据见 `tests/fixtures/world7_delivery_evidence.json`。
 
 ## 历史状态（2026-12-21 — World 6）
 

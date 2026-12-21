@@ -1,21 +1,22 @@
 # Super Mario Bros. — EVEngine
 
-Personal-study, ROM-data-driven reconstruction in EVEngine. Worlds 1–7 are
-playable through their stage transitions. World 7 has passed all 9 required
-main, underground bonus, power-up, and 7-4 dual-maze recovery routes:
-24,469 frames with all six strict original-ROM comparison gates passing
-(formal inventory: **23/32** levels complete, `2-2..7-4`). World 6 passed all
-11 required routes (26,526 frames), World 5 passed all 9 required routes
-(19,332 frames), and World 4 passed all 17 required routes (43,116 frames).
-The later-world warp/stage destination (8-1) covers entrance/control only; it
-is not a complete course.
+Personal-study, ROM-data-driven reconstruction in EVEngine. Worlds 1–8 are
+playable through their stage transitions up to the Final Princess Peach Ending.
+World 8 has passed all 9 required main, underground bonus, power-up, underwater
+sub-area, wrong-pipe recovery, and loopback recovery routes: 28,701 frames with
+all six strict original-ROM comparison gates passing (formal inventory: **27/32**
+levels complete, `2-2..8-4`, with `1-1..2-1` pending whole-level acceptance).
+World 7 passed all 9 required routes (24,469 frames), World 6 passed all 11
+required routes (26,526 frames), World 5 passed all 9 required routes (19,332
+frames), and World 4 passed all 17 required routes (43,116 frames).
 Playable coverage and strict original-ROM acceptance are tracked separately in
 [`docs/ROADMAP.md`](docs/ROADMAP.md),
 [`docs/WORLD_3_INTEGRATION.md`](docs/WORLD_3_INTEGRATION.md),
 [`docs/WORLD_4_INTEGRATION.md`](docs/WORLD_4_INTEGRATION.md),
 [`docs/WORLD_5_INTEGRATION.md`](docs/WORLD_5_INTEGRATION.md),
-[`docs/WORLD_6_INTEGRATION.md`](docs/WORLD_6_INTEGRATION.md), and
-[`docs/WORLD_7_INTEGRATION.md`](docs/WORLD_7_INTEGRATION.md).
+[`docs/WORLD_6_INTEGRATION.md`](docs/WORLD_6_INTEGRATION.md),
+[`docs/WORLD_7_INTEGRATION.md`](docs/WORLD_7_INTEGRATION.md), and
+[`docs/WORLD_8_INTEGRATION.md`](docs/WORLD_8_INTEGRATION.md).
 The packaged game does not include a ROM. Runtime assets were extracted locally
 from a user-provided ROM for this study build.
 
@@ -73,8 +74,8 @@ Whole-level acceptance evidence for all 32 stages is tracked using
 - Start World 1-3 / World 1-4: F3 / F4
 - Start World 2-1: F5
 
-For development, add `startWorld = 7` and set `startLevel = 1` in `config.nut`
-to start World 7-1 directly (or `startWorld = 6` / `5` / `4` / `3` for World 6-1 / 5-1 / 4-1 / 3-1). For World 1-2, set `startLevel = 2` in `config.nut`; `startArea` accepts
+For development, add `startWorld = 8` and set `startLevel = 1` in `config.nut`
+to start World 8-1 directly (or `startWorld = 7` / `6` / `5` / `4` / `3` for World 7-1 / 6-1 / 5-1 / 4-1 / 3-1). For World 1-2, set `startLevel = 2` in `config.nut`; `startArea` accepts
 `intro`, `underground`, `bonus`, or `exit` to inspect that World 1-2 area.
 
 On Windows, visual/audio parity captures (`tools/parity/run_actual.py`,

@@ -836,41 +836,156 @@
       "id": "8-1",
       "world": 8,
       "stage": 1,
-      "required_cases": [],
+      "required_cases": [
+        "world-8-1-main-complete",
+        "world-8-1-branch-underground"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
-      "required_branches": [],
-      "branch_review": null
+      "route_review": {
+        "case": "world-8-1-main-complete",
+        "movie_sha256": "d196c1026800aa2a907422af27c2c558e9d9a4b5c6ab5ef15c9796e8576b80a6",
+        "entrance_frame": 0,
+        "exit_frame": 3151,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Reviewed normal entrance (0x30 / 0xaa01, time=300, no halfway checkpoint), 376-column marathon with Buzzy Beetles, Koopas, Paratroopas, and Goombas, flagpole, castle settlement, and real 8-2 control at frame 3151 with 40 directional frames (x: 40->83). Main (3191f) and underground round-trip (3592f) routes both pass all six zero-tolerance gates with three lives and zero deaths. Full proof: tests/fixtures/world81_evidence.json."
+      },
+      "required_branches": [
+        "underground-roundtrip"
+      ],
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Original 8-1 enemy stream contains one physically reachable underground bonus area (0x42 / 0xad7b page 2 via col 104 row 7 pipe, returning to 0xaa01 page 7 x=1848) and no sky or warp branch; see tests/fixtures/world81_branch_matrix.json.",
+        "branches": [
+          {
+            "id": "underground-roundtrip",
+            "case": "world-8-1-branch-underground",
+            "frame": 1136,
+            "movie_sha256": "a376a2e00b2b0142e72a4999156fc6c7fa0f2a232a386c87b076166ad9c76171",
+            "evidence": "Normal-entrance pipe into underground bonus (0xad7b p2) at frame 860, room traversal, side-pipe return to main (0xaa01 p7 x=1848) at frame 1136, and completion into 8-2 with 40 controlled movement frames (x: 40->83). All 3592 frames and six gates pass; zero deaths, three lives."
+          }
+        ]
+      }
     },
     {
       "id": "8-2",
       "world": 8,
       "stage": 2,
-      "required_cases": [],
+      "required_cases": [
+        "world-8-2-main-complete",
+        "world-8-2-branch-underground"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
-      "required_branches": [],
-      "branch_review": null
+      "route_review": {
+        "case": "world-8-2-main-complete",
+        "movie_sha256": "35b1c957889196f850928cdd943f4d85de5f0a84420175837fcbf86b52f0e08e",
+        "entrance_frame": 0,
+        "exit_frame": 2248,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Reviewed normal entrance (0x32 / 0xab07, time=400, no halfway checkpoint), Lakitu/Spiny gauntlet, springboard jump, SecondaryHardMode=1 Bullet Bill cannons, Buzzy Beetles, Paratroopas, flagpole, castle settlement, and real 8-3 control at frame 2248 with 40 directional frames (x: 40->83). Main (2288f) and underground round-trip (2647f) routes both pass all six zero-tolerance gates with three lives and zero deaths. Full proof: tests/fixtures/world82_evidence.json."
+      },
+      "required_branches": [
+        "underground-roundtrip"
+      ],
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Original 8-2 enemy stream contains one physically reachable underground bonus area (0x42 / 0xad7b page 8 via col 156 row 7 pipe, returning to 0xab07 page 10 x=2616) and no sky or warp branch; see tests/fixtures/world82_branch_matrix.json.",
+        "branches": [
+          {
+            "id": "underground-roundtrip",
+            "case": "world-8-2-branch-underground",
+            "frame": 1425,
+            "movie_sha256": "ebe87f3c4d8552eaedc5f7daf12c4d6e318fd8387ecc73ebed3af7e843a9199d",
+            "evidence": "Normal-entrance pipe into underground bonus (0xad7b p8) at frame 1152, room traversal, side-pipe return to main (0xab07 p10 x=2616) at frame 1425, and completion into 8-3 with 40 controlled movement frames (x: 40->83). All 2647 frames and six gates pass; zero deaths, three lives."
+          }
+        ]
+      }
     },
     {
       "id": "8-3",
       "world": 8,
       "stage": 3,
-      "required_cases": [],
+      "required_cases": [
+        "world-8-3-main-complete",
+        "world-8-3-powerup-complete"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
+      "route_review": {
+        "case": "world-8-3-main-complete",
+        "movie_sha256": "8950c2c22f7bdc697872c688505c214345c8e586f9198e53c7b33b8a7775bada",
+        "entrance_frame": 0,
+        "exit_frame": 2185,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Reviewed normal entrance (0x21 / 0xa4d0, time=300, no halfway checkpoint), SecondaryHardMode=1 Hammer Bros. pairs, Bullet Bill cannons, Paratroopas, flagpole, big castle settlement, and real 8-4 castle control at frame 2185 with 40 directional frames (x: 40->69). Main (2225f) and powerup (2389f, Super Mushroom from (66,3) retained into 8-4) routes both pass all six zero-tolerance gates with three lives and zero deaths. Full proof: tests/fixtures/world83_evidence.json."
+      },
       "required_branches": [],
-      "branch_review": null
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Original 8-3 area (0x21 / 0xa4d0) has no optional bonus-area or warp links; see tests/fixtures/world83_branch_matrix.json. Super Mushroom collection route (world-8-3-powerup-complete) is included as a mandatory required case.",
+        "branches": []
+      }
     },
     {
       "id": "8-4",
       "world": 8,
       "stage": 4,
-      "required_cases": [],
+      "required_cases": [
+        "world-8-4-main-complete",
+        "world-8-4-wrong-pipe-recover",
+        "world-8-4-loopback-recover"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
-      "required_branches": [],
-      "branch_review": null
+      "route_review": {
+        "case": "world-8-4-main-complete",
+        "movie_sha256": "598f79a7acca63b2fab66f953ff625b9c7701adea612b8f633b8874f715ecb32",
+        "entrance_frame": 0,
+        "exit_frame": 3825,
+        "endpoint_kind": "final-ending",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Reviewed normal castle entrance (0x65 / 0xa3fc, time=400, no halfway checkpoint), SecondaryHardMode=1 pipe maze (all 4 correct pipes: c81->p7, hidden coin c150 + c152->p12, c228->0x02 water room, side-pipe c68->p16), Flying Cheep-Cheeps, underwater Bloopers and firebars, Hammer Bro, Podoboo, Final Bowser, axe bridge, and full Princess Peach Final Ending (victory music, all 5 ending messages VRAM [12,15,16,17,18], OperMode=2 task=4, WorldEndTimer=0 tail). All three routes (main-complete 3885f, wrong-pipe-recover 4278f, loopback-recover 4206f; 12369 total frames) pass all six zero-tolerance gates with three lives and zero deaths. Full proof: tests/fixtures/world84_evidence.json."
+      },
+      "required_branches": [
+        "water-sub-area",
+        "wrong-pipe-recover",
+        "loopback-recover"
+      ],
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Original 8-4 pipe-maze castle (0x65 / 0xa3fc) requires traversing the underwater sub-area (0x02 / 0xaec2) via pipe c228 -> side-pipe c68 -> page 16, and features wrong pipes returning to page 1 plus $f0 4-page loopback gates; see tests/fixtures/world84_branch_matrix.json.",
+        "branches": [
+          {
+            "id": "water-sub-area",
+            "case": "world-8-4-main-complete",
+            "frame": 1621,
+            "movie_sha256": "598f79a7acca63b2fab66f953ff625b9c7701adea612b8f633b8874f715ecb32",
+            "evidence": "Normal-entrance traversal into 0x02 (0xaec2) underwater sub-area at frame 1621 via pipe c228, swimming past Bloopers and firebars to side-pipe c68 returning to 0xa3fc page 16 at frame 2553, through Final Bowser and full Princess Peach Final Ending (3885f, 6/6 gates PASS)."
+          },
+          {
+            "id": "wrong-pipe-recover",
+            "case": "world-8-4-wrong-pipe-recover",
+            "frame": 446,
+            "movie_sha256": "1a593c619c0ff88a442417c9ff9ddc1306231fc0803f599389aed97708ec7757",
+            "evidence": "Normal-entrance entry into wrong pipe c51 reloading 0x65 page 1 at frame 446, followed by full recovery through all 4 correct pipes, 0x02 water room, Final Bowser, and Princess Peach Final Ending (4278f, 6/6 gates PASS)."
+          },
+          {
+            "id": "loopback-recover",
+            "case": "world-8-4-loopback-recover",
+            "frame": 935,
+            "movie_sha256": "af04d19da3ecca73e40872ea0124a3166f78426a1e6248c787e5713eb4cb2b54",
+            "evidence": "Normal-entrance route triggering two $f0 4-page ExecGameLoopback rewinds (frames 525 and 935), followed by full recovery through all 4 correct pipes, 0x02 water room, Final Bowser, and Princess Peach Final Ending (4206f, 6/6 gates PASS)."
+          }
+        ]
+      }
     }
   ]
 }
