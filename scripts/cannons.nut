@@ -8,7 +8,7 @@
 // fireball contact to collideCannonFireball (shot explodes, bullet is immune).
 function isCannonBullet(e) {return e.kind=="cannonBullet";}
 function isCannonArea(g) {
-    return ((g.world==5 && (g.level==1 || g.level==2)) || isWorld71(g) || isWorld82(g)) &&
+    return ((g.world==5 && (g.level==1 || g.level==2)) || isWorld71(g) || isWorld82(g) || isWorld83(g)) &&
         "cannons" in g && g.cannons.enabled && g.area=="main";
 }
 function initializeCannons(g,random,metatiles,firstColumn=0) {

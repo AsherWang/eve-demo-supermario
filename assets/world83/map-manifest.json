@@ -1,0 +1,12 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "parser_cpu_address": "0x88ae",
+  "main": {
+    "area_data": "0xa4d0",
+    "width": 240,
+    "height": 13,
+    "observed_max_x": 255,
+    "output": "scripts/generated/world83_map.nut",
+    "output_sha256": "6af97abf51adb3fc1e320a018d2213c676f8af58e72827e6375cf9fa3d53d3ec"
+  }
+}

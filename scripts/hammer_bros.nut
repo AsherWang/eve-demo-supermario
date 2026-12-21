@@ -1,13 +1,13 @@
 // NTSC SMB ID $05. Explicit opt-in; no fixture or ROM dependency at runtime.
 function isHammerBrosArea(g) {
-    return (isWorld31(g) || isWorld52(g) || isWorld71(g)) && g.area=="main" && "hammerBros" in g && g.hammerBros.enabled;
+    return (isWorld31(g) || isWorld52(g) || isWorld71(g) || isWorld83(g)) && g.area=="main" && "hammerBros" in g && g.hammerBros.enabled;
 }
 
 function initializeHammerBros(g, enemyStream) {
     // Remove only actors owned by an earlier initialization of this module.
     for(local i=g.goombas.len()-1;i>=0;i-=1)
         if(g.goombas[i].kind=="hammerBro") g.goombas.remove(i);
-    g.hammerBros <- {enabled=(isWorld31(g) || isWorld52(g) || isWorld71(g)), enemies=[],
+    g.hammerBros <- {enabled=(isWorld31(g) || isWorld52(g) || isWorld71(g) || isWorld83(g)), enemies=[],
         hammers=array(9,null), random=[0xa5,0,0,0,0,0,0],
         slotJumpTimers=array(5,0), miscMoveForce=array(9,0), miscDummy=array(9,0),
         externalRandom=false, hard=false, miscAvailable=null, oamOffset=null,
@@ -19,7 +19,7 @@ function initializeHammerBros(g, enemyStream) {
         if(b&128) page+=1;
         if(row==15 && !(b&128)) {page=b&63;i+=2;continue;}
         if(row==14) {i+=3;continue;}
-        if(row<14 && (b&63)==5 && (!(b&64) || isWorld71(g))) {
+        if(row<14 && (b&63)==5 && (!(b&64) || isWorld71(g) || isWorld83(g))) {
             local e=makeEnemy(page*16+(a>>4),row,"hammerBro");
             // x/y are the original sprite-object origin, not the hitbox.
             e.y=(row*16+8).tofloat();e.height=24.0;e.width=16.0;
@@ -60,8 +60,8 @@ function spawnHammerBroHammer(g,e) {
     if(s.miscAvailable!=null && !s.miscAvailable(slot,alias)) return false;
     s.hammers[slot]={owner=e,state=0x90,x=e.x+2,y=e.y-10,
         xSpeed=0,nesYSpeed=0,
-        nesYMoveForce=isWorld71(g)?s.miscMoveForce[slot]:0,
-        nesYDummy=isWorld71(g)?s.miscDummy[slot]:0,contact=false};
+        nesYMoveForce=(isWorld71(g) || isWorld83(g))?s.miscMoveForce[slot]:0,
+        nesYDummy=(isWorld71(g) || isWorld83(g))?s.miscDummy[slot]:0,contact=false};
     e.hbState=e.hbState|8;return true;
 }
 
@@ -73,7 +73,7 @@ function defeatHammerBro(g,e,cause="fireball",scoreControl=6,deferBlockVisual=tr
     if(cause=="stomp") parityRecordEvent(g,"gameplay","enemy_stomp",",\"enemy\":\"hammerBro\",\"enemy_state\":\"walking\"");
     if(cause!="stomp") e.y-=2;
     local savedCam=g.cameraX;
-    if(isWorld52(g) || isWorld71(g)) g.cameraX=hammerBrosProjectedCamera(g);
+    if(isWorld52(g) || isWorld71(g) || isWorld83(g)) g.cameraX=hammerBrosProjectedCamera(g);
     awardStomp(g,e,scoreControl);
     g.cameraX=savedCam;
     emitSound(g,cause=="stomp"?"stomp":"kick");
@@ -81,7 +81,7 @@ function defeatHammerBro(g,e,cause="fireball",scoreControl=6,deferBlockVisual=tr
     if(cause!="stomp") {
         e.nesYSpeed=cause=="block"?-4:-3;
         e.xSpeed=e.x>=g.player.x?16:-16;
-        if(cause=="block" && deferBlockVisual && (isWorld52(g) || isWorld71(g))) {e.pendingFacing <- e.xSpeed<0?-1:1;e.blockDefeatDelay <- {y=e.y+2,hbState=prevHbState};}
+        if(cause=="block" && deferBlockVisual && (isWorld52(g) || isWorld71(g) || isWorld83(g))) {e.pendingFacing <- e.xSpeed<0?-1:1;e.blockDefeatDelay <- {y=e.y+2,hbState=prevHbState};}
         else e.facing=e.xSpeed<0?-1:1;
     }
     e.vx=e.xSpeed/16.0*NES_FRAME_RATE;e.vy=e.nesYSpeed*NES_FRAME_RATE;
@@ -107,7 +107,7 @@ function collideHammerBro(g,e) {
         }
     }
     if((g.nesFrameCounter&1)!=0) return;
-    local contact=(isWorld52(g) || isWorld71(g))?world52HammerBroContact(g,e):hammerBrosPlayerOverlap(g,e.x+4,e.y+4,8,24);
+    local contact=(isWorld52(g) || isWorld71(g) || isWorld83(g))?world52HammerBroContact(g,e):hammerBrosPlayerOverlap(g,e.x+4,e.y+4,8,24);
     if(!contact) {e.playerContact=false;return;}
     if(g.player.starTimer>0) {defeatHammerBro(g,e,"star");return;}
     if(e.playerContact) return;
@@ -154,7 +154,7 @@ function stepHammerBro(g,e,cameraX=null) {
         // HammerBroBGColl: ignore platforms until EnemyFrameTimer expires.
         local footCol=floor((e.x+8)/16).tointeger(),footRow=floor((e.y+24)/16).tointeger();
         local supported=isSolidAt(g,footCol,footRow);
-        if(isWorld71(g) && supported && e.frameTimer==0 && g.bump.active && g.bump.frame>=1 && g.bump.frame<=14 &&
+        if((isWorld71(g) || isWorld83(g)) && supported && e.frameTimer==0 && g.bump.active && g.bump.frame>=1 && g.bump.frame<=14 &&
            footCol==g.bump.tx && footRow==g.bump.ty) {
             defeatHammerBro(g,e,"block",6,false);
         } else if(supported && e.frameTimer==0) {
@@ -233,7 +233,7 @@ function updateHammerBroProjectiles(g) {
             hammerBrosGravity(h,0x10,4);h.x+=h.xSpeed;
             s.miscMoveForce[i]=h.nesYMoveForce;s.miscDummy[i]=h.nesYDummy;
             if(g.state=="playing" && !g.player.dead && (g.nesFrameCounter&1)!=0 && h.x>=g.cameraX && h.x+8<=g.cameraX+256 && h.y>=0) {
-                local contact=(isWorld52(g) || isWorld71(g))?world52HammerContact(g,oldX,oldY):hammerBrosPlayerOverlap(g,h.x,h.y,8,8);
+                local contact=(isWorld52(g) || isWorld71(g) || isWorld83(g))?world52HammerContact(g,oldX,oldY):hammerBrosPlayerOverlap(g,h.x,h.y,8,8);
                 if(contact && !h.contact) {
                     h.xSpeed=-h.xSpeed;
                     if(g.player.starTimer<=0) hurtPlayer(g);

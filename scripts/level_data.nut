@@ -14,6 +14,7 @@ LEVEL_DATA <- [
     {world=7,stage=3,checkpointPage=7,load=function(g) {startWorld73(g);}},
     {world=8,stage=1,checkpointPage=0,entryOnly=true,load=function(g) {startWarpDestination(g,8);}},
     {world=8,stage=2,checkpointPage=0,load=function(g) {startWorld82(g);}},
+    {world=8,stage=3,checkpointPage=0,load=function(g) {startWorld83(g);}},
 
     {world=1, stage=1, load=function(g) {
         resetPlayerForArea(g,40,176);

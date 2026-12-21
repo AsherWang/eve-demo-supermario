@@ -444,7 +444,7 @@ function spawnPowerUp(g, tx, ty, kind) {
 
 function startJumpingCoin(g, tx, ty) {
     local hammerCoinSlot=-1;
-    if((isWorld31(g) || isWorld52(g) || isWorld71(g)) && "hammerBros" in g) hammerCoinSlot=isWorld71(g)?world71AllocateCoinSlot(g):isWorld52(g)?world52AllocateCoinSlot(g):world31AllocateCoinSlot(g);
+    if((isWorld31(g) || isWorld52(g) || isWorld71(g) || isWorld83(g)) && "hammerBros" in g) hammerCoinSlot=isWorld83(g)?world83AllocateCoinSlot(g):isWorld71(g)?world71AllocateCoinSlot(g):isWorld52(g)?world52AllocateCoinSlot(g):world31AllocateCoinSlot(g);
     // SMB has three misc-object slots ($2a-$32).  A later block hit must not
     // overwrite an older jumping coin/floatey-number object that is still
     // active in another slot.
@@ -576,7 +576,7 @@ function bumpEnemiesAbove(g, tx, ty) {
         if(enemy.kind=="lakitu" || isCannonBullet(enemy)) continue;
         if(enemy.kind=="spiny") {defeatLakituEnemy(g,enemy,"block");continue;}
         if(enemy.kind=="hammerBro") {
-            if(enemy.awake && (!isWorld71(g) || floor((enemy.x+8.0)/16.0).tointeger()==tx))
+            if(enemy.awake && (!(isWorld71(g) || isWorld83(g)) || floor((enemy.x+8.0)/16.0).tointeger()==tx))
                 defeatHammerBro(g,enemy,"block");
             continue;
         }
@@ -724,7 +724,7 @@ function movePlayerX(g, p, dt) {
 
 function movePlayerY(g, p, dt, fallingOrStationary = false) {
     local nextY = p.y + p.vy * dt;
-    if(isWorld42(g) || isWorld51(g) || isWorld71(g)) p.world42CollisionY <- nextY;
+    if(isWorld42(g) || isWorld51(g) || isWorld71(g) || isWorld83(g)) p.world42CollisionY <- nextY;
     p.grounded = false;
     p.headCollision = false;
     p.headCollisionSpeed = 0;
@@ -1070,7 +1070,7 @@ function updateNesHorizontalPhysics(g, p, direction) {
     }
 
     local inputPresent = direction != 0;
-    local inputAllowed = ((isWorld52(g) || isWorld62(g) || isWorld71(g)) && !swimming && oldSign != 0 && direction != 0 && direction != oldSign) ||
+    local inputAllowed = ((isWorld52(g) || isWorld62(g) || isWorld71(g) || isWorld83(g)) && !swimming && oldSign != 0 && direction != 0 && direction != oldSign) ||
         (direction > 0 ? (p.collisionBits & 0x01) != 0 :
         (direction < 0 ? (p.collisionBits & 0x02) != 0 : false));
     local physicsDirection = inputAllowed ? direction : 0;
@@ -1084,7 +1084,7 @@ function updateNesHorizontalPhysics(g, p, direction) {
         if (!p.grounded && !inputPresent) return;
         if (oldSign != 0) {
             applyNesXAcceleration(p, -oldSign,
-                (isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld53(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld73(g) || isWorld74(g)) && facingAgainstMotion ? force*2 : force);
+                (isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld53(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld83(g)) && facingAgainstMotion ? force*2 : force);
             if ((oldSign > 0 && p.nesXSpeed < 0) ||
                 (oldSign < 0 && p.nesXSpeed > 0)) {
                 p.nesXSpeed = 0;
@@ -1187,7 +1187,7 @@ function updatePlayer(g, dt) {
     p.previousX = p.x;
     p.previousY = p.y;
     p.sideCollisionFramesAtStart = p.sideCollisionFrames;
-    if (p.sideCollisionFrames > 0 && !((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld71(g)) && p.transformFrames > 0 && p.transformKind == "grow"))
+    if (p.sideCollisionFrames > 0 && !((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld71(g) || isWorld83(g)) && p.transformFrames > 0 && p.transformKind == "grow"))
         p.sideCollisionFrames -= 1;
     // ScrollHandler runs before this frame's background collision can set a
     // new SideCollisionTimer. Snapshot the already-decremented NMI value so
@@ -1212,7 +1212,7 @@ function updatePlayer(g, dt) {
         if (p.throwingTimer < 0.0) p.throwingTimer = 0.0;
     }
     if (p.transformFrames > 0) {
-        if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g)) && p.transformKind=="grow") {
+        if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld83(g)) && p.transformKind=="grow") {
             updateWorld43Growth(g);
             return;
         }
@@ -1298,7 +1298,7 @@ function updatePlayer(g, dt) {
     p.nesXScroll = (springActive?(isWorld63(g)?world63SpringControl(g):world21SpringControl(g)):deltaX) + pendingPlatformXScroll;
     p.vx = deltaX / dt;
     movePlayerX(g, p, dt);
-    if(isWorld42(g) || isWorld51(g) || isWorld71(g)) {
+    if(isWorld42(g) || isWorld51(g) || isWorld71(g) || isWorld83(g)) {
         // BoundingBoxCore precedes PlayerBGCollision in PlayerCtrlRoutine.
         p.world42CollisionX <- p.x;p.world42CollisionY <- p.y;
     }
@@ -1395,7 +1395,7 @@ function updateLevelCoins(g) {
 }
 
 function collectPowerUp(g, item) {
-    if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g)) && !g.player.big && item.kind=="mushroom") {
+    if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld83(g)) && !g.player.big && item.kind=="mushroom") {
         // EraseEnemyObject for slot 5 clears EnemyFrameTimer[5] ($078f), which
         // Lakitu shares as its Spiny throw timer.
         if("lakitu" in g && isLakituArea(g)) g.lakitu.timer=0;
@@ -1642,7 +1642,7 @@ function updatePowerUps(g, dt) {
         if (g.bump.active && g.bump.powerupPending &&
             bumpPowerUpAbove(g, item, g.bump.tx, g.bump.ty))
             g.bump.powerupPending = false;
-        if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g)) && item.visible && !p.dead) {
+        if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld83(g)) && item.visible && !p.dead) {
             local left=p.x+3,top=p.y+(p.big?8:4);
             // ROM bounding boxes include both endpoints, including edge contact.
             if((g.nesFrameCounter&1)==0 && left<=item.x+14 && left+10>=item.x+2 &&
@@ -2090,7 +2090,7 @@ function updateFloatingScores(g) {
         // two prepared OAM passes after the owning slot is released.
         if(!floating.owner.alive) floating.erasedAge += 1;
         floating.displayY = floating.y;
-        if(floating.y>=((isWorld53(g) || isWorld52(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld71(g))?23.0:24.0)) floating.y -= 1.0;
+        if(floating.y>=((isWorld53(g) || isWorld52(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld83(g))?23.0:24.0)) floating.y -= 1.0;
         floating.timer -= 1;
         if (!floating.awarded) floating.frames -= 1;
         if (!floating.awarded && floating.frames <= 0) {
@@ -2347,7 +2347,7 @@ function updateGoombasFrame(g, dt) {
     if(usesGroundObjectRuntime(g)) groundObjectState(g).gfxDeathSlot <- p.dead?-1:5;
     if(!usesGroundObjectRuntime(g)) updateNormalEnemyCollisions(g);
     local scheduledWorld31=isWorld31(g) && g.area=="main" && "enemyCommands" in g.world31;
-    local enemyPass=isWorld71(g) && g.area=="main"?world71EnemyPass(g,projectedCameraX):isWorld63(g)?world63EnemyPass(g,projectedCameraX):isWorld53(g)?world53EnemyPass(g,projectedCameraX):isWorld62(g) && g.area=="main"?world62EnemyPass(g,projectedCameraX):isWorld51(g) && g.area=="main"?world51EnemyPass(g,projectedCameraX):isWorld52(g) && g.area=="main"?world52EnemyPass(g,projectedCameraX):isWorld42(g)?world42EnemyPass(g,projectedCameraX):(scheduledWorld31?world31EnemyPass(g,projectedCameraX):g.goombas);
+    local enemyPass=isWorld83(g) && g.area=="main"?world83EnemyPass(g,projectedCameraX):isWorld71(g) && g.area=="main"?world71EnemyPass(g,projectedCameraX):isWorld63(g)?world63EnemyPass(g,projectedCameraX):isWorld53(g)?world53EnemyPass(g,projectedCameraX):isWorld62(g) && g.area=="main"?world62EnemyPass(g,projectedCameraX):isWorld51(g) && g.area=="main"?world51EnemyPass(g,projectedCameraX):isWorld52(g) && g.area=="main"?world52EnemyPass(g,projectedCameraX):isWorld42(g)?world42EnemyPass(g,projectedCameraX):(scheduledWorld31?world31EnemyPass(g,projectedCameraX):g.goombas);
     if("lakitu" in g && isLakituArea(g) && g.lakitu.enemyPass!=null)
         enemyPass=g.lakitu.enemyPass(g,projectedCameraX);
     foreach (e in enemyPass) {
@@ -2378,7 +2378,7 @@ function updateGoombasFrame(g, dt) {
             e.world43PreviousClipX <- floor(e.x)-projectedCameraX;
             e.world43PreviousFrozen <- p.transformFrames>0;
         }
-        if (p.dead || (isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld71(g) || isWorld82(g)) && p.transformFrames>0) continue;
+        if (p.dead || (isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld71(g) || isWorld82(g) || isWorld83(g)) && p.transformFrames>0) continue;
         e.previousX=e.x;e.previousY=e.y;e.previousHeight=e.height;
         if(!usesGroundObjectRuntime(g)) e.previousFacing=e.vx<0?-1:(e.vx>0?1:
             (("world13Facing" in e)?e.world13Facing:-1));
@@ -2540,7 +2540,7 @@ function updateGoombasFrame(g, dt) {
                         e.nesYMoveForce=0;e.vy=0.0;e.grounded=true;
                         local direction=floor(e.x)>=floor(g.player.x)?1:-1;
                         e.vx=direction*KOOPA_WALK_SPEED;e.shellDirection=direction;
-                    } else demotedParatroopa=g.level==3 && demoteWorld13Paratroopa(g,e);
+                    } else demotedParatroopa=g.level==3 && !isWorld83(g) && demoteWorld13Paratroopa(g,e);
                     if(!demotedParatroopa) enterKoopaShell(e);
                 } else if (e.state == "shellMoving") {
                     stopKoopaShell(e);
@@ -2559,7 +2559,7 @@ function updateGoombasFrame(g, dt) {
                 local savedCameraX = g.cameraX;
                 g.cameraX = projectedCameraX;
                 awardStomp(g,e,demotedParatroopa?3:
-                    (g.level==3 && e.kind=="koopa"?2:-1));
+                    (g.level==3 && !isWorld83(g) && e.kind=="koopa"?2:-1));
                 g.cameraX = savedCameraX;
                 // HandleStompedShellE changes the state before
                 // EnemyMovementSubs is dispatched, so a stomped enemy does
@@ -2571,7 +2571,7 @@ function updateGoombasFrame(g, dt) {
                 // carry the preceding half-pixel phase for one more image.
                 e.stompDisplayLead = e.x > floor(e.x) ? 1.0 : 0.0;
                 if(!demotedParatroopa && !usesGroundObjectRuntime(g) && !isWorld53(g)) e.x = floor(e.x).tofloat();
-                if(demotedParatroopa && (isWorld52(g) || isWorld62(g) || isWorld71(g))) {
+                if(demotedParatroopa && (isWorld52(g) || isWorld62(g) || isWorld71(g) || isWorld83(g))) {
                     e.x += e.vx * dt;
                     if(e.slot>=0) {groundObjectState(g).slotXFractions[e.slot]=e.x-floor(e.x);rememberWorld21EnemyMotion(g,e);}
                     if(!isSolidAt(g,floor((e.x+8.0)/16.0).tointeger(),floor((e.y+e.height)/16.0).tointeger())) {
@@ -2616,7 +2616,7 @@ function updateGoombasFrame(g, dt) {
         }
     }
     updateShellEnemyCollisions(g);
-    if((scheduledWorld31 || ((isWorld52(g) || isWorld71(g)) && g.area=="main")) && !p.dead && p.transformFrames<=0) updateHammerBroProjectiles(g);
+    if((scheduledWorld31 || ((isWorld52(g) || isWorld71(g) || isWorld83(g)) && g.area=="main")) && !p.dead && p.transformFrames<=0) updateHammerBroProjectiles(g);
 }
 
 function updateCoinEffect(g, effect, dt) {
@@ -3062,11 +3062,11 @@ function updateCourseClear(g, dt) {
             g.fireworksRemaining -= 1;
             local index = g.fireworksRemaining + g.fireworksOffsetState;
             g.fireworks.append({
-                x = (isWorld73(g)?world73LevelDescriptor().goal.starFlagColumn*16.0:isWorld43(g)?world43LevelDescriptor().goal.starFlagColumn*16.0:isWorld33(g)?world33LevelDescriptor().goal.starFlagColumn*16.0:g.castleX+32.0) - 48.0 + xOffsets[index],
+                x = (isWorld83(g)?world83LevelDescriptor().goal.starFlagColumn*16.0:isWorld73(g)?world73LevelDescriptor().goal.starFlagColumn*16.0:isWorld43(g)?world43LevelDescriptor().goal.starFlagColumn*16.0:isWorld33(g)?world33LevelDescriptor().goal.starFlagColumn*16.0:g.castleX+32.0) - 48.0 + xOffsets[index],
                 y = yPositions[index].tofloat(),
                 // The integrated clear dispatcher has already consumed the first
                 // explosion pass (ROM counter 8 -> 7) when this is queued.
-                frames = (isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld73(g))?23:24
+                frames = (isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld83(g))?23:24
             });
             g.fireworkSpawnFrames = 32;
             // The star flag sees the exhausted counter on the next pass.
@@ -3105,7 +3105,7 @@ function updateTimer(g) {
 
 function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
     local p = g.player;
-    if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g)) && world43GrowthAnimation(g)) return;
+    if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld83(g)) && world43GrowthAnimation(g)) return;
 
     if (p.dead) return;
     if(isWaterArea(g) && !p.grounded) {
@@ -3130,7 +3130,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
         // (downward) Y speed.  The US ROM trace therefore reloads $04 while
         // FlagpoleSlide forces down input. ProcessPlayerAction advances
         // AnimCtrl over the exclusive upper bound $02.
-        p.playerAnimTimerSet = (isWorld31(g) || isWorld51(g) || isWorld52(g) || isWorld32(g) || isWorld42(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld72(g) || isWorld73(g) || isWorld82(g))?world32FlagAnimationTimer(g):4;
+        p.playerAnimTimerSet = (isWorld31(g) || isWorld51(g) || isWorld52(g) || isWorld32(g) || isWorld42(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld72(g) || isWorld73(g) || isWorld82(g) || isWorld83(g))?world32FlagAnimationTimer(g):4;
         if (p.nesYSpeed == 0) {
             p.animationFrame = -5;
             p.playerAnimCtrl = 0;
@@ -3165,7 +3165,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
         p.playerAnimCtrl = 0;
         return;
     }
-    if (p.skidding || ((usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld63(g) || isWorld73(g) || isWorld44(g) || isWorld54(g) || isWorld64(g) || isWorld74(g)) && p.grounded && p.nesXSpeedAbsolute>=((isWorld42(g) || isWorld52(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g))?0x09:0x0b) &&
+    if (p.skidding || ((usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld63(g) || isWorld73(g) || isWorld44(g) || isWorld54(g) || isWorld64(g) || isWorld74(g)) && p.grounded && p.nesXSpeedAbsolute>=((isWorld42(g) || isWorld52(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g) || isWorld83(g))?0x09:0x0b) &&
         p.facing!=(p.movingDir==1?1:-1))) {
         p.animationFrame = -4;
         p.playerAnimCtrl = 0;
@@ -3201,7 +3201,7 @@ function updateFireworks(g, dt) {
         if (g.fireworks[i].frames <= 0) {
             g.fireworks.remove(i);
             g.score += 500;
-            if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld53(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld73(g) || isWorld82(g)) g.queuedScore=g.score;
+            if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld53(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld73(g) || isWorld82(g) || isWorld83(g)) g.queuedScore=g.score;
             emitSound(g, "blast");
         }
     }
@@ -3451,7 +3451,7 @@ function updateNextStageLoad(g) {
         if(isWorld72(g)) {finishWorld72NextStageLoad(g,frameCounter);return;}
         g.time += 1; // InitializeGameTimer uses the selected stage's time limit.
         g.displayTime = g.time;
-        if(isWorld32(g) || isWorld51(g) || isWorld52(g) || isWorld53(g) || isWorld61(g) || isWorld71(g) || isWorld82(g) || isWarpDestinationEntry(g)) {
+        if(isWorld32(g) || isWorld51(g) || isWorld52(g) || isWorld53(g) || isWorld61(g) || isWorld71(g) || isWorld82(g) || isWorld83(g) || isWarpDestinationEntry(g)) {
             // InitializeGame and PlayerEntrance still dispatch enemy slots.
             // The first pass admits the Koopa before normal input resumes.
             local counter=g.nesFrameCounter;g.nesFrameCounter=(counter+255)&255;
@@ -3464,7 +3464,7 @@ function updateNextStageLoad(g) {
         g.time -= 1;
         g.displayTime = g.time;
         g.gameTimerControl = 24;
-        if(isWorld32(g) || isWorld51(g) || isWorld52(g) || isWorld53(g) || isWorld61(g) || isWorld71(g) || isWorld82(g) || isWarpDestinationEntry(g)) {
+        if(isWorld32(g) || isWorld51(g) || isWorld52(g) || isWorld53(g) || isWorld61(g) || isWorld71(g) || isWorld82(g) || isWorld83(g) || isWarpDestinationEntry(g)) {
             local counter=g.nesFrameCounter;g.nesFrameCounter=(counter+255)&255;
             updateGoombas(g,FIXED_DT);g.nesFrameCounter=counter;
         }
@@ -3472,7 +3472,7 @@ function updateNextStageLoad(g) {
 }
 
 function preparePlayerPresentation(g) {
-    if(isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g)) {
+    if(isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g) || isWorld83(g)) {
         local p=g.player;
         p.world43DisplaySize <- "world43PreparedSize" in p?p.world43PreparedSize:(p.big?0:1);
         p.world43PreparedSize <- "romSizeRaw" in p?p.romSizeRaw:(p.big?0:1);
@@ -3522,6 +3522,7 @@ function simulateFixed(g, dt) {
     if(isWorld42(g) && "world42Transition" in g && g.world42Transition.phase=="done") world22AdvanceRandom(g.world42Transition.random);
     if(isWorld71(g) && "world71Random" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.world71Random);
     if(isWorld82(g) && "world82Random" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.world82Random);
+    if(isWorld83(g) && "world83Random" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.world83Random);
     if(isWarpDestinationEntry(g) && "warpEntryRandom" in g) hammerBrosAdvanceRandom(g.warpEntryRandom);
     if(isWorld62(g) && "world62Random" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.world62Random);
     if(isWorld52(g) && "world52Random" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.world52Random);
@@ -3531,7 +3532,7 @@ function simulateFixed(g, dt) {
     if(isWorld53(g) && !(g.state=="nextStageLoad" && g.stageLoadFrames==1 && "world52Random" in g)) advanceWorld53Random(g);
     if(isWorld63(g)) advanceWorld63Random(g);
     if(isWorld72(g) && g.state=="nextStageLoad" && g.stageLoadFrames!=1 && "nesRandom" in g) world22AdvanceRandom(g.nesRandom);
-    if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld73(g) || isWorld82(g)) {
+    if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld73(g) || isWorld82(g) || isWorld83(g)) {
         g.displayFireworks <- [];foreach(burst in g.fireworks) g.displayFireworks.append(clone burst);
     }
     g.simTime += dt;
@@ -3650,7 +3651,7 @@ function simulateFixed(g, dt) {
          animationState == "pipeSide" || animationState == "areaEntrance" ||
           animationState == "areaExitEntrance" || animationState == "skyEntrance" || animationState == "endLevel" ||
           animationState == "flagSlide" || animationState == "autoWalk");
-    if (processPlayerAnimation && !((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g)) && g.player.transformFrames>0) && g.player.playerAnimTimer > 0)
+    if (processPlayerAnimation && !((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g) || isWorld83(g)) && g.player.transformFrames>0) && g.player.playerAnimTimer > 0)
         g.player.playerAnimTimer -= 1;
     if (g.input.resetQueued) {
         if (g.state == "gameOver") {
@@ -3678,12 +3679,12 @@ function simulateFixed(g, dt) {
         ((g.state=="playing" && g.player.dead) ||
          (g.state=="deathReload" && (g.deathReloadFrames==0 || g.deathReloadFrames==2)) ||
          (g.state=="gameOver" && "masterTimer" in groundObjectState(g) && groundObjectState(g).masterTimer>0));
-    if (!freezeWorld21Death && !((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g)) && g.player.transformFrames>0) && g.gameTimerControl > 0) g.gameTimerControl -= 1;
+    if (!freezeWorld21Death && !((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g) || isWorld83(g)) && g.player.transformFrames>0) && g.gameTimerControl > 0) g.gameTimerControl -= 1;
     // IntervalTimerControl is a 21-frame divider shared by the enemy interval
     // timers. ScreenRoutineTask leaves TimerControl at one for the first area
     // loading pass, freezing both timer banks for exactly that frame.
     local freezeIntervalTimers = (g.state == "areaReload" &&
-        g.areaReloadFrames == 1) || ((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g)) && g.player.transformFrames>0);
+        g.areaReloadFrames == 1) || ((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g) || isWorld83(g)) && g.player.transformFrames>0);
     // RunningTimer ($0783) belongs to NMI's frame-timer bank, not horizontal
     // movement. In particular it expires while FlagpoleSlide/ClimbingMovement
     // bypass PlayerPhysicsSub, before the forced-right walk resumes.
@@ -3725,7 +3726,7 @@ function simulateFixed(g, dt) {
         if(isWorld42(g)) world42FilterController(g);
         updatePlayer(g, dt);
         if (g.state == "playing" && !tryStartAreaTransition(g)) {
-            if(!isWorld43(g) && !isWorld53(g) && !isWorld61(g) && !isWorld63(g) && !isWorld64(g) && !isWorld71(g) && !isWorld73(g) && !isWorld74(g) && !isWorld82(g)) updatePowerUps(g, dt);
+            if(!isWorld43(g) && !isWorld53(g) && !isWorld61(g) && !isWorld63(g) && !isWorld64(g) && !isWorld71(g) && !isWorld73(g) && !isWorld74(g) && !isWorld82(g) && !isWorld83(g)) updatePowerUps(g, dt);
             updateFireballs(g, dt);
             updateGoombas(g, dt);
             updateLevelCoins(g);
@@ -3735,7 +3736,7 @@ function simulateFixed(g, dt) {
             else if (isWorld23(g)) updateWorld23Actors(g);
             else if (isWorld73(g)) {updateWorld73Actors(g);updatePowerUps(g,dt);}
             else if(isWorld53(g)) {updateWorld53Actors(g);updatePowerUps(g,dt);}
-            else if(isWorld61(g) || isWorld71(g) || isWorld82(g)) updatePowerUps(g,dt);
+            else if(isWorld61(g) || isWorld71(g) || isWorld82(g) || isWorld83(g)) updatePowerUps(g,dt);
             else if(isWorld63(g)) {updateWorld63Actors(g);updatePowerUps(g,dt);}
             else if (g.level == 3) updateWorld13Actors(g);
             if (isWorld74(g)) {updateWorld74Actors(g);updatePowerUps(g,dt);}

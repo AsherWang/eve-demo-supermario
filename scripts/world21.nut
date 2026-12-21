@@ -71,11 +71,12 @@ function initializeWorld21Checkpoint(g,page,entryCounter=null) {
     if(isWorld51(g)) initializeCannons(g,world51SharedRandom(g),ROM_WORLD_5_1_METATILES,page*16);
     if(isWorld71(g)) {initializeCannons(g,world71SharedRandom(g),ROM_WORLD_7_1_METATILES,page*16);g.cannons.hard=true;}
     if(isWorld82(g)) {initializeCannons(g,world82SharedRandom(g),ROM_WORLD_8_2_METATILES,page*16);g.cannons.hard=true;}
+    if(isWorld83(g)) {initializeCannons(g,world83SharedRandom(g),ROM_WORLD_8_3_METATILES,page*16);g.cannons.hard=true;}
     if(isWorld41(g)) resetWorld41EnemyArea(g);
     g.cameraX=page*256.0;g.displayCameraX=g.cameraX;
     resetPlayerForArea(g,page*256+40,176);g.player.grounded=true;
     g.player.movingDir=0;g.checkpointPage=page;
-    if(!isWorld51(g) && !isWorld71(g) && !isWorld82(g)) foreach(e in g.goombas) {
+    if(!isWorld51(g) && !isWorld71(g) && !isWorld82(g) && !isWorld83(g)) foreach(e in g.goombas) {
         local trigger=e.groupIndex>=0?e.groupCommandX:e.x;
         // The enemy stream skips commands left of ScreenRight, not just
         // those left of the camera, when loading a checkpoint.
@@ -599,6 +600,7 @@ function updateWorld21DeathReload(g) {
     if(isWorld61(g) && g.deathReloadFrames==0) deactivateWorld61Enemies(g);
     if(isWorld71(g) && g.deathReloadFrames==0) deactivateWorld71HammerBros(g);
     if(isWorld82(g) && g.deathReloadFrames==0) deactivateWorld82Enemies(g);
+    if(isWorld83(g) && g.deathReloadFrames==0) deactivateWorld83HammerBros(g);
     g.deathReloadFrames+=1;
     local frame=g.deathReloadFrames;
     if(frame==1) {
