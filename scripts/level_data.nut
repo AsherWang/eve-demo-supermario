@@ -15,6 +15,7 @@ LEVEL_DATA <- [
     {world=8,stage=1,checkpointPage=0,load=function(g) {startWorld81(g);}},
     {world=8,stage=2,checkpointPage=0,load=function(g) {startWorld82(g);}},
     {world=8,stage=3,checkpointPage=0,load=function(g) {startWorld83(g);}},
+    {world=8,stage=4,checkpointPage=0,load=function(g) {startWorld84(g);}},
 
     {world=1, stage=1, load=function(g) {
         resetPlayerForArea(g,40,176);
