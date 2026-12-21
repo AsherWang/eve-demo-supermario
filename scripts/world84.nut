@@ -2,11 +2,13 @@
 // Terrain comes from the ROM's parser output; ROM and Mesen remain offline extraction tools only.
 if(!("ROM_WORLD_8_4_AREA" in getroottable())) dofile("scripts/generated/world84_data.nut");
 if(!("WORLD54_OAM_CELLS" in getroottable())) dofile("scripts/generated/world54_oam.nut");
+if(!("WORLD84_OAM_CELLS" in getroottable())) dofile("scripts/generated/world84_oam.nut");
 world84Assets <- null;
 world84AudioAssets <- {
     theme = "assets/audio/castle_theme.wav",
     fast = "assets/audio/castle_fast.wav",
     clear = "assets/audio/castle_clear.wav",
+    victory = "assets/audio/victory.wav",
     bowserFire = "assets/audio/bowser_fire.wav",
     bowserFall = "assets/audio/bowser_fall.wav",
     water = "assets/audio/water.wav",
@@ -37,10 +39,12 @@ WORLD84_FLAME_Y <- [0x90,0x80,0x70,0x90];
 WORLD84_LOOP_PAGES <- { [6]=0xf0, [11]=0xf0, [16]=0xf0 };
 
 function loadWorld84Assets() {
-    foreach(entry in WORLD54_OAM_CELLS) {
-        local found=false;
-        foreach(existing in OAM_TEXTURE_CELLS) if(existing[0]==entry[0]) {found=true;break;}
-        if(!found) OAM_TEXTURE_CELLS.append(entry);
+    foreach(tbl in [WORLD54_OAM_CELLS, WORLD84_OAM_CELLS]) {
+        foreach(entry in tbl) {
+            local found=false;
+            foreach(existing in OAM_TEXTURE_CELLS) if(existing[0]==entry[0]) {found=true;break;}
+            if(!found) OAM_TEXTURE_CELLS.append(entry);
+        }
     }
     local metatiles = {};
     foreach(column in ROM_WORLD_8_4_METATILES)
@@ -51,6 +55,7 @@ function loadWorld84Assets() {
         foreach(meta in column)
             if(meta != 0 && !(meta in metatiles))
                 metatiles[meta] <- loadTexture("assets/world44/metatile-" + meta + ".png");
+    if(!(0xC4 in metatiles)) metatiles[0xC4] <- loadTexture("assets/world44/metatile-196.png");
     local waterMetatiles = {};
     foreach(column in ROM_WORLD_8_4_WATER_METATILES)
         foreach(meta in column)
@@ -72,6 +77,13 @@ function loadWorld84Assets() {
         local castlePoses=[];for(local pose=0;pose<4;pose+=1) castlePoses.append(loadTexture("assets/world44/bowser-"+part+"-"+direction+"-"+pose+"-castle.png"));
         bowserHalves[part+direction+"castle"] <- castlePoses;
     }
+    local brosLeft=[], brosRight=[], brosBowserLeft=[], brosBowserRight=[];
+    for(local f=0;f<4;f+=1) {
+        brosLeft.append(loadTexture("assets/world84/bro-left-"+f+".png"));
+        brosRight.append(loadTexture("assets/world84/bro-right-"+f+".png"));
+        brosBowserLeft.append(loadTexture("assets/world84/bro-left-"+f+"-bowser.png"));
+        brosBowserRight.append(loadTexture("assets/world84/bro-right-"+f+"-bowser.png"));
+    }
     world84Assets = {
         bowserHalves=bowserHalves,
         plants=[loadTexture("assets/world44/plant-0.png"),loadTexture("assets/world44/plant-1.png")],
@@ -88,17 +100,35 @@ function loadWorld84Assets() {
             loadTexture("assets/world44/hud-coin-5.png")],
         metatiles = metatiles,
         waterMetatiles = waterMetatiles,
-        bowserLeft = [loadTexture("assets/world44/bowser-left-0.png"),
-            loadTexture("assets/world44/bowser-left-1.png"),
-            loadTexture("assets/world44/bowser-left-2.png"),
-            loadTexture("assets/world44/bowser-left-3.png")],
-        bowserRight = [loadTexture("assets/world44/bowser-right-0.png"),
-            loadTexture("assets/world44/bowser-right-1.png"),
-            loadTexture("assets/world44/bowser-right-2.png"),
-            loadTexture("assets/world44/bowser-right-3.png")],
         platform = loadTexture("assets/world44/platform.png"),
         podoboo = loadTexture("assets/world44/podoboo.png"),
-        retainer = loadTexture("assets/world44/toad.png"),
+        peach = loadTexture("assets/world84/peach.png"),
+        retainer = loadTexture("assets/world84/peach.png"),
+        glyphPeriod = loadTexture("assets/world84/glyph-period.png"),
+        usedBlockGrey = loadTexture("assets/world84/used-block-grey.png"),
+        goombas = [loadTexture("assets/world84/goomba-0.png"), loadTexture("assets/world84/goomba-1.png")],
+        goombaDefeated = loadTexture("assets/world84/goomba-defeated.png"),
+        goombaFlipped = loadTexture("assets/world84/goomba-flipped.png"),
+        beetleLeft = [loadTexture("assets/world84/beetle-left-0.png"), loadTexture("assets/world84/beetle-left-1.png")],
+        beetleRight = [loadTexture("assets/world84/beetle-right-0.png"), loadTexture("assets/world84/beetle-right-1.png")],
+        beetleShell = loadTexture("assets/world84/beetle-shell.png"),
+        beetleFlipped = loadTexture("assets/world84/beetle-flipped.png"),
+        koopaLeft = [loadTexture("assets/world84/koopa-left-0.png"), loadTexture("assets/world84/koopa-left-1.png")],
+        koopaRight = [loadTexture("assets/world84/koopa-right-0.png"), loadTexture("assets/world84/koopa-right-1.png")],
+        paraLeft = [loadTexture("assets/world84/paratroopa-left-0.png"), loadTexture("assets/world84/paratroopa-left-1.png")],
+        paraRight = [loadTexture("assets/world84/paratroopa-right-0.png"), loadTexture("assets/world84/paratroopa-right-1.png")],
+        shells = [loadTexture("assets/world84/shell-0.png"), loadTexture("assets/world84/shell-1.png")],
+        shellFlipped = loadTexture("assets/world84/shell-flipped.png"),
+        cheepLeft = [loadTexture("assets/world84/cheep-left-0.png"), loadTexture("assets/world84/cheep-left-1.png")],
+        cheepRight = [loadTexture("assets/world84/cheep-right-0.png"), loadTexture("assets/world84/cheep-right-1.png")],
+        cheepDeadLeft = loadTexture("assets/world84/cheep-dead-left.png"),
+        cheepDeadRight = loadTexture("assets/world84/cheep-dead-right.png"),
+        bros = {left=brosLeft, right=brosRight,
+            deadLeft=loadTexture("assets/world84/bro-dead-left.png"),
+            deadRight=loadTexture("assets/world84/bro-dead-right.png")},
+        brosBowser = {left=brosBowserLeft, right=brosBowserRight,
+            deadLeft=loadTexture("assets/world84/bro-dead-left-bowser.png"),
+            deadRight=loadTexture("assets/world84/bro-dead-right-bowser.png")},
         firebar = [loadTexture("assets/world44/firebar-0.png"),
                    loadTexture("assets/world44/firebar-1.png")],
         bowserFlame = loadTexture("assets/world44/bowser-flame.png"),
@@ -162,80 +192,108 @@ function world84BuildCollision(g) {
         }
 }
 
-function world84ParseCastleObjects(g) {
-    local data = ROM_WORLD_8_4_ENEMY;
-    local page = 0, cursor = 0, pageSelected = false;
-    local firebars = [], bowser = null, retainer = null, podoboos = [];
-    while(cursor + 1 < data.len() && data[cursor] != 0xFF) {
-        local a = data[cursor], b = data[cursor + 1], row = a & 15;
-        if((b & 0x80) != 0 && !pageSelected) {
-            page += 1;
-            pageSelected = true;
+function world84MakeBowserTemplate() {
+    return {
+        kind = "bowser", id = 0x2d,
+        x = 295 * 16.0, y = 8 * 16.0, width = 32.0, height = 32.0,
+        originX = 295 * 16.0, direction = -1, hp = 5, defeated = false,
+        awake=false, justSpawned=false, slot=-1, rearSlot=-1, fireDefeated=false,
+        drawX=295*16.0, drawY=8*16.0, drawMovingDir=0xDF, drawControls=0,
+        falling = false, hidden = false, drawHidden=false, vy = 0.0, ySpeed = 0.0,
+        fireTimer = 0xDF, feetTimer = 32, feetFrame = 0,
+        bodyControls = 0, movementSpeed = 2, movingDir = 0xDF,
+        maxRange = 0x21, flameTimerCtrl = 0, flameYOffset = 0,
+        jumpTimer=32, verticalY=8*16, verticalSpeed=0, verticalForce=0, verticalDummy=0
+    };
+}
+
+function world84AdvanceEnemyStreamToPage(g, page) {
+    local w = g.world84, d = ROM_WORLD_8_4_ENEMY;
+    w.enemyCursor = 0; w.enemyPage = 0; w.enemyPageSelected = false;
+    w.pendingGroupCount = 0;
+    w.activeDestPtr = 0x65; w.activeDestPage = 1;
+    local minX = page * 256 + 255;
+    local initMaxX = page * 256 + 303;
+    while(w.enemyCursor < d.len() && d[w.enemyCursor] != 255) {
+        local a = d[w.enemyCursor], b = d[w.enemyCursor + 1], row = a & 15;
+        if((b & 128) != 0 && !w.enemyPageSelected) { w.enemyPage += 1; w.enemyPageSelected = true; }
+        if(row == 15 && !w.enemyPageSelected) {
+            w.enemyPage = b & 63; w.enemyPageSelected = true; w.enemyCursor += 2; continue;
         }
+        local x = w.enemyPage * 256 + (a & 240);
         if(row == 14) {
-            cursor += 3;
-            pageSelected = false;
+            if(x > initMaxX) break;
+            local c = d[w.enemyCursor + 2];
+            w.activeDestPtr = b & 0x7f;
+            w.activeDestPage = c & 0x1f;
+            w.enemyCursor += 3; w.enemyPageSelected = false;
             continue;
         }
-        if(row == 15 && !pageSelected) {
-            page = b & 0x3F;
-            pageSelected = true;
-            cursor += 2;
-            continue;
-        }
-        local unit = page * 16 + (a >> 4);
-        local id = b & 0x3F;
-        if(id >= 0x1B && id <= 0x1F) {
-            local longBar = id == 0x1F;
-            firebars.append({
-                unit = unit, row = row, id = id,
-                x = unit * 16.0 + 4.0, y = row * 16.0 + 4.0,
-                length = longBar ? 12 : 6,
-                spinLow = 0, spinHigh = 0, drawSpinHigh=0,
-                awake = false, retired = false, slot = -1, duplicateSlot=-1,
-                spinSpeed = WORLD84_FIREBAR_SPEED[id - 0x1B],
-                spinDirection = WORLD84_FIREBAR_DIRECTION[id - 0x1B]
-            });
-        } else if(id == 0x2D) {
-            bowser = {
-                x = unit * 16.0, y = row * 16.0, width = 32.0, height = 32.0,
-                originX = unit * 16.0, direction = -1, hp = 5, defeated = false,
-                awake=false,slot=-1,rearSlot=-1,fireDefeated=false,
-                drawX=unit*16.0,drawY=row*16.0,drawMovingDir=0xDF,drawControls=0,
-                falling = false, hidden = false, drawHidden=false, vy = 0.0, ySpeed = 0.0,
-                fireTimer = 0xDF, feetTimer = 32, feetFrame = 0,
-                bodyControls = 0, movementSpeed = 2, movingDir = 0xDF,
-                maxRange = 0x21, flameTimerCtrl = 0, flameYOffset = 0,
-                jumpTimer=32, verticalY=row*16, verticalSpeed=0, verticalForce=0, verticalDummy=0
-            };
-        } else if(id == 0x35) {
-            retainer = {x = unit * 16.0, y = 184.0, width = 16.0, height = 24.0};
-        } else if(id == 0x0C) {
-            podoboos.append({x = unit * 16.0, y = 258.0, awake=false, retired=false,slot=-1,
-                timer=1, previousY=258.0, previousSpeed=0,drawY=258.0,drawSpeed=0, verticalY=258, verticalSpeed=0,verticalForce=0,verticalDummy=0,
-                width=16.0,height=16.0});
-        } else if(id == 0x29) {
-            g.platforms.append({id=id, spawnX=unit*16.0, x=unit*16.0, y=row*16.0,
-                previousX=unit*16.0, previousY=row*16.0, drawY=row*16.0,
-                width=32.0, awake=false, retired=false, slot=-1,
-                verticalY=row*16, verticalSpeed=0, verticalForce=0, verticalDummy=0,
-                fraction=0.0, secondaryCounter=0, primaryCounter=0, speed=0.0});
-        } else if(id == 0x2B || id == 0x2C || id == 0x28) {
-            g.platforms.append({id=id, spawnX=unit*16.0, x=unit*16.0+(id==0x28?0.0:12.0), y=row*16.0,
-                previousX=unit*16.0, previousY=row*16.0,drawY=row*16.0,
-                width=id==0x28?32.0:24.0, awake=false, retired=false,slot=-1,
-                fraction=0.0, secondaryCounter=0, primaryCounter=0,
-                speed=id==0x2B?-240.0/256.0:240.0/256.0});
-        } else if(id == 0x15) {
-            g.world84.flameSourceX = unit * 16.0;
-        }
-        cursor += 2;
-        pageSelected = false;
+        if(x >= minX) break;
+        w.enemyCursor += 2; w.enemyPageSelected = false;
     }
-    g.world84.firebars = firebars;
-    g.world84.bowser = bowser;
-    g.world84.retainer = retainer;
-    g.world84.podoboos = podoboos;
+}
+
+function world84ReloadCastleAtPage(g, page) {
+    local w = g.world84;
+    g.area = "castle";
+    g.areaWidth = ROM_WORLD_8_4_METATILES.len();
+    g.romBackgroundCollision = true;
+    clearAreaObjects(g);
+    g.plants = []; g.platforms = []; g.enterablePipes = []; g.sidePipeX = -1;
+    g.flagX = 100000.0; g.castleX = 100000.0;
+    g.cameraX = page * 256.0; g.displayCameraX = g.cameraX; g.previousScrollAmount = 0.0;
+    w.subArea = "main";
+    w.metatiles = [];
+    foreach(column in ROM_WORLD_8_4_METATILES) w.metatiles.append(clone column);
+    w.bowserPaletteReady = false;
+    w.firebars = []; w.podoboos = []; w.projectiles = []; w.flames = [];
+    w.bowser = world84MakeBowserTemplate();
+    w.retainer = {x = 313 * 16.0, y = 184.0, width = 16.0, height = 24.0};
+    w.flameSourceX = -1.0; w.ambientFlameTimer = 0;
+    w.oamPhase = 0; w.drawGameplay = true; w.drawAllHidden = false;
+    w.firebarSlots = array(5, null);
+    w.firebarSlotHigh = array(5, 0);
+    w.slotVerticalDummy = array(5, 0);
+    w.slotXForce = array(5, 0);
+    w.slotYSpeeds = array(5, 0);
+    w.slotYForces = array(5, 0);
+    w.slotJumpTimers = array(5, 0);
+    w.hammers = array(9, null); w.preparedHammers = []; w.displayHammers = [];
+    w.miscMoveForce = array(9, 0); w.miscDummy = array(9, 0);
+    w.erasedDrawActors <- [];
+    w.scrollLocked = false;
+    w.parserColumn = page * 16 + 24;
+    w.currentColumn = page * 16 + 24;
+    w.loopCommand = false;
+    w.loopLeftGuard = {}; w.loopBufferedColumns = {};
+    w.loopDrawActors = null;
+    w.frenzy = false; w.frenzyTimer = 0;
+    w.frenzyCommands = world84InitFrenzyCommands();
+    w.frenzyCursor = 0;
+    while(w.frenzyCursor < w.frenzyCommands.len() && w.frenzyCommands[w.frenzyCursor].column < page * 16 + 24) {
+        w.frenzy = w.frenzyCommands[w.frenzyCursor].enabled;
+        w.frenzyCursor += 1;
+    }
+    world84BuildCollision(g);
+    world84InitializePlants(g);
+    // Spawn plants on pipes parsed during InitializeArea (columns page*16 .. page*16 + 23)
+    local startCol = page * 16, endCol = page * 16 + 24;
+    foreach(plant in g.plants) {
+        local pc = ((plant.x - 8.0) / 16.0).tointeger();
+        if(pc >= startCol && pc < endCol) {
+            for(local slot = 0; slot < 5; slot += 1) if(w.firebarSlots[slot] == null) {
+                plant.slot = slot; plant.awake = true; plant.active = true;
+                w.firebarSlots[slot] = plant;
+                break;
+            }
+        }
+    }
+    w.enemyCursor = 0; w.enemyPage = 0; w.enemyPageSelected = false;
+    // Check loop commands within initial page window (page*16 .. page*16+23)
+    foreach(lc in [52, 126, 227]) if(lc >= startCol && lc < endCol) w.loopCommand = true;
+    // Check scroll lock within initial page window
+    foreach(sl in w.scrollLockColumns) if(sl >= startCol && sl < endCol) w.scrollLocked = !w.scrollLocked;
 }
 
 function startWorld84(g) {
@@ -250,46 +308,45 @@ function startWorld84(g) {
     g.plants = []; g.platforms = []; g.enterablePipes = []; g.sidePipeX = -1;
     g.flagX = 100000.0; g.castleX = 100000.0; g.castleFlagVisible = false;
     g.endLevelScrollLocked = false; g.fireworks = []; g.floatingScores = [];
+    local scrollLockColumns = [];
+    local areaPage = 0;
+    for(local i=2;i+1<ROM_WORLD_8_4_AREA.len();i+=2) {
+        local a=ROM_WORLD_8_4_AREA[i], b=ROM_WORLD_8_4_AREA[i+1];
+        if((b&128)!=0) areaPage+=1;
+        if((a&15)==13 && (b&64)==0) areaPage=b&31;
+        if((a&15)==13 && ((b&127)==70 || (b&127)==71))
+            scrollLockColumns.append(areaPage*16+(a>>4));
+    }
     local resetWorld = {
         metatiles = [], bowserPaletteReady=false,
         baseMetatiles = ROM_WORLD_8_4_METATILES,
         firebars = [], bowser = null, retainer = null, podoboos = [],
         flameSourceX=-1.0, ambientFlameTimer=0, random=[65,97,227,32,230,167,106], interval=0,
         oamPhase=0, drawGameplay=true, drawAllHidden=false, wasTransforming=false,
-        firebarSlots = array(5,null), firebarSlotHigh = array(5,0), slotVerticalDummy=array(5,0), slotXForce=array(5,0),
+        firebarSlots = array(5,null), firebarSlotHigh = array(5,0),
+        slotVerticalDummy=array(5,0), slotXForce=array(5,0),
+        slotYSpeeds=array(5,0), slotYForces=array(5,0), slotJumpTimers=array(5,0),
         projectiles = [], flames = [], hammers = array(9, null), preparedHammers = [], displayHammers = [],
+        miscMoveForce = array(9, 0), miscDummy = array(9, 0),
         bridgeRight = 300, axeX = 301.0 * 16.0, stateFrames = 0, clearStarted = false,
         rescued = false, completeFrames = 0, axeSparkle = 0,
         bridgeOffset = 0, axeGone = false, chainGone = false,
         drawBridgeRight=300, drawAxeGone=false, drawChainGone=false,
         primaryMsgCounter = 0, secondaryMsgCounter = 0, worldEndFrames = 0,
         victoryTask=0, destinationPage=0, scrollFraction=0, worldEndTimer=0,
-        scrollLocked=false, parserColumn=24, clearedFootCells={}, scrollLockColumns=[],
+        scrollLocked=false, parserColumn=24, clearedFootCells={}, scrollLockColumns=scrollLockColumns,
         footEraseAges={}, drawClearedFootCells={},
         loopCommand=false, currentColumn=24, areaDataOffset=0, loopDecisions=[],
         loopLeftGuard={}, loopBufferedColumns={}, loopCount=0, loopDrawActors=null,
-        subArea="main"
+        loopDrawPlants=[], loopDrawPlantFrames=0,
+        subArea="main", hudTimeHidden=0,
+        enemyCursor=0, enemyPage=0, enemyPageSelected=false, pendingGroupCount=0,
+        pendingGroupX=0, pendingGroupY=0, activeDestPtr=0x65, activeDestPage=1,
+        frenzy=false, frenzyTimer=0, frenzyCommands=[], frenzyCursor=0,
+        hardQuestUnlocked=false
     };
     if("world84" in g) g.world84 = resetWorld; else g.world84 <- resetWorld;
-    foreach(column in ROM_WORLD_8_4_METATILES) g.world84.metatiles.append(clone column);
-    local areaPage=0;
-    for(local i=2;i+1<ROM_WORLD_8_4_AREA.len();i+=2) {
-        local a=ROM_WORLD_8_4_AREA[i], b=ROM_WORLD_8_4_AREA[i+1];
-        if((b&128)!=0) areaPage+=1;
-        if((a&15)==13 && (b&64)==0) areaPage=b&31;
-        if((a&15)==13 && ((b&127)==70 || (b&127)==71))
-            g.world84.scrollLockColumns.append(areaPage*16+(a>>4));
-    }
-    world84InitializePlants(g);
-    world84BuildCollision(g);
-    world84ParseCastleObjects(g);
-    foreach(plant in g.plants) if((plant.x - 8.0) / 16.0 < 24.0) {
-        for(local slot=0;slot<5;slot+=1) if(g.world84.firebarSlots[slot]==null) {
-            plant.slot=slot; plant.awake=true; plant.active=true;
-            g.world84.firebarSlots[slot]=plant;
-            break;
-        }
-    }
+    world84ReloadCastleAtPage(g, 0);
     resetPlayerForArea(g, 40, 80);
     g.player.grounded = true;
     g.player.entranceFalling = false;
@@ -315,6 +372,10 @@ function world84TileTexture(g, tx, ty, tile) {
     if((tx*13+row) in g.world84.drawClearedFootCells) return null;
     if(meta == 0 || meta==0xC2) return null;
     if(meta==0x52 && tile==TILE_EMPTY) return null;
+    if(meta==0x5f) {
+        if(tile == TILE_USED) return world84Assets.usedBlockGrey;
+        return null;
+    }
     if(g.world84.drawAxeGone && meta == 0xC5) return null;
     if(g.world84.drawChainGone && meta == 0x0C) return null;
     if(meta == 0x89 && tx > g.world84.drawBridgeRight) return null;
@@ -389,7 +450,7 @@ function world84SpawnBowserFlame(g, ambient=false) {
     if(slot<0) return false;
     local lane=w.random[slot]&3, target=WORLD84_FLAME_Y[lane].tofloat();
     w.slotVerticalDummy[slot]=lane; w.slotXForce[slot]=0;
-    local shot={x=ambient?g.cameraX+287.0:b.x-14.0, y=ambient?target:b.y+8.0,
+    local shot={kind="bowser_flame", x=ambient?g.cameraX+287.0:b.x-14.0, y=ambient?target:b.y+8.0,
         width=24.0, height=8.0, vx=-1.375, vy=0.0, targetY=target, active=true, slot=slot, fresh=true};
     shot.drawX <- shot.x; shot.drawY <- shot.y;
     w.projectiles.append(shot); w.firebarSlots[slot]=shot;
@@ -408,12 +469,15 @@ function world84HurtBowser(g) {
 }
 
 function updateWorld84Actors(g) {
-    if(!("world84" in g) || g.state != "playing" || g.player.dead) return;
+    if(!("world84" in g) || g.area != "castle" || g.player.dead) return;
+    if(g.state != "playing" && g.state != "pipeDown" && g.state != "areaExitEntrance") return;
     local w = g.world84, p = g.player;
     local frame = g.nesFrameCounter;
     w.loopDrawActors=null;
+    if(w.loopDrawPlantFrames > 0) w.loopDrawPlantFrames -= 1;
+    if(g.state == "playing" && w.hudTimeHidden > 0) w.hudTimeHidden -= 1;
     world84PrepareActorGraphics(g);
-    world84ProcessLoopCommand(g);
+    if(g.state == "playing") world84ProcessLoopCommand(g);
     local feedback=((w.random[0]&2)^(w.random[1]&2))!=0?128:0;
     for(local i=0;i<7;i+=1) {
         local next=(w.random[i]&1)*128;
@@ -425,16 +489,13 @@ function updateWorld84Actors(g) {
         foreach(pod in w.podoboos) {pod.previousY=pod.y;pod.previousSpeed=pod.verticalSpeed;}
         return;
     }
-    local intervalTick = false;
-    if(!wasTransforming) {
-        w.interval-=1;
-        intervalTick=w.interval<0;
-        if(intervalTick) w.interval=20;
+    local intervalTick = !wasTransforming && g.intervalTimerControl == 20;
+    if(g.state == "playing") {
+        if(world84CheckAxeContact(g)) return;
+        world84CheckAxeSides(g);
     }
-    if(world84CheckAxeContact(g)) return;
-    world84CheckAxeSides(g);
     local actorCamera=g.cameraX;
-    if(p.nesXScroll>0 && !p.scrollSideCollisionTimer) {
+    if(g.state == "playing" && p.nesXScroll>0 && !p.scrollSideCollisionTimer) {
         local position=p.previousX-g.cameraX;
         if(position>=80.0) {
             local scroll=p.nesXScroll;
@@ -443,49 +504,35 @@ function updateWorld84Actors(g) {
         }
     }
     local parserBoundary=floor((actorCamera+303.0)/16.0)*16.0;
+    if(g.vramAreaParserTask == 7 || g.vramAreaParserTask == 3) {
+        local pCol = floor(g.cameraX / 32.0).tointeger() * 2 + (g.vramAreaParserTask == 7 ? 22 : 23);
+        while(w.frenzyCursor < w.frenzyCommands.len() && w.frenzyCommands[w.frenzyCursor].column <= pCol) {
+            w.frenzy = w.frenzyCommands[w.frenzyCursor].enabled;
+            w.frenzyCursor += 1;
+        }
+    }
     world84UpdatePlants(g);
 
-    foreach(bar in w.firebars) {
-        if(bar.retired) continue;
-        if(bar.awake && bar.x<actorCamera-72.0) {
-            w.firebarSlots[bar.slot]=null;
-            if(bar.duplicateSlot>=0) w.firebarSlots[bar.duplicateSlot]=null;
-            bar.retired=true; continue;
-        }
-        if(!bar.awake) {
-            if((g.vramAreaParserTask&7)==7) continue;
-            if(bar.x-4.0>parserBoundary) continue;
-            local slot=-1;
-            for(local index=0;index<5;index+=1)
-                if(w.firebarSlots[index]==null) {slot=index;break;}
-            if(slot<0) continue;
-            bar.slot=slot; bar.awake=true;
-            bar.spinHigh=w.firebarSlotHigh[slot]; bar.drawSpinHigh=bar.spinHigh;
-            w.firebarSlots[slot]=bar;
-            if(bar.id==0x1f) for(local other=0;other<5;other+=1) if(w.firebarSlots[other]==null) {
-                bar.duplicateSlot=other; w.firebarSlots[other]=bar; break;
-            }
+    if(w.frenzyTimer > 0) w.frenzyTimer -= 1;
+    // Unified 5-slot stream consumption + frenzy spawning + slot-owned enemies
+    for(local slot = 0; slot < 5; slot += 1) {
+        local entry = w.firebarSlots[slot];
+        if(entry == null) {
+            if((g.vramAreaParserTask & 7) == 7) continue;
+            if(world84ConsumeEnemyStream(g, slot, actorCamera)) continue;
+            if(w.frenzy && w.frenzyTimer == 0) world84SpawnFlyingCheep(g, slot);
             continue;
         }
-        if(bar.x<=actorCamera || bar.x>actorCamera+255.0) continue;
-        world84TickFirebar(bar);
-        w.firebarSlotHigh[bar.slot]=bar.spinHigh;
-        for(local index = 0; index < bar.length; index += 1) {
-            local point = world84FirebarPoint(bar, index);
-            local canonicalY=p.big&&!p.crouching?p.y:p.y-16.0;
-            local sampleX=p.x+4.0;
-            local relativeX=point.x-actorCamera;
-            local hit=false;
-            if(canonicalY>=0 && canonicalY<256 && relativeX>=0 && relativeX<240 &&
-               abs(sampleX-point.x)<8.0) {
-                foreach(offset in (p.big&&!p.crouching?[0.0,12.0,24.0]:[24.0]))
-                    if(abs(canonicalY+offset-point.y)<8.0) hit=true;
-            }
-            if(hit && p.starTimer<=0.0) {
-                hurtPlayer(g, {kind="firebar", x=point.x});
-                if(p.dead) return;
-            }
+        if("stateRaw" in entry) {
+            world84StepSlotEnemy(g, entry, slot, actorCamera, intervalTick);
+            if(p.dead) return;
         }
+    }
+    // ROM $c150..$c162: slot 5 (PowerUp slot) still consumes row==14 pipe pointers when empty.
+    if((g.vramAreaParserTask & 7) != 7) {
+        local puActive = false;
+        foreach(pu in g.powerups) if(pu.active) { puActive = true; break; }
+        if(!puActive) world84ConsumeEnemyStream(g, 5, actorCamera);
     }
 
     if(w.ambientFlameTimer>0) w.ambientFlameTimer-=1;
@@ -496,22 +543,14 @@ function updateWorld84Actors(g) {
         }
     }
     local b = w.bowser;
-    if(b != null) {
+    if(b != null && b.awake) {
         if(b.defeated && !b.hidden) {
             b.y+=b.vy; b.vy+=0.125;
             if(b.y>=240.0) {b.hidden=true;b.falling=false;}
         }
-        local justSpawned=false;
-        if(!b.awake && b.originX<=parserBoundary && (g.vramAreaParserTask&7)!=7) {
-            local free=[];
-            for(local i=0;i<5;i+=1) if(w.firebarSlots[i]==null) free.append(i);
-            if(free.len()>=2) {
-                b.slot=free[0]; b.rearSlot=free[1]; b.awake=true; justSpawned=true;
-                b.verticalDummy=w.slotVerticalDummy[b.slot];
-                w.firebarSlots[b.slot]=b; w.firebarSlots[b.rearSlot]=b;
-            }
-        }
-        if(!b.defeated && b.awake && !justSpawned) {
+        if(b.justSpawned) {
+            b.justSpawned = false;
+        } else if(!b.defeated) {
             if(b.jumpTimer>0) b.jumpTimer-=1;
             if((b.bodyControls & 0x80)==0) {
                 b.feetTimer -= 1;
@@ -547,10 +586,21 @@ function updateWorld84Actors(g) {
                 }
             } else {
                 world84ImposeGravity(b,15,2); b.y=b.verticalY.tofloat();
+                // World 8 Bowser throws hammers while airborne on every 4th frame...
                 if((frame & 3) == 0) world84SpawnBowserHammer(g, b);
                 if(b.y>=128.0) b.jumpTimer=[33,65,17,49][w.random[b.slot]&3];
             }
-            if(world84BowserHitsPlayer(g,b)) {
+            // ...AND ROM $d149..$d153: World 8 (WorldNumber==7) ALSO breathes fire!
+            b.fireTimer -= 1;
+            if(b.fireTimer <= 0) {
+                b.fireTimer = 32;
+                b.bodyControls = world84ToggleBit(b.bodyControls, 0x80);
+                if((b.bodyControls & 0x80) == 0) {
+                    b.fireTimer = world84NextFlameTimer(b) - 16;
+                    world84SpawnBowserFlame(g);
+                }
+            }
+            if(g.state == "playing" && world84BowserHitsPlayer(g,b)) {
                 hurtPlayer(g, {kind="bowser", x=b.x});
                 if(p.dead) return;
             }
@@ -572,7 +622,7 @@ function updateWorld84Actors(g) {
         w.slotXForce[shot.slot]=((shot.x-floor(shot.x))*256).tointeger();
         if(shot.y < shot.targetY) shot.y += 1.0;
         else if(shot.y > shot.targetY) shot.y -= 1.0;
-        if(world84FlameHitsPlayer(g,shot)) {
+        if(g.state == "playing" && world84FlameHitsPlayer(g,shot)) {
             shot.active = false;
             hurtPlayer(g, {kind="bowser_flame", x=shot.x});
             if(p.dead) return;
@@ -582,7 +632,8 @@ function updateWorld84Actors(g) {
     }
 
     foreach(index,pod in w.podoboos) {
-        if(pod.retired || pod.x>parserBoundary) continue;
+        if(pod.retired) continue;
+        if("fresh" in pod && pod.fresh) { pod.fresh = false; continue; }
         if(pod.x<actorCamera-73.0) {
             world84ImposeGravity(pod,28,3); pod.y=pod.verticalY.tofloat();
             pod.retired=true;
@@ -590,14 +641,6 @@ function updateWorld84Actors(g) {
                 w.firebarSlots[pod.slot]=null;
                 w.firebarSlotHigh[pod.slot]=pod.verticalSpeed;
                 w.slotVerticalDummy[pod.slot]=pod.verticalDummy;
-            }
-            continue;
-        }
-        if(!pod.awake) {
-            if((g.vramAreaParserTask&7)==7) continue;
-            for(local slot=0;slot<5;slot+=1) if(w.firebarSlots[slot]==null) {
-                pod.slot=slot; pod.awake=true; w.firebarSlots[slot]=pod;
-                pod.verticalDummy=w.slotVerticalDummy[slot]; break;
             }
             continue;
         }
@@ -609,21 +652,12 @@ function updateWorld84Actors(g) {
             pod.timer=(random&15)|6;
         }
         world84ImposeGravity(pod,28,3); pod.y=pod.verticalY.tofloat();
-        if(pod.y<240.0 && (g.nesFrameCounter&1)==0 && world84OverlapPlayer(g,pod.x+2.0,pod.y+8.0,12.0,16.0)) {
+        if(g.state == "playing" && pod.y<240.0 && (g.nesFrameCounter&1)==0 && world84OverlapPlayer(g,pod.x+2.0,pod.y+8.0,12.0,16.0)) {
             hurtPlayer(g,{kind="podoboo",x=pod.x}); if(p.dead) return;
         }
     }
     updateWorld84Platforms(g,actorCamera);
     world84UpdateHammers(g,actorCamera);
-
-    local column = floor((p.x + p.width * 0.5) / TILE_SIZE).tointeger();
-    local row = floor((p.y + p.height - 1.0) / TILE_SIZE).tointeger() - 2;
-    if(column >= 0 && column < g.areaWidth && row >= 0 && row < 13) {
-        local meta = w.metatiles[column][row];
-        if((meta == 0x86 || meta == 0x87) && p.y + p.height >= (row + 2) * 16.0) {
-            killPlayer(g, ",\"cause\":\"lava\"");
-        }
-    }
 }
 
 function world84RemoveBridgeSection(g) {
@@ -674,6 +708,7 @@ function updateWorld84Transition(g) {
         local b=w.bowser;
         if(w.victoryTask==1) {
             w.destinationPage=floor((g.cameraX+255.0)/256.0).tointeger()+1;
+            w.retainer = {x = w.destinationPage * 256.0 + 144.0, y = 184.0, width = 16.0, height = 24.0};
             emitSound(g,"castle_clear"); w.clearStarted=true;
             w.victoryTask=2; g.state="world84VictoryWalk"; w.stateFrames=0;
             return true;
@@ -729,6 +764,45 @@ function updateWorld84Transition(g) {
     if(g.state == "world84Rescue") {
         w.stateFrames += 1;
         p.nesXSpeed = 0; p.vx = 0.0; p.grounded = true;
+        // ROM $83f6..$8460 PrintVictoryMessages for WorldNumber == 7 (World 8):
+        if(w.secondaryMsgCounter == 0) {
+            if(w.primaryMsgCounter == 0) {
+                g.vramBufferAddrCtrl = 12; // THANK YOU MARIO!
+            } else if(w.primaryMsgCounter == 3) {
+                emitSound(g, "victory"); // EventMusicQueue = $04
+                g.vramBufferAddrCtrl = 15; // YOUR QUEST IS OVER.
+            } else if(w.primaryMsgCounter == 4) {
+                g.vramBufferAddrCtrl = 16; // WE PRESENT YOU A NEW QUEST.
+            } else if(w.primaryMsgCounter == 5) {
+                g.vramBufferAddrCtrl = 17; // PUSH BUTTON B
+            } else if(w.primaryMsgCounter == 6) {
+                g.vramBufferAddrCtrl = 18; // TO SELECT A WORLD
+            }
+        }
+        w.secondaryMsgCounter += 4;
+        if(w.secondaryMsgCounter > 255) {
+            w.secondaryMsgCounter = w.secondaryMsgCounter & 255;
+            w.primaryMsgCounter += 1;
+        }
+        if(w.primaryMsgCounter >= 7) {
+            w.worldEndTimer = 6;
+            w.victoryTask = 4;
+            g.state = "world84EndWorld";
+            w.stateFrames = 0;
+        }
+        return true;
+    }
+    if(g.state == "world84EndWorld") {
+        w.stateFrames += 1;
+        p.nesXSpeed = 0; p.vx = 0.0; p.grounded = true;
+        // ROM $8461..$849e PlayerEndWorld for World 8:
+        // Waits for WorldEndTimer == 0, then unlocks HardWorldFlag ($07fc) on B button press.
+        if(w.worldEndTimer == 0 && g.input.runDown) {
+            w.hardQuestUnlocked = true;
+            g.hardWorldFlag <- true;
+            g.primaryHardMode <- true;
+            w.completeFrames += 1;
+        }
         return true;
     }
     if(g.state == "worldComplete") {
@@ -740,28 +814,51 @@ function updateWorld84Transition(g) {
 }
 
 function world84DrawText(g, text, x, y) {
-    local glyphs=[];
-    foreach(character in text) {
-        local glyph=0x24;
-        if(character>=65 && character<=90) glyph=character-65+0x0A;
-        else if(character>=48 && character<=57) glyph=character-48;
-        else if(character==33) glyph=0x2B;
-        else if(character==45) glyph=0x28;
-        else if(character==46) glyph=0xAF;
-        glyphs.append(glyph);
+    local roomPage = floor(g.world84.retainer.x / 256.0) * 256.0;
+    local baseX = roomPage + x - visualCameraX(g);
+    for(local i = 0; i < text.len(); i += 1) {
+        local ch = text[i];
+        local drawX = baseX + i * 8.0;
+        if(ch == 46) {
+            screenTexture(world84Assets.glyphPeriod, drawX, y, 8.0, 8.0);
+            continue;
+        }
+        local glyph = 0x24;
+        if(ch >= 65 && ch <= 90) glyph = ch - 65 + 0x0A;
+        else if(ch >= 48 && ch <= 57) glyph = ch - 48;
+        else if(ch == 33) glyph = 0x2B;
+        else if(ch == 45) glyph = 0x28;
+        screenTexture(assets.hudFont[glyph], drawX, y, 8.0, 8.0);
     }
-    local roomPage=floor(g.world84.retainer.x/256.0)*256.0;
-    drawHudGlyphs(glyphs,roomPage+x-visualCameraX(g),y);
 }
 
 function drawWorld84Actors(g, behind) {
     if(world84Assets == null) loadWorld84Assets();
     if(!("world84" in g) || world84Assets == null) return;
+    if(g.area == "water") {
+        if(behind && "world84Water" in g) {
+            local plant = g.world84Water.plant;
+            if(plant != null && plant.active) {
+                oamBase = world84WaterOamOffset(g, 0x30 + plant.slot * 24);
+                screenOamTexture(world84Assets.plants[plant.displayGfxFrame],
+                    plant.x - visualCameraX(g), plant.displayY + 1.0, 16.0, 24.0);
+            }
+        }
+        return;
+    }
+    if(g.area != "castle") return;
     local w = g.world84;
     if(w.loopDrawActors!=null) w=w.loopDrawActors;
     if(w.drawAllHidden) return;
     if(behind) {
-        foreach(plant in g.plants) if(plant.active) {
+        if("loopDrawPlantFrames" in g.world84 && g.world84.loopDrawPlantFrames > 0) {
+            foreach(plant in g.world84.loopDrawPlants) {
+                oamBase=world84OamOffset(g,plant.slot);
+                local pose = g.world84.loopDrawPlantFrames >= 2 ? plant.pose0 : plant.pose1;
+                screenOamTexture(world84Assets.plants[pose],plant.x-visualCameraX(g),plant.y+1,16,24);
+            }
+        }
+        foreach(plant in g.plants) if(plant.active && !("displayHidden" in plant && plant.displayHidden)) {
             oamBase=world84OamOffset(g,plant.slot);
             local pose="displayGfxFrame" in plant?plant.displayGfxFrame:0;
             screenOamTexture(world84Assets.plants[pose],plant.x-visualCameraX(g),plant.displayY+1,16,24);
@@ -769,7 +866,7 @@ function drawWorld84Actors(g, behind) {
         return;
     }
     if(w.retainer != null && !("hideRetainer" in w && w.hideRetainer))
-        worldTexture(g, world84Assets.retainer, w.retainer.x, w.retainer.y + 1.0, 16.0, 24.0);
+        worldTexture(g, world84Assets.peach, w.retainer.x, w.retainer.y + 1.0, 16.0, 24.0);
     local fireFrame=(g.nesFrameCounter+254)&255;
     local fireTexture = (fireFrame&8)!=0?world84Assets.firebarFlipped[(fireFrame>>2)&1]:world84Assets.firebar[(fireFrame>>2)&1];
     if(w.drawGameplay) foreach(bar in w.firebars) {
@@ -792,8 +889,9 @@ function drawWorld84Actors(g, behind) {
             screenOamTexture(world84Assets.platform,platform.previousX+x-visualCameraX(g),y+1.0,8.0,8.0);
         }
     }
+    world84DrawSlotEnemies(g);
     local b = w.bowser;
-    if(b != null && !b.drawHidden) {
+    if(b != null && b.awake && !b.drawHidden) {
         local right=(b.drawMovingDir&1)!=0;
         local pose=((b.drawControls & 0x80)!=0?2:0)+(b.drawControls & 1);
         local facing=((b.drawMovingDir&2)!=0?"left":"right")+(w.bowserPaletteReady?"":"castle");
@@ -813,6 +911,19 @@ function drawWorld84Actors(g, behind) {
             pod.x-visualCameraX(g),pod.drawY+9.0,16.0,16.0);
     }
     if(w.drawGameplay) world84DrawHammers(g);
+    if(g.state == "world84Rescue" || g.state == "world84EndWorld" || g.state == "worldComplete") {
+        // Each VRAM buffer write becomes visible on the frame AFTER VRAM_Buffer_AddrCtrl is queued.
+        if(g.state != "world84Rescue" || w.stateFrames >= 2)
+            world84DrawText(g, "THANK YOU MARIO!", 64.0, 80.0);
+        if(w.primaryMsgCounter > 3 || (w.primaryMsgCounter == 3 && w.secondaryMsgCounter >= 8))
+            world84DrawText(g, "YOUR QUEST IS OVER.", 56.0, 104.0);
+        if(w.primaryMsgCounter > 4 || (w.primaryMsgCounter == 4 && w.secondaryMsgCounter >= 8))
+            world84DrawText(g, "WE PRESENT YOU A NEW QUEST.", 24.0, 120.0);
+        if(w.primaryMsgCounter > 5 || (w.primaryMsgCounter == 5 && w.secondaryMsgCounter >= 8))
+            world84DrawText(g, "PUSH BUTTON B", 80.0, 144.0);
+        if(w.primaryMsgCounter > 6 || (w.primaryMsgCounter == 6 && w.secondaryMsgCounter >= 8))
+            world84DrawText(g, "TO SELECT A WORLD", 64.0, 160.0);
+    }
 }
 
 function isWorld84(g) {return g.world==8 && g.level==4;}
@@ -846,47 +957,10 @@ function world84ImposeDropGravity(actor) {
 function updateWorld84Platforms(g,actorCamera) {
     foreach(platform in g.platforms) {
         if(platform.retired) continue;
-        if(platform.x<actorCamera-72.0) {
-            if(platform.id!=0x28 && platform.id!=0x29 && platform.slot>=0) {
-                platform.fraction+=platform.speed;
-                local dy=floor(platform.fraction); platform.fraction-=dy;
-                platform.y=(platform.y+dy+256.0)%256.0;
-                g.world84.slotVerticalDummy[platform.slot]=(platform.fraction*256).tointeger();
-            }
-            platform.retired=true;
-            if(platform.slot>=0) {
-                g.world84.firebarSlots[platform.slot]=null;
-                g.world84.firebarSlotHigh[platform.slot]=platform.id==0x2B?255:0;
-                if(platform.id==0x29) g.world84.slotVerticalDummy[platform.slot]=platform.verticalDummy;
-            }
-            continue;
-        }
-        if(!platform.awake) {
-            if((g.vramAreaParserTask&7)==7) continue;
-            local projected=g.cameraX+(g.player.nesXScroll>0?g.player.nesXScroll:0);
-            if(platform.spawnX>floor((projected+303.0)/16.0)*16.0) continue;
-            for(local slot=0;slot<5;slot+=1) if(g.world84.firebarSlots[slot]==null) {
-                platform.slot=slot; g.world84.firebarSlots[slot]=platform;
-                if(platform.id==0x29) platform.verticalDummy=g.world84.slotVerticalDummy[slot];
-                else platform.fraction=(platform.id==0x28?g.world84.slotXForce[slot]:g.world84.slotVerticalDummy[slot])/256.0;
-                break;
-            }
-            if(platform.slot<0) continue;
-            platform.awake=true; continue;
-        }
+        if("fresh" in platform && platform.fresh) { platform.fresh = false; continue; }
         local oldX=platform.x, oldY=platform.y;
         platform.previousX=oldX; platform.previousY=oldY;
-        if(platform.id==0x29) {
-            local riding=world33Riding(g,platform);
-            if(riding) world84ImposeDropGravity(platform);
-            platform.y=platform.verticalY.tofloat();
-            g.world84.slotVerticalDummy[platform.slot]=platform.verticalDummy;
-            world84PlatformCollision(g,platform,oldX,oldY,platform.x,platform.y);
-            if(platform.y>=512.0) {
-                platform.retired=true;
-                if(platform.slot>=0) {g.world84.firebarSlots[platform.slot]=null; platform.slot=-1;}
-            }
-        } else if(platform.id==0x28) {
+        if(platform.id==0x28) {
             if((g.nesFrameCounter&3)==0) {
                 if((platform.primaryCounter&1)==0) {
                     if(platform.secondaryCounter==14) platform.primaryCounter+=1;
@@ -903,15 +977,12 @@ function updateWorld84Platforms(g,actorCamera) {
             platform.fraction-=dx; platform.x+=dx;
             g.world84.slotXForce[platform.slot]=(platform.fraction*256).tointeger();
             world84PlatformCollision(g,platform,oldX,oldY,platform.x,platform.y);
-        } else {
-            platform.fraction+=platform.speed;
-            local dy=floor(platform.fraction); platform.fraction-=dy;
-            platform.y=(oldY+dy+256.0)%256.0;
-            g.world84.slotVerticalDummy[platform.slot]=(platform.fraction*256).tointeger();
-            foreach(offset in [0.0,128.0]) {
-                local before=(oldY+offset)%256.0, after=(platform.y+offset)%256.0;
-                if(abs(after-before)<2.0)
-                    world84PlatformCollision(g,platform,oldX,before,platform.x,after);
+        }
+        if(platform.x<actorCamera-72.0) {
+            platform.retired=true;
+            if(platform.slot>=0) {
+                g.world84.firebarSlots[platform.slot]=null;
+                g.world84.firebarSlotHigh[platform.slot]=0;
             }
         }
     }
@@ -923,7 +994,7 @@ function world84PlatformCollision(g,platform,oldX,oldY,newX,newY) {
     if(canonicalY<0.0 || canonicalY>=208.0 || p.dead || oldY<32.0) return;
     local left=p.x+(p.big&&!p.crouching?2.0:3.0), right=p.x+(p.big&&!p.crouching?14.0:13.0);
     local top=canonicalY+(p.big&&!p.crouching?8.0:20.0), bottom=canonicalY+32.0;
-    local height=(platform.id==0x28 || platform.id==0x29)?13.0:6.0;
+    local height=13.0;
     if(right<oldX || left>oldX+platform.width || bottom<oldY || top>oldY+height) return;
     local headDifference=oldY+height-top;
     if(headDifference>=0 && headDifference<4.0 && p.nesYSpeed<0) p.nesYSpeed=1;
@@ -940,12 +1011,15 @@ function world84PlatformCollision(g,platform,oldX,oldY,newX,newY) {
 
 function world84FlameHitsPlayer(g,shot) {
     local p=g.player;
-    if(p.dead) return false;
-    local big=p.big&&!p.crouching, canonicalY=big?p.y:p.y-16.0;
-    local left=p.x+(big?2.0:3.0), right=p.x+(big?14.0:13.0);
+    if(p.dead || (g.nesFrameCounter&1)!=0) return false;
+    local cx=("world42CollisionX" in p)?p.world42CollisionX:p.x;
+    local cy=("world42CollisionY" in p)?p.world42CollisionY:p.y;
+    local big=p.big&&!p.crouching, canonicalY=floor(big?cy:cy-16.0);
+    local left=floor(cx)+(big?2.0:3.0), right=floor(cx)+(big?14.0:13.0);
     local top=canonicalY+(big?8.0:20.0), bottom=canonicalY+32.0;
-    return right>=shot.x+6.0 && left<=shot.x+10.0 &&
-        bottom>=shot.y+4.0 && top<=shot.y+8.0;
+    local sx=floor(shot.x), sy=floor(shot.y);
+    return right>=sx+6.0 && left<=sx+10.0 &&
+        bottom>=sy+4.0 && top<=sy+8.0;
 }
 
 function world84BowserHitsPlayer(g,b) {
@@ -1017,6 +1091,7 @@ function world84CheckAxeContact(g) {
 }
 
 function parseWorld84AreaColumn(g,task) {
+    if(g.area != "castle") return;
     if(task==4 || task==0) g.world84.currentColumn+=1;
     if(task==7) g.world84.parserColumn=floor(g.cameraX/32.0).tointeger()*2+22;
     if(task!=7 && task!=3) return;
@@ -1061,7 +1136,7 @@ function world84PrepareActorGraphics(g) {
         w.footEraseAges[key]=age+1;
         w.drawClearedFootCells[key] <- true;
     }
-    w.oamPhase=(w.oamPhase+1)%3; w.drawGameplay=g.state=="playing";
+    w.oamPhase=(w.oamPhase+1)%3; w.drawGameplay=g.state=="playing" || g.state=="pipeDown" || g.state=="areaExitEntrance";
     w.drawAllHidden=g.state=="world84Axe" && w.stateFrames==0 && !w.clearStarted;
     w.drawBridgeRight=w.bridgeRight; w.drawAxeGone=w.axeGone; w.drawChainGone=w.chainGone;
     foreach(bar in w.firebars) bar.drawSpinHigh=bar.spinHigh;
@@ -1070,6 +1145,12 @@ function world84PrepareActorGraphics(g) {
     foreach(shot in w.projectiles) {shot.drawX=shot.x; shot.drawY=shot.y;}
     foreach(platform in g.platforms) platform.drawY=platform.previousY;
     w.displayHammers = w.preparedHammers;
+    if("erasedDrawActors" in w && w.erasedDrawActors.len() > 0) {
+        for(local i = w.erasedDrawActors.len() - 1; i >= 0; i -= 1) {
+            w.erasedDrawActors[i].frames -= 1;
+            if(w.erasedDrawActors[i].frames <= 0) w.erasedDrawActors.remove(i);
+        }
+    }
 }
 
 function world84OamOffset(g,slot) {
@@ -1099,9 +1180,24 @@ function world84ProcessLoopCommand(g) {
             oldDraw[key].append(draw);
         }
     }
+    oldDraw.firebarSlots=array(5,null);
+    for(local s=0;s<5;s+=1) if(w.firebarSlots[s]!=null && ("stateRaw" in w.firebarSlots[s])) {
+        local d=clone w.firebarSlots[s]; d.displayX-=1024.0; oldDraw.firebarSlots[s]=d;
+    }
     if(w.bowser!=null) {oldDraw.bowser=clone w.bowser; oldDraw.bowser.drawX-=1024.0;}
     if(w.retainer!=null) {oldDraw.retainer=clone w.retainer; oldDraw.retainer.x-=1024.0;}
     w.loopDrawActors=oldDraw;
+    w.loopDrawPlants = [];
+    foreach(plant in g.plants) if(plant.active) {
+        w.loopDrawPlants.append({
+            slot = plant.slot,
+            x = plant.x - 1024.0,
+            y = "previousY" in plant ? plant.previousY : plant.y,
+            pose0 = "preparedGfxFrame" in plant ? plant.preparedGfxFrame : 0,
+            pose1 = ((g.nesFrameCounter & 8) == 0) ? 1 : 0
+        });
+    }
+    w.loopDrawPlantFrames = w.loopDrawPlants.len() > 0 ? 2 : 0;
     local retained={};
     for(local column=w.currentColumn-32;column<w.currentColumn;column+=1)
         if(column>=0 && column<w.metatiles.len()) retained[column-64] <- clone w.metatiles[column];
@@ -1116,21 +1212,26 @@ function world84ProcessLoopCommand(g) {
     p.x-=1024.0; p.previousX-=1024.0;
     g.cameraX-=1024.0; g.displayCameraX-=1024.0;
     w.currentColumn-=64; w.parserColumn-=64;
-    w.firebarSlots=array(5,null); w.projectiles=[]; w.flames=[];
+    w.firebarSlots=array(5,null); w.projectiles=[]; w.flames=[]; w.podoboos=[];
     w.hammers=array(9,null); w.preparedHammers=[];
-    local flameTimerCtrl=w.bowser!=null?w.bowser.flameTimerCtrl:0;
-    g.platforms=[]; world84ParseCastleObjects(g); world84InitializePlants(g);
-    if(w.bowser!=null) w.bowser.flameTimerCtrl=flameTimerCtrl;
-    foreach(bar in w.firebars) if(bar.x-4<g.cameraX+255.0) bar.retired=true;
-    foreach(pod in w.podoboos) if(pod.x<g.cameraX+255.0) pod.retired=true;
-    foreach(plat in g.platforms) if(plat.spawnX<g.cameraX+255.0) plat.retired=true;
+    w.erasedDrawActors <- [];
+    g.platforms=[];
+    local savedDestPtr = w.activeDestPtr, savedDestPage = w.activeDestPage;
+    world84InitializePlants(g);
+    w.enemyCursor = 0; w.enemyPage = 0; w.enemyPageSelected = false;
+    w.activeDestPtr = savedDestPtr;
+    w.activeDestPage = savedDestPage;
+    w.frenzy = false; w.frenzyTimer = 0; w.frenzyCursor = 0;
+    while(w.frenzyCursor < w.frenzyCommands.len() && w.frenzyCommands[w.frenzyCursor].column < w.currentColumn) {
+        w.frenzy = w.frenzyCommands[w.frenzyCursor].enabled; w.frenzyCursor += 1;
+    }
     return true;
 }
 
 function world84InitializePlants(g) {
     g.plants=[];
     foreach(x,column in ROM_WORLD_8_4_METATILES) foreach(row,meta in column)
-        if(meta==0x10 || meta==0x12) g.plants.append({x=x*16.0+8,y=(row+2)*16.0,
+        if(meta==0x10 || meta==0x12) g.plants.append({kind="plant", id=0x0d, x=x*16.0+8,y=(row+2)*16.0,
             baseY=(row+2)*16.0,displayY=(row+2)*16.0,direction=1,moving=false,timer=0,
             active=false,awake=false,retired=false,slot=-1});
 }
@@ -1139,16 +1240,24 @@ function world84UpdatePlants(g) {
     local p=g.player;
     local leftBound=world21PlantLeftBound(g.cameraX);
     foreach(plant in g.plants) if(plant.awake && (!plant.active || floor(plant.x)<leftBound)) {
-        if(plant.slot>=0) g.world84.firebarSlots[plant.slot]=null;
+        if(plant.slot>=0) {
+            g.world84.slotYSpeeds[plant.slot]=plant.moving?1:0;
+            g.world84.slotYForces[plant.slot]=plant.baseY.tointeger()&255;
+            g.world84.slotVerticalDummy[plant.slot]=(plant.baseY.tointeger()-24)&255;
+            g.world84.firebarSlots[plant.slot]=null;
+        }
         plant.active=false; plant.slot=-1; plant.retired=true;
     }
     foreach(plant in g.plants) {
         if(!plant.active) continue;
         plant.displayY <- "previousY" in plant?plant.previousY:plant.y;
         plant.previousY <- plant.y;
-        if(p.dead) continue;
         local wasWaiting=plant.timer>0;
-        if(wasWaiting) plant.timer-=1;
+        if(!p.dead && wasWaiting) plant.timer-=1;
+        // ROM $e89b EnemyGfxHandler checks EnemyFrameTimer AFTER NMI DecTimers and BEFORE MovePiranhaPlant.
+        plant.displayHidden <- "preparedHidden" in plant ? plant.preparedHidden : false;
+        plant.preparedHidden <- (plant.direction > 0 && plant.timer > 0);
+        if(p.dead) continue;
         if(!wasWaiting || plant.timer==0) {
             if(!plant.moving) {
                 local distance=abs(floor(p.x).tointeger()-plant.x.tointeger()) & 255;
@@ -1170,8 +1279,10 @@ function world84UpdatePlants(g) {
             }
         }
         local tall=p.big && !p.crouching;
+        local cx=("world42CollisionX" in p)?p.world42CollisionX:p.x;
+        local cy=("world42CollisionY" in p)?p.world42CollisionY:p.y;
         local touchingPlant=g.state=="playing" && (g.nesFrameCounter&1)==0 && overlaps(
-            floor(p.x)+(tall?2:3),floor(p.y)+(tall?8:4),tall?13:11,tall?25:13,
+            floor(cx)+(tall?2:3),floor(cy)+(tall?8:4),tall?13:11,tall?25:13,
             floor(plant.x)+3,floor(plant.y)+14,11,7);
         if(plant.active && plant.y<plant.baseY && !p.dead && touchingPlant) {
             if(p.starTimer>0) {plant.active=false; g.score+=200;}
@@ -1182,6 +1293,8 @@ function world84UpdatePlants(g) {
         plant.displayGfxFrame <- "preparedGfxFrame" in plant?plant.preparedGfxFrame:((((g.nesFrameCounter+255)&8)==0)?1:0);
         plant.preparedGfxFrame <- ((g.nesFrameCounter&8)==0)?1:0;
         g.world84.firebarSlotHigh[plant.slot]=plant.moving?1:0;
+        g.world84.slotYSpeeds[plant.slot]=plant.moving?1:0;
+        g.world84.slotYForces[plant.slot]=plant.baseY.tointeger()&255;
         g.world84.slotVerticalDummy[plant.slot]=(plant.baseY.tointeger()-24)&255;
     }
 }
@@ -1204,8 +1317,9 @@ function world84SpawnBowserHammer(g, b) {
     foreach(pu in g.powerups) if(pu.active) puActive = true;
     if(alias == 5 && puActive) return false;
     w.hammers[slot] = {
-        owner = b, state = 0x90, x = b.x + 2.0, y = b.y - 10.0,
-        xSpeed = 0, nesYSpeed = 0, nesYMoveForce = 0, nesYDummy = 0, contact = false
+        owner = b, ownerIsBro = false, state = 0x90, x = b.x + 2.0, y = b.y - 10.0,
+        xSpeed = 0, nesYSpeed = 0,
+        nesYMoveForce = w.miscMoveForce[slot], nesYDummy = w.miscDummy[slot], contact = false
     };
     return true;
 }
@@ -1234,13 +1348,20 @@ function world84UpdateHammers(g, actorCamera) {
         if(phase >= 2) {
             if(phase == 2) {
                 h.nesYSpeed = -2;
-                h.xSpeed = (h.owner.movingDir == 1) ? 1 : -1;
+                if("ownerIsBro" in h && h.ownerIsBro) {
+                    h.xSpeed = h.owner.facing > 0 ? 1 : -1;
+                    h.owner.hbState = h.owner.hbState & ~8;
+                } else {
+                    h.xSpeed = (h.owner.movingDir == 1) ? 1 : -1;
+                }
             }
             h.state -= 1;
             h.x = h.owner.x + 2.0;
             h.y = h.owner.y - 10.0;
         } else {
             hammerBrosGravity(h, 0x10, 4);
+            w.miscMoveForce[i] = h.nesYMoveForce;
+            w.miscDummy[i] = h.nesYDummy;
             h.x += h.xSpeed;
             if(g.state == "playing" && !p.dead && (g.nesFrameCounter & 1) != 0 &&
                h.x >= g.cameraX && h.x + 8.0 <= g.cameraX + 256.0 && h.y >= 0.0) {
@@ -1252,7 +1373,7 @@ function world84UpdateHammers(g, actorCamera) {
                 h.contact = contact;
             }
         }
-        if(!world84HammerCanDraw(h.x, actorCamera) || h.y >= 224.0) {
+        if(!hammerBroCanThrow(h.x, actorCamera) || h.y >= 224.0) {
             w.hammers[i] = null;
         } else if(h.y >= -8.0) {
             w.preparedHammers.append({

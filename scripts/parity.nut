@@ -120,7 +120,7 @@ function parityStateJson(g, frame) {
     actorsJson+="]";
     local canonicalYWorld = p.big && !p.crouching ? p.y : p.y - 16.0;
     local canonicalY = floor(canonicalYWorld).tointeger() & 0xFF;
-    local firstEnemyJson = "{\"active\":false}";
+    local firstEnemyJson = isWorld84(g) ? world84FirstGoombaJson(g) : "{\"active\":false}";
     local firstEnemy = null;
     foreach (candidate in g.goombas) {
         // The reference extractor reports the lowest active NES slot whose
@@ -226,7 +226,7 @@ function parityStateJson(g, frame) {
         if (g.areaReloadFrames <= 1) {
             operModeTask = 0;
             engineSubroutine = g.areaReloadTarget=="sky"?1:
-                (g.area=="sky"?8:(g.areaReloadTarget == "main" ? 2 : 3));
+                (g.area=="sky"?8:((g.areaReloadTarget == "main" || (isWorld84(g) && g.area == "water")) ? 2 : 3));
         } else if (g.areaReloadFrames < 24) {
             operModeTask = 1;
         } else if (g.areaReloadFrames == 24) {

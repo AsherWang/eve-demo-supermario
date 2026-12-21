@@ -62,6 +62,8 @@ dofile("scripts/world73.nut");
 dofile("scripts/world81.nut");
 dofile("scripts/world82.nut");
 dofile("scripts/world83.nut");
+dofile("scripts/world84_enemies.nut");
+dofile("scripts/world84_water.nut");
 dofile("scripts/level_data.nut");
 dofile("scripts/levels.nut");
 dofile("scripts/render.nut");

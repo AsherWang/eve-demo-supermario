@@ -14,7 +14,7 @@ function loadAudio() {
         "course_clear", "game_over", "blast", "overworld", "star", "underground",
         "hurry", "overworld_fast", "underground_fast", "star_fast", "timer_tick",
         "castle_theme", "castle_fast", "castle_clear", "bowser_fire", "bowser_fall",
-        "water", "water_fast"
+        "water", "water_fast", "victory"
     ];
     foreach (name in names)
         nativeAudio.loadClip(name, root + "/assets/audio/" + name + ".wav");
@@ -38,12 +38,13 @@ function emitSound(g, name, variant = null) {
     g.soundEvents.append(clip);
     // Keep semantic replay events stable; the audio variant only selects PCM.
     if(name == "castle_clear") parityRecordEvent(g, "music", "end_castle");
+    else if(name == "victory") parityRecordEvent(g, "music", "victory");
     else parityRecordEvent(g, "audio", name == "bowser_fire" ? "bowser_flame" : name);
 }
 
 function playSound(name) {
     if (nativeAudio == null) return;
-    if (name == "death" || name == "course_clear" || name == "game_over" || name == "castle_clear")
+    if (name == "death" || name == "course_clear" || name == "game_over" || name == "castle_clear" || name == "victory")
         nativeAudio.playMusic(name);
     else
         nativeAudio.playEffect(name);
@@ -108,7 +109,7 @@ function flushSoundEvents(g) {
         if (name == "resume_music") { resumeMusic(g.player.starMusicActive); continue; }
         if (name == "star_music") { startStarMusic(); continue; }
         if (name == "death" || name == "flag" || name == "course_clear" || name == "castle_clear" ||
-            name == "game_over" || name == "pipe") stopMusic();
+            name == "victory" || name == "game_over" || name == "pipe") stopMusic();
         playSound(name);
     }
     g.soundEvents.clear();

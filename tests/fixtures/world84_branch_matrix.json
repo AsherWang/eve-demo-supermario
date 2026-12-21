@@ -1,0 +1,66 @@
+{
+  "schema": "world84-branch-matrix-v1",
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "world": 8,
+  "stage": 4,
+  "endpoint_kind": "final-ending",
+  "area_pointer": "0x65",
+  "area_data_address": "0xa3fa",
+  "enemy_data_address": "0x9e1f",
+  "water_sub_area_pointer": "0x02",
+  "water_area_data_address": "0xaec0",
+  "water_enemy_data_address": "0xa19b",
+  "checkpoint_page": 0,
+  "secondary_hard_mode": 1,
+  "reward_side_areas": [
+    {
+      "area_pointer": "0x02",
+      "area_data_address": "0xaec0",
+      "entry_pipe_column": 228,
+      "exit_side_pipe_column": 68,
+      "return_page": 16
+    }
+  ],
+  "powerup_blocks": [],
+  "loopback_gates": [
+    {"command_column": 52, "decision_page": 6, "impossible_y": 240, "rewind_pages": 4},
+    {"command_column": 126, "decision_page": 11, "impossible_y": 240, "rewind_pages": 4},
+    {"command_column": 227, "decision_page": 16, "impossible_y": 240, "rewind_pages": 4}
+  ],
+  "correct_pipes": [
+    {"section": 1, "column": 81, "buffered_column_after_p6_loop": 17, "dest_area_ptr": "0x65", "dest_page": 7},
+    {"section": 2, "column": 152, "hidden_coin_column": 150, "dest_area_ptr": "0x65", "dest_page": 12},
+    {"section": 3, "column": 228, "dest_area_ptr": "0x02", "dest_page": 0},
+    {"section": "water", "side_pipe_column": 68, "dest_area_ptr": "0x65", "dest_page": 16}
+  ],
+  "wrong_pipes": [
+    {"section": 1, "column": 51, "dest_area_ptr": "0x65", "dest_page": 1},
+    {"section": 2, "column": 132, "dest_area_ptr": "0x65", "dest_page": 1},
+    {"section": 3, "column": 212, "dest_area_ptr": "0x65", "dest_page": 1},
+    {"section": 4, "column": 266, "dest_area_ptr": "0x65", "dest_page": 1}
+  ],
+  "ending_messages": [
+    {"vram_ctrl": 12, "text": "THANK YOU MARIO!"},
+    {"vram_ctrl": 15, "text": "YOUR QUEST IS OVER."},
+    {"vram_ctrl": 16, "text": "WE PRESENT YOU A NEW QUEST."},
+    {"vram_ctrl": 17, "text": "PUSH BUTTON B"},
+    {"vram_ctrl": 18, "text": "TO SELECT A WORLD"}
+  ],
+  "routes": [
+    {
+      "id": "main-complete",
+      "movie": "tests/parity/movies/world-8-4-main-complete.json",
+      "description": "Normal entrance (X=40) through all 4 correct pipes (Section 1 c81->p7, Section 2 hidden coin c150 + high pipe c152->p12, Section 3 Flying Cheep-Cheeps + pipe c228->0x02 water room, underwater Bloopers & firebars + side pipe c68->p16), Hammer Bro, Podoboo, Final Bowser (fire breath + hammers), Axe, and full Princess Peach Final Ending (VictoryMusic + all 5 ending text lines + OperMode=2 task=4 WorldEndTimer=0)."
+    },
+    {
+      "id": "wrong-pipe-recover",
+      "movie": "tests/parity/movies/world-8-4-wrong-pipe-recover.json",
+      "description": "Normal entrance (X=40) entering wrong pipe c51 to return to castle page 1 (0x65 p1), then recovering through all 4 correct pipes, underwater 0x02 sub-area, Hammer Bro, Final Bowser, Axe, and full Princess Peach Final Ending."
+    },
+    {
+      "id": "loopback-recover",
+      "movie": "tests/parity/movies/world-8-4-loopback-recover.json",
+      "description": "Normal entrance (X=40) walking past the Section 1 page-6 $f0 loopback boundary and skipping pipe c81/c17 to trigger an extra 4-page ExecGameLoopback rewind (loop_count >= 2), then recovering through all 4 correct pipes, underwater 0x02 sub-area, Hammer Bro, Final Bowser, Axe, and full Princess Peach Final Ending."
+    }
+  ]
+}

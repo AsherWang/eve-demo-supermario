@@ -158,6 +158,7 @@ function restoreMainArea(g) {
 }
 
 function tryStartAreaTransition(g) {
+    if(isWorld84(g)) return tryWorld84Pipe(g);
     if(isWorld62(g)) return tryWorld62BonusPipe(g);
     if(isWorld52(g)) return tryWorld52BonusPipe(g);
     if(isWorld42(g)) return tryWorld42Pipe(g);
@@ -217,7 +218,7 @@ function updateAreaTransition(g, dt) {
         // zero, otherwise $34; normal acceleration retains RunningTimer.
         if ((floor(p.x).tointeger() & 0x0F) != 0) {
             p.nesXSpeed = 8;
-            if(usesGroundObjectRuntime(g)) {
+            if(usesGroundObjectRuntime(g) || isWorld84(g)) {
                 local heldRun=g.input.run,heldUp=g.input.up,heldDown=g.input.down;
                 g.input.run=false;g.input.up=false;g.input.down=false;
                 updateNesHorizontalPhysics(g,p,1);
@@ -245,6 +246,7 @@ function updateAreaTransition(g, dt) {
 }
 
 function updateAreaReload(g) {
+    if(isWorld84(g)) {updateWorld84Reload(g);return;}
     if(isWorld62(g)) {updateWorld62BonusReload(g);return;}
     if(isWorld52(g)) {updateWorld52BonusReload(g);return;}
     if(usesGroundObjectRuntime(g)) {updateWorld21BonusReload(g);return;}
@@ -329,6 +331,7 @@ function updateAreaReload(g) {
 }
 
 function updateAreaExitEntrance(g) {
+    if(isWorld84(g)) {updateWorld84ExitEntrance(g);return;}
     g.areaEntranceFrames += 1;
     g.player.y -= 1.0;
     g.player.previousY = g.player.y;
@@ -503,7 +506,7 @@ function retainOldTileForPpu(g, tx, ty, tile) {
     // The power-up setup path fills the VRAM update buffer one pass earlier
     // than the ordinary coin/brick paths in the captured World 1-1 trace.
     local frames = tile == TILE_POWERUP_BLOCK ? 1 : 2;
-    if(usesGroundObjectRuntime(g) && (tile==TILE_QUESTION || tile==TILE_BRICK_STAR ||
+    if((usesGroundObjectRuntime(g) || isWorld84(g)) && (tile==TILE_QUESTION || tile==TILE_BRICK_STAR ||
                          tile==TILE_BRICK_POWERUP || tile==TILE_HIDDEN_COIN)) frames=1;
     g.displayTileOverrides.append({ tx = tx, ty = ty, tile = tile, frames = frames });
 }
@@ -518,7 +521,7 @@ function awardCoin(g, fromBlock=false) {
         g.lives += 1;
         emitSound(g, "oneup");
     }
-    if(usesGroundObjectRuntime(g) && fromBlock) {
+    if((usesGroundObjectRuntime(g) || isWorld84(g)) && fromBlock) {
         // CoinBlock queues coin/score digits in the same game pass.
         g.queuedScore=g.score;g.queuedCoins=g.coins;
     }
@@ -725,7 +728,7 @@ function movePlayerX(g, p, dt) {
 
 function movePlayerY(g, p, dt, fallingOrStationary = false) {
     local nextY = p.y + p.vy * dt;
-    if(isWorld42(g) || isWorld51(g) || isWorld71(g) || isWorld81(g) || isWorld82(g) || isWorld83(g)) p.world42CollisionY <- nextY;
+    if(isWorld42(g) || isWorld51(g) || isWorld71(g) || isWorld81(g) || isWorld82(g) || isWorld83(g) || isWorld84(g)) p.world42CollisionY <- nextY;
     p.grounded = false;
     p.headCollision = false;
     p.headCollisionSpeed = 0;
@@ -1071,7 +1074,7 @@ function updateNesHorizontalPhysics(g, p, direction) {
     }
 
     local inputPresent = direction != 0;
-    local inputAllowed = ((isWorld52(g) || isWorld62(g) || isWorld71(g) || isWorld81(g) || isWorld82(g) || isWorld83(g)) && !swimming && oldSign != 0 && direction != 0 && direction != oldSign) ||
+    local inputAllowed = ((isWorld52(g) || isWorld62(g) || isWorld71(g) || isWorld81(g) || isWorld82(g) || isWorld83(g) || isWorld84(g)) && !swimming && oldSign != 0 && direction != 0 && direction != oldSign) ||
         (direction > 0 ? (p.collisionBits & 0x01) != 0 :
         (direction < 0 ? (p.collisionBits & 0x02) != 0 : false));
     local physicsDirection = inputAllowed ? direction : 0;
@@ -1299,7 +1302,7 @@ function updatePlayer(g, dt) {
     p.nesXScroll = (springActive?(isWorld63(g)?world63SpringControl(g):world21SpringControl(g)):deltaX) + pendingPlatformXScroll;
     p.vx = deltaX / dt;
     movePlayerX(g, p, dt);
-    if(isWorld42(g) || isWorld51(g) || isWorld71(g) || isWorld81(g) || isWorld82(g) || isWorld83(g)) {
+    if(isWorld42(g) || isWorld51(g) || isWorld71(g) || isWorld81(g) || isWorld82(g) || isWorld83(g) || isWorld84(g)) {
         // BoundingBoxCore precedes PlayerBGCollision in PlayerCtrlRoutine.
         p.world42CollisionX <- p.x;p.world42CollisionY <- p.y;
     }
@@ -2684,6 +2687,7 @@ function updateEffects(g, dt) {
         if(usesGroundObjectRuntime(g)) advanceWorld21Block(g);
         // The first block pass queues the background erase in primary VRAM.
         if((usesGroundObjectRuntime(g) || isWorld73(g)) && g.bump.frame==1) g.bump.backgroundErasePending <- true;
+        if(isWorld84(g) && g.bump.frame==15) g.bump.hideUntilFrame <- (g.vramBufferAddrCtrl != 0 ? 17 : 16);
         // Castle block OAM finishes before the primary VRAM restoration.
         if (g.bump.frame > ((isWorld24(g) || isWorld34(g) || isWorld44(g) || isWorld54(g) || isWorld64(g) || isWorld74(g) || isWorld84(g))?18:(isWorld53(g)?16:15))) g.bump.active = false;
     }
@@ -2692,7 +2696,7 @@ function updateEffects(g, dt) {
          effectIndex >= 0; effectIndex -= 1) {
         local effect = g.archivedCoinEffects[effectIndex];
         updateCoinEffect(g, effect, dt);
-        if (!effect.active && !(usesGroundObjectRuntime(g) && effect.displayActive))
+        if (!effect.active && !((usesGroundObjectRuntime(g) || isWorld84(g)) && effect.displayActive))
             g.archivedCoinEffects.remove(effectIndex);
     }
     foreach (piece in g.brickDebris) {
@@ -3193,7 +3197,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
     // EnterSidePipe selects the walking graphics path even on its first frame,
     // where Player_X_Speed is still zero; the subroutine starts writing $08
     // on the following frame.
-    local moving = forcedWalk || p.nesXSpeed != 0 || g.state == "pipeSide" ||
+    local moving = forcedWalk || p.nesXSpeed != 0 || (g.state == "pipeSide" && (!isWorld84(g) || g.areaTransitionFrames == 0)) ||
         g.state == "autoWalk" ||
         (allowInput && g.state == "playing" && (g.input.left || g.input.right));
     if (!moving) {
@@ -3507,7 +3511,7 @@ function preparePlayerPresentation(g) {
     local canonicalPlayerY = g.player.big && !g.player.crouching ?
         g.player.y : g.player.y - 16.0;
     g.player.preparedRelY = floor(canonicalPlayerY).tofloat();
-    if(usesGroundObjectRuntime(g) && !hasPipeAreaTasks(g)) {
+    if((usesGroundObjectRuntime(g) || isWorld84(g)) && !hasPipeAreaTasks(g)) {
         local behind=g.state=="pipeDown" || g.state=="pipeSide" || g.state=="areaExitEntrance" || g.state=="skyEntrance";
         // ExitPipe retains priority for its final pass even when it selects
         // normal control. OAM priority follows the same staged page as X/Y.
@@ -3774,6 +3778,8 @@ function simulateFixed(g, dt) {
             if(isWaterArea(g)) updateWaterAreaEnemies(g);
         } else if(isWaterArea(g) && (g.state=="world12Pipe" || g.state=="pipeSide")) {
             updateWaterAreaEnemies(g);
+        } else if(isWorld84(g) && g.area=="castle" && g.state=="pipeDown") {
+            updateWorld84Actors(g);
         } else if (g.state == "pipeDown" || g.state == "pipeSide" || (isWorld42(g) && g.state=="world12Pipe")) {
             // Pipe-entry player control is a game-engine subroutine; normal
             // enemy objects still run on the transition's first frame.
@@ -3792,8 +3798,10 @@ function simulateFixed(g, dt) {
         local finalWorld21PipePass=usesGroundObjectRuntime(g) &&
             g.areaTransitionFrames+1>=(g.state=="pipeSide"?sidePipeTransitionLimit(g):48);
         if(!finalWorld21PipePass) updateGoombas(g, dt);
-        if(isWaterArea(g)) updateWaterAreaEnemies(g);
+        if(isWaterArea(g) && !isWorld84Water(g)) updateWaterAreaEnemies(g);
+        if(isWorld84(g) && g.area == "castle") updateWorld84Actors(g);
         updateAreaTransition(g, dt);
+        if(isWorld84Water(g)) updateWorld84WaterEnemies(g);
         if(usesGroundObjectRuntime(g) && g.state!="areaReload") updateWorld21Actors(g);
     } else if(usesGroundObjectRuntime(g) && g.state=="skyEntrance") {
         updateWorld21SkyEntrance(g);updateWorld21Actors(g);
@@ -3930,7 +3938,7 @@ function simulateFixed(g, dt) {
         if(isWorld43(g) && g.coins!=coinsBeforeVram) g.vramPrimaryBytes+=5;
         if(g.time!=timeBeforeVram) g.vramPrimaryBytes+=6;
     }
-    if (ranGameEngine && !(usesGroundObjectRuntime(g) && g.state=="areaReload" && g.areaReloadFrames==0) &&
+    if (ranGameEngine && g.state != "world84Axe" && !((usesGroundObjectRuntime(g) || isWorld84(g)) && g.state=="areaReload" && g.areaReloadFrames==0) &&
         ((g.nesFrameCounter+(hasPipeAreaTasks(g)?1:0)) & 0x07) == 0 &&
         (!(g.level==3 || isWorld51(g) || isWorld62(g) || isWorld71(g) || isWorld81(g) || isWorld82(g)) || g.vramPrimaryBytes<0x31)) {
         if(g.level==3 || isWorld51(g) || isWorld62(g) || isWorld71(g) || isWorld81(g) || isWorld82(g)) g.vramPrimaryBytes+=7;
