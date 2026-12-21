@@ -568,7 +568,8 @@ function drawTiles(g) {
     local first = floor(visualCameraX(g) / TILE_SIZE).tointeger() - 1;
     local last = first + 19;
     if (first < 0) first = 0;
-    if (last >= g.areaWidth) last = g.areaWidth - 1;
+    local maxWidth = isWorld13(g) ? 165 : g.areaWidth;
+    if (last >= maxWidth) last = maxWidth - 1;
 
     for (local ty = 0; ty < LEVEL_HEIGHT; ty += 1) {
         for (local tx = first; tx <= last; tx += 1) {
@@ -622,7 +623,7 @@ function drawTiles(g) {
                 continue;
             }
             if(g.level>=3) {
-                if(((isWorld43(g) || isWorld53(g) || isWorld63(g) || isWorld73(g)) && g.bump.frame>1 || isWorld84(g) && g.bump.frame>1 && g.bump.frame<("hideUntilFrame" in g.bump ? g.bump.hideUntilFrame : 16) || isWorld14(g) && g.bump.frame>1 && (g.bump.frame<16 || ("restorePending" in g.bump && g.bump.restorePending)) || (isWorld64(g) || isWorld74(g)) && g.bump.frame>1 && g.bump.frame<16) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty) {
+                if(((isWorld13(g) || isWorld43(g) || isWorld53(g) || isWorld63(g) || isWorld73(g)) && g.bump.frame>1 || isWorld84(g) && g.bump.frame>1 && g.bump.frame<("hideUntilFrame" in g.bump ? g.bump.hideUntilFrame : 16) || isWorld14(g) && g.bump.frame>1 && (g.bump.frame<16 || ("restorePending" in g.bump && g.bump.restorePending)) || (isWorld64(g) || isWorld74(g)) && g.bump.frame>1 && g.bump.frame<16) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty) {
                     if(isWorld73(g) && "backgroundErasePending" in g.bump && g.bump.backgroundErasePending)
                         worldTexture(g,assets.world73.questions[g.displayColorPhase%6],tx*TILE_SIZE,ty*TILE_SIZE,TILE_SIZE,TILE_SIZE);
                     continue; // Moving block OAM is composed after HUD background.
@@ -736,14 +737,16 @@ function marioTextureFromSet(g, set) {
 
 function marioTexture(g) {
     local p = g.player;
-    if((isWorld14(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g) || isWorld83(g) || isWorld84(g)) && !p.dead && !p.fire &&
-       p.displayAnimationFrame<=-30 && p.displayAnimationFrame>=-32)
+    if((isWorld13(g) || isWorld14(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g) || isWorld83(g) || isWorld84(g)) && !p.dead && !p.fire &&
+       p.displayAnimationFrame<=-30 && p.displayAnimationFrame>=-32) {
+        if(!("world43" in assets)) loadWorld43Assets();
         return assets.world43.growth[-30-p.displayAnimationFrame][p.displayFacing>0?0:1];
+    }
     if(isWaterArea(g) && !p.dead && p.displayAnimationFrame<=-10)
         return ((((isWorld52Water(g) || isWorld84Water(g))?(g.nesFrameCounter+254):(g.nesFrameCounter+255))&4)==0?assets.world22.swimKick:assets.world22.swim)[p.big?"big":"small"][p.displayAnimationFrame<=-10?(-10-p.displayAnimationFrame)%3:0][p.displayFacing>0?0:1];
     if (usesGroundObjectRuntime(g)?p.displayAnimationFrame==-7:p.dead)
         return p.facing > 0 ? assets.mario.deadRight : assets.mario.deadLeft;
-    local visualBig=(isWorld14(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g) || isWorld83(g) || isWorld84(g)) && "world43DisplaySize" in p?p.world43DisplaySize==0:p.big;
+    local visualBig=(isWorld13(g) || isWorld14(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g) || isWorld83(g) || isWorld84(g)) && "world43DisplaySize" in p?p.world43DisplaySize==0:p.big;
     local palettePhase = playerPalettePhase(g);
     if (palettePhase > 0) {
         local set = visualBig ? assets.marioPalettes[palettePhase].big :
@@ -772,7 +775,7 @@ function drawPlayer(g) {
     local spriteWorldY = p.previousY;
     local drawY = p.big && !p.crouching ? spriteWorldY : spriteWorldY - 16.0;
     local texture = marioTexture(g);
-    if (p.transformFrames > 0 && p.transformKind != "fire" && !isWorld14(g) && !isWorld43(g) && !isWorld53(g) && !isWorld61(g) && !isWorld63(g) && !isWorld64(g) && !isWorld71(g) && !isWorld73(g) && !isWorld74(g) && !isWorld82(g) && !isWorld83(g) && !isWorld84(g)) {
+    if (p.transformFrames > 0 && p.transformKind != "fire" && !isWorld13(g) && !isWorld14(g) && !isWorld43(g) && !isWorld53(g) && !isWorld61(g) && !isWorld63(g) && !isWorld64(g) && !isWorld71(g) && !isWorld73(g) && !isWorld74(g) && !isWorld82(g) && !isWorld83(g) && !isWorld84(g)) {
         local frame = floor(p.transformFrames / 4).tointeger() % 2;
         if (p.transformKind == "grow" && frame == 0) {
             texture = p.facing > 0 ? assets.mario.standRight : assets.mario.standLeft;
@@ -969,12 +972,15 @@ function drawEnemy(g, e) {
             if(visualState=="walking" || visualState=="falling") {
                 drawY=e.displayY+e.displayHeight-24.0+1.0;
             }
+            if(isWorld13(g) && (visualState=="shell" || visualState=="shellMoving")) {
+                drawX=e.displayX;drawY=e.displayY+e.displayHeight-24.0+3.0;
+            }
         }
         if(visualState=="walking" || visualState=="falling") drawX=e.displayX;
     }
     local overwrittenHead=false;
-    if(usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g))
-        foreach(score in g.floatingScores) if(score.owner==e && score.age>=1 && !((isWorld52(g) || isWorld62(g) || isWorld71(g) || isWorld81(g) || isWorld82(g) || isWorld83(g)) && e.kind=="koopa" && (e.state=="walking" || e.state=="falling")))
+    if(usesGroundObjectRuntime(g) || isWorld13(g) || isWorld33(g) || isWorld43(g))
+        foreach(score in g.floatingScores) if(score.owner==e && score.age>=1 && !((isWorld13(g) || isWorld52(g) || isWorld62(g) || isWorld71(g) || isWorld81(g) || isWorld82(g) || isWorld83(g)) && e.kind=="koopa" && (e.state=="walking" || e.state=="falling")))
             overwrittenHead=true;
     if(g.level==3 || usesGroundObjectRuntime(g))
         screenOamTexture(texture,floor(drawX)-visualCameraX(g),floor(drawY),16.0,height,
@@ -1122,7 +1128,7 @@ function floatingScoreDrawY(g,score) {
         (score.owner.state=="shell" || score.owner.state=="shellMoving") ?
         score.owner.height-14.0 : 0.0;
     local y=score.displayY+originCorrection;
-    return y-((!isWorld53(g) && !isWorld52(g) && !isWorld61(g) && !isWorld62(g) && !isWorld63(g) && !isWorld71(g) && !isWorld81(g) && !isWorld83(g) && y<24.0)?8.0:7.0);
+    return y-((!isWorld13(g) && !isWorld53(g) && !isWorld52(g) && !isWorld61(g) && !isWorld62(g) && !isWorld63(g) && !isWorld71(g) && !isWorld81(g) && !isWorld83(g) && y<24.0)?8.0:7.0);
 }
 
 function floatingScorePixelCovered(column,row,offset,covers) {
@@ -1213,10 +1219,11 @@ function drawEffects(g) {
             local sl = score.owner.slot >= 0 ? score.owner.slot : score.owner.erasedSlot;
             if (sl < maxWorld83HbScoreSlot) continue;
         }
+        if((isWorld13(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld73(g) || isWorld74(g) || isWorld84(g)) && score.control==6 && !("world43" in assets)) loadWorld43Assets();
         local texture = score.control == 1 ? assets.items.score100 :
                         (score.control == 2 ? assets.items.score200 :
                          (score.control == 3 ? assets.items.flagScores[3] :
-                          ((isWorld14(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld73(g) || isWorld74(g) || isWorld84(g)) && score.control==6?assets.world43.score1000:
+                          ((isWorld13(g) || isWorld14(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld73(g) || isWorld74(g) || isWorld84(g)) && score.control==6?assets.world43.score1000:
                            (isWorld52(g) && score.control==6?assets.world52.score1000:
                             ((isWorld71(g) || isWorld82(g) || isWorld83(g)) && score.control==6?(isWorld83(g)?assets.world83.score1000:isWorld82(g)?assets.world82.score1000:assets.world71.score1000):null)))));
         if (texture != null) {
@@ -1620,6 +1627,7 @@ function renderGameScene(g) {
         drawHud(g);
         renderOffsetY=0.0;
     }
+    if(isWorld13(g)) drawWorld13MovingBlock(g);
     if(isWorld14(g)) drawWorld14MovingBlock(g);
     if(isWorld42(g)) drawWorld42MovingBlock(g);
     if(isWorld43(g)) drawWorld43MovingBlock(g);

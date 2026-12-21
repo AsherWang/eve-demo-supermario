@@ -83,7 +83,7 @@ if(floatingScorePixelCovered(4,3,0x48,covers)) throw "transparent cover texel";
 // Outside 3-1 the shared draw entry must retain its original coordinates,
 // including the status-bar carry boundary and either shell collision height.
 foreach(world in [1,2,3]) foreach(level in [1,2,3,4]) {
-    if(world==3 && level==1) continue;
+    if((world==3 && level==1) || (world==1 && level==3)) continue;
     foreach(height in [14,24]) foreach(y in [23.0,24.0,108.0]) {
         local score={owner={kind="koopa",state="shell",height=height},displayY=y};
         if(floatingScoreDrawY({world=world,level=level},score)!=y-(y<24.0?8.0:7.0))

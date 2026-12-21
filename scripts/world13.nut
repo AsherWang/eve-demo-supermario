@@ -1,6 +1,8 @@
 // World 1-3: tree ledges from L_GroundArea7 and objects from E_GroundArea7.
 // The emulator is only used to produce checked-in offline evidence.
 
+function isWorld13(g) { return g.world == 1 && g.level == 3; }
+
 function world13UsedMetatiles() {
     return [0x16,0x17,0x18,0x24,0x25,0x45,0x46,0x47,0x48,0x49,0x4a,
             0x4b,0x4c,0x4d,0x52,0x54,0x61,0x80,0x81,0x82,0x83,0x84,
@@ -105,9 +107,11 @@ function demoteWorld13Paratroopa(g,e) {
 
 function world13TileTexture(g,tx,ty,tile) {
     if (g.world13Metatiles.len()==0) return tileTexture(g,tile);
-    local index=tileIndex(tx,ty);
+    local sampleX=tx>=164?163:tx;
+    local index=tileIndex(sampleX,ty);
     local meta=g.world13Metatiles[index];
     local baseTile=g.world13BaseTiles[index];
+    if (tx>=164) tile=baseTile;
     // Flagpole and the goal castle are drawn by the shared course-clear
     // renderer. Coins use the shared animated level-coin objects.
     if (meta==0x24 || meta==0x25 || meta==0xc2) return null;
@@ -158,8 +162,6 @@ function applyWorld13Map(g) {
 
 function decodeWorld13Enemies(g) {
     local data=ROM_WORLD_1_3_ENEMIES,page=0,cursor=0;
-    local horizontalPlatformCount=0;
-    local horizontalMoveFractions=[0x80,0x00,0x60];
     g.world13BulletSources=[];
     g.world13Bullets=[];
     while(cursor+1<data.len() && data[cursor]!=255) {
@@ -202,18 +204,13 @@ function decodeWorld13Enemies(g) {
                 speed=up?-240.0/256.0:240.0/256.0});
         } else if(id==0x28) {
             // InitHoriPlatform clears the secondary counter but intentionally
-            // preserves Enemy_X_MoveForce. These three platforms inherit $80,
-            // $00 and $60 from their verified ROM object-slot history. The
-            // force is at $0401+slot because MoveEnemyHorizontally increments
-            // X before calling MoveObjectHorizontally.
-            local moveFraction=horizontalPlatformCount<horizontalMoveFractions.len() ?
-                horizontalMoveFractions[horizontalPlatformCount] : 0;
+            // preserves Enemy_X_MoveForce, which is inherited dynamically from
+            // g.world13SlotXFractions[slot] when this platform allocates a slot.
             g.platforms.append({x=x,y=row*16.0,initialY=row*16.0,
                 previousX=x,previousY=row*16.0,id=id,motion="horizontal",
                 width=48.0,awake=false,retired=false,slot=-1,lastSlot=-1,
-                fraction=moveFraction.tofloat(),
+                fraction=0.0,
                 secondaryCounter=0,primaryCounter=0});
-            horizontalPlatformCount+=1;
         } else if(id==0x17) {
             g.world13BulletSources.append({x=x,y=row*16.0,awake=false,timer=0});
         }
@@ -255,15 +252,23 @@ function startWorld13(g) {
     g.player.fallForce=0x28;
     g.time=300;g.displayTime=300;g.gameTimerControl=23;
     g.hurryActive=false;g.nesFrameCounter=0x1a;
-    g.intervalTimerControl=0;g.colorRotateOffset=1;
+    g.intervalTimerControl=1;g.colorRotateOffset=1;
     g.displayColorPhase=0;g.pendingColorPhase=0;g.colorPhasePending=false;
     g.vramAreaParserTask=0;g.vramBufferAddrCtrl=0;
+    g.world13Slot5YDummy <- 0;
+    g.world13SlotXFractions <- [0,0,0,0,0];
     g.state="playing";g.stateTimer=0.0;g.checkpointPage=0;
     g.soundEvents.append("resume_music");
 }
 
+function world13FlagStep(g) {
+    local sum=g.world13Slot5YDummy+0xff;
+    g.world13Slot5YDummy=sum&255;
+    return 1.0+(sum>=256?1.0:0.0);
+}
+
 function initializeWorld13Parity(g) {
-    g.nesFrameCounter=0x1a;g.intervalTimerControl=0;
+    g.nesFrameCounter=0x1a;g.intervalTimerControl=1;
     g.gameTimerControl=23;g.colorRotateOffset=1;
     g.displayColorPhase=0;g.vramAreaParserTask=0;g.vramBufferAddrCtrl=0;
     g.cameraX=0.0;g.displayCameraX=0.0;
@@ -289,6 +294,7 @@ function world13PlatformRider(g,platform,oldX,oldY,newX,newY,playerRightEdge=nul
     p.pendingPlatformXScroll+=(newX-oldX).tointeger();
     p.y=newY-p.height;p.grounded=true;p.entranceFalling=false;
     p.vy=0.0;p.nesYSpeed=0;p.nesYMoveForce=0;
+    g.stompChain=0;
 }
 
 function world13SignedByte(value) {
@@ -338,7 +344,8 @@ function updateWorld13Platforms(g) {
         local retireAfterMove=platform.awake && platform.x<projectedCameraX-73.0;
         local newlyAwake=false;
         if(!platform.awake) {
-            local boundary=floor((g.cameraX+LOGICAL_WIDTH-1.0+48.0)/16.0)*16.0;
+            if((g.vramAreaParserTask & 7) == 7) continue;
+            local boundary=floor((projectedCameraX+LOGICAL_WIDTH-1.0+48.0)/16.0)*16.0;
             if(platform.x>boundary) continue;
             platform.awake=true;
             newlyAwake=true;
@@ -352,11 +359,20 @@ function updateWorld13Platforms(g) {
                    other.slot==slot) {occupied=true;break;}
             foreach(bullet in g.world13Bullets)
                 if(bullet.active && bullet.slot==slot) {occupied=true;break;}
-            if(!occupied) {platform.slot=slot;break;}
+            if(!occupied) {
+                platform.slot=slot;
+                if("world13SlotXFractions" in g) {
+                    if(platform.motion=="vertical")
+                        g.world13SlotXFractions[slot]=platform.verticalY&0xff;
+                    else if(platform.motion=="horizontal")
+                        platform.fraction=g.world13SlotXFractions[slot].tofloat();
+                }
+                break;
+            }
         }
-        // The parser's allocation pass only initializes the vertical actor;
+        // The parser's allocation pass only initializes the platform actor;
         // EnemyMovementSubs begins on its following pass.
-        if(newlyAwake && platform.motion=="vertical") continue;
+        if(newlyAwake && (platform.motion=="vertical" || platform.motion=="horizontal")) continue;
         platform.previousX=platform.x;platform.previousY=platform.y;
         local oldX=platform.x,oldY=platform.y,newX=oldX,newY=oldY;
         if(platform.motion=="vertical") {
@@ -405,6 +421,8 @@ function updateWorld13Platforms(g) {
                 movementCarry+=1;
             }
             newX+=highNibble+movementCarry;
+            if(platform.slot>=0 && "world13SlotXFractions" in g)
+                g.world13SlotXFractions[platform.slot]=platform.fraction.tointeger()&0xff;
         } else {
             platform.fraction+=platform.speed;
             while(platform.fraction<0.0) {platform.fraction+=1.0;newY-=1.0;}
@@ -464,6 +482,7 @@ function updateWorld13Bullets(g) {
 }
 
 function updateWorld13Actors(g) {
+    if(g.player.transformFrames>0) return;
     foreach(e in g.goombas) {
         if(!e.alive || !("paratroopa" in e) || !e.paratroopa) continue;
         if(("world13Facing" in e) && e.vx<0.0) e.world13Facing=-1;
@@ -477,7 +496,11 @@ function updateWorld13Actors(g) {
         // runs first for shared collisions, so undo its generic walk step.
         local newlyAwake=e.vx!=0.0;
         e.x=e.anchorX;e.vx=0.0;
-        if(newlyAwake) continue;
+        if(newlyAwake) {
+            if(e.slot>=0 && "world13SlotXFractions" in g)
+                g.world13SlotXFractions[e.slot]=e.originalY&0xff;
+            continue;
+        }
         if((e.verticalSpeed|e.verticalForce)==0) {
             e.verticalDummy=0;
             if(e.verticalY<e.originalY && (g.nesFrameCounter&7)==0)
@@ -491,6 +514,14 @@ function updateWorld13Actors(g) {
     }
     updateWorld13Platforms(g);
     updateWorld13Bullets(g);
+}
+
+function drawWorld13MovingBlock(g) {
+    if(!g.bump.active || g.bump.frame<=1) return;
+    local offsets=[-1,-3,-5,-6,-6,-7,-7,-7,-6,-5,-4,-3,-1,1,0];
+    local index=g.bump.frame-2;if(index>=offsets.len()) index=offsets.len()-1;
+    local texture=world13TileTexture(g,g.bump.tx,g.bump.ty,getTile(g,g.bump.tx,g.bump.ty));
+    if(texture!=null) worldTexture(g,texture,g.bump.tx*16.0,g.bump.ty*16.0+offsets[index],16,16);
 }
 
 function drawWorld13Actors(g,behind) {

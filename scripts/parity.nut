@@ -165,7 +165,7 @@ function parityStateJson(g, frame) {
         local kindRaw = item.kind == "flower" ? 1 :
             (item.kind == "star" ? 2 : (item.kind == "oneup" ? 3 : 0));
         local stateRaw = item.emerging ? 1 + item.emergePixels :
-            ((usesGroundObjectRuntime(g) || isWorld63(g) || isWorld73(g)) ? item.motionRaw :
+            ((usesGroundObjectRuntime(g) || isWorld13(g) || isWorld63(g) || isWorld73(g)) ? item.motionRaw :
                 (item.settleFrame >= 1 && item.settleFrame <= 4 ? 0xC0 : 0x80));
         powerupJson = "{\"active\":true" +
             ",\"kind\":\"" + item.kind + "\"" +
@@ -258,7 +258,7 @@ function parityStateJson(g, frame) {
         operModeTask=pipeAreaTaskState(g).operTask;
         engineSubroutine=pipeAreaTaskState(g).engineTask;
     }
-    if((isWorld14(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld81(g) || isWorld82(g) || isWorld83(g) || isWorld84(g)) && p.transformFrames>0 && p.transformKind=="grow") engineSubroutine=9;
+    if((isWorld13(g) || isWorld14(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld81(g) || isWorld82(g) || isWorld83(g) || isWorld84(g)) && p.transformFrames>0 && p.transformKind=="grow") engineSubroutine=9;
     local playerStateRaw = 0;
     if(g.state=="areaReload" && g.area=="sky" && g.areaReloadFrames<=1) {
         playerStateRaw=2;
