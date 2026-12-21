@@ -1,0 +1,22 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "parser_cpu_address": "0x88ae",
+  "world": 7,
+  "stage": 3,
+  "area_pointer": 39,
+  "area_data_address": "0xa74a",
+  "width": 244,
+  "height": 13,
+  "columns": 244,
+  "capture_mode": "continuous-forward-with-verified-tail",
+  "tail_overlap_columns": [
+    237,
+    238,
+    239,
+    240,
+    241,
+    242
+  ],
+  "output": "scripts/generated/world73_map.nut",
+  "output_sha256": "72d4cd47dab743d52d91ada8e470a13a35e8b29a539c2ce915e8dce42ef7340c"
+}

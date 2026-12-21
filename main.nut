@@ -55,6 +55,7 @@ dofile("scripts/world53.nut");
 dofile("scripts/world61.nut");
 dofile("scripts/world63.nut");
 dofile("scripts/world72.nut");
+dofile("scripts/world73.nut");
 dofile("scripts/level_data.nut");
 dofile("scripts/levels.nut");
 dofile("scripts/render.nut");
@@ -151,6 +152,11 @@ eve_init = function() {
         startLevel(game,7,2);
         if("PARITY_NORMAL_ENTRANCE" in getroottable() && PARITY_NORMAL_ENTRANCE &&
             !("PARITY_NORMAL_ENTRY" in getroottable() && PARITY_NORMAL_ENTRY)) initializeWorld72Parity(game);
+    }
+    if(parityIsEnabled() && "PARITY_START_WORLD" in getroottable() && PARITY_START_WORLD==7 && PARITY_START_LEVEL==3) {
+        startLevel(game,7,3);
+        if(!("PARITY_NORMAL_ENTRY" in getroottable() && PARITY_NORMAL_ENTRY))
+            initializeWorld73Parity(game);
     }
     if(config.previewScenario=="world23-route") startLevel(game,2,3);
     if(config.previewScenario=="world24-route") startLevel(game,2,4);

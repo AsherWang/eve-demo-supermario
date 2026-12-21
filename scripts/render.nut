@@ -483,6 +483,7 @@ function drawBackground(g) {
     if(isWaterArea(g) || (isWorld22(g) && g.stage=="intro")) return;
     if(usesGroundObjectRuntime(g)) {if(g.world==3 || isWorld61(g) || isWorld62(g)) screenRect(0,0,256,240,0,0,0);else if(g.area=="main") drawWorld13Background(g);return;}
     if(isWorld23(g)) {drawWorld23Background(g);return;}
+    if(isWorld73(g)) {drawWorld73Background(g);return;}
     if(isWorld31(g)) {screenRect(0,0,256,240,0,0,0);return;}
     if(isWorld43(g)) {drawWorld43Background(g);return;}
     if(isWorld63(g)) {drawWorld63Background(g);return;}
@@ -621,7 +622,7 @@ function drawTiles(g) {
             if(g.level>=3) {
                 if(((isWorld43(g) || isWorld53(g) || isWorld63(g)) && g.bump.frame>1 || isWorld64(g) && g.bump.frame>1 && g.bump.frame<16) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty)
                     continue; // Moving block OAM is composed after HUD background.
-                local texture=isWorld63(g)?world63TileTexture(g,tx,ty,tile):isWorld43(g)?world43TileTexture(g,tx,ty,tile):isWorld33(g)?world33TileTexture(g,tx,ty,tile):isWorld64(g)?world64TileTexture(g,tx,ty,tile):isWorld54(g)?world54TileTexture(g,tx,ty,tile):isWorld44(g)?world44TileTexture(g,tx,ty,tile):isWorld34(g)?world34TileTexture(g,tx,ty,tile):isWorld23(g)?world23TileTexture(g,tx,ty,tile):
+                local texture=isWorld73(g)?world73TileTexture(g,tx,ty,tile):isWorld63(g)?world63TileTexture(g,tx,ty,tile):isWorld43(g)?world43TileTexture(g,tx,ty,tile):isWorld33(g)?world33TileTexture(g,tx,ty,tile):isWorld64(g)?world64TileTexture(g,tx,ty,tile):isWorld54(g)?world54TileTexture(g,tx,ty,tile):isWorld44(g)?world44TileTexture(g,tx,ty,tile):isWorld34(g)?world34TileTexture(g,tx,ty,tile):isWorld23(g)?world23TileTexture(g,tx,ty,tile):
                     (isWorld24(g)?world24TileTexture(g,tx,ty,tile):
                     (g.level==3?world13TileTexture(g,tx,ty,tile):world14TileTexture(g,tx,ty,tile)));
                 local offsetY=0.0;
@@ -814,7 +815,7 @@ function drawLevelCoins(g) {
     foreach (coin in g.levelCoins) {
         if (!coin.active && !("visualErasePending" in coin && coin.visualErasePending)) continue;
         local phase = g.displayColorPhase;
-        local texture = isWorld32(g)?world32CoinTexture(g):isWaterArea(g)?assets.world22.coins[phase]:isWorld43(g)?assets.world43.coins[phase]:isWorld33(g)?assets.world33.coins[phase]:isWorld64(g)?world64Assets.coins[phase]:isWorld54(g)?world54Assets.coins[phase]:isWorld44(g)?world44Assets.coins[phase]:isWorld34(g)?world34Assets.coins[phase]:isWorld24(g)?world24Assets.coins[phase]:isWorld23(g)?assets.world23.coins[phase]:
+        local texture = isWorld32(g)?world32CoinTexture(g):isWaterArea(g)?assets.world22.coins[phase]:isWorld43(g)?assets.world43.coins[phase]:isWorld33(g)?assets.world33.coins[phase]:isWorld64(g)?world64Assets.coins[phase]:isWorld54(g)?world54Assets.coins[phase]:isWorld44(g)?world44Assets.coins[phase]:isWorld34(g)?world34Assets.coins[phase]:isWorld24(g)?world24Assets.coins[phase]:isWorld23(g)?assets.world23.coins[phase]:isWorld73(g)?assets.world73.coins[phase]:
             g.level == 3 || (isWorld42(g) && g.stage=="vineWarp") || (isWorld41(g) && g.area=="main") || (isWorld52(g) && g.area=="main") || (isWorld61(g) && g.area=="main") || (usesGroundObjectRuntime(g) && g.area=="sky") ? assets.world13.coins[phase] :
             assets.items.undergroundCoins[phase];
         worldTexture(g, texture,
@@ -1349,7 +1350,7 @@ function areaTransitionOverlay(g) {
 }
 
 function renderGame(g) {
-    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld33(g) || isWorld43(g) || isWorld63(g)) && g.area=="main" && (g.state=="playing" || g.state=="areaExitEntrance") || isWaterArea(g) || isWorld42(g) && g.state=="playing" || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld54(g) && (g.state=="playing" || g.state=="world54Axe" || g.state=="world54VictoryWalk") || isWorld64(g) && (g.state=="playing" || g.state=="world64Axe" || g.state=="world64VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
+    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld73(g) || isWorld33(g) || isWorld43(g) || isWorld63(g)) && g.area=="main" && (g.state=="playing" || g.state=="areaExitEntrance") || isWaterArea(g) || isWorld42(g) && g.state=="playing" || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld54(g) && (g.state=="playing" || g.state=="world54Axe" || g.state=="world54VictoryWalk") || isWorld64(g) && (g.state=="playing" || g.state=="world64Axe" || g.state=="world64VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
         try {
             oamEntries={};oamEntries[0] <- {y=25}; // fixed HUD sprite zero
             oamCollecting=true;
@@ -1494,7 +1495,7 @@ function renderGameScene(g) {
             return;
         }
 
-        if((isWorld23(g) || isWorld53(g)) && "loadingRenderLevel" in g && g.loadingRenderLevel==2 && g.stageLoadFrames>=162) {
+        if((isWorld23(g) || isWorld53(g) || isWorld73(g)) && "loadingRenderLevel" in g && g.loadingRenderLevel==2 && g.stageLoadFrames>=162) {
             screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;
         }
         if (g.stageLoadFrames <= 3) {
@@ -1608,6 +1609,7 @@ function renderGameScene(g) {
     if(isWorld42(g)) drawWorld42Actors(g);
     if(isWaterArea(g)) drawWaterAreaEnemies(g);
     if(isWorld23(g)) drawWorld23Actors(g);
+    if(isWorld73(g)) drawWorld73Actors(g);
     if (!playerBehindBackground && !playerHidden) drawPlayer(g);
     if(usesGroundObjectRuntime(g) && g.area!="underground" && g.displayBackgroundYOffset==0.0)
         screenTexture(assets.world21.spriteZeroMasks[g.displayColorPhase],88,25,8,8);

@@ -1,0 +1,74 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "streams": {
+    "AREA": {
+      "cpu_address": "0xa748",
+      "length": 133,
+      "sha256": "67b8a4ca25ba98ec57f707a9c5c735c51d85b3e104a535de4c7401799404d70e"
+    },
+    "ENEMIES": {
+      "cpu_address": "0x9f3c",
+      "length": 21,
+      "sha256": "8e9d4b454d401c226c2a8450f95ec08e4b4e02cf9f6e49a4bc9589be741477ba"
+    }
+  },
+  "graphics": {
+    "palette_cpu_address": "0x8cc8",
+    "background_palettes": [
+      [
+        15,
+        41,
+        26,
+        15
+      ],
+      [
+        15,
+        54,
+        23,
+        15
+      ],
+      [
+        15,
+        48,
+        33,
+        15
+      ],
+      [
+        15,
+        39,
+        23,
+        15
+      ]
+    ],
+    "sprite_palettes": [
+      [
+        15,
+        22,
+        39,
+        24
+      ],
+      [
+        15,
+        26,
+        48,
+        39
+      ],
+      [
+        15,
+        22,
+        48,
+        39
+      ],
+      [
+        15,
+        15,
+        54,
+        23
+      ]
+    ],
+    "metatile_cpu_address": "0x8b10",
+    "question_frames": 6,
+    "enemy_graphics_address": "0xe73e",
+    "sprite_count": 32
+  }
+}

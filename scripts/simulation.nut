@@ -3206,6 +3206,7 @@ function updateDeathReload(g) {
     if(isWorld22(g)) {updateWorld22DeathReload(g);return;}
     if(usesGroundObjectRuntime(g)) {updateWorld21DeathReload(g);return;}
     if(isWorld23(g)) {updateWorld23DeathReload(g);return;}
+    if(isWorld73(g)) {updateWorld73DeathReload(g);return;}
     if(isWorld64(g)) {updateWorld64DeathReload(g);return;}
     if(isWorld54(g)) {updateWorld54DeathReload(g);return;}
     else if(isWorld44(g)) {updateWorld44DeathReload(g);return;}
@@ -3719,6 +3720,7 @@ function simulateFixed(g, dt) {
             if (isWorld43(g)) {updateWorld43Actors(g);updatePowerUps(g,dt);}
             else if (isWorld33(g)) updateWorld33Actors(g);
             else if (isWorld23(g)) updateWorld23Actors(g);
+            else if (isWorld73(g)) updateWorld73Actors(g);
             else if(isWorld53(g)) {updateWorld53Actors(g);updatePowerUps(g,dt);}
             else if(isWorld61(g)) updatePowerUps(g,dt);
             else if(isWorld63(g)) {updateWorld63Actors(g);updatePowerUps(g,dt);}

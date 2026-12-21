@@ -62,7 +62,7 @@ def load_movie(path: Path) -> dict[str, Any]:
 def require_supported_stage(movie: dict[str, Any]) -> tuple[int, int]:
     world,stage=movie.get('world',1),movie.get('level',1)
     if type(world) is not int or type(stage) is not int or not (
-        world==7 and stage==2 and movie.get("origin")=="normal-entrance" or world==6 and (stage in (1,3,4) or stage==2 and movie.get("origin")=="normal-entrance") or world==5 and (stage in (1,3,4) or stage==2 and movie.get("origin")=="normal-entrance") or world==4 and (stage in (1,3,4) or stage==2 and movie.get("origin")=="normal-entrance") or world==3 and stage in (1,2,3,4) or world==1 and stage in (1,2,3,4) or world==2 and (stage in (1,3,4) or stage==2 and movie.get("origin")=="normal-entrance")
+        world==7 and (stage==3 or stage==2 and movie.get("origin")=="normal-entrance") or world==6 and (stage in (1,3,4) or stage==2 and movie.get("origin")=="normal-entrance") or world==5 and (stage in (1,3,4) or stage==2 and movie.get("origin")=="normal-entrance") or world==4 and (stage in (1,3,4) or stage==2 and movie.get("origin")=="normal-entrance") or world==3 and stage in (1,2,3,4) or world==1 and stage in (1,2,3,4) or world==2 and (stage in (1,3,4) or stage==2 and movie.get("origin")=="normal-entrance")
     ):
         raise ValueError(f'Unsupported replay stage {world}-{stage}; supported: World 1-7')
     return world,stage
