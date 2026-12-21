@@ -557,8 +557,8 @@ function collectCoinAboveBlock(g, tx, ty) {
         g.vramBufferAddrCtrl=6;
         startJumpingCoin(g,tx,ty);
         // SetupJumpCoin uses ADC for the background coin origin, not CoinBlock SBC.
-        if(isWorld42(g) || isWorld82(g)) g.coinEffect.spawnCarryYOffset=1;
-        if(isWorld82(g)) g.coinEffect.scoreOriginOffset=1;
+        if(isWorld42(g) || isWorld81(g) || isWorld82(g)) g.coinEffect.spawnCarryYOffset=1;
+        if(isWorld81(g) || isWorld82(g)) g.coinEffect.scoreOriginOffset=1;
         awardCoin(g,true);
         return;
     }

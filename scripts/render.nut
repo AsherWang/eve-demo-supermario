@@ -820,7 +820,7 @@ function drawLevelCoins(g) {
         if (!coin.active && !("visualErasePending" in coin && coin.visualErasePending)) continue;
         local phase = g.displayColorPhase;
         local texture = isWorld32(g)?world32CoinTexture(g):isWaterArea(g)?assets.world22.coins[phase]:isWorld43(g)?assets.world43.coins[phase]:isWorld33(g)?assets.world33.coins[phase]:isWorld74(g)?world74Assets.coins[phase]:isWorld64(g)?world64Assets.coins[phase]:isWorld54(g)?world54Assets.coins[phase]:isWorld44(g)?world44Assets.coins[phase]:isWorld34(g)?world34Assets.coins[phase]:isWorld24(g)?world24Assets.coins[phase]:isWorld23(g)?assets.world23.coins[phase]:isWorld73(g)?assets.world73.coins[phase]:
-            g.level == 3 || (isWorld42(g) && g.stage=="vineWarp") || (isWorld41(g) && g.area=="main") || (isWorld52(g) && g.area=="main") || (isWorld61(g) && g.area=="main") || (usesGroundObjectRuntime(g) && g.area=="sky") ? assets.world13.coins[phase] :
+            g.level == 3 || (isWorld42(g) && g.stage=="vineWarp") || (isWorld41(g) && g.area=="main") || (isWorld52(g) && g.area=="main") || (isWorld61(g) && g.area=="main") || (isWorld81(g) && g.area=="main") || (usesGroundObjectRuntime(g) && g.area=="sky") ? assets.world13.coins[phase] :
             assets.items.undergroundCoins[phase];
         worldTexture(g, texture,
                      floor(coin.x), floor(coin.y), 16.0, 16.0);
@@ -1500,7 +1500,7 @@ function renderGameScene(g) {
         return;
     }
     if (g.state == "nextStageLoad" && g.stageLoadFrames < 165) {
-        if((isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld72(g)) && g.stageLoadFrames>=162) {
+        if((isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld72(g) || isWorld82(g)) && g.stageLoadFrames>=162) {
             screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;
         }
         // Castle-to-daylight loading first blanks with the old black palette;

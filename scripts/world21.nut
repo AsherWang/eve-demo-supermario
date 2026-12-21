@@ -128,7 +128,8 @@ function startWorld21(g) {
     local descriptor=world21LevelDescriptor();
     g.world=descriptor.world;g.level=descriptor.level;g.stage=descriptor.stage;g.area="main";
     g.areaWidth=descriptor.metatiles.len();g.romBackgroundCollision=true;
-    clearAreaObjects(g);g.plants=[];g.platforms=[];g.enterablePipes=[];
+    clearAreaObjects(g);g.plants=[];g.platforms=[];
+    g.bump.slotYDummies <- [0,0];g.enterablePipes=[];
     g.sidePipeX=-1;g.cameraX=0.0;g.displayCameraX=0.0;
     local state={descriptor=descriptor,baseTiles=[],vines=[],springs=[],
         slotXFractions=[0.0,0.0,0.0,0.0,0.0]};
@@ -221,6 +222,7 @@ function loadWorld21Underground(g) {
     // Snapshot mutable objects without sharing the new branch's actor arrays.
     g[groundObjectStateKey(g)+"Main"] <- g[groundObjectStateKey(g)];
     clearAreaObjects(g);g.plants=[];g.platforms=[];
+    g.bump.slotYDummies <- [0,0];
     local descriptor=groundObjectState(g).descriptor;
     local firstColumn=("undergroundEntrancePage" in descriptor?descriptor.undergroundEntrancePage:0)*16;
     g.area="underground";g.areaWidth=firstColumn+16;g.sidePipeX=firstColumn+13;
@@ -273,6 +275,9 @@ function restoreWorld21Main(g,page=7) {
     }
     g[groundObjectStateKey(g)].slotXFractions=[0.0,0.0,0.0,0.0,0.0];
     if(isWorld82(g)) {g.world82.slotYRegisters <- array(5,null);g.world82.slotLakituBoxes <- array(5,null);}
+    if("slotYRegisters" in g[groundObjectStateKey(g)]) g[groundObjectStateKey(g)].slotYRegisters=array(5,null);
+    g.bump.slotYDummies <- [0,0];
+    if("nextBlockSlot" in g[groundObjectStateKey(g)]) g[groundObjectStateKey(g)].nextBlockSlot=0;
     local checkpoint=g.checkpointPage;initializeWorld21Checkpoint(g,page,0);
     g.checkpointPage=checkpoint;
 }

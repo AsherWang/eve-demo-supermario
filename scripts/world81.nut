@@ -31,6 +31,7 @@ function world81LevelDescriptor() {
 
 function loadWorld81Assets() {
     loadWorld21Assets();
+    loadWorld42Assets();
     loadWorld43Assets();
     loadBuzzyBeetleAssets();
     if ("world81" in assets) return;
@@ -253,7 +254,7 @@ function world81EnemyPass(g, camera) {
 function drawWorld81MovingBlock(g) {
     if (!g.bump.active || g.bump.frame <= 1 || g.bump.tile == TILE_BRICK_VINE) return;
     local tile = getTile(g, g.bump.tx, g.bump.ty);
-    local texture = world81TileTexture(g, g.bump.tx, g.bump.ty, tile);
+    local texture = g.area == "underground" ? world42BlockSpriteTexture(g, tile) : world81TileTexture(g, g.bump.tx, g.bump.ty, tile);
     if (texture != null)
         worldTexture(g, texture, g.bump.tx * 16.0, g.bump.ty * 16.0 + world21BlockBumpOffset(g), 16.0, 16.0);
 }
