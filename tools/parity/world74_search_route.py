@@ -51,8 +51,8 @@ def main():
         'maze2-recover': [
             # Maze 1 pass
             (4, True), (5, True), (6, True),
-            # Maze 2 fail (e.g. stay lower/middle -> rewinds at page 10)
-            (8, True), (9, True), (10, False),
+            # Maze 2 fail (stay on wrong upper lane at page 9 -> rewinds at page 10 from upper onto col 77 upper!)
+            (8, True), (9, False), (10, True),
             # Maze 2 pass
             (8, True), (9, True), (10, True),
         ],
@@ -73,7 +73,9 @@ def main():
 function copyState(value) {
     local t=typeof value;
     if(t=="table") {local out={};foreach(k,v in value) {
-        if(k=="baseMetatiles") out[k]<-v;
+        if(k=="baseMetatiles" || k=="scrollLockColumns" || k=="plants" || k=="goombas" || k=="levelCoins" || k=="powerups" || k=="fireballs" || k=="brickDebris" || k=="enterablePipes" || k=="soundEvents") out[k]<-v;
+        else if(k=="tiles") out[k]<-clone v;
+        else if(k=="metatiles") out[k]<-clone v;
         else out[k]<-copyState(v);
     }return out;}
     if(t=="array") {local out=[];foreach(v in value) out.append(copyState(v));return out;}
@@ -89,7 +91,8 @@ function desiredYForStep(idx) {
     local wantCorrect = PLAN[idx][1];
     local req = WORLD74_LOOP_PAGES[page];
     if(wantCorrect) return req;
-    // Choose an easy reachable wrong lane:
+    if(page == 9) return 0x40; // wrong upper lane in Maze 2 step 2 -> easy loopback recovery
+    if(page == 10) return 0x80;
     if(req == 0x40) return 0xb0;
     if(req == 0x80) return 0xb0;
     return 0x80;
@@ -100,7 +103,7 @@ local beam=[{g=origin,path=[],score=origin.player.x}];
 local found=null;
 for(local step=0;step<STEPS;step+=1) {
     local candidates=[],seen={};
-    foreach(node in beam) foreach(mask in [130,131,2,3,66,67]) {
+    foreach(node in beam) foreach(mask in [130,131,128,2,3,66,67]) {
         local g=copyState(node.g),path=clone node.path;
         for(local f=0;f<8;f+=1) {advance(g,mask);path.append(mask);if(g.player.dead) break;}
         if(g.player.dead || g.lives!=3 || g.player.y>240.0) continue;
@@ -121,31 +124,45 @@ for(local step=0;step<STEPS;step+=1) {
         }
         local p=g.player;
         local dCount = decs.len();
+        // Prune dead-end lanes where Mario already passed the last climb/drop gap for the next checkpoint
+        if(dCount < PLAN.len() && PLAN[dCount][1]) {
+            local tp = PLAN[dCount][0];
+            if(tp == 6 && p.x >= 1152.0 && p.y > 104.0) continue;
+            if(tp == 8 && p.x >= 1648.0 && p.y > 112.0) continue;
+            if(tp == 9 && p.x >= 1984.0 && (p.y < 104.0 || p.y > 164.0)) continue;
+            if(tp == 10 && p.x >= 2208.0 && p.y > 104.0) continue;
+        }
         local key=dCount+":"+(floor(p.x/4.0))+":"+(floor(p.y/4.0))+":"+(p.grounded?1:0)+":"+
             (g.input.jumpDown?1:0)+":"+floor(p.nesYSpeed)+":"+floor(p.nesXSpeed/8.0);
         if(key in seen) continue;seen[key]<-true;
-        // Score: huge bonus per completed planned decision, plus forward progress,
-        // plus strong lane guidance toward the next checkpoint's desired Y!
-        local score = dCount * 20000.0 + p.x;
-        if(p.y > 208.0) score -= (p.y - 208.0) * 3.0;
-        if(dCount < PLAN.len()) {
+        local score = dCount * 25000.0 + p.x * 2.5;
+        if(p.y > 208.0) score -= (p.y - 208.0) * 8.0;
+        // Opening lava pit (cols 16..26, x=256..432): penalize dropping below floor height
+        if(p.x >= 240.0 && p.x < 432.0 && p.y > 144.0)
+            score -= (p.y - 144.0) * 6.0;
+        if(dCount < PLAN.len() && p.x >= 448.0) {
             local targetPage = PLAN[dCount][0];
-            local targetY = desiredYForStep(dCount) + 16.0; // small Mario p.y = canonicalY + 16
-            // Current column approaches targetPage*16; Mario is ~16-19 cols behind currentColumn
+            local targetY = desiredYForStep(dCount) + 16.0;
             local evalCamX = (targetPage * 16 - 24) * 16.0;
             local distToEval = evalCamX - g.cameraX;
-            if(distToEval < 420.0) {
+            if(distToEval < 260.0) {
                 local dy = abs(p.y - targetY);
-                score -= dy * 3.5;
-                if(distToEval < 96.0 && p.grounded && abs(p.y - targetY) < 4.0) score += 250.0;
-                // Encourage getting onto upper corridor before walls!
-                if(targetY < 100.0 && p.y > 140.0 && distToEval < 260.0) score -= 300.0;
+                score += (160.0 - dy) * 2.0;
+                if(distToEval < 16.0 && p.grounded && dy < 4.0) score += 60.0;
             }
-            // Extra hint for Maze 2 step 1 (page 8, upper): climb up around cols 96..115
-            if(targetPage == 8 && PLAN[dCount][1] && p.x > 1520.0 && p.y > 100.0) score -= (p.y - 80.0) * 2.5;
-            // Extra hint for Maze 2 step 3 (page 10, upper): jump up at gap cols 132..135 (x=2112..2160)
-            if(targetPage == 10 && PLAN[dCount][1] && p.x > 2040.0 && p.y > 100.0) score -= (p.y - 80.0) * 4.0;
+            // Smooth corridor transitions
+            if(targetPage == 6 && PLAN[dCount][1] && p.x >= 960.0 && p.x < 1280.0)
+                score += (200.0 - p.y) * 2.0;
+            if(targetPage == 8 && PLAN[dCount][1] && p.x >= 1440.0 && p.x < 1800.0)
+                score += (200.0 - p.y) * 3.0;
+            if(targetPage == 9 && PLAN[dCount][1] && p.x >= 1848.0 && p.x < 2100.0)
+                score += (160.0 - abs(p.y - 144.0)) * 2.5;
+            if(targetPage == 10 && PLAN[dCount][1] && p.x >= 2040.0 && p.x < 2300.0)
+                score += (200.0 - p.y) * 3.5;
         }
+        // Keep high over lava pits at cols 100..106 (x=1600..1712) and Bowser pit (x>=3056)
+        if(p.x >= 1584.0 && p.x < 1712.0 && p.y > 160.0) score -= (p.y - 160.0) * 5.0;
+        if(p.x >= 3040.0 && p.y > 160.0) score -= (p.y - 160.0) * 5.0;
         candidates.append({g=g,path=path,score=score});
     }
     if(found!=null) break;
@@ -187,16 +204,18 @@ if(best!=null) {
     code = code.replace('STEPS', str(args.steps)).replace('BEAM', str(args.beam))
     script = out / 'search.nut'
     script.write_text(code, encoding='utf-8', newline='\n')
-    r = subprocess.run(
-        [str(tool_path('eve')), 'run', '--no-window', '-r', str(script)],
-        cwd=prepare(out / 'runtime'),
-        capture_output=True,
-        text=True,
-        timeout=600,
-    )
-    (out / 'engine.log').write_text(r.stdout + '\n' + r.stderr, encoding='utf-8', newline='\n')
-    print('\n'.join(line for line in r.stdout.splitlines() if not line.startswith('MASKS ')))
-    rows = [json.loads(line[6:]) for line in r.stdout.splitlines() if line.startswith('MASKS ')]
+    with (out / 'engine.log').open('w', encoding='utf-8') as log:
+        r = subprocess.run(
+            [str(tool_path('eve')), 'run', '--no-window', '-r', str(script)],
+            cwd=prepare(out / 'runtime'),
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            text=True,
+            timeout=600,
+        )
+    stdout = (out / 'engine.log').read_text(encoding='utf-8')
+    print('\n'.join(line for line in stdout.splitlines() if not line.startswith('MASKS ')))
+    rows = [json.loads(line[6:]) for line in stdout.splitlines() if line.startswith('MASKS ')]
     if not rows:
         raise RuntimeError('No route; inspect engine.log')
     masks = rows[-1]

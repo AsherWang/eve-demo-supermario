@@ -1,0 +1,60 @@
+{
+  "schema": "world74-branch-matrix-v1",
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "world": 7,
+  "stage": 4,
+  "area_pointer": "0x64",
+  "area_data_address": "0xa36f",
+  "enemy_data_address": "0x9e0a",
+  "checkpoint_page": 0,
+  "secondary_hard_mode": 1,
+  "reward_side_areas": [],
+  "powerup_blocks": [],
+  "destination": [8, 1],
+  "maze_loops": [
+    {
+      "maze": 1,
+      "required_correct_count": 3,
+      "rewind_pages": 4,
+      "area_data_offset": "0x0e",
+      "checkpoints": [
+        {"command_column": 55, "decision_page": 4, "canonical_player_y": 176, "lane": "lower", "required_player_state": 0},
+        {"command_column": 71, "decision_page": 5, "canonical_player_y": 128, "lane": "middle", "required_player_state": 0},
+        {"command_column": 91, "decision_page": 6, "canonical_player_y": 64, "lane": "upper", "required_player_state": 0}
+      ]
+    },
+    {
+      "maze": 2,
+      "required_correct_count": 3,
+      "rewind_pages": 4,
+      "area_data_offset": "0x32",
+      "checkpoints": [
+        {"command_column": 125, "decision_page": 8, "canonical_player_y": 64, "lane": "upper", "required_player_state": 0},
+        {"command_column": 141, "decision_page": 9, "canonical_player_y": 128, "lane": "middle", "required_player_state": 0},
+        {"command_column": 157, "decision_page": 10, "canonical_player_y": 64, "lane": "upper", "required_player_state": 0}
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "id": "correct-clear",
+      "movie": "tests/parity/movies/world-7-4-correct-clear.json",
+      "description": "Normal entrance (X=40) through falling platforms, Podoboo, Maze 1 (lower->middle->upper), firebar, Maze 2 (upper->middle->upper), ambient flames, hammer-throwing Bowser, axe/bridge/retainer, and 40 controlled movement frames in 8-1."
+    },
+    {
+      "id": "maze1-recover",
+      "movie": "tests/parity/movies/world-7-4-maze1-recover.json",
+      "description": "Normal entrance (X=40) taking a wrong lane in Maze 1 to trigger the 4-page loopback at col=91 (page 6), then recovering through Maze 1 and Maze 2, clearing hammer-throwing Bowser and 40 controlled movement frames in 8-1."
+    },
+    {
+      "id": "maze2-recover",
+      "movie": "tests/parity/movies/world-7-4-maze2-recover.json",
+      "description": "Normal entrance (X=40) passing Maze 1, taking a wrong lane in Maze 2 to trigger the 4-page loopback at col=157 (page 10), then recovering through Maze 2, clearing hammer-throwing Bowser and 40 controlled movement frames in 8-1."
+    },
+    {
+      "id": "repeated-loops-recover",
+      "movie": "tests/parity/movies/world-7-4-repeated-loops-recover.json",
+      "description": "Normal entrance (X=40) triggering two consecutive 3-step loop failures (2/3 then 1/3 correct) to prove MultiLoopPassCntr and MultiLoopCorrectCntr reset to 0 after each rewind, then recovering through Maze 1 and Maze 2, clearing hammer-throwing Bowser and 40 controlled movement frames in 8-1."
+    }
+  ]
+}

@@ -1,0 +1,819 @@
+{
+  "schema": "world74-whole-route-evidence-v1",
+  "whole_level_accepted": true,
+  "missing_routes": [],
+  "routes": {
+    "correct-clear": {
+      "passed": true,
+      "frames": 2288,
+      "normal_origin": true,
+      "normal_destination": [
+        8,
+        1
+      ],
+      "route": "correct-clear",
+      "secondary_hard_mode_verified": true,
+      "bowser_hammers_verified": true,
+      "castle_clear_verified": true,
+      "maze_predicates_passed": true,
+      "maze_decisions": [
+        {
+          "frame": 320,
+          "page": 4,
+          "y": 176,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 0,
+          "pass_after": 1,
+          "correct_before": 0,
+          "correct_after": 1
+        },
+        {
+          "frame": 422,
+          "page": 5,
+          "y": 128,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 1,
+          "pass_after": 2,
+          "correct_before": 1,
+          "correct_after": 2
+        },
+        {
+          "frame": 524,
+          "page": 6,
+          "y": 64,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 2,
+          "pass_after": 0,
+          "correct_before": 2,
+          "correct_after": 0
+        },
+        {
+          "frame": 738,
+          "page": 8,
+          "y": 64,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 0,
+          "pass_after": 1,
+          "correct_before": 0,
+          "correct_after": 1
+        },
+        {
+          "frame": 893,
+          "page": 9,
+          "y": 128,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 1,
+          "pass_after": 2,
+          "correct_before": 1,
+          "correct_after": 2
+        },
+        {
+          "frame": 997,
+          "page": 10,
+          "y": 64,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 2,
+          "pass_after": 0,
+          "correct_before": 2,
+          "correct_after": 0
+        }
+      ],
+      "rewind_count": 0,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa371",
+        "0xaa01"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "control_tail_start": 2248,
+          "control_tail_end": 2287,
+          "control_tail_x": [
+            40,
+            85
+          ],
+          "destination": [
+            8,
+            1
+          ],
+          "first_destination_control": 2247,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "control_tail_start": 2248,
+          "control_tail_end": 2287,
+          "control_tail_x": [
+            40,
+            85
+          ],
+          "destination": [
+            8,
+            1
+          ],
+          "first_destination_control": 2247,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world74-e8d665cd\\local-parity\\c5",
+      "movie_sha256": "f1726a30bb4a740336b8e84f6c1acfedd73fb94986a34d5a70ef00ded55a30a4",
+      "frozen_manifest_sha256": "a08e8b2e4c283bcd74b8b67c09ae0a0514d2f9078d7a6ea327cfa437f54b29df",
+      "report_sha256": {
+        "apu-report.json": "131b191430bc6a52766e5b1b5ee381144f1216d818f400bf7bbe8d772cad3ce7",
+        "artifact-report.json": "6c863c888022d9bbfef780fd0b8fc9cfeab9aff74347269fc8fda399af39de48",
+        "audio-report.json": "e13126505a161b33e9be386a25f2b514056404fb824eb754d033147d2de24a26",
+        "event-report.json": "e650be81b66cfdc8847870d7ac49d0a7af7e07ad18c081e2539d38b02b1abf90",
+        "report.json": "68cd09aeccdf82f688847c21312499c7bab72805fb5d35795c0e50425261eed1",
+        "state-report.json": "54f330673b899ce105a06deb41d1ef7d355a6aa9678a5c3a321bec925ca9a116",
+        "summary.json": "b38726e64bbff78ef6e78c5bd0708b4a4c4485c51e27eb3e5982e29e66e63d7f"
+      }
+    },
+    "maze1-recover": {
+      "passed": true,
+      "frames": 2708,
+      "normal_origin": true,
+      "normal_destination": [
+        8,
+        1
+      ],
+      "route": "maze1-recover",
+      "secondary_hard_mode_verified": true,
+      "bowser_hammers_verified": true,
+      "castle_clear_verified": true,
+      "maze_predicates_passed": true,
+      "maze_decisions": [
+        {
+          "frame": 320,
+          "page": 4,
+          "y": 176,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 0,
+          "pass_after": 1,
+          "correct_before": 0,
+          "correct_after": 1
+        },
+        {
+          "frame": 422,
+          "page": 5,
+          "y": 176,
+          "player_state": 0,
+          "correct": false,
+          "rewound": false,
+          "pass_before": 1,
+          "pass_after": 2,
+          "correct_before": 1,
+          "correct_after": 1
+        },
+        {
+          "frame": 524,
+          "page": 6,
+          "y": 176,
+          "player_state": 0,
+          "correct": false,
+          "rewound": true,
+          "pass_before": 2,
+          "pass_after": 0,
+          "correct_before": 1,
+          "correct_after": 0
+        },
+        {
+          "frame": 729,
+          "page": 4,
+          "y": 176,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 0,
+          "pass_after": 1,
+          "correct_before": 0,
+          "correct_after": 1
+        },
+        {
+          "frame": 832,
+          "page": 5,
+          "y": 128,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 1,
+          "pass_after": 2,
+          "correct_before": 1,
+          "correct_after": 2
+        },
+        {
+          "frame": 934,
+          "page": 6,
+          "y": 64,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 2,
+          "pass_after": 0,
+          "correct_before": 2,
+          "correct_after": 0
+        },
+        {
+          "frame": 1172,
+          "page": 8,
+          "y": 64,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 0,
+          "pass_after": 1,
+          "correct_before": 0,
+          "correct_after": 1
+        },
+        {
+          "frame": 1319,
+          "page": 9,
+          "y": 128,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 1,
+          "pass_after": 2,
+          "correct_before": 1,
+          "correct_after": 2
+        },
+        {
+          "frame": 1424,
+          "page": 10,
+          "y": 64,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 2,
+          "pass_after": 0,
+          "correct_before": 2,
+          "correct_after": 0
+        }
+      ],
+      "rewind_count": 1,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa371",
+        "0xaa01"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "control_tail_start": 2668,
+          "control_tail_end": 2707,
+          "control_tail_x": [
+            40,
+            85
+          ],
+          "destination": [
+            8,
+            1
+          ],
+          "first_destination_control": 2667,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "control_tail_start": 2668,
+          "control_tail_end": 2707,
+          "control_tail_x": [
+            40,
+            85
+          ],
+          "destination": [
+            8,
+            1
+          ],
+          "first_destination_control": 2667,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world74-e8d665cd\\local-parity\\m1b",
+      "movie_sha256": "35a2ad8a805b49dfa91c1cc4e9301eafa718c509ab1e05ddc0458ef880eab717",
+      "frozen_manifest_sha256": "a08e8b2e4c283bcd74b8b67c09ae0a0514d2f9078d7a6ea327cfa437f54b29df",
+      "report_sha256": {
+        "apu-report.json": "cbdc4b03faa4f90821f17c4e0e00cf41f797d15ff980f06d79d2fa73bc16d60e",
+        "artifact-report.json": "8e53a54c7263a01bd866321139f5b954dfe8d7226b69609738b05503b08985e7",
+        "audio-report.json": "6094d541431f413ceb99fb6fbbbdcdad28e81f695f6af980cc583f2593e050b2",
+        "event-report.json": "37a42076e524429c25f5a15161298430c5e6e28c5fa178516d7dd5406ab26eee",
+        "report.json": "81ab635a912872ec86a14b63887c95e13a2fae71104bede0c18bf50b2aa9bef1",
+        "state-report.json": "fb18633009603a413b26994e41e3d54a59ddc81d6ba6ee6fb3551efe121950ae",
+        "summary.json": "13d8dce9926fc1a6b6546969a93dcd36645e51fa2a7007c18a44db021e50c61c"
+      }
+    },
+    "maze2-recover": {
+      "passed": true,
+      "frames": 2708,
+      "normal_origin": true,
+      "normal_destination": [
+        8,
+        1
+      ],
+      "route": "maze2-recover",
+      "secondary_hard_mode_verified": true,
+      "bowser_hammers_verified": true,
+      "castle_clear_verified": true,
+      "maze_predicates_passed": true,
+      "maze_decisions": [
+        {
+          "frame": 320,
+          "page": 4,
+          "y": 176,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 0,
+          "pass_after": 1,
+          "correct_before": 0,
+          "correct_after": 1
+        },
+        {
+          "frame": 422,
+          "page": 5,
+          "y": 128,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 1,
+          "pass_after": 2,
+          "correct_before": 1,
+          "correct_after": 2
+        },
+        {
+          "frame": 524,
+          "page": 6,
+          "y": 64,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 2,
+          "pass_after": 0,
+          "correct_before": 2,
+          "correct_after": 0
+        },
+        {
+          "frame": 738,
+          "page": 8,
+          "y": 64,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 0,
+          "pass_after": 1,
+          "correct_before": 0,
+          "correct_after": 1
+        },
+        {
+          "frame": 846,
+          "page": 9,
+          "y": 64,
+          "player_state": 0,
+          "correct": false,
+          "rewound": false,
+          "pass_before": 1,
+          "pass_after": 2,
+          "correct_before": 1,
+          "correct_after": 1
+        },
+        {
+          "frame": 949,
+          "page": 10,
+          "y": 64,
+          "player_state": 0,
+          "correct": true,
+          "rewound": true,
+          "pass_before": 2,
+          "pass_after": 0,
+          "correct_before": 1,
+          "correct_after": 0
+        },
+        {
+          "frame": 1154,
+          "page": 8,
+          "y": 64,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 0,
+          "pass_after": 1,
+          "correct_before": 0,
+          "correct_after": 1
+        },
+        {
+          "frame": 1312,
+          "page": 9,
+          "y": 128,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 1,
+          "pass_after": 2,
+          "correct_before": 1,
+          "correct_after": 2
+        },
+        {
+          "frame": 1415,
+          "page": 10,
+          "y": 64,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 2,
+          "pass_after": 0,
+          "correct_before": 2,
+          "correct_after": 0
+        }
+      ],
+      "rewind_count": 1,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa371",
+        "0xaa01"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "control_tail_start": 2668,
+          "control_tail_end": 2707,
+          "control_tail_x": [
+            40,
+            85
+          ],
+          "destination": [
+            8,
+            1
+          ],
+          "first_destination_control": 2667,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "control_tail_start": 2668,
+          "control_tail_end": 2707,
+          "control_tail_x": [
+            40,
+            85
+          ],
+          "destination": [
+            8,
+            1
+          ],
+          "first_destination_control": 2667,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world74-e8d665cd\\local-parity\\m2b",
+      "movie_sha256": "c1c9933743f9713d2a3696dd535527064ea57fa07eb2aad92cd643eef02e47b3",
+      "frozen_manifest_sha256": "a08e8b2e4c283bcd74b8b67c09ae0a0514d2f9078d7a6ea327cfa437f54b29df",
+      "report_sha256": {
+        "apu-report.json": "3b852785cbcecfa1306f1c039746a81e40582d78f29703177037342c9776690a",
+        "artifact-report.json": "6c9f3b6a50055b9758871129577a222e4c8b084f2840e3e601b5e8c8d2e9b735",
+        "audio-report.json": "45daf0cf3c232fb3013a35f15509b296339418b1d27532ae0ace382bfa4319a6",
+        "event-report.json": "db7d0fbef6fc6a3402d084032400456cd772359dbaac5a97325e995cafcd9071",
+        "report.json": "a7eaa58a4b9ee49b37db914f855ba066a3b53240bfdfd165c54a7a634a4da4a9",
+        "state-report.json": "fb18633009603a413b26994e41e3d54a59ddc81d6ba6ee6fb3551efe121950ae",
+        "summary.json": "602d1410e6f95bbb2f8cdb875095c5eb527921e065f2c7335a32cb19a87edcb2"
+      }
+    },
+    "repeated-loops-recover": {
+      "passed": true,
+      "frames": 3107,
+      "normal_origin": true,
+      "normal_destination": [
+        8,
+        1
+      ],
+      "route": "repeated-loops-recover",
+      "secondary_hard_mode_verified": true,
+      "bowser_hammers_verified": true,
+      "castle_clear_verified": true,
+      "maze_predicates_passed": true,
+      "maze_decisions": [
+        {
+          "frame": 320,
+          "page": 4,
+          "y": 176,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 0,
+          "pass_after": 1,
+          "correct_before": 0,
+          "correct_after": 1
+        },
+        {
+          "frame": 422,
+          "page": 5,
+          "y": 128,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 1,
+          "pass_after": 2,
+          "correct_before": 1,
+          "correct_after": 2
+        },
+        {
+          "frame": 524,
+          "page": 6,
+          "y": 176,
+          "player_state": 0,
+          "correct": false,
+          "rewound": true,
+          "pass_before": 2,
+          "pass_after": 0,
+          "correct_before": 2,
+          "correct_after": 0
+        },
+        {
+          "frame": 729,
+          "page": 4,
+          "y": 176,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 0,
+          "pass_after": 1,
+          "correct_before": 0,
+          "correct_after": 1
+        },
+        {
+          "frame": 832,
+          "page": 5,
+          "y": 176,
+          "player_state": 0,
+          "correct": false,
+          "rewound": false,
+          "pass_before": 1,
+          "pass_after": 2,
+          "correct_before": 1,
+          "correct_after": 1
+        },
+        {
+          "frame": 934,
+          "page": 6,
+          "y": 176,
+          "player_state": 0,
+          "correct": false,
+          "rewound": true,
+          "pass_before": 2,
+          "pass_after": 0,
+          "correct_before": 1,
+          "correct_after": 0
+        },
+        {
+          "frame": 1139,
+          "page": 4,
+          "y": 176,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 0,
+          "pass_after": 1,
+          "correct_before": 0,
+          "correct_after": 1
+        },
+        {
+          "frame": 1241,
+          "page": 5,
+          "y": 128,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 1,
+          "pass_after": 2,
+          "correct_before": 1,
+          "correct_after": 2
+        },
+        {
+          "frame": 1344,
+          "page": 6,
+          "y": 64,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 2,
+          "pass_after": 0,
+          "correct_before": 2,
+          "correct_after": 0
+        },
+        {
+          "frame": 1564,
+          "page": 8,
+          "y": 64,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 0,
+          "pass_after": 1,
+          "correct_before": 0,
+          "correct_after": 1
+        },
+        {
+          "frame": 1720,
+          "page": 9,
+          "y": 128,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 1,
+          "pass_after": 2,
+          "correct_before": 1,
+          "correct_after": 2
+        },
+        {
+          "frame": 1822,
+          "page": 10,
+          "y": 64,
+          "player_state": 0,
+          "correct": true,
+          "rewound": false,
+          "pass_before": 2,
+          "pass_after": 0,
+          "correct_before": 2,
+          "correct_after": 0
+        }
+      ],
+      "rewind_count": 2,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa371",
+        "0xaa01"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "control_tail_start": 3067,
+          "control_tail_end": 3106,
+          "control_tail_x": [
+            40,
+            85
+          ],
+          "destination": [
+            8,
+            1
+          ],
+          "first_destination_control": 3066,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "control_tail_start": 3067,
+          "control_tail_end": 3106,
+          "control_tail_x": [
+            40,
+            85
+          ],
+          "destination": [
+            8,
+            1
+          ],
+          "first_destination_control": 3066,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world74-e8d665cd\\local-parity\\r1b",
+      "movie_sha256": "f860c98c33d8a85a1e62c013f6331a0e4d1d56e4d133c7b0ba15d5b686a952d7",
+      "frozen_manifest_sha256": "a08e8b2e4c283bcd74b8b67c09ae0a0514d2f9078d7a6ea327cfa437f54b29df",
+      "report_sha256": {
+        "apu-report.json": "e9aa6f878ff4d0e65fdf60bc09e2442ddd475a5c742f7e960e452894debc0b69",
+        "artifact-report.json": "188a3d93ceb53f219df1f26f8c96c239ad197c22a732bd8d92b1f7639b4851fb",
+        "audio-report.json": "9b0e346225e2f430c9c32fabad70e36529577da6964096f72ca68232bf53eadc",
+        "event-report.json": "c1584ad0c38ddcccb5b796bca658fff76bc0aa77dc3a6a0936f9d22e1b970647",
+        "report.json": "727af4a419700c93eda46d7f6bbf838711d8188777b6a0d8c506e5892be89899",
+        "state-report.json": "6334dd671eaacfec296bc81cdd81f0006155313c8a1c8f778632480429106471",
+        "summary.json": "d993199bcd31625fe29ccd5fc5bd09e3c2b736d718715dce188bd2aa287f5683"
+      }
+    }
+  }
+}

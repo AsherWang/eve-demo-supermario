@@ -1084,7 +1084,7 @@ function updateNesHorizontalPhysics(g, p, direction) {
         if (!p.grounded && !inputPresent) return;
         if (oldSign != 0) {
             applyNesXAcceleration(p, -oldSign,
-                (isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld53(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld73(g)) && facingAgainstMotion ? force*2 : force);
+                (isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld53(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld73(g) || isWorld74(g)) && facingAgainstMotion ? force*2 : force);
             if ((oldSign > 0 && p.nesXSpeed < 0) ||
                 (oldSign < 0 && p.nesXSpeed > 0)) {
                 p.nesXSpeed = 0;
@@ -3165,7 +3165,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
         p.playerAnimCtrl = 0;
         return;
     }
-    if (p.skidding || ((usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld63(g) || isWorld73(g) || isWorld44(g) || isWorld54(g) || isWorld64(g) || isWorld74(g)) && p.grounded && p.nesXSpeedAbsolute>=((isWorld42(g) || isWorld52(g) || isWorld62(g) || isWorld71(g) || isWorld73(g))?0x09:0x0b) &&
+    if (p.skidding || ((usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld63(g) || isWorld73(g) || isWorld44(g) || isWorld54(g) || isWorld64(g) || isWorld74(g)) && p.grounded && p.nesXSpeedAbsolute>=((isWorld42(g) || isWorld52(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld74(g))?0x09:0x0b) &&
         p.facing!=(p.movingDir==1?1:-1))) {
         p.animationFrame = -4;
         p.playerAnimCtrl = 0;

@@ -1281,6 +1281,16 @@ function world74HammerCanDraw(x, cameraX) {
     return x >= cameraX && x + 8.0 <= screenRight;
 }
 
+function world74HammerHitsPlayer(g, h) {
+    local p = g.player;
+    if(p.dead) return false;
+    local big = p.big && !p.crouching, canonicalY = big ? p.y : p.y - 16.0;
+    local left = p.x + (big ? 2.0 : 3.0), right = p.x + (big ? 14.0 : 13.0);
+    local top = canonicalY + (big ? 8.0 : 20.0), bottom = canonicalY + 32.0;
+    // ROM BoundBoxCtrlData: player ctrl 0/1 vs hammer ctrl 7 (0, 0, 8, 8).
+    return right >= h.x && left <= h.x + 8.0 && bottom >= h.y && top <= h.y + 8.0;
+}
+
 function world74UpdateHammers(g, actorCamera) {
     local w = g.world74, p = g.player;
     w.preparedHammers = [];
@@ -1301,7 +1311,7 @@ function world74UpdateHammers(g, actorCamera) {
             h.x += h.xSpeed;
             if(g.state == "playing" && !p.dead && (g.nesFrameCounter & 1) != 0 &&
                h.x >= g.cameraX && h.x + 8.0 <= g.cameraX + 256.0 && h.y >= 0.0) {
-                local contact = hammerBrosPlayerOverlap(g, h.x, h.y, 8.0, 8.0);
+                local contact = world74HammerHitsPlayer(g, h);
                 if(contact && !h.contact) {
                     h.xSpeed = -h.xSpeed;
                     if(p.starTimer <= 0.0) hurtPlayer(g, {kind="hammer", x=h.x});

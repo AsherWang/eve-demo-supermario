@@ -66,14 +66,9 @@ def main():
             result = subprocess.run(command, cwd=runtime, env=env)
         if result.returncode:
             return result.returncode
-        runner_code = (
-            "import sys;sys.path.insert(0,'tools/parity');import run_case;"
-            "from world23_capture_lock import capture_lock\n"
-            "with capture_lock('world74-six-gate-reports',wait_seconds=1800):\n"
-            " raise SystemExit(run_case.main())"
-        )
         command = [
-            sys.executable, '-c', runner_code,
+            sys.executable, '-c',
+            "import sys;sys.path.insert(0,'tools/parity');import run_case;raise SystemExit(run_case.main())",
             '--rom', str(args.rom.resolve()),
             '--movie', str(movie),
             '--artifacts', str(out / 'artifacts'),
