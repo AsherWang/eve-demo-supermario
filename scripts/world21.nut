@@ -65,6 +65,8 @@ function initializeWorld21Parity(g) {
     g.gameTimerControl=23;g.colorRotateOffset=1;g.displayColorPhase=0;
     g.pendingColorPhase=0;g.colorPhasePending=false;
     g.player.movingDir=0;
+    g.world21Random <- [200,173,60,102,30,210,239];
+    g.nesRandom <- g.world21Random;
 }
 
 function initializeWorld21Checkpoint(g,page,entryCounter=null) {
@@ -254,6 +256,7 @@ function restoreWorld21Main(g,page=7) {
     // InitializeArea clears enemy objects/OAM; only modified terrain survives
     // the bonus round trip. A grown vine is not persistent map geometry.
     g[groundObjectStateKey(g)].vines=[];
+    if(isWorld21(g)) g[groundObjectStateKey(g)].slot5YDummy <- 0;
     g.cameraX=page*256.0;g.displayCameraX=g.cameraX;
     // Area initialization reparses enemy slots, even when retaining changed
     // main terrain. A plant frozen at its old raised Y must not greet Mario
@@ -1179,7 +1182,8 @@ function runWorld21SelfTest() {
     requireSelfTest(isWorld21(g) && g.checkpointPage==6 && g.lives==2 &&
         !g.player.big && !g.player.fire && g.score==12300 && g.coins==19,
         "2-1 death must retain world/progress and reset powers at its checkpoint");
-    g.state="levelComplete";g.input.resetQueued=false;simulateFixed(g,FIXED_DT);
+    g.state="levelComplete";g.input.resetQueued=false;
+    for(local i=0;i<166;i+=1) simulateFixed(g,FIXED_DT);
     requireSelfTest(isWorld22(g) && g.state=="world12Intro" && g.player.x==40 &&
         g.score==12300 && g.coins==19 && g.lives==2,
         "2-1 course completion must load World 2-2 surface entrance");

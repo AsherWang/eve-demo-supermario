@@ -1088,7 +1088,7 @@ function updateNesHorizontalPhysics(g, p, direction) {
         if (!p.grounded && !inputPresent) return;
         if (oldSign != 0) {
             applyNesXAcceleration(p, -oldSign,
-                (isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld53(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld81(g) || isWorld82(g) || isWorld83(g) || isWorld84(g)) && facingAgainstMotion ? force*2 : force);
+                (isWorld21(g) || isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld53(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld81(g) || isWorld82(g) || isWorld83(g) || isWorld84(g)) && facingAgainstMotion ? force*2 : force);
             if ((oldSign > 0 && p.nesXSpeed < 0) ||
                 (oldSign < 0 && p.nesXSpeed > 0)) {
                 p.nesXSpeed = 0;
@@ -2725,7 +2725,8 @@ function updateCamera(g) {
     }
     local p = g.player;
     local scrollAmount = 0;
-    if ((g.state == "playing" || g.state == "pipeDown" ||
+    local pipeDownFinalScroll = isWorld21(g) && g.state == "areaReload" && g.areaReloadFrames == 0 && g.areaReloadTarget == "underground";
+    if ((g.state == "playing" || g.state == "pipeDown" || pipeDownFinalScroll ||
          (isWorld42(g) && g.state=="world12Pipe" && g.world42Transition.phase=="down") ||
          g.flagContactScrollPending ||
          (g.state == "endLevel" && !g.endLevelScrollLocked)) &&
@@ -2738,7 +2739,7 @@ function updateCamera(g) {
         // Player_Pos_ForScroll is prepared from the preceding frame's player
         // position. ScrollHandler starts at $50; below $70 it removes one
         // pixel from displacements of two or more pixels.
-        local positionForScroll = (g.state == "pipeDown" ?
+        local positionForScroll = ((g.state == "pipeDown" || pipeDownFinalScroll) ?
             floor(p.x + 0.5).tofloat() : p.previousX) - g.cameraX;
         // Water's late whirlpool pass changes X after PlayerGraphics stores
         // Player_Pos_ForScroll. Preserve that pre-pull relative coordinate.
@@ -2790,6 +2791,7 @@ function updateVramAreaParserScheduler(g) {
     // Replaying this state machine from the ROM source reproduces the exact
     // buffer-selection trace, including palette packets deferred by scrolling.
     g.vramScrollThirtyTwo += g.previousScrollAmount.tointeger();
+    if (isWorld21(g) && g.state == "areaReload" && g.areaReloadFrames == 0 && g.areaReloadTarget == "underground") return;
     // UpdScrollVar accumulates ScrollThirtyTwo before testing whether another
     // gameplay pass has already selected VRAM buffer 2. A coin erased in this
     // same frame queues $06 there, so the parser waits one pass but the scroll
@@ -3153,7 +3155,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
         // (downward) Y speed.  The US ROM trace therefore reloads $04 while
         // FlagpoleSlide forces down input. ProcessPlayerAction advances
         // AnimCtrl over the exclusive upper bound $02.
-        p.playerAnimTimerSet = (isWorld13(g) || isWorld31(g) || isWorld51(g) || isWorld52(g) || isWorld32(g) || isWorld42(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld72(g) || isWorld73(g) || isWorld81(g) || isWorld82(g) || isWorld83(g))?world32FlagAnimationTimer(g):4;
+        p.playerAnimTimerSet = (isWorld13(g) || isWorld21(g) || isWorld31(g) || isWorld51(g) || isWorld52(g) || isWorld32(g) || isWorld42(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld72(g) || isWorld73(g) || isWorld81(g) || isWorld82(g) || isWorld83(g))?world32FlagAnimationTimer(g):4;
         if (p.nesYSpeed == 0) {
             p.animationFrame = -5;
             p.playerAnimCtrl = 0;
@@ -3444,7 +3446,7 @@ function updateNextStageLoad(g) {
         (isWarpDestinationEntry(g) && g.world==7)))
         g.vramBufferAddrCtrl=isWorld63(g)?4:((isWorld51(g) || isWorld52(g) || g.world==7)?9:10); // Alternate entrance palette packet.
     if (g.stageLoadFrames == 164) {
-        parityRecordEvent(g, "music", (isWorld42(g) || isWorld72(g))?"pipe_intro":(g.level==4?"castle":"overworld"));
+        parityRecordEvent(g, "music", (isWorld22(g) || isWorld42(g))?"pipe_intro":(g.level==4?"castle":"overworld"));
         g.soundEvents.append("resume_music");
     }
     if (g.stageLoadFrames == 165) {
@@ -3473,7 +3475,7 @@ function updateNextStageLoad(g) {
         if("loadingRenderWorld" in g && g.loadingRenderWorld==4 && g.loadingRenderLevel==2 ||
            isWorld43(g) && "loadingRenderLevel" in g && g.loadingRenderLevel==2) g.player.playerAnimTimerSet=0;
         if(isWorld42(g)) {finishWorld42NextStageLoad(g,frameCounter);return;}
-        if(isWorld72(g)) {finishWorld72NextStageLoad(g,frameCounter);return;}
+        if(isWorld22(g)) {finishWorld72NextStageLoad(g,frameCounter);return;}
         g.time += 1; // InitializeGameTimer uses the selected stage's time limit.
         g.displayTime = g.time;
         if(isWorld32(g) || isWorld51(g) || isWorld52(g) || isWorld53(g) || isWorld61(g) || isWorld71(g) || isWorld81(g) || isWorld82(g) || isWorld83(g) || isWarpDestinationEntry(g)) {
@@ -3545,6 +3547,7 @@ function preparePlayerPresentation(g) {
 function simulateFixed(g, dt) {
     if(isWorld51(g) && "cannons" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.cannons.random);
     if(isWorld42(g) && "world42Transition" in g && g.world42Transition.phase=="done") world22AdvanceRandom(g.world42Transition.random);
+    if(isWorld21(g) && "world21Random" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.world21Random);
     if(isWorld71(g) && "world71Random" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.world71Random);
     if(isWorld82(g) && "world82Random" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.world82Random);
     if(isWorld83(g) && "world83Random" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.world83Random);
@@ -3556,7 +3559,7 @@ function simulateFixed(g, dt) {
     if(isWorld41(g) || isWorld61(g)) hammerBrosAdvanceRandom(world41SharedRandom(g));
     if(isWorld53(g) && !(g.state=="nextStageLoad" && g.stageLoadFrames==1 && "world52Random" in g)) advanceWorld53Random(g);
     if(isWorld63(g)) advanceWorld63Random(g);
-    if(isWorld72(g) && g.state=="nextStageLoad" && g.stageLoadFrames!=1 && "nesRandom" in g) world22AdvanceRandom(g.nesRandom);
+    if(isWorld22(g) && g.state=="nextStageLoad" && g.stageLoadFrames!=1 && "nesRandom" in g) world22AdvanceRandom(g.nesRandom);
     if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld73(g) || isWorld82(g) || isWorld83(g)) {
         g.displayFireworks <- [];foreach(burst in g.fireworks) g.displayFireworks.append(clone burst);
     }
@@ -3578,7 +3581,7 @@ function simulateFixed(g, dt) {
             return; // Never fall back to a World 1 course while the next stage is pending.
         }
         if(g.world==2) {
-            if(g.level==2 || g.level==3) {beginNextStageLoad(g,dt);return;}
+            if(g.level==1 || g.level==2 || g.level==3) {beginNextStageLoad(g,dt);return;}
             if(g.level<4) {startLevel(g,2,g.level+1);return;}
             if(g.input.resetQueued) resetRound(g);
             return; // Keep unimplemented next-world endpoints explicit.

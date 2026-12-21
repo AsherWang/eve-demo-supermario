@@ -11,6 +11,7 @@ function startWorld22(g) {
     startWorld12(g,"intro");
     g.world=2;g.romBackgroundCollision=false;
     initializeWorld22Transition(g);
+    if("nesRandom" in g) g.world22Transition.random=g.nesRandom;
 }
 
 function isWorld22Water(g) {return (g.world==2 || g.world==7) && g.level==2 && g.area=="water";}

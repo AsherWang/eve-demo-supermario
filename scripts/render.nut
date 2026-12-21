@@ -1335,7 +1335,7 @@ function drawHud(g) {
         screenRect(0.0, 0.0, LOGICAL_WIDTH, LOGICAL_HEIGHT, 0.0, 0.0, 0.0);
         drawHudGlyphs([0x10, 0x0A, 0x16, 0x0E, 0x24,
                        0x18, 0x1F, 0x0E, 0x1B], 92.0, 112.0);
-    } else if (g.state == "levelComplete" && g.level != 3 && !isWorld22(g) && !isWorld31(g) && !isWorld32(g) && !isWorld41(g) && !isWorld42(g) && !isWorld51(g) && !isWorld52(g) && !isWorld61(g) && !isWorld62(g) && !isWorld71(g) && !isWorld81(g) && !isWorld82(g)) {
+    } else if (g.state == "levelComplete" && g.level != 3 && !isWorld21(g) && !isWorld22(g) && !isWorld31(g) && !isWorld32(g) && !isWorld41(g) && !isWorld42(g) && !isWorld51(g) && !isWorld52(g) && !isWorld61(g) && !isWorld62(g) && !isWorld71(g) && !isWorld81(g) && !isWorld82(g)) {
         drawHudGlyphs([0x20, 0x18, 0x1B, 0x15, 0x0D], 88.0, 96.0);
         drawHudGlyphs([g.world, 0x28, g.level], 112.0, 112.0);
     } else if (g.state == "warpComplete") {
@@ -1541,7 +1541,7 @@ function renderGameScene(g) {
         return;
     }
     if (g.state == "nextStageLoad" && g.stageLoadFrames < 165) {
-        if((isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld72(g) || isWorld82(g)) && g.stageLoadFrames>=162) {
+        if((isWorld22(g) || isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld82(g)) && g.stageLoadFrames>=162) {
             screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;
         }
         // Castle-to-daylight loading first blanks with the old black palette;

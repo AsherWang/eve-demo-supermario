@@ -1,0 +1,220 @@
+{
+  "schema": "world21-whole-route-evidence-v1",
+  "level_id": "2-1",
+  "whole_level_accepted": true,
+  "routes": {
+    "main": {
+      "passed": true,
+      "movie": "tests/parity/movies/world-2-1-main-complete.json",
+      "frames": 2997,
+      "movie_sha256": "890785e07730daa852707c2ab20292fcf7da8e41ea06882ee00bd0fd22e966a7",
+      "normal_origin": true,
+      "canonical_identity": true,
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world21-4e859d20\\local-parity\\world21-accepted\\main",
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "exact_zero_tolerance_frames": true,
+      "report_sha256": {
+        "apu-report.json": "bcbb6f0fa20324e8b14f107fe2c1539d8bc5ec516d6e8b352402a42680963863",
+        "artifact-report.json": "3007dd548a31872eb856917ca297c4b839233e62bc8b5f4173fe258e661ff62d",
+        "audio-report.json": "0beb646b3ee237a5d0d04dfd4ecb4e9bf8424ecf02b5c4225bcacea6b6de7646",
+        "event-report.json": "aa5a66476910d96b0be8be84d264260290786d76d591710e82fc76c768e1a06e",
+        "report.json": "a209c94f7440a5f8605b299b4d30b1db9f690a818a0f638f513e0d8f9bf04fd4",
+        "state-report.json": "e5e3638b8e4c2ef88a91aeaf26a1b7467f422d5b0c83da944813b5c70fef5c91",
+        "summary.json": "de7b179f994293477255ff2329ed20ea9e663df01db1ffd53cfbe27eabfb4c1d"
+      },
+      "traces": {
+        "reference": {
+          "passed": true,
+          "branch_enter_frame": null,
+          "branch_return_frame": null,
+          "maximum_branch_x": null,
+          "flag_frame": 1753,
+          "exit_frame": 2397,
+          "restored_control_frame": 2956,
+          "post_control_frames": 40,
+          "post_control_displacement": 27,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "branch_enter_frame": null,
+          "branch_return_frame": null,
+          "maximum_branch_x": null,
+          "flag_frame": 1753,
+          "exit_frame": 2397,
+          "restored_control_frame": 2956,
+          "post_control_frames": 40,
+          "post_control_displacement": 27,
+          "death_or_life_loss_frames": []
+        }
+      }
+    },
+    "underground": {
+      "passed": true,
+      "movie": "tests/parity/movies/world-2-1-branch-underground.json",
+      "frames": 3461,
+      "movie_sha256": "c9045dad4ae5393f1caf6bdf2fc818907905192fc29ecb1fc7fb9b1bbdb58632",
+      "normal_origin": true,
+      "canonical_identity": true,
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world21-4e859d20\\local-parity\\world21-accepted\\underground",
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "exact_zero_tolerance_frames": true,
+      "report_sha256": {
+        "apu-report.json": "fa2eda80c0c160c727dec61e44dc1c96b0dcd28925e9e2454a86bdb5daeaed98",
+        "artifact-report.json": "715f6ca4f82b2fbcbb33c6b5fc89c0e60a6d2d69b3e97cfbf5e43e1678a2853a",
+        "audio-report.json": "5c388d30b89cf892d6783cb535ad135713893b06683ee63c179695f7b2a86719",
+        "event-report.json": "795064bb72c20f5a584038abb1ddaa12f54228a66acdbc3c115525f523aa1465",
+        "report.json": "f18a9c6e23d165da080e4b64da49bccaf88ef635916813369278b5b54c8ac06a",
+        "state-report.json": "4d682300cd6a963dde4ed16e79adfb30cae55b8c3677ac9a945d525dc7128977",
+        "summary.json": "98c908fc3ddca8f9536f2a1481b4e4f4d4e9c92d5521fefb42a2f2f1c69b8c27"
+      },
+      "traces": {
+        "reference": {
+          "passed": true,
+          "branch_enter_frame": 992,
+          "branch_return_frame": 1501,
+          "maximum_branch_x": 208,
+          "flag_frame": 2225,
+          "exit_frame": 2861,
+          "restored_control_frame": 3420,
+          "post_control_frames": 40,
+          "post_control_displacement": 27,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "branch_enter_frame": 992,
+          "branch_return_frame": 1501,
+          "maximum_branch_x": 208,
+          "flag_frame": 2225,
+          "exit_frame": 2861,
+          "restored_control_frame": 3420,
+          "post_control_frames": 40,
+          "post_control_displacement": 27,
+          "death_or_life_loss_frames": []
+        }
+      }
+    },
+    "sky": {
+      "passed": true,
+      "movie": "tests/parity/movies/world-2-1-branch-sky.json",
+      "frames": 4196,
+      "movie_sha256": "5ecf4c47c262cfce47c9e6b913292fd97dee92e3853d74ee8441c32a0e721a21",
+      "normal_origin": true,
+      "canonical_identity": true,
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world21-4e859d20\\local-parity\\world21-accepted\\sky",
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "exact_zero_tolerance_frames": true,
+      "report_sha256": {
+        "apu-report.json": "98125dfabb9669e496e1f6a7f43f4d2df8966175d1c9db9f2993ff4ac1b3224b",
+        "artifact-report.json": "374d29009a7d31268e7e89b25440f1c27a6147cf15b3c60242096a4d8df2e20a",
+        "audio-report.json": "7fc53c7a1a40d76dab5b29ae70e3dd1ee62baf1788f749ae47084897216d4cb4",
+        "event-report.json": "26051f9bb257dc791c16c9be471987e42df024191346ba42a64272b05344e382",
+        "report.json": "bd3dd80c8be363f3454458e60d3e77a2a83bcdd91554a66fc09d9cb111040bae",
+        "state-report.json": "262f519e1e31f071ee0b0a9538537c75d88f760b824013731ce6e5e0e7756261",
+        "summary.json": "842cff551318eb3c6483d2a8cf61f0fb6af48afe261c4f485a1ef5cfea87c022"
+      },
+      "traces": {
+        "reference": {
+          "passed": true,
+          "branch_enter_frame": 1191,
+          "branch_return_frame": 2546,
+          "maximum_branch_x": 1232,
+          "flag_frame": 2989,
+          "exit_frame": 3596,
+          "restored_control_frame": 4155,
+          "post_control_frames": 40,
+          "post_control_displacement": 27,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "branch_enter_frame": 1191,
+          "branch_return_frame": 2546,
+          "maximum_branch_x": 1232,
+          "flag_frame": 2989,
+          "exit_frame": 3596,
+          "restored_control_frame": 4155,
+          "post_control_frames": 40,
+          "post_control_displacement": 27,
+          "death_or_life_loss_frames": []
+        }
+      }
+    }
+  }
+}
