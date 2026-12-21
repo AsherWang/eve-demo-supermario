@@ -76,7 +76,7 @@ function initializeWorld21Checkpoint(g,page,entryCounter=null) {
     g.cameraX=page*256.0;g.displayCameraX=g.cameraX;
     resetPlayerForArea(g,page*256+40,176);g.player.grounded=true;
     g.player.movingDir=0;g.checkpointPage=page;
-    if(!isWorld51(g) && !isWorld71(g) && !isWorld82(g) && !isWorld83(g)) foreach(e in g.goombas) {
+    if(!isWorld51(g) && !isWorld71(g) && !isWorld81(g) && !isWorld82(g) && !isWorld83(g)) foreach(e in g.goombas) {
         local trigger=e.groupIndex>=0?e.groupCommandX:e.x;
         // The enemy stream skips commands left of ScreenRight, not just
         // those left of the camera, when loading a checkpoint.
@@ -229,7 +229,7 @@ function loadWorld21Underground(g) {
     g[groundObjectStateKey(g)]={descriptor=main.descriptor,baseTiles=[],vines=[],springs=[],
         slotXFractions=[0.0,0.0,0.0,0.0,0.0]};
     local roles={};
-    foreach(pair in [[0x52,TILE_BRICK],[0x54,TILE_GROUND],[0x14,TILE_PIPE_SHAFT_LEFT],
+    foreach(pair in [[0x52,TILE_BRICK],[0x54,TILE_GROUND],[0x5d,TILE_BRICK_COIN],[0x14,TILE_PIPE_SHAFT_LEFT],
         [0x1c,TILE_SIDE_PIPE_TOP_END],[0x1d,TILE_SIDE_PIPE_TOP_SHAFT],
         [0x1e,TILE_SIDE_PIPE_TOP_JOINT],[0x1f,TILE_SIDE_PIPE_BOTTOM_END],
         [0x20,TILE_SIDE_PIPE_BOTTOM_SHAFT],[0x21,TILE_SIDE_PIPE_BOTTOM_JOINT]]) roles[pair[0]]<-pair[1];
@@ -261,6 +261,7 @@ function restoreWorld21Main(g,page=7) {
     if(isWorld41(g)) initializeWorld41EnemySchedule(g);
     if(isWorld51(g)) initializeWorld51EnemySchedule(g);
     if(isWorld71(g)) initializeWorld71EnemySchedule(g);
+    if(isWorld81(g)) initializeWorld81EnemySchedule(g);
     if(isWorld82(g)) initializeWorld82EnemySchedule(g);
     foreach(plant in g.plants) {
         plant.y=plant.baseY;plant.direction=1;plant.moving=false;plant.timer=0;

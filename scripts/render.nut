@@ -599,7 +599,7 @@ function drawTiles(g) {
             if(usesGroundObjectRuntime(g)) {
                 if(world21BlockRestorationPending(g,tx,ty) &&
                    !(g.bump.active && g.bump.tx==tx && g.bump.ty==ty)) continue;
-                local texture=isWorld83(g)?world83TileTexture(g,tx,ty,tile):isWorld82(g)?world82TileTexture(g,tx,ty,tile):isWorld71(g)?world71TileTexture(g,tx,ty,tile):isWorld62(g)?world62TileTexture(g,tx,ty,tile):isWorld61(g)?world61TileTexture(g,tx,ty,tile):isWorld51(g)?world51TileTexture(g,tx,ty,tile):isWorld52(g)?world52TileTexture(g,tx,ty,tile):isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,tile):isWorld42(g)?world42TileTexture(g,tx,ty,tile):isWorld41(g)?world41TileTexture(g,tx,ty,tile):isWorld31(g)?world31TileTexture(g,tx,ty,tile):(isWorld32(g)?world32TileTexture(g,tx,ty,tile):world21TileTexture(g,tx,ty,tile));
+                local texture=isWorld83(g)?world83TileTexture(g,tx,ty,tile):isWorld82(g)?world82TileTexture(g,tx,ty,tile):isWorld81(g)?world81TileTexture(g,tx,ty,tile):isWorld71(g)?world71TileTexture(g,tx,ty,tile):isWorld62(g)?world62TileTexture(g,tx,ty,tile):isWorld61(g)?world61TileTexture(g,tx,ty,tile):isWorld51(g)?world51TileTexture(g,tx,ty,tile):isWorld52(g)?world52TileTexture(g,tx,ty,tile):isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,tile):isWorld42(g)?world42TileTexture(g,tx,ty,tile):isWorld41(g)?world41TileTexture(g,tx,ty,tile):isWorld31(g)?world31TileTexture(g,tx,ty,tile):(isWorld32(g)?world32TileTexture(g,tx,ty,tile):world21TileTexture(g,tx,ty,tile));
                 local vineBump=g.bump.active && g.bump.tile==TILE_BRICK_VINE &&
                     g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1;
                 local offsetY=0.0;
@@ -610,12 +610,12 @@ function drawTiles(g) {
                 if(!vineBump && g.bump.active && g.bump.tx==tx && g.bump.ty==ty &&
                    g.bump.frame>1 && "backgroundErasePending" in g.bump &&
                    g.bump.backgroundErasePending) {
-                    local original=isWorld83(g)?world83TileTexture(g,tx,ty,g.bump.tile):isWorld82(g)?world82TileTexture(g,tx,ty,g.bump.tile):isWorld71(g)?world71TileTexture(g,tx,ty,g.bump.tile):isWorld62(g)?world62TileTexture(g,tx,ty,g.bump.tile):isWorld61(g)?world61TileTexture(g,tx,ty,g.bump.tile):isWorld51(g)?world51TileTexture(g,tx,ty,g.bump.tile):isWorld52(g)?world52TileTexture(g,tx,ty,g.bump.tile):isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,g.bump.tile):isWorld42(g)?world42TileTexture(g,tx,ty,g.bump.tile):isWorld41(g)?world41TileTexture(g,tx,ty,g.bump.tile):isWorld31(g)?world31TileTexture(g,tx,ty,g.bump.tile):
+                    local original=isWorld83(g)?world83TileTexture(g,tx,ty,g.bump.tile):isWorld82(g)?world82TileTexture(g,tx,ty,g.bump.tile):isWorld81(g)?world81TileTexture(g,tx,ty,g.bump.tile):isWorld71(g)?world71TileTexture(g,tx,ty,g.bump.tile):isWorld62(g)?world62TileTexture(g,tx,ty,g.bump.tile):isWorld61(g)?world61TileTexture(g,tx,ty,g.bump.tile):isWorld51(g)?world51TileTexture(g,tx,ty,g.bump.tile):isWorld52(g)?world52TileTexture(g,tx,ty,g.bump.tile):isWarpDestinationEntry(g)?warpDestinationTileTexture(g,tx,ty,g.bump.tile):isWorld42(g)?world42TileTexture(g,tx,ty,g.bump.tile):isWorld41(g)?world41TileTexture(g,tx,ty,g.bump.tile):isWorld31(g)?world31TileTexture(g,tx,ty,g.bump.tile):
                         world21TileTexture(g,tx,ty,g.bump.tile);
                     if(original!=null) worldTexture(g,original,tx*16.0,ty*16.0,16,16);
                 }
                 // Moving block sprites remain in front of status-bar background.
-                if((isWorld42(g) || isWorld71(g) || isWorld82(g) || isWorld83(g)) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1)
+                if((isWorld42(g) || isWorld71(g) || isWorld81(g) || isWorld82(g) || isWorld83(g)) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1)
                     continue;
                 if(texture!=null && !vineBump) worldTexture(g,texture,tx*16.0,ty*16.0+offsetY,16,16);
                 continue;
@@ -892,7 +892,7 @@ function drawEnemy(g, e) {
         texture = facing < 0 ? assets.enemies.koopaLeft[frame] :
                                assets.enemies.koopaRight[frame];
         if(levelTexture!=null) texture=levelTexture;
-        if(usesGroundObjectRuntime(g) && "greenJump" in e && ((isWorld52(g) || isWorld62(g) || isWorld71(g) || isWorld82(g) || isWorld83(g))?e.displayParatroopa:e.greenJump))
+        if(usesGroundObjectRuntime(g) && "greenJump" in e && ((isWorld52(g) || isWorld62(g) || isWorld71(g) || isWorld81(g) || isWorld82(g) || isWorld83(g))?e.displayParatroopa:e.greenJump))
             texture=facing<0?assets.world21.wingsLeft[frame]:assets.world21.wingsRight[frame];
     } else {
         // EnemyGfxHandler sees the counter from the gameplay pass that built
@@ -959,7 +959,7 @@ function drawEnemy(g, e) {
     }
     local overwrittenHead=false;
     if(usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g))
-        foreach(score in g.floatingScores) if(score.owner==e && score.age>=1 && !((isWorld52(g) || isWorld62(g) || isWorld71(g) || isWorld82(g) || isWorld83(g)) && e.kind=="koopa" && (e.state=="walking" || e.state=="falling")))
+        foreach(score in g.floatingScores) if(score.owner==e && score.age>=1 && !((isWorld52(g) || isWorld62(g) || isWorld71(g) || isWorld81(g) || isWorld82(g) || isWorld83(g)) && e.kind=="koopa" && (e.state=="walking" || e.state=="falling")))
             overwrittenHead=true;
     if(g.level==3 || usesGroundObjectRuntime(g))
         screenOamTexture(texture,floor(drawX)-visualCameraX(g),floor(drawY),16.0,height,
@@ -974,11 +974,11 @@ function drawEnemy(g, e) {
 function drawFlag(g) {
     renderOffsetY=g.displayBackgroundYOffset;
     for (local y = 48.0; y <= 176.0; y += 16.0)
-        worldTexture(g, (isWorld83(g)?assets.world83.metatiles[0x25]:isWorld82(g)?assets.world82.metatiles[0x25]:isWorld71(g)?assets.world71.metatiles[0x25]:isWorld63(g)?assets.world63.metatiles[0x25]:isWorld62(g)?assets.world62.metatiles[0x25]:isWorld61(g)?assets.world61.metatiles[0x25]:isWorld51(g)?assets.world51.metatiles[0x25]:isWorld52(g)?assets.world52.metatiles[0x25]:isWorld43(g)?assets.world43.metatiles[0x25]:isWorld31(g)?assets.world31.metatiles[0x25]:(isWorld32(g)?world32FlagpoleTexture(false):assets.scenery.flagShaft)), g.flagX, y, 16.0, 16.0);
+        worldTexture(g, (isWorld83(g)?assets.world83.metatiles[0x25]:isWorld82(g)?assets.world82.metatiles[0x25]:isWorld81(g)?assets.world81.metatiles[0x25]:isWorld71(g)?assets.world71.metatiles[0x25]:isWorld63(g)?assets.world63.metatiles[0x25]:isWorld62(g)?assets.world62.metatiles[0x25]:isWorld61(g)?assets.world61.metatiles[0x25]:isWorld51(g)?assets.world51.metatiles[0x25]:isWorld52(g)?assets.world52.metatiles[0x25]:isWorld43(g)?assets.world43.metatiles[0x25]:isWorld31(g)?assets.world31.metatiles[0x25]:(isWorld32(g)?world32FlagpoleTexture(false):assets.scenery.flagShaft)), g.flagX, y, 16.0, 16.0);
     // The flagpole-ball metatile stores its eight visible scanlines in the
     // lower half of a 16px canvas.  FlagpoleObject places that metatile at
     // row 2, so its visible outline starts at y=40.
-    worldTexture(g, (isWorld83(g)?assets.world83.metatiles[0x24]:isWorld82(g)?assets.world82.metatiles[0x24]:isWorld71(g)?assets.world71.metatiles[0x24]:isWorld63(g)?assets.world63.metatiles[0x24]:isWorld62(g)?assets.world62.metatiles[0x24]:isWorld61(g)?assets.world61.metatiles[0x24]:isWorld51(g)?assets.world51.metatiles[0x24]:isWorld52(g)?assets.world52.metatiles[0x24]:isWorld43(g)?assets.world43.metatiles[0x24]:isWorld31(g)?assets.world31.metatiles[0x24]:(isWorld32(g)?world32FlagpoleTexture(true):assets.scenery.flagBall)), g.flagX, 32.0, 16.0, 16.0);
+    worldTexture(g, (isWorld83(g)?assets.world83.metatiles[0x24]:isWorld82(g)?assets.world82.metatiles[0x24]:isWorld81(g)?assets.world81.metatiles[0x24]:isWorld71(g)?assets.world71.metatiles[0x24]:isWorld63(g)?assets.world63.metatiles[0x24]:isWorld62(g)?assets.world62.metatiles[0x24]:isWorld61(g)?assets.world61.metatiles[0x24]:isWorld51(g)?assets.world51.metatiles[0x24]:isWorld52(g)?assets.world52.metatiles[0x24]:isWorld43(g)?assets.world43.metatiles[0x24]:isWorld31(g)?assets.world31.metatiles[0x24]:(isWorld32(g)?world32FlagpoleTexture(true):assets.scenery.flagBall)), g.flagX, 32.0, 16.0, 16.0);
     renderOffsetY=0.0;
     // OAM Y is the scanline immediately above a sprite.  EnemyGfxHandler
     // writes the flag at g.flagY, and the PPU exposes its first pixel at +1.
@@ -993,12 +993,12 @@ function drawFlag(g) {
 }
 
 function drawFireworks(g) {
-    foreach (burst in ((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld82(g) || isWorld83(g)) && "displayFireworks" in g?g.displayFireworks:g.fireworks)) {
+    foreach (burst in ((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld81(g) || isWorld82(g) || isWorld83(g)) && "displayFireworks" in g?g.displayFireworks:g.fireworks)) {
         local frame = floor((24 - burst.frames) / 8).tointeger();
         if (frame < 0) frame = 0;
         if (frame > 2) frame = 2;
         worldTexture(g, assets.items.fireballExplosions[frame],
-                     burst.x-((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld82(g) || isWorld83(g))?4:0), burst.y-((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld82(g) || isWorld83(g))?3:0), 16.0, 16.0);
+                     burst.x-((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld81(g) || isWorld82(g) || isWorld83(g))?4:0), burst.y-((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld81(g) || isWorld82(g) || isWorld83(g))?3:0), 16.0, 16.0);
     }
 }
 
@@ -1107,7 +1107,7 @@ function floatingScoreDrawY(g,score) {
         (score.owner.state=="shell" || score.owner.state=="shellMoving") ?
         score.owner.height-14.0 : 0.0;
     local y=score.displayY+originCorrection;
-    return y-((!isWorld53(g) && !isWorld52(g) && !isWorld61(g) && !isWorld62(g) && !isWorld63(g) && !isWorld71(g) && !isWorld83(g) && y<24.0)?8.0:7.0);
+    return y-((!isWorld53(g) && !isWorld52(g) && !isWorld61(g) && !isWorld62(g) && !isWorld63(g) && !isWorld71(g) && !isWorld81(g) && !isWorld83(g) && y<24.0)?8.0:7.0);
 }
 
 function floatingScorePixelCovered(column,row,offset,covers) {
@@ -1217,10 +1217,10 @@ function drawEffects(g) {
                         dx=floor(g.bump.tx*16.0-visualCameraX(g)-score.x).tointeger();
                         dy=floor(g.bump.ty*16.0+world21BlockBumpOffset(g)-y).tointeger();
                         local tile=getTile(g,g.bump.tx,g.bump.ty);
-                        cover=isWorld83(g)?world83TileTexture(g,g.bump.tx,g.bump.ty,tile):isWorld82(g)?world82TileTexture(g,g.bump.tx,g.bump.ty,tile):isWorld71(g)?world71TileTexture(g,g.bump.tx,g.bump.ty,tile):isWorld42(g)?world42BlockSpriteTexture(g,tile):isWorld52(g)?world52TileTexture(g,g.bump.tx,g.bump.ty,tile):isWorld31(g)?world31TileTexture(g,g.bump.tx,g.bump.ty,tile):
+                        cover=isWorld83(g)?world83TileTexture(g,g.bump.tx,g.bump.ty,tile):isWorld82(g)?world82TileTexture(g,g.bump.tx,g.bump.ty,tile):isWorld81(g)?world81TileTexture(g,g.bump.tx,g.bump.ty,tile):isWorld71(g)?world71TileTexture(g,g.bump.tx,g.bump.ty,tile):isWorld42(g)?world42BlockSpriteTexture(g,tile):isWorld52(g)?world52TileTexture(g,g.bump.tx,g.bump.ty,tile):isWorld31(g)?world31TileTexture(g,g.bump.tx,g.bump.ty,tile):
                             world21TileTexture(g,g.bump.tx,g.bump.ty,tile);
                     }
-                    texture=(isWorld31(g) || isWorld52(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld82(g) || isWorld83(g)) && oamMasking?
+                    texture=(isWorld31(g) || isWorld52(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld81(g) || isWorld82(g) || isWorld83(g)) && oamMasking?
                         floatingScoreOamTexture(texture,score.x,y,offset,cover,dx,dy,leftMask,rightMask):
                         occludedOamTexture(texture,cover,dx,dy,leftMask,rightMask);
                 }
@@ -1295,7 +1295,7 @@ function drawHud(g) {
         screenRect(0.0, 0.0, LOGICAL_WIDTH, LOGICAL_HEIGHT, 0.0, 0.0, 0.0);
         drawHudGlyphs([0x10, 0x0A, 0x16, 0x0E, 0x24,
                        0x18, 0x1F, 0x0E, 0x1B], 92.0, 112.0);
-    } else if (g.state == "levelComplete" && g.level != 3 && !isWorld22(g) && !isWorld31(g) && !isWorld32(g) && !isWorld41(g) && !isWorld42(g) && !isWorld51(g) && !isWorld52(g) && !isWorld61(g) && !isWorld62(g) && !isWorld71(g) && !isWorld82(g)) {
+    } else if (g.state == "levelComplete" && g.level != 3 && !isWorld22(g) && !isWorld31(g) && !isWorld32(g) && !isWorld41(g) && !isWorld42(g) && !isWorld51(g) && !isWorld52(g) && !isWorld61(g) && !isWorld62(g) && !isWorld71(g) && !isWorld81(g) && !isWorld82(g)) {
         drawHudGlyphs([0x20, 0x18, 0x1B, 0x15, 0x0D], 88.0, 96.0);
         drawHudGlyphs([g.world, 0x28, g.level], 112.0, 112.0);
     } else if (g.state == "warpComplete") {
@@ -1505,7 +1505,7 @@ function renderGameScene(g) {
         }
         // Castle-to-daylight loading first blanks with the old black palette;
         // the destination universal color transfers before entrance sprites.
-        if((isWorld41(g) || isWorld51(g) || isWorld61(g) || isWorld71(g) || isWarpDestinationEntry(g)) && "loadingWorldTransition" in g && g.loadingWorldTransition) {
+        if((isWorld41(g) || isWorld51(g) || isWorld61(g) || isWorld71(g) || isWorld81(g) || isWarpDestinationEntry(g)) && "loadingWorldTransition" in g && g.loadingWorldTransition) {
             if(g.stageLoadFrames>=162) {if(isWarpDestinationEntry(g)) drawWarpDestinationBackground(g);else if(isWorld61(g)) screenRect(0,0,256,240,0,0,0);else screenRect(0,0,256,240,146.0/255,144.0/255,1.0);}
             else if(g.stageLoadFrames<=7 || g.stageLoadFrames>=149) screenRect(0,0,256,240,0,0,0);
             else drawIntermediateLives(g);
@@ -1606,11 +1606,11 @@ function renderGameScene(g) {
         for(local slot=0;slot<6;slot+=1) offsets.append(world21OamOffset(g,slot));
         enemyDrawOrder.sort(function(a,b) {return offsets[b]-offsets[a];});
     }
-    local world71BlockOffset = ((isWorld71(g) || isWorld82(g) || isWorld83(g)) && g.bump.active && g.bump.frame > 1 && g.bump.tile != TILE_BRICK_VINE && "slot" in g.bump)
+    local world71BlockOffset = ((isWorld71(g) || isWorld81(g) || isWorld82(g) || isWorld83(g)) && g.bump.active && g.bump.frame > 1 && g.bump.tile != TILE_BRICK_VINE && "slot" in g.bump)
         ? world21ShuffledOamOffset(g, 0xd8 + g.bump.slot * 16) : -1;
     foreach(slot in enemyDrawOrder) {
         if (world71BlockOffset >= 0 && world21OamOffset(g, slot) < world71BlockOffset) {
-            if (isWorld83(g)) drawWorld83MovingBlock(g); else if (isWorld82(g)) drawWorld82MovingBlock(g); else drawWorld71MovingBlock(g);
+            if (isWorld83(g)) drawWorld83MovingBlock(g); else if (isWorld82(g)) drawWorld82MovingBlock(g); else if (isWorld81(g)) drawWorld81MovingBlock(g); else drawWorld71MovingBlock(g);
             world71BlockOffset = -1;
         }
         foreach (e in g.goombas)
@@ -1618,7 +1618,7 @@ function renderGameScene(g) {
                 e.erasedDisplayFrames > 0 && e.erasedSlot == slot))
                 drawEnemy(g, e);
     }
-    if (world71BlockOffset >= 0) { if (isWorld83(g)) drawWorld83MovingBlock(g); else if (isWorld82(g)) drawWorld82MovingBlock(g); else drawWorld71MovingBlock(g); }
+    if (world71BlockOffset >= 0) { if (isWorld83(g)) drawWorld83MovingBlock(g); else if (isWorld82(g)) drawWorld82MovingBlock(g); else if (isWorld81(g)) drawWorld81MovingBlock(g); else drawWorld71MovingBlock(g); }
     drawEffects(g);
     if(isWorld31(g) || isWorld52(g) || isWorld71(g) || isWorld83(g)) drawHammerBroProjectiles(g);
     if (g.world==1 && g.level == 2) drawWorld12Actors(g, false);

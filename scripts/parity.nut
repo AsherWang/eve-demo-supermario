@@ -258,7 +258,7 @@ function parityStateJson(g, frame) {
         operModeTask=pipeAreaTaskState(g).operTask;
         engineSubroutine=pipeAreaTaskState(g).engineTask;
     }
-    if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g) || isWorld83(g)) && p.transformFrames>0 && p.transformKind=="grow") engineSubroutine=9;
+    if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld81(g) || isWorld82(g) || isWorld83(g)) && p.transformFrames>0 && p.transformKind=="grow") engineSubroutine=9;
     local playerStateRaw = 0;
     if(g.state=="areaReload" && g.area=="sky" && g.areaReloadFrames<=1) {
         playerStateRaw=2;
