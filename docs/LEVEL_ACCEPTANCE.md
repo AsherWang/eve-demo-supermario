@@ -6,15 +6,14 @@ runtime and does not treat a case name, movie description, or passing summary as
 proof of gameplay semantics.
 
 The checked-in inventory at `tests/parity/level_acceptance.json` lists all 32
-levels. As of 2026-12-09, seven are complete: World 2-2 through 3-4.
-World 3 has six reviewed controller routes totaling 11,394 frames: 3-1 main
-(2,193), underground roundtrip (857), sky roundtrip (2,332), 3-2 (2,218),
-3-3 (1,973), and 3-4 (1,821). All six gates pass with zero pixel mismatches.
-The 3-1 branches start from the normal main entrance and return to it;
-3-4 includes restored control in the next world. The other 25 stages remain
-pending, including earlier playable levels that lack complete strict evidence.
-Evidence is local; a fresh checkout without the ignored captures correctly
-reports missing evidence. Existing short diagnostics remain supplemental.
+levels. As of 2026-12-22, **all 32/32 levels (`1-1` through `8-4`) are complete**:
+`python tools/parity/level_acceptance.py --fail-on-pending` exits `0` with
+`32 complete, 0 pending, 32 total`. Every required main, bonus, power-up, warp,
+and maze-recovery route passes all six strict zero-tolerance gates against the
+original NES ROM. See [`docs/FULL_32_ACCEPTANCE.md`](FULL_32_ACCEPTANCE.md) for
+the full summary and supplementary continuous campaign proofs. Evidence is local;
+a fresh checkout without the ignored captures correctly reports missing evidence.
+Existing short diagnostics remain supplemental.
 
 ## Commands
 

@@ -2773,6 +2773,7 @@ function updateCamera(g) {
     local cameraBeforeScroll=g.cameraX;
     g.cameraX += scrollAmount;
     local maximum = g.areaWidth * TILE_SIZE - LOGICAL_WIDTH;
+    if(isWorld12(g) && g.stage=="underground" && maximum>2832.0) maximum=2832.0;
     // Main-area scrolling ends through ScrollLock/castle collision, not the
     // finite metatile extraction width; the castle walk can expose its tail.
     if((usesGroundObjectRuntime(g) || isWorld13(g)) && g.area=="main") maximum=g.areaWidth*TILE_SIZE;

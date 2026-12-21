@@ -1,8 +1,17 @@
 # 项目整体 Roadmap
 
-更新日期：2026-12-21。
+更新日期：2026-12-22。
 
-## 当前状态（2026-12-21）
+## 当前状态（2026-12-22 — 全部 32/32 关正式验收完成）
+
+**全部 32 关（1-1～8-4）严格整关六项零容差验收全部完成。** 最后 5 关（1-1、1-2、1-3、1-4、2-1）共 14 条固定输入路线（35,363 帧）在统一 `main` 上全部通过文件完整性、逐像素零容差画面、状态、事件、有序 APU 写入、音频六项门禁；`python tools/parity/level_acceptance.py --fail-on-pending` 返回退出码 `0`（**32 complete, 0 pending, 32 total**）。同时抽样复验 2-2～8-4 跨大关回归（7/7）、默认 7 条套件 + 运行时音频质量门禁（7/7）、World 1 十组模拟回归（10/10）与原生音频 CTest（1/1）全部零回归通过。完整汇总见 [32/32 全关验收与连续通关记录](FULL_32_ACCEPTANCE.md)。
+
+连续游玩回放（补充端到端游玩证据，不替代 32/32 关原版严格六项门禁）已补齐：
+- **全程新游戏至碧琪公主最终通关连续回放（经典 NES 跳关路线）**：`1-1 → 1-2 (Warp 4) → 4-1 → 4-2 (Warp 8) → 8-1 → 8-2 → 8-3 → 8-4 → 碧琪公主最终结局`（`OperMode=2/task=4`、`WorldEndTimer=0`），共 22,862 帧、0 死亡、保留 3 条命（`tests/parity/movies/full-game-campaign-gameplay.json`、`tests/fixtures/full_game_campaign_evidence.json`）。
+- **World 1 连续四关回放**：`1-1 → 1-2 → 1-3 → 1-4 → 2-1` 恢复操作，共 8,920 帧、0 死亡、保留 3 条命（`tests/parity/movies/world-1-campaign-gameplay.json`、`tests/fixtures/world1_campaign_gameplay_evidence.json`），补齐 1～8 大关全部逐大关连续游玩覆盖。
+- **Windows 交付包**：`dist/super-mario-32of32-20261222-win64/SuperMario.exe` 与 `.zip`（默认 `1-1` 启动、内置原生音频插件、不含 ROM/Mesen/存档/校验产物，通过无抢焦点启动与原生音频验证）。
+
+## 历史状态（2026-12-21 — World 8）
 
 **第八大关 8-1～8-4 主线、地下奖励支线、变大路线、水下子区域、错管/回环恢复路线及碧琪公主最终通关结局已完成严格整关验收。** 共 9 条固定输入路线、28,701 帧，文件完整性、逐像素零容差画面、状态、事件、有序 APU 写入、音频六项门禁全部通过；统一 `main` 合并后全部 9 条路线与旧关基线 `world-7-4-correct-clear`、`world-4-2-warp-8`、`world-7-1-main-complete` 交叉验证零回归（12/12）。完整证据见 [World 8 集成记录](WORLD_8_INTEGRATION.md) 和 `tests/fixtures/world8*_evidence.json`。
 

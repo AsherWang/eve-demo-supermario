@@ -1,0 +1,201 @@
+{
+  "passed": true,
+  "reasons": [],
+  "frames": 22862,
+  "start": {
+    "frame": 0,
+    "world": 1,
+    "level": 1,
+    "area": "main",
+    "state": "playing",
+    "x": 40,
+    "y": 192,
+    "lives": 3,
+    "dead": false,
+    "oper_mode": 1,
+    "oper_mode_task": 3,
+    "world_end_timer": -1
+  },
+  "end": {
+    "frame": 22862,
+    "world": 8,
+    "level": 4,
+    "area": "castle",
+    "state": "world84EndWorld",
+    "x": 4991,
+    "y": 192,
+    "lives": 3,
+    "dead": false,
+    "oper_mode": 2,
+    "oper_mode_task": 4,
+    "world_end_timer": 0
+  },
+  "stages": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      8,
+      4
+    ]
+  ],
+  "first_control": [
+    {
+      "frame": 0,
+      "world": 1,
+      "level": 1,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 2518,
+      "world": 1,
+      "level": 2,
+      "area": "underground",
+      "state": "playing",
+      "x": 40,
+      "y": 64,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 5018,
+      "world": 4,
+      "level": 1,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 7662,
+      "world": 4,
+      "level": 2,
+      "area": "underground",
+      "state": "playing",
+      "x": 40,
+      "y": 64,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 10080,
+      "world": 8,
+      "level": 1,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 13252,
+      "world": 8,
+      "level": 2,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 16801,
+      "world": 8,
+      "level": 3,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 18985,
+      "world": 8,
+      "level": 4,
+      "area": "castle",
+      "state": "playing",
+      "x": 40,
+      "y": 96,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": 0
+    }
+  ],
+  "first_ending_zero_timer": {
+    "frame": 22803,
+    "world": 8,
+    "level": 4,
+    "area": "castle",
+    "state": "world84EndWorld",
+    "x": 4991,
+    "y": 192,
+    "lives": 3,
+    "dead": false,
+    "oper_mode": 2,
+    "oper_mode_task": 4,
+    "world_end_timer": 0
+  },
+  "ending_zero_timer_frames": 60,
+  "death_frames": [],
+  "scope": "continuous fixed-controller normal-entry host gameplay only (classic NES Warp-Zone route); not original-ROM strict gates",
+  "campaign_validator_sha256": "7ad664365191a2577e059611d0e46611b8aeccf9e8e3b5854cdda3223c417b97",
+  "movie": "tests/parity/movies/full-game-campaign-gameplay.json",
+  "movie_sha256": "44b890b076e20c0f50b779743fa9dcf709f1f982727557fcdeb64d97f681a0eb"
+}

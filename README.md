@@ -1,22 +1,18 @@
 # Super Mario Bros. — EVEngine
 
-Personal-study, ROM-data-driven reconstruction in EVEngine. Worlds 1–8 are
-playable through their stage transitions up to the Final Princess Peach Ending.
-World 8 has passed all 9 required main, underground bonus, power-up, underwater
-sub-area, wrong-pipe recovery, and loopback recovery routes: 28,701 frames with
-all six strict original-ROM comparison gates passing (formal inventory: **27/32**
-levels complete, `2-2..8-4`, with `1-1..2-1` pending whole-level acceptance).
-World 7 passed all 9 required routes (24,469 frames), World 6 passed all 11
-required routes (26,526 frames), World 5 passed all 9 required routes (19,332
-frames), and World 4 passed all 17 required routes (43,116 frames).
-Playable coverage and strict original-ROM acceptance are tracked separately in
-[`docs/ROADMAP.md`](docs/ROADMAP.md),
-[`docs/WORLD_3_INTEGRATION.md`](docs/WORLD_3_INTEGRATION.md),
-[`docs/WORLD_4_INTEGRATION.md`](docs/WORLD_4_INTEGRATION.md),
-[`docs/WORLD_5_INTEGRATION.md`](docs/WORLD_5_INTEGRATION.md),
-[`docs/WORLD_6_INTEGRATION.md`](docs/WORLD_6_INTEGRATION.md),
-[`docs/WORLD_7_INTEGRATION.md`](docs/WORLD_7_INTEGRATION.md), and
-[`docs/WORLD_8_INTEGRATION.md`](docs/WORLD_8_INTEGRATION.md).
+Personal-study, ROM-data-driven reconstruction in EVEngine. All **32/32** stages
+(`1-1` through `8-4`) are playable and have passed formal **6-gate zero-tolerance
+whole-level acceptance** against the original NES ROM (`python tools/parity/level_acceptance.py --fail-on-pending`
+exits `0` with **32 complete, 0 pending, 32 total**), including full stage transitions,
+bonus/warp/maze-recovery branches, and the Final Princess Peach Ending.
+Continuous controller-only end-to-end campaign replays (supplementary gameplay proofs,
+not replacing per-level strict ROM parity) cover both the classic NES Warp-Zone
+`1-1 -> 1-2 -> 4-1 -> 4-2 -> 8-1 -> 8-2 -> 8-3 -> 8-4 -> Princess Peach` run
+(`22,862` frames, 0 deaths) and per-world continuous campaigns across Worlds 1–8.
+Full 32/32 acceptance details are documented in
+[`docs/FULL_32_ACCEPTANCE.md`](docs/FULL_32_ACCEPTANCE.md),
+[`docs/LEVEL_ACCEPTANCE.md`](docs/LEVEL_ACCEPTANCE.md), and
+[`docs/ROADMAP.md`](docs/ROADMAP.md).
 The packaged game does not include a ROM. Runtime assets were extracted locally
 from a user-provided ROM for this study build.
 

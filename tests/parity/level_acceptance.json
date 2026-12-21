@@ -5,60 +5,211 @@
       "id": "1-1",
       "world": 1,
       "stage": 1,
-      "required_cases": [],
+      "required_cases": [
+        "world-1-1-main-complete",
+        "world-1-1-branch-underground"
+      ],
       "supplemental_cases": [
         "world-1-1-tas",
         "world-1-1-high-flag",
         "world-1-1-castle-fireworks",
         "world-1-1-idle-opening-10s"
       ],
-      "route_review": null,
-      "required_branches": [],
-      "branch_review": null
+      "route_review": {
+        "case": "world-1-1-main-complete",
+        "movie_sha256": "14d07d27a113b2f32753da529b014552e98636ed282e3af9c7f03b0a30cdffa6",
+        "entrance_frame": 0,
+        "exit_frame": 1976,
+        "endpoint_kind": "transition",
+        "reviewed_by": "integrator-final",
+        "reviewed_at": "2026-12-22",
+        "evidence": "Reviewed normal entrance (0x25 / 0xa690), Goomba/Koopa course, flagpole at frame 1325, castle settlement, 1-2 pipe intro transition at frame 1976, and real 1-2 underground restored control at frame 2518 with 48 directional frames (x: 40->85). Main (2567f) and underground bonus round-trip (2400f) routes both pass all six zero-tolerance gates on unified main with three lives and zero deaths. Full proof: tests/fixtures/world11_evidence.json."
+      },
+      "required_branches": [
+        "underground-roundtrip"
+      ],
+      "branch_review": {
+        "reviewed_by": "integrator-final",
+        "reviewed_at": "2026-12-22",
+        "evidence": "Original 1-1 area/enemy stream contains one optional underground coin-room pipe (col 57 -> 0xc2 / 0xad7b, returning to 0xa690 page 10 col 163 x=2616) and no sky or warp branch.",
+        "branches": [
+          {
+            "id": "underground-roundtrip",
+            "case": "world-1-1-branch-underground",
+            "frame": 859,
+            "movie_sha256": "6cdf5665cceb030d806753598cbc4659f068b1842d340ebf3b6ce1f97f98073c",
+            "evidence": "Normal-entrance pipe entry at frame 373 (col 57 -> 0xc2 / 0xad7b), underground coin room traversal, side-pipe return to main (page 10 col 163 x=2616) at frame 859, flagpole at frame 1127, 1-2 transition at frame 1810, and restored 1-2 underground control at frame 2352 with 47 directional frames (x: 40->83). All 2400 frames and six gates pass; zero deaths, three lives."
+          }
+        ]
+      }
     },
     {
       "id": "1-2",
       "world": 1,
       "stage": 2,
-      "required_cases": [],
+      "required_cases": [
+        "world-1-2-main-complete",
+        "world-1-2-branch-coin-room",
+        "world-1-2-warp-4",
+        "world-1-2-warp-3",
+        "world-1-2-warp-2"
+      ],
       "supplemental_cases": [
         "world-1-2-idle",
         "world-1-2-walk",
         "world-1-2-route"
       ],
-      "route_review": null,
-      "required_branches": [],
-      "branch_review": null
+      "route_review": {
+        "case": "world-1-2-main-complete",
+        "movie_sha256": "d4710947934c8877a8f0c9b67448ad9fe2d738805450ccc20e78c0f88aafc212",
+        "entrance_frame": 0,
+        "exit_frame": 2818,
+        "endpoint_kind": "transition",
+        "reviewed_by": "integrator-final",
+        "reviewed_at": "2026-12-22",
+        "evidence": "Reviewed normal entrance (0x29 / 0xa834 pipe intro -> 0xc0 / 0xac37 underground -> 0xa690 exit -> 0xa6f5 World 1-3), all 5 routes (12,047f total: main 2859f, coin-room 3071f, warp-4 2081f, warp-3 2039f, warp-2 1997f) pass all six zero-tolerance gates on unified main with three lives, zero deaths, and 40+ controlled destination tail frames. Full proof: tests/fixtures/world12_evidence.json."
+      },
+      "required_branches": [
+        "coin-room",
+        "warp-4",
+        "warp-3",
+        "warp-2"
+      ],
+      "branch_review": {
+        "reviewed_by": "integrator-final",
+        "reviewed_at": "2026-12-22",
+        "evidence": "Original 1-2 area/enemy links and warp zone fully covered: coin-room bonus (0xad7b) returns to underground and finishes into 1-3; warp pipes 4, 3, and 2 each reach real destination control in 4-1, 3-1, and 2-1.",
+        "branches": [
+          {
+            "id": "coin-room",
+            "case": "world-1-2-branch-coin-room",
+            "frame": 3030,
+            "movie_sha256": "42f43983da7eb4e0e490119a94298f3227e342f6c03349fc2f3f9da903c4f22f",
+            "evidence": "Normal-entrance 1-2 route enters coin room (0xad7b) at frame 1161, returns to underground at frame 1355, exits to surface at frame 1870, and reaches restored 1-3 control at frame 3030 with 40 controlled tail frames. All 3071 frames and six gates pass; zero deaths, three lives."
+          },
+          {
+            "id": "warp-4",
+            "case": "world-1-2-warp-4",
+            "frame": 2040,
+            "movie_sha256": "3f02843973ed9c740620e951e60dc4ce02b4651ea0a4e65597fb4ad39280363e",
+            "evidence": "Normal-entrance 1-2 route activates warp zone at frame 1650, enters World 4 warp pipe, and reaches restored 4-1 (0xa539) control at frame 2040 with 40 controlled tail frames. All 2081 frames and six gates pass; zero deaths, three lives."
+          },
+          {
+            "id": "warp-3",
+            "case": "world-1-2-warp-3",
+            "frame": 1998,
+            "movie_sha256": "14640e72a81e998c8649a8694b878fe60021415ee3ab68bd9805f074019e91d8",
+            "evidence": "Normal-entrance 1-2 route activates warp zone at frame 1650, enters World 3 warp pipe, and reaches restored 3-1 (0xa61b) control at frame 1998 with 40 controlled tail frames. All 2039 frames and six gates pass; zero deaths, three lives."
+          },
+          {
+            "id": "warp-2",
+            "case": "world-1-2-warp-2",
+            "frame": 1956,
+            "movie_sha256": "777f46b35175eb67523a3a91ed89625c1f90b05f37406b33eed37d33bcaeb197",
+            "evidence": "Normal-entrance 1-2 route activates warp zone at frame 1650, enters World 2 warp pipe, and reaches restored 2-1 (0xa7cf) control at frame 1956 with 40 controlled tail frames. All 1997 frames and six gates pass; zero deaths, three lives."
+          }
+        ]
+      }
     },
     {
       "id": "1-3",
       "world": 1,
       "stage": 3,
-      "required_cases": [],
+      "required_cases": [
+        "world-1-3-main-complete",
+        "world-1-3-powerup-complete"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
+      "route_review": {
+        "case": "world-1-3-main-complete",
+        "movie_sha256": "2b442e81538ebc78a9f0eec91bfc4c27ed9c69067fa6298708bb4925030e89c1",
+        "entrance_frame": 0,
+        "exit_frame": 2014,
+        "endpoint_kind": "transition",
+        "reviewed_by": "integrator-final",
+        "reviewed_at": "2026-12-22",
+        "evidence": "Reviewed normal entrance (0x26 / 0xa6f5), treetop platforms, moving lifts, Red Koopa Paratroopas, flagpole, castle settlement, and real 1-4 (0xa1b1) castle restored control with 40 directional frames (x: 40->76). Main (2015f) and powerup (1927f, Super Mushroom from (59,8) preserved into 1-4) routes both pass all six zero-tolerance gates on unified main with three lives and zero deaths. Full proof: tests/fixtures/world13_evidence.json."
+      },
       "required_branches": [],
-      "branch_review": null
+      "branch_review": {
+        "reviewed_by": "integrator-final",
+        "reviewed_at": "2026-12-22",
+        "evidence": "Original 1-3 area (0x26 / 0xa6f5) has no optional bonus-area or warp links. Super Mushroom collection route (world-1-3-powerup-complete) is included as a mandatory required case.",
+        "branches": []
+      }
     },
     {
       "id": "1-4",
       "world": 1,
       "stage": 4,
-      "required_cases": [],
+      "required_cases": [
+        "world-1-4-main-complete",
+        "world-1-4-powerup-complete"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
+      "route_review": {
+        "case": "world-1-4-main-complete",
+        "movie_sha256": "7b25268ac1deb978bb7b588ab88adccb89230666575362ec2d05e3d41488dcdb",
+        "entrance_frame": 0,
+        "exit_frame": 1804,
+        "endpoint_kind": "transition",
+        "reviewed_by": "integrator-final",
+        "reviewed_at": "2026-12-22",
+        "evidence": "Reviewed normal entrance (0x60 / 0xa1b1), castle firebars, Bowser/axe bridge collapse, Mushroom Retainer rescue, and real 2-1 restored control at frame 1764 with 40 directional frames (x: 40->85). Main (1805f) and powerup (1948f, Super Mushroom preserved into 2-1) routes both pass all six zero-tolerance gates on unified main with three lives and zero deaths. Full proof: tests/fixtures/world14_evidence.json."
+      },
       "required_branches": [],
-      "branch_review": null
+      "branch_review": {
+        "reviewed_by": "integrator-final",
+        "reviewed_at": "2026-12-22",
+        "evidence": "Original 1-4 castle area (0x60 / 0xa1b1) has no optional bonus-area or warp links; axe/bridge/retainer is the mandatory exit. Super Mushroom powerup route (world-1-4-powerup-complete) is included as a mandatory required case.",
+        "branches": []
+      }
     },
     {
       "id": "2-1",
       "world": 2,
       "stage": 1,
-      "required_cases": [],
+      "required_cases": [
+        "world-2-1-main-complete",
+        "world-2-1-branch-underground",
+        "world-2-1-branch-sky"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
-      "required_branches": [],
-      "branch_review": null
+      "route_review": {
+        "case": "world-2-1-main-complete",
+        "movie_sha256": "890785e07730daa852707c2ab20292fcf7da8e41ea06882ee00bd0fd22e966a7",
+        "entrance_frame": 0,
+        "exit_frame": 2397,
+        "endpoint_kind": "transition",
+        "reviewed_by": "integrator-final",
+        "reviewed_at": "2026-12-22",
+        "evidence": "Reviewed normal entrance (0x28 / 0xa7cf), Goomba/Koopa/springboard course, flagpole at frame 1753, castle settlement, 2-2 transition at frame 2397, and real 2-2 underwater restored control at frame 2956 with 40 directional frames (displacement 27px). Main (2997f), underground (3461f), and sky/beanstalk (4196f) routes all pass all six zero-tolerance gates on unified main with three lives and zero deaths. Full proof: tests/fixtures/world21_evidence.json."
+      },
+      "required_branches": [
+        "underground-roundtrip",
+        "sky-roundtrip"
+      ],
+      "branch_review": {
+        "reviewed_by": "integrator-final",
+        "reviewed_at": "2026-12-22",
+        "evidence": "Original 2-1 area/enemy streams contain one underground bonus pipe branch and one beanstalk sky bonus branch, both returning to main and completing into 2-2.",
+        "branches": [
+          {
+            "id": "underground-roundtrip",
+            "case": "world-2-1-branch-underground",
+            "frame": 1501,
+            "movie_sha256": "c9045dad4ae5393f1caf6bdf2fc818907905192fc29ecb1fc7fb9b1bbdb58632",
+            "evidence": "Normal-entrance pipe entry at frame 992, underground coin room traversal (max x=208), side-pipe return to main at frame 1501, flagpole at frame 2225, 2-2 transition at frame 2861, and restored 2-2 control at frame 3420 with 40 directional frames. All 3461 frames and six gates pass; zero deaths, three lives."
+          },
+          {
+            "id": "sky-roundtrip",
+            "case": "world-2-1-branch-sky",
+            "frame": 2546,
+            "movie_sha256": "5ecf4c47c262cfce47c9e6b913292fd97dee92e3853d74ee8441c32a0e721a21",
+            "evidence": "Normal-entrance beanstalk climb into sky bonus area at frame 1191, cloud-bridge traversal (max x=1232), fall return to main at frame 2546, flagpole at frame 2989, 2-2 transition at frame 3596, and restored 2-2 control at frame 4155 with 40 directional frames. All 4196 frames and six gates pass; zero deaths, three lives."
+          }
+        ]
+      }
     },
     {
       "id": "2-2",
