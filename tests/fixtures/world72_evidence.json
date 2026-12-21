@@ -1,0 +1,90 @@
+{
+  "schema": "world72-whole-route-evidence-v1",
+  "whole_level_accepted": true,
+  "routes": {
+    "main": {
+      "passed": true,
+      "frames": 3594,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "secondary_hard_mode_verified": true,
+      "water_secondary_hard_frames": 2179,
+      "blooper_active_frames": 3624,
+      "red_cheep_active_frames": 2119,
+      "loaded_area_sequence": [
+        "0xa834",
+        "0xae47",
+        "0xa690",
+        "0xa74a"
+      ],
+      "traces": {
+        "reference": {
+          "passed": true,
+          "normal_entrance_x": 40,
+          "death_frames": [],
+          "controlled_tail_frames": 40,
+          "destination": [
+            7,
+            3
+          ],
+          "tail_x": [
+            40,
+            70
+          ]
+        },
+        "actual": {
+          "passed": true,
+          "normal_entrance_x": 40,
+          "death_frames": [],
+          "controlled_tail_frames": 40,
+          "destination": [
+            7,
+            3
+          ],
+          "tail_x": [
+            40,
+            70
+          ]
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world72-5bd7c59c\\local-parity\\world72-main-complete-v2",
+      "movie_sha256": "2ddebfe2fc264a7147432e408c15cc23bc4b3c14d0fcf9d49df4a76682ab6620",
+      "frozen_manifest_sha256": "b029458c34457638ed7a9458c78bb6f6a40fff720f0d1ddada37f01250f6d15c",
+      "report_sha256": {
+        "apu-report.json": "77f57d8ac160ca9dcba6f3287cf90acf87fe7410517ed84b2ba8408c3dc66e01",
+        "artifact-report.json": "ca0d8e77c8d90974c9d79c1c20a6e7215fff1b7c055063d063c0930e69dc7305",
+        "audio-report.json": "df9899cfdbc4fe2f7e670383118fcbe85468ccf951e06ea9e1367a065167e44e",
+        "event-report.json": "98319005c3e67d1fd83bf436d212d3b9c88a524da30972d71346c4679a8e1800",
+        "report.json": "2b37d74943acffab3ae1adab0f47b83ed6f124ba6de5abf013bf1413cf17f1a8",
+        "state-report.json": "15a8f564a905780769c21780e2d49ea2579c109aef623e7840574ccae2d6a01f",
+        "summary.json": "664667ca343ec3fa94ec137cef834b24bbae54ff0e131ec8e20ec2b98421d6bb"
+      }
+    }
+  }
+}

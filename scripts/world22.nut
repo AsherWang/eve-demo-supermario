@@ -188,7 +188,7 @@ function updateWorld22Swimming(g,dt) {
         if(p.y-(p.big?0:16)<20) p.swimGravity=24;
         local dy=world22VerticalDelta(p,p.swimGravity,4);
         p.vy=dy/dt;movePlayerY(g,p,dt,p.nesYSpeed>=0);
-        if(p.vy==0 && dy!=0) {
+        if(p.vy==0 && (dy!=0 || p.headCollision)) {
             p.nesYSpeed=p.headCollision?p.headCollisionSpeed:0;
             if(!p.headCollision) p.nesYMoveForce=0;
         } else p.vy=p.nesYSpeed*NES_FRAME_RATE;

@@ -1,0 +1,89 @@
+{
+  "schema": "world72-branch-matrix-v1",
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "world": 7,
+  "stage": 2,
+  "world_area_table": [
+    "0x33",
+    "0x29",
+    "0x01",
+    "0x27",
+    "0x64"
+  ],
+  "intro_area_pointer": "0x29",
+  "intro_area_data_header": "0xa832",
+  "intro_loaded_area_data": "0xa834",
+  "water_area_pointer": "0x01",
+  "water_area_data_header": "0xae45",
+  "water_loaded_area_data": "0xae47",
+  "water_enemy_data": "0xa171",
+  "water_enemy_stream_sha256": "a6af6126b0a5fb2255882a352cdb629c28e5139beb65a71ac0a031857c837248",
+  "exit_area_pointer": "0x25",
+  "exit_area_data_header": "0xa68e",
+  "exit_loaded_area_data": "0xa690",
+  "exit_entrance_page": 11,
+  "checkpoint_page": 5,
+  "secondary_hard_mode": 1,
+  "independent_bonus_links": [],
+  "mandatory_course_links": [
+    {
+      "stage": "intro_to_water",
+      "source_area_pointer": "0x29",
+      "dest_area_pointer": "0x01",
+      "entrance_page": 0,
+      "kind": "mandatory_auto_walk_pipe"
+    },
+    {
+      "stage": "water_to_surface_exit",
+      "source_area_pointer": "0x01",
+      "enemy_link_offset": 8,
+      "world": 7,
+      "side_pipe_col": 189,
+      "side_pipe_row": 5,
+      "dest_area_pointer": "0x25",
+      "entrance_page": 11,
+      "kind": "mandatory_exit_pipe"
+    }
+  ],
+  "whirlpools": [
+    {"column": 65, "length_cols": 6},
+    {"column": 130, "length_cols": 10},
+    {"column": 156, "length_cols": 8}
+  ],
+  "cheep_frenzy_commands": [
+    {"column": 80, "command": "0x49", "enabled": true},
+    {"column": 96, "command": "0x49", "enabled": true},
+    {"column": 192, "command": "0x4a", "enabled": false}
+  ],
+  "blooper_records": [
+    {"column": 22, "id": "0x07", "hard_only": false},
+    {"column": 25, "id": "0x07", "hard_only": true},
+    {"column": 46, "id": "0x07", "hard_only": false},
+    {"column": 52, "id": "0x07", "hard_only": true},
+    {"column": 55, "id": "0x07", "hard_only": false},
+    {"column": 71, "id": "0x07", "hard_only": false},
+    {"column": 77, "id": "0x07", "hard_only": true},
+    {"column": 83, "id": "0x07", "hard_only": false},
+    {"column": 90, "id": "0x07", "hard_only": true},
+    {"column": 94, "id": "0x07", "hard_only": false},
+    {"column": 105, "id": "0x07", "hard_only": false},
+    {"column": 150, "id": "0x07", "hard_only": true},
+    {"column": 173, "id": "0x07", "hard_only": true},
+    {"column": 179, "id": "0x07", "hard_only": true}
+  ],
+  "required_routes": [
+    "main-complete"
+  ],
+  "normal_destination": {
+    "world": 7,
+    "level": 3,
+    "area_pointer": "0x27",
+    "controlled_tail_frames": 40
+  },
+  "notes": [
+    "World 7-2 shares ROM areas 0x29 (intro), 0x01 (water), and 0x25 page 11 (surface exit) with World 2-2, with zero optional bonus branches.",
+    "SecondaryHardMode=1 activates all 14 Bloopers (including the 7 hard-only Bloopers at cols 25, 52, 77, 90, 150, 173, 179) and tightens Blooper tracking mask from 0x3f to 0x03.",
+    "WorldNumber!=1 (World 7) inverts SwimCheepFrenzy color/speed parity so ~2/3 of spawned Cheep-Cheeps are fast red (0x0b) instead of slow grey (0x0a)."
+  ],
+  "strict_accepted": true
+}

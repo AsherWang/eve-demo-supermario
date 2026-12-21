@@ -730,7 +730,7 @@ function movePlayerY(g, p, dt, fallingOrStationary = false) {
 
     // Castle maze jumps can reach a ceiling on the exact gravity apex.
     // ROM collision uses the updated speed, not the preceding displacement.
-    local world44VerticalDirection=isWorld44(g) || isWorld54(g) || isWorld64(g) || isWorld52Water(g);
+    local world44VerticalDirection=isWorld44(g) || isWorld54(g) || isWorld64(g) || isWorld52Water(g) || isWorld72(g);
     if (world44VerticalDirection ? fallingOrStationary :
         (p.vy > 0.0 || (p.vy == 0.0 && fallingOrStationary))) {
         local ty = floor((nextY + p.height) / TILE_SIZE).tointeger();
@@ -3125,7 +3125,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
         // (downward) Y speed.  The US ROM trace therefore reloads $04 while
         // FlagpoleSlide forces down input. ProcessPlayerAction advances
         // AnimCtrl over the exclusive upper bound $02.
-        p.playerAnimTimerSet = (isWorld31(g) || isWorld51(g) || isWorld52(g) || isWorld32(g) || isWorld42(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld62(g) || isWorld63(g))?world32FlagAnimationTimer(g):4;
+        p.playerAnimTimerSet = (isWorld31(g) || isWorld51(g) || isWorld52(g) || isWorld32(g) || isWorld42(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld72(g))?world32FlagAnimationTimer(g):4;
         if (p.nesYSpeed == 0) {
             p.animationFrame = -5;
             p.playerAnimCtrl = 0;
@@ -3377,7 +3377,7 @@ function updateNextStageLoad(g) {
         g.player.previousY = 16.0;
         g.player.preparedRelX = 0.0;
         g.player.preparedRelY = 0.0;
-        if(isWorld44(g) || isWorld54(g) || isWorld62(g) || isWorld64(g) || ("loadingWorldTransition" in g && g.loadingWorldTransition)) {
+        if(isWorld44(g) || isWorld54(g) || isWorld62(g) || isWorld64(g) || (g.world==7 && g.level==3) || ("loadingWorldTransition" in g && g.loadingWorldTransition)) {
             // Area loading clears motion RAM, not the retained player ability.
             g.player.big=g.loadingPlayerBig;g.player.fire=g.loadingPlayerFire;
             g.player.height=g.player.big?32.0:16.0;
@@ -3424,7 +3424,7 @@ function updateNextStageLoad(g) {
         g.player.big = g.loadingPlayerBig;
         g.player.fire = g.loadingPlayerFire;
         startLevel(g, g.world, stage);
-        if(isWorld44(g) || isWorld54(g) || isWorld62(g) || isWorld64(g) || ("loadingWorldTransition" in g && g.loadingWorldTransition)) {
+        if(isWorld44(g) || isWorld54(g) || isWorld62(g) || isWorld64(g) || (g.world==7 && g.level==3) || ("loadingWorldTransition" in g && g.loadingWorldTransition)) {
             // InitializeGame retains the entrance acceleration until the
             // first directional input after the normal 4-3 -> 4-4 load.
             g.player.movingDir=0;
