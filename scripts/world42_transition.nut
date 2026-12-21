@@ -257,6 +257,7 @@ function world42ParseAreaColumn(g,task) {
 // Shared consumers can inspect either underground/water entrance task without
 // aliasing one world's mutable state under another world's key.
 function pipeAreaTaskState(g) {
+    if(isWorld12(g) && g.state!="nextStageLoad" && "world12Transition" in g) return g.world12Transition;
     if(isWorld42(g) && g.state!="nextStageLoad" && "world42Transition" in g) return g.world42Transition;
     if(isWorld22(g) && g.state!="nextStageLoad" && "world22Transition" in g) return g.world22Transition;
     return null;

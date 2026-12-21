@@ -284,6 +284,9 @@ function updateAreaReload(g) {
             // reparses the stream from the return page.  Recreate stream
             // templates and discard commands irrecoverably behind page 10.
             g.goombas = [];
+            g.world11SlotXFractions <- [0.0,0.0,0.0,0.0,0.0];
+            g.bump.slotYDummies <- [0,0];
+            g.world11NextBlockSlot <- 0;
             decodeWorld11Enemies(g);
             world73TickIntervalTimers(g);
             foreach (enemy in g.goombas) {
@@ -309,12 +312,14 @@ function updateAreaReload(g) {
             // non-zero horizontal input after automatic entrance control ends.
             g.player.parityOriginFriction = true;
             g.areaEntranceFrames = 0;
+            if(g.world==1 && g.level==1) g.world11HudTimeHidden <- true;
             g.state = "areaEntrance";
         } else {
             resetPlayerForArea(g, 2616, 240);
             g.player.parityOriginFriction = true;
             g.player.fallForce = 0x28;
             g.areaEntranceFrames = 0;
+            if(g.world==1 && g.level==1) g.world11HudTimeHidden <- true;
             g.state = "areaExitEntrance";
         }
     }
@@ -338,7 +343,7 @@ function updateAreaExitEntrance(g) {
     if (g.areaEntranceFrames >= 96) {
         g.player.grounded = true;
         g.state = "playing";
-        if(usesGroundObjectRuntime(g)) g.player.pipeExitPresentationPending <- true;
+        if(usesGroundObjectRuntime(g) || (g.world==1 && g.level==1)) g.player.pipeExitPresentationPending <- true;
     }
 }
 
@@ -496,7 +501,7 @@ function startJumpingCoin(g, tx, ty) {
     // inherited clear carry subtracts 17 instead.  Preserve that original
     // 6502 side effect instead of special-casing a capture frame.
     g.coinEffect.spawnCarryYOffset = occupiedMiscSlot ? 1.0 : 0.0;
-    g.coinEffect.scoreOriginOffset <- 0;
+    g.coinEffect.scoreOriginOffset <- (g.world==1 && g.level==1) ? g.coinEffect.spawnCarryYOffset : 0;
 }
 
 function retainOldTileForPpu(g, tx, ty, tile) {
@@ -506,7 +511,7 @@ function retainOldTileForPpu(g, tx, ty, tile) {
     // The power-up setup path fills the VRAM update buffer one pass earlier
     // than the ordinary coin/brick paths in the captured World 1-1 trace.
     local frames = tile == TILE_POWERUP_BLOCK ? 1 : 2;
-    if((usesGroundObjectRuntime(g) || isWorld84(g)) && (tile==TILE_QUESTION || tile==TILE_BRICK_STAR ||
+    if((usesGroundObjectRuntime(g) || isWorld84(g) || (g.world==1 && g.level==1)) && (tile==TILE_QUESTION || tile==TILE_BRICK_STAR ||
                          tile==TILE_BRICK_POWERUP || tile==TILE_HIDDEN_COIN)) frames=1;
     g.displayTileOverrides.append({ tx = tx, ty = ty, tile = tile, frames = frames });
 }
@@ -521,7 +526,7 @@ function awardCoin(g, fromBlock=false) {
         g.lives += 1;
         emitSound(g, "oneup");
     }
-    if((usesGroundObjectRuntime(g) || isWorld84(g)) && fromBlock) {
+    if((usesGroundObjectRuntime(g) || isWorld84(g) || (g.world==1 && g.level==1)) && fromBlock) {
         // CoinBlock queues coin/score digits in the same game pass.
         g.queuedScore=g.score;g.queuedCoins=g.coins;
     }
@@ -1394,7 +1399,7 @@ function updateLevelCoins(g) {
             if (floor(coin.x / TILE_SIZE).tointeger() == tx &&
                 floor(coin.y / TILE_SIZE).tointeger() == ty) {
                 coin.active = false;
-                if(g.level==3 || usesGroundObjectRuntime(g) || isWorld14(g) || isWorld24(g) || isWorld34(g) || isWorld44(g) || isWorld54(g) || isWorld64(g) || isWorld74(g) || isWorld84(g) || isWaterArea(g)) coin.visualErasePending <- true;
+                if(g.level==3 || usesGroundObjectRuntime(g) || isWorld14(g) || isWorld24(g) || isWorld34(g) || isWorld44(g) || isWorld54(g) || isWorld64(g) || isWorld74(g) || isWorld84(g) || isWaterArea(g) || (g.world==1 && g.level==1)) coin.visualErasePending <- true;
                 // EraseCoinMetatile writes through the second VRAM buffer.
                 g.vramBufferAddrCtrl = 6;
                 awardCoin(g);
@@ -1552,6 +1557,7 @@ function movePowerUp(g, item, dt) {
             item.emerging = false;
             item.settleFrame = 0;
             if(usesGroundObjectRuntime(g) || isWorld13(g) || isWorld14(g) || isWorld63(g) || isWorld64(g) || isWorld73(g) || isWorld74(g) || isWorld84(g)) {item.nesXSpeed=16;item.vx=NES_FRAME_RATE;}
+            else if(g.world==1 && g.level==1 && (item.kind=="mushroom" || item.kind=="oneup")) item.nesXSpeed=16;
         }
         return;
     }
@@ -1822,7 +1828,7 @@ function moveEnemyBody(g, e, dt) {
         if(!isSolidAt(g,floor(footX/16).tointeger(),floor((e.y+e.height+1)/16).tointeger()))
             e.vx=-e.vx;
     }
-    local romGroundWalker = (g.level == 3 || usesGroundObjectRuntime(g)) &&
+    local romGroundWalker = (g.level == 3 || usesGroundObjectRuntime(g) || (g.world == 1 && g.level == 1)) &&
         (e.kind == "goomba" ||
          (e.kind == "koopa" && e.state != "shell" &&
           e.state != "shellMoving" && e.state != "flipped" &&
@@ -2234,6 +2240,9 @@ function allocateEnemySlot(g, enemy, requestedSlot=-1) {
                         enemy.nesYSpeed=registers.speed;enemy.nesYMoveForce=registers.force;
                     }
                 }
+            } else if(g.world == 1 && g.level == 1) {
+                if(!("world11SlotXFractions" in g)) g.world11SlotXFractions <- [0.0,0.0,0.0,0.0,0.0];
+                enemy.x += g.world11SlotXFractions[slot];
             }
             enemy.slot = slot;
             enemy.enemyCollisionMask = 0;
@@ -2373,13 +2382,13 @@ function updateGoombasFrame(g, dt) {
             if(e.awake && !p.dead && p.transformFrames<=0) stepHammerBro(g,e,projectedCameraX);
             continue;
         }
-        if(usesGroundObjectRuntime(g)) {
+        if(usesGroundObjectRuntime(g) || (g.world==1 && g.level==1)) {
             e.previousGraphicsVisible=e.awake && e.slot>=0;
             local counterBit=(g.nesFrameCounter&8)!=0;
             // The host entity array can outlive/reuse ROM slots. A lower slot
             // prepared its image before a higher slot inflicted the fatal hit,
             // even when that lower-slot object occurs later in this array.
-            local stopped=p.dead && e.slot>groundObjectState(g).gfxDeathSlot;
+            local stopped=p.dead && (!usesGroundObjectRuntime(g) || e.slot>groundObjectState(g).gfxDeathSlot);
             e.previousGfxFrame=e.kind=="koopa"?
                 ((!stopped && e.intervalTimer<5 && !counterBit)?1:0):
                 (stopped?(e.previousFacing<0?1:0):(counterBit==(e.previousFacing<0)?1:0));
@@ -2460,8 +2469,8 @@ function updateGoombasFrame(g, dt) {
             // EnemiesAndLoopsCore skips empty slots during area-parser task 7.
             // Active actors still move; only stream admission waits for the
             // next pass, using that pass's current screen-right boundary.
-            if((usesGroundObjectRuntime(g) || isWorld13(g) || isWorld43(g)) && (g.vramAreaParserTask & 7)==7) continue;
-            if(usesGroundObjectRuntime(g) && e.groupIndex>0 && !e.groupCommand.started) continue;
+            if((usesGroundObjectRuntime(g) || isWorld13(g) || isWorld43(g) || (g.world==1 && g.level==1)) && (g.vramAreaParserTask & 7)==7) continue;
+            if((usesGroundObjectRuntime(g) || (g.world==1 && g.level==1)) && e.groupIndex>0 && !e.groupCommand.started) continue;
             local triggerX = e.groupIndex >= 0 ? e.groupCommandX : e.x;
             // The parser adds $30 to ScreenRight_X_Pos and masks the low
             // nibble before comparing the stream object's 16-pixel column.
@@ -2476,14 +2485,14 @@ function updateGoombasFrame(g, dt) {
             if (!allocateEnemySlot(g, e)) {
                 // SpawnEnemyGroup consumes its command when the buffer fills;
                 // omitted members are not deferred to a later camera edge.
-                if(usesGroundObjectRuntime(g) && e.groupIndex>0) e.alive=false;
+                if((usesGroundObjectRuntime(g) || (g.world==1 && g.level==1)) && e.groupIndex>0) e.alive=false;
                 continue;
             }
-            if(usesGroundObjectRuntime(g) && e.groupIndex==0) e.groupCommand.started=true;
+            if((usesGroundObjectRuntime(g) || (g.world==1 && g.level==1)) && e.groupIndex==0) e.groupCommand.started=true;
             e.awake = true;
             // SpawnEnemyGroup initializes later slots before the enemy loop
             // reaches them; those members move on this same pass.
-            if(!(usesGroundObjectRuntime(g) && e.groupIndex>0)) continue;
+            if(!((usesGroundObjectRuntime(g) || (g.world==1 && g.level==1 && g.state!="areaExitEntrance")) && e.groupIndex>0)) continue;
             e.previousX=e.x;e.previousY=e.y;e.previousHeight=e.height;
             if(usesGroundObjectRuntime(g)) e.previousGraphicsVisible=true;
         }
@@ -2621,6 +2630,9 @@ function updateGoombasFrame(g, dt) {
         if(usesGroundObjectRuntime(g) && e.slot>=0) {
             groundObjectState(g).slotXFractions[e.slot]=e.x-floor(e.x);
             rememberWorld21EnemyMotion(g,e);
+        } else if(g.world == 1 && g.level == 1 && e.slot >= 0) {
+            if(!("world11SlotXFractions" in g)) g.world11SlotXFractions <- [0.0,0.0,0.0,0.0,0.0];
+            g.world11SlotXFractions[e.slot] = e.x - floor(e.x);
         }
         // OffscreenBoundsCheck reaches `SBC #$48` with carry clear for a
         // normal Goomba: the preceding `CPY #con_piranha_plant` fails with
@@ -2688,9 +2700,9 @@ function updateEffects(g, dt) {
     if (g.bump.active) {
         g.bump.time += dt;
         g.bump.frame += 1;
-        if(usesGroundObjectRuntime(g)) advanceWorld21Block(g);
+        if(usesGroundObjectRuntime(g) || (g.world==1 && g.level==1)) advanceWorld21Block(g);
         // The first block pass queues the background erase in primary VRAM.
-        if((usesGroundObjectRuntime(g) || isWorld73(g)) && g.bump.frame==1) g.bump.backgroundErasePending <- true;
+        if((usesGroundObjectRuntime(g) || isWorld73(g) || (g.world==1 && g.level==1)) && g.bump.frame==1) g.bump.backgroundErasePending <- true;
         if(isWorld14(g) && g.bump.frame==1) g.bump.restorePending <- false;
         if(isWorld14(g) && g.bump.frame==15) g.bump.restorePending <- true;
         if(isWorld84(g) && g.bump.frame==15) g.bump.hideUntilFrame <- (g.vramBufferAddrCtrl != 0 ? 17 : 16);
@@ -2702,7 +2714,7 @@ function updateEffects(g, dt) {
          effectIndex >= 0; effectIndex -= 1) {
         local effect = g.archivedCoinEffects[effectIndex];
         updateCoinEffect(g, effect, dt);
-        if (!effect.active && !((usesGroundObjectRuntime(g) || isWorld14(g) || isWorld84(g)) && effect.displayActive))
+        if (!effect.active && !((usesGroundObjectRuntime(g) || isWorld14(g) || isWorld84(g) || (g.world==1 && g.level==1)) && effect.displayActive))
             g.archivedCoinEffects.remove(effectIndex);
     }
     foreach (piece in g.brickDebris) {
@@ -3161,7 +3173,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
         // (downward) Y speed.  The US ROM trace therefore reloads $04 while
         // FlagpoleSlide forces down input. ProcessPlayerAction advances
         // AnimCtrl over the exclusive upper bound $02.
-        p.playerAnimTimerSet = (isWorld13(g) || isWorld21(g) || isWorld31(g) || isWorld51(g) || isWorld52(g) || isWorld32(g) || isWorld42(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld72(g) || isWorld73(g) || isWorld81(g) || isWorld82(g) || isWorld83(g))?world32FlagAnimationTimer(g):4;
+        p.playerAnimTimerSet = (isWorld13(g) || isWorld21(g) || isWorld31(g) || isWorld51(g) || isWorld52(g) || isWorld32(g) || isWorld42(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld72(g) || isWorld73(g) || isWorld81(g) || isWorld82(g) || isWorld83(g) || (g.world==1 && g.level==1 && g.simTime>0.0))?world32FlagAnimationTimer(g):4;
         if (p.nesYSpeed == 0) {
             p.animationFrame = -5;
             p.playerAnimCtrl = 0;
@@ -3452,7 +3464,7 @@ function updateNextStageLoad(g) {
         (isWarpDestinationEntry(g) && g.world==7)))
         g.vramBufferAddrCtrl=isWorld63(g)?4:((isWorld51(g) || isWorld52(g) || g.world==7)?9:10); // Alternate entrance palette packet.
     if (g.stageLoadFrames == 164) {
-        parityRecordEvent(g, "music", (isWorld22(g) || isWorld42(g))?"pipe_intro":(g.level==4?"castle":"overworld"));
+        parityRecordEvent(g, "music", (isWorld12(g) || isWorld22(g) || isWorld42(g))?"pipe_intro":(g.level==4?"castle":"overworld"));
         g.soundEvents.append("resume_music");
     }
     if (g.stageLoadFrames == 165) {
@@ -3480,6 +3492,7 @@ function updateNextStageLoad(g) {
         g.stageLoadFrames = 165;
         if("loadingRenderWorld" in g && (g.loadingRenderWorld==4 || g.loadingRenderWorld==1) && g.loadingRenderLevel==2 ||
            isWorld43(g) && "loadingRenderLevel" in g && g.loadingRenderLevel==2) g.player.playerAnimTimerSet=0;
+        if(isWorld12(g)) {finishWorld12NextStageLoad(g,frameCounter);return;}
         if(isWorld42(g)) {finishWorld42NextStageLoad(g,frameCounter);return;}
         if(isWorld22(g)) {finishWorld72NextStageLoad(g,frameCounter);return;}
         g.time += 1; // InitializeGameTimer uses the selected stage's time limit.
@@ -3521,7 +3534,7 @@ function preparePlayerPresentation(g) {
     local canonicalPlayerY = g.player.big && !g.player.crouching ?
         g.player.y : g.player.y - 16.0;
     g.player.preparedRelY = floor(canonicalPlayerY).tofloat();
-    if((usesGroundObjectRuntime(g) || isWorld84(g)) && !hasPipeAreaTasks(g)) {
+    if((usesGroundObjectRuntime(g) || isWorld84(g) || (g.world==1 && g.level==1)) && !hasPipeAreaTasks(g)) {
         local behind=g.state=="pipeDown" || g.state=="pipeSide" || g.state=="areaExitEntrance" || g.state=="skyEntrance";
         // ExitPipe retains priority for its final pass even when it selects
         // normal control. OAM priority follows the same staged page as X/Y.
@@ -3592,14 +3605,11 @@ function simulateFixed(g, dt) {
             if(g.input.resetQueued) resetRound(g);
             return; // Keep unimplemented next-world endpoints explicit.
         }
-        // Preserve the established 1-1 parity endpoint; newer whole-route
-        // movies include the next stage and therefore must cross this edge.
-        if(!(g.level==1 && parityIsEnabled())) {
-            if (g.level == 3 || isWorld12Strict(g)) beginNextStageLoad(g, dt);
-            else startWorld1Stage(g,g.level+1);
-        }
+        if (g.level == 1 || g.level == 3 || isWorld12Strict(g)) beginNextStageLoad(g, dt);
+        else startWorld1Stage(g,g.level+1);
         return;
     }
+    if(isWorld12(g) && updateWorld12PipeTasks(g)) return;
     if(isWorld42(g) && updateWorld42Transition(g)) return;
     if (g.level == 2 && !isWorld12Strict(g) && !isWorld52(g) && !isWorld62(g) && updateWorld12Transition(g)) {
         if(isWorld22(g)) {
@@ -3635,9 +3645,9 @@ function simulateFixed(g, dt) {
     else if(isWorld44(g)) world44ConsumeTimerPresentation(g,secondaryBufferWasSelected,g.vramBufferAddrCtrl==8);
     else if(isWorld14(g)) world14ConsumeTimerPresentation(g,secondaryBufferWasSelected,g.vramBufferAddrCtrl==8);
     if(isWorld43(g) || isWorld63(g)) consumeWorld43Ropes(g,secondaryBufferWasSelected);
-    if(usesGroundObjectRuntime(g)) consumeWorld21BlockRestorations(g,secondaryBufferWasSelected);
+    if(usesGroundObjectRuntime(g) || (g.world==1 && g.level==1)) consumeWorld21BlockRestorations(g,secondaryBufferWasSelected);
     if(isWorld14(g) && g.bump.active && "restorePending" in g.bump && g.bump.restorePending && !secondaryBufferWasSelected) g.bump.restorePending=false;
-    if((usesGroundObjectRuntime(g) || isWorld73(g)) && !secondaryBufferWasSelected && "backgroundErasePending" in g.bump)
+    if((usesGroundObjectRuntime(g) || isWorld73(g) || (g.world==1 && g.level==1)) && !secondaryBufferWasSelected && "backgroundErasePending" in g.bump)
         g.bump.backgroundErasePending=false;
     g.displayBackgroundYOffset = 0.0;
     g.displayScanlineEnableDot <- 0;
@@ -3752,6 +3762,7 @@ function simulateFixed(g, dt) {
     if (g.state == "playing") {
         if(hasPipeAreaTasks(g)) pipeAreaTaskState(g).hudTimeReady=true;
         if(usesGroundObjectRuntime(g)) groundObjectState(g).hudTimeHidden <- false;
+        if(g.world==1 && g.level==1) g.world11HudTimeHidden <- false;
         if (g.respawnPrimeDirection != 0) {
             local currentRun = g.input.run;
             g.input.run = g.respawnPrimeRun;
@@ -3862,7 +3873,7 @@ function simulateFixed(g, dt) {
         // PlayerEndLevel still supplies Right on the collision pass that
         // starts settlement, even though background collision zeroes speed.
         local completedCastleWalk=isWorld42(g) && animationState=="endLevel" && g.state=="timeBonus";
-        updatePlayerAnimationState(g,true,completedCastleWalk);
+        updatePlayerAnimationState(g, !(g.world==1 && g.level==1 && animationState=="areaExitEntrance"), completedCastleWalk);
     }
     // The ROM builds enemy OAM before PlayerEnemyCollision mutates state.
     // Together with the capture adapter's one-frame presentation latency, the
@@ -3919,13 +3930,20 @@ function simulateFixed(g, dt) {
         retireWorld21Plants(g);retireWorld21Springs(g);
     }
     if (ranGameEngine) updateVramAreaParserScheduler(g);
-    if(usesGroundObjectRuntime(g) && ranGameEngine) {
-        local phase="oamPhase" in groundObjectState(g)?groundObjectState(g).oamPhase:0;
-        groundObjectState(g).displayOamPhase <- "preparedOamPhase" in groundObjectState(g)?groundObjectState(g).preparedOamPhase:0;
-        groundObjectState(g).oamPhase <- (phase+1)%3;
-        groundObjectState(g).preparedOamPhase <- groundObjectState(g).oamPhase;
+    if((usesGroundObjectRuntime(g) || (g.world==1 && g.level==1)) && ranGameEngine) {
+        if(usesGroundObjectRuntime(g)) {
+            local phase="oamPhase" in groundObjectState(g)?groundObjectState(g).oamPhase:0;
+            groundObjectState(g).displayOamPhase <- "preparedOamPhase" in groundObjectState(g)?groundObjectState(g).preparedOamPhase:0;
+            groundObjectState(g).oamPhase <- (phase+1)%3;
+            groundObjectState(g).preparedOamPhase <- groundObjectState(g).oamPhase;
+        } else {
+            local phase="world11OamPhase" in g?g.world11OamPhase:0;
+            g.world11DisplayOamPhase <- "world11PreparedOamPhase" in g?g.world11PreparedOamPhase:0;
+            g.world11OamPhase <- (phase+1)%3;
+            g.world11PreparedOamPhase <- g.world11OamPhase;
+        }
     }
-    if(usesGroundObjectRuntime(g) && ranGameEngine) queueWorld21BlockRestoration(g);
+    if((usesGroundObjectRuntime(g) || (g.world==1 && g.level==1)) && ranGameEngine) queueWorld21BlockRestoration(g);
     // Misc object processing consumes this pass's ScrollAmount.  Updating it
     // after ScrollHandler keeps jumping-coin world X and relative OAM X in
     // lockstep with the ROM instead of lagging alternating 2/3px scrolls.
@@ -3936,7 +3954,7 @@ function simulateFixed(g, dt) {
     // object coordinates separate from the DMA page currently being shown.
     g.displayFlagY = g.preparedFlagY;
     g.preparedFlagY = g.flagY;
-    if(usesGroundObjectRuntime(g) || isWorld22(g)) {
+    if(usesGroundObjectRuntime(g) || isWorld22(g) || (g.world==1 && g.level==1)) {
         g.displayCastleFlagY = g.preparedCastleFlagY;
         g.preparedCastleFlagY = g.castleFlagY;
     }

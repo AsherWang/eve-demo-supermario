@@ -10,7 +10,9 @@ if (!("oamTexturePaths" in getroottable())) oamTexturePaths <- {};
 if (!("oamMaskedTextures" in getroottable())) oamMaskedTextures <- {};
 
 function world21ShuffledOamOffset(g,baseOffset) {
-    local phase="displayOamPhase" in groundObjectState(g)?groundObjectState(g).displayOamPhase:0;
+    local phase=usesGroundObjectRuntime(g)?
+        ("displayOamPhase" in groundObjectState(g)?groundObjectState(g).displayOamPhase:0):
+        ("world11DisplayOamPhase" in g?g.world11DisplayOamPhase:0);
     local amounts=[0,0x58,0xa0];
     local offset=baseOffset+amounts[phase];
     return offset>=256?(offset+0x28)&255:offset;

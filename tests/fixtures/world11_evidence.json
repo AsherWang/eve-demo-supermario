@@ -1,0 +1,202 @@
+{
+  "schema": "world11-whole-route-evidence-v1",
+  "whole_level_accepted": true,
+  "routes": {
+    "main": {
+      "case": "world-1-1-main-complete",
+      "passed": true,
+      "frames": 2567,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa690",
+        "0xa834",
+        "0xac37"
+      ],
+      "traces": {
+        "reference": {
+          "passed": true,
+          "frames": 2567,
+          "normal_entrance_x": 40,
+          "lives_min": 3,
+          "death_frames": [],
+          "flag_frame": 1325,
+          "exit_frame": 1976,
+          "restored_control_frame": 2518,
+          "controlled_tail_frames": 48,
+          "destination": [
+            1,
+            2,
+            "underground"
+          ],
+          "tail_x": [
+            40,
+            85
+          ],
+          "underground_entered_frame": null,
+          "underground_returned_frame": null,
+          "underground_return_x": null
+        },
+        "actual": {
+          "passed": true,
+          "frames": 2567,
+          "normal_entrance_x": 40,
+          "lives_min": 3,
+          "death_frames": [],
+          "flag_frame": 1325,
+          "exit_frame": 1976,
+          "restored_control_frame": 2518,
+          "controlled_tail_frames": 48,
+          "destination": [
+            1,
+            2,
+            "underground"
+          ],
+          "tail_x": [
+            40,
+            85
+          ],
+          "underground_entered_frame": null,
+          "underground_returned_frame": null,
+          "underground_return_x": null
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world11-2ccaaef9\\local-parity\\world11-accepted",
+      "movie_sha256": "14d07d27a113b2f32753da529b014552e98636ed282e3af9c7f03b0a30cdffa6",
+      "report_sha256": {
+        "apu-report.json": "52798ef141213abc1696bc4684934ea21a0d1c90c0be1dd650ff54243155ff14",
+        "artifact-report.json": "5a572d84666acdc0989f16f95561f0a2b82c06e5015627a56902bc546919d80c",
+        "audio-report.json": "b8be82f592f05beac114dc11a7d61db92a530d7a8827fe8aac89d41ab02526f0",
+        "event-report.json": "f40198dcb2e2d5afc5a301d619dadef793568768e58bcf5baf67f3de69679766",
+        "report.json": "132df07f5c9f2ad859d1a4761d6c206ddaea8aefb4b4e8a1be39fe9c80a74c52",
+        "state-report.json": "9bfafcba554e669576439d4fe50bc2c73db6f17500b368f4be464d5c09334861",
+        "summary.json": "ed81312ac3c018b295f231be24a72f01dcdfded91e6df2197d90e1c79b7bc934"
+      }
+    },
+    "underground": {
+      "case": "world-1-1-branch-underground",
+      "passed": true,
+      "frames": 2400,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa690",
+        "0xad7b",
+        "0xa690",
+        "0xa834",
+        "0xac37"
+      ],
+      "traces": {
+        "reference": {
+          "passed": true,
+          "frames": 2400,
+          "normal_entrance_x": 40,
+          "lives_min": 3,
+          "death_frames": [],
+          "flag_frame": 1127,
+          "exit_frame": 1810,
+          "restored_control_frame": 2352,
+          "controlled_tail_frames": 47,
+          "destination": [
+            1,
+            2,
+            "underground"
+          ],
+          "tail_x": [
+            40,
+            83
+          ],
+          "underground_entered_frame": 373,
+          "underground_returned_frame": 859,
+          "underground_return_x": 2616
+        },
+        "actual": {
+          "passed": true,
+          "frames": 2400,
+          "normal_entrance_x": 40,
+          "lives_min": 3,
+          "death_frames": [],
+          "flag_frame": 1127,
+          "exit_frame": 1810,
+          "restored_control_frame": 2352,
+          "controlled_tail_frames": 47,
+          "destination": [
+            1,
+            2,
+            "underground"
+          ],
+          "tail_x": [
+            40,
+            83
+          ],
+          "underground_entered_frame": 373,
+          "underground_returned_frame": 859,
+          "underground_return_x": 2616
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world11-2ccaaef9\\local-parity\\world11-accepted",
+      "movie_sha256": "6cdf5665cceb030d806753598cbc4659f068b1842d340ebf3b6ce1f97f98073c",
+      "report_sha256": {
+        "apu-report.json": "aa27789814791df0a59f12c8b652f62ec54f53a9604b8880af6490c272ef63ce",
+        "artifact-report.json": "6ea13c7c961f588bbcb6e50cdc9efd5b0a1b4bc688df7a8c70df83d3f4aa7acf",
+        "audio-report.json": "2618b1e3b8e32300d936c49d8dd0e8ebd4f3589a11873b2e56516e9d32acc036",
+        "event-report.json": "05765ae336d22168de82c80d41823f67f1930ef837ff52b49ddf7271de3fe599",
+        "report.json": "85d61522f9bc16ce883d0616012cfa8fe0651a52141714b02b1670dac2a649f4",
+        "state-report.json": "8e8d748a0516a55b4feab920746c19717183f06dfc8da1495a380cc169ba8972",
+        "summary.json": "655782874868b23a3d73fc0f53c857666423db3db21e07d0601be12c8e8963d6"
+      }
+    }
+  }
+}

@@ -342,8 +342,10 @@ function updateWorld21BonusReload(g) {
 }
 
 function beginWorld21Block(g) {
-    if(!usesGroundObjectRuntime(g)) return;
-    local slot="nextBlockSlot" in groundObjectState(g)?groundObjectState(g).nextBlockSlot:0;
+    if(!usesGroundObjectRuntime(g) && !(g.world==1 && g.level==1)) return;
+    local slot=usesGroundObjectRuntime(g) ?
+        ("nextBlockSlot" in groundObjectState(g)?groundObjectState(g).nextBlockSlot:0) :
+        ("world11NextBlockSlot" in g?g.world11NextBlockSlot:0);
     g.bump.slot <- slot;
     g.bump.backgroundErasePending <- false;
     if(!("restorations" in g.bump)) g.bump.restorations <- [];
@@ -351,7 +353,8 @@ function beginWorld21Block(g) {
     g.bump.yDummy <- g.bump.slotYDummies[slot];
     g.bump.yForce <- 0;g.bump.ySpeed <- -2;g.bump.yOffset <- 0;
     g.bump.preparedOffset <- 0;g.bump.displayOffset <- 0;
-    groundObjectState(g).nextBlockSlot <- slot^1;
+    if(usesGroundObjectRuntime(g)) groundObjectState(g).nextBlockSlot <- slot^1;
+    else g.world11NextBlockSlot <- slot^1;
 }
 
 function advanceWorld21Block(g) {

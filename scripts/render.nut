@@ -480,7 +480,7 @@ function positiveModulo(value, divisor) {
 function drawBackground(g) {
     if(isWarpDestinationEntry(g)) {drawWarpDestinationBackground(g);return;}
     if(isWorld42(g)) return;
-    if(isWaterArea(g) || (isWorld22(g) && g.stage=="intro")) return;
+    if(isWaterArea(g) || ((isWorld12(g) || isWorld22(g)) && g.stage=="intro")) return;
     if(usesGroundObjectRuntime(g)) {if(g.world==3 || isWorld61(g) || isWorld62(g)) screenRect(0,0,256,240,0,0,0);else if(g.area=="main") drawWorld13Background(g);return;}
     if(isWorld23(g)) {drawWorld23Background(g);return;}
     if(isWorld73(g)) {drawWorld73Background(g);return;}
@@ -580,7 +580,7 @@ function drawTiles(g) {
                     break;
                 }
             }
-            if(isWorld22(g) && g.stage=="intro") {
+            if((isWorld12(g) || isWorld22(g)) && g.stage=="intro") {
                 if(ty>=2 && ty<15 && tx>=0 && tx<ROM_WORLD_2_2_INTRO_METATILES.len()) {
                     local meta=ROM_WORLD_2_2_INTRO_METATILES[tx][ty-2];
                     if(meta in assets.world22.introTiles)
@@ -648,8 +648,20 @@ function drawTiles(g) {
                 if(meta in assets.world12.metatiles) texture=assets.world12.metatiles[meta];
             }
             if (texture == null) continue;
+            if ((g.world==1 && g.level==1) && world21BlockRestorationPending(g, tx, ty) &&
+                !(g.bump.active && g.bump.tx == tx && g.bump.ty == ty)) continue;
             local offsetY = 0.0;
             if (g.bump.active && g.bump.tx == tx && g.bump.ty == ty) {
+                if (g.world==1 && g.level==1) {
+                    offsetY = world21BlockBumpOffset(g);
+                    if (g.bump.frame > 1 && "backgroundErasePending" in g.bump && g.bump.backgroundErasePending) {
+                        local origTex = g.bump.tile == TILE_QUESTION || g.bump.tile == TILE_POWERUP_BLOCK ?
+                            assets.tiles.questions[g.displayColorPhase] :
+                            (g.bump.tile == TILE_BRICK || g.bump.tile == TILE_BRICK_COIN || g.bump.tile == TILE_BRICK_POWERUP || g.bump.tile == TILE_BRICK_STAR ?
+                                (g.area == "underground" ? assets.tiles.brickUnderground : assets.tiles.brick) : texture);
+                        worldTexture(g, origTex, tx * 16.0, ty * 16.0, 16.0, 16.0);
+                    }
+                } else {
                 // BlockObjMT_Updater prepares these fourteen OAM offsets.
                 // Use the same buffered-frame relationship as the coin object.
                 // ROM traces expose two carry-dependent block trajectories.
@@ -667,6 +679,7 @@ function drawTiles(g) {
                     if (bumpIndex >= bumpOffsets.len())
                         bumpIndex = bumpOffsets.len() - 1;
                     offsetY = bumpOffsets[bumpIndex].tofloat();
+                }
                 }
             }
             if (tile == TILE_QUESTION || tile == TILE_POWERUP_BLOCK) {
@@ -763,8 +776,8 @@ function drawPlayer(g) {
     oamBase=4;
     local p = g.player;
     if (g.state == "nextStageLoad" && g.stageLoadFrames == 165) return;
-    if(usesGroundObjectRuntime(g) && g.state=="areaEntrance" && g.areaEntranceFrames==0) return;
-    if (parityIsEnabled() && g.parity.originPending && ((g.world==1 && g.level==1) || ((isWorld22(g) || isWorld42(g)) && g.stage=="intro"))) return;
+    if((usesGroundObjectRuntime(g) || (g.world==1 && g.level==1)) && g.state=="areaEntrance" && g.areaEntranceFrames==0) return;
+    if (parityIsEnabled() && g.parity.originPending && (isWorld22(g) || isWorld42(g)) && g.stage=="intro") return;
     if ((g.state == "timeBonus" && p.courseClearHidden) || g.state == "raiseFlag" ||
         g.state == "fireworks" || g.state == "postClearDelay" ||
         g.state == "levelComplete" || g.state == "gameOver" || g.state == "warpComplete") return;
@@ -868,14 +881,14 @@ function drawEnemy(g, e) {
     if(e.kind=="lakitu" || e.kind=="spiny") {drawLakituEnemy(g,e);return;}
     if(e.kind=="hammerBro") {drawHammerBro(g,e);return;}
     if(isWorld33(g) || isWorld43(g) || isWorld53(g)) oamBase=world33OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
-    else if(usesGroundObjectRuntime(g)) oamBase=world21OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
+    else if(usesGroundObjectRuntime(g) || (g.world==1 && g.level==1)) oamBase=world21OamOffset(g,e.slot>=0?e.slot:e.erasedSlot);
     if (!e.alive && e.erasedDisplayFrames <= 0) return;
     if(usesGroundObjectRuntime(g) && !e.displayGraphicsVisible) return;
     // EnemyGfxHandler suppresses the object once its origin is in the left
     // offscreen region (EnemyOffscrBitsMasked bit 2).  Letting the host clip
     // the corrected 16px texture would leak a one-pixel sliver that the NES
     // OAM writer has already hidden.
-    if (e.x < g.cameraX && g.level!=3 && !usesGroundObjectRuntime(g)) return;
+    if (e.x < g.cameraX && !(g.world==1 && g.level==1) && g.level!=3 && !usesGroundObjectRuntime(g)) return;
     local visualState = e.displayState;
     local levelTexture=isWorld52(g)?world52EnemyTexture(g,e,visualState):isWorld42(g)?world42EnemyTexture(g,e,visualState):(g.level==3 && !isWorld83(g))?world13EnemyTexture(g,e,visualState):null;
     local texture = null;
@@ -883,7 +896,7 @@ function drawEnemy(g, e) {
     // Recover the invariant sprite origin instead of mixing a delayed pose
     // with the live collision top (which moves down ten pixels on a stomp).
     local y = e.kind=="koopa"?e.y+e.height-24.0:e.y;
-    if((g.level==3 || usesGroundObjectRuntime(g)) && e.kind=="goomba") y=e.displayY;
+    if((g.level==3 || usesGroundObjectRuntime(g) || (g.world==1 && g.level==1)) && e.kind=="goomba") y=e.displayY;
     local height = 24.0;
     if (visualState == "flipped") {
         texture = e.kind == "koopa" ? assets.enemies.greenShell[0] : assets.enemies.goomba;
@@ -905,8 +918,8 @@ function drawEnemy(g, e) {
     } else if (e.kind == "koopa") {
         local frame = floor(g.simTime * 7.0).tointeger() % 2;
         // TimerControl suppresses EnemyGfxHandler's alternate CHR frame.
-        if(usesGroundObjectRuntime(g)) frame=e.displayGfxFrame;
-        local facing=usesGroundObjectRuntime(g)?e.displayFacing:(e.vx<0?-1:1);
+        if(usesGroundObjectRuntime(g) || (g.world==1 && g.level==1)) frame=e.displayGfxFrame;
+        local facing=(usesGroundObjectRuntime(g) || (g.world==1 && g.level==1))?e.displayFacing:(e.vx<0?-1:1);
         texture = facing < 0 ? assets.enemies.koopaLeft[frame] :
                                assets.enemies.koopaRight[frame];
         if(levelTexture!=null) texture=levelTexture;
@@ -916,12 +929,12 @@ function drawEnemy(g, e) {
         // EnemyGfxHandler sees the counter from the gameplay pass that built
         // the visible OAM buffer (two counts behind this render-side value).
         // TimerControl freezes the last prepared direction after Mario dies.
-        local gfxCounter = (g.nesFrameCounter + 254) & 0xFF;
+        local gfxCounter = (g.nesFrameCounter + (isWorld12(g) && hasPipeAreaTasks(g)?255:254)) & 0xFF;
         // Goombas animate by XOR-flipping their base left-facing attributes
         // when FrameCounter bit 3 is clear; the CHR image itself is unchanged.
         // The two extracted textures are those two horizontal orientations.
-        local frame = usesGroundObjectRuntime(g)?e.displayGfxFrame:g.goombaVisualFrame;
-        if (!g.player.dead && !usesGroundObjectRuntime(g)) {
+        local frame = (usesGroundObjectRuntime(g) || (g.world==1 && g.level==1))?e.displayGfxFrame:g.goombaVisualFrame;
+        if (!g.player.dead && !usesGroundObjectRuntime(g) && !(g.world==1 && g.level==1)) {
             local counterBitSet = (gfxCounter & 0x08) != 0;
             local movingLeft = e.vx < 0.0;
             frame = counterBitSet == movingLeft ? 1 : 0;
@@ -949,15 +962,15 @@ function drawEnemy(g, e) {
         (e.kind == "goomba" ? e.x + goombaMotionLead : e.x - 1.0);
     local drawY = defeatedGoomba ? y - 8.0 :
         (e.kind == "goomba" ? y - 9.0 : y);
-    if(usesGroundObjectRuntime(g) && e.kind=="koopa" &&
+    if((usesGroundObjectRuntime(g) || (g.world==1 && g.level==1)) && e.kind=="koopa" &&
         (visualState=="walking" || visualState=="falling")) {
         // OAM owns the buffered pre-movement origin; visible scanlines start
         // one pixel below the stored NES sprite Y coordinate.
         // A lethal collision stops movement before OAM is rebuilt on
         // subsequent frozen passes; the live origin then replaces old X.
-        drawX=e.displayX;drawY=e.displayY+e.displayHeight-24.0+1.0;
+        drawX=e.displayX;drawY=e.displayY+e.displayHeight-24.0+((usesGroundObjectRuntime(g) || (e.state=="walking" || e.state=="falling"))?1.0:0.0);
     }
-    if(usesGroundObjectRuntime(g) && e.kind=="goomba" &&
+    if((usesGroundObjectRuntime(g) || (g.world==1 && g.level==1)) && e.kind=="goomba" &&
         (visualState=="walking" || visualState=="falling" ||
          (visualState=="defeated" && "defeatedMotionRaw" in e && e.defeatedMotionRaw!=4))) drawX=e.displayX;
     if(usesGroundObjectRuntime(g) && e.kind=="koopa" && (visualState=="shell" || visualState=="shellMoving")) {
@@ -982,14 +995,14 @@ function drawEnemy(g, e) {
     if(usesGroundObjectRuntime(g) || isWorld13(g) || isWorld33(g) || isWorld43(g))
         foreach(score in g.floatingScores) if(score.owner==e && score.age>=1 && !((isWorld13(g) || isWorld52(g) || isWorld62(g) || isWorld71(g) || isWorld81(g) || isWorld82(g) || isWorld83(g)) && e.kind=="koopa" && (e.state=="walking" || e.state=="falling")))
             overwrittenHead=true;
-    if(g.level==3 || usesGroundObjectRuntime(g))
+    if(g.level==3 || usesGroundObjectRuntime(g) || (g.world==1 && g.level==1 && (oamCollecting || oamMasking || drawX <= visualCameraX(g) || drawX - visualCameraX(g) >= 240.0))) {
         screenOamTexture(texture,floor(drawX)-visualCameraX(g),floor(drawY),16.0,height,
             // World 2-1 edge bits belong to the same prepared OAM image.
             // Other paths retain their integer pre-movement reconstruction.
             (isWorld43(g) && "world43DisplayClipX" in e)?e.world43DisplayClipX:
-            (usesGroundObjectRuntime(g)?floor(drawX):floor(e.previousX+(e.vx<0.0?0.5:0.0)))-
+            ((usesGroundObjectRuntime(g) || (g.world==1 && g.level==1))?floor(drawX):floor(e.previousX+(e.vx<0.0?0.5:0.0)))-
                 visualCameraX(g),0,overwrittenHead?1:0);
-    else worldTexture(g, texture, floor(drawX), floor(drawY), 16.0, height);
+    } else worldTexture(g, texture, floor(drawX), floor(drawY), 16.0, height);
 }
 
 function drawFlag(g) {
@@ -1003,13 +1016,13 @@ function drawFlag(g) {
     renderOffsetY=0.0;
     // OAM Y is the scanline immediately above a sprite.  EnemyGfxHandler
     // writes the flag at g.flagY, and the PPU exposes its first pixel at +1.
-    if((g.level==3 || usesGroundObjectRuntime(g) || isWorld22(g)) && (!isWorld61(g) || g.flagX-8.0-visualCameraX(g)>=0.0) && (!isWorld83(g) || g.flagX-8.0-visualCameraX(g)>0.0) && g.flagX-8.0-visualCameraX(g)<240.0)
+    if((g.level==3 || usesGroundObjectRuntime(g) || isWorld22(g) || (g.world==1 && g.level==1)) && (!isWorld61(g) || g.flagX-8.0-visualCameraX(g)>=0.0) && (!isWorld83(g) || g.flagX-8.0-visualCameraX(g)>0.0) && g.flagX-8.0-visualCameraX(g)<240.0)
         screenOamTexture(isWorld63(g)?assets.world63.flag:assets.scenery.flagpoleFlag,g.flagX-8.0-visualCameraX(g),
             g.displayFlagY+1.0,16.0,16.0,g.flagX-g.cameraX,
             // FlagpoleGfxHandler adds 8 then 12 to relative X for the score
             // baseline. ADC #8 for the third sprite retains that carry.
             g.flagX-8.0-visualCameraX(g)>=236.0?1:0);
-    else if(g.level!=3 && !usesGroundObjectRuntime(g) && !isWorld22(g)) worldTexture(g, assets.scenery.flagpoleFlag,
+    else if(g.level!=3 && !usesGroundObjectRuntime(g) && !isWorld22(g) && !(g.world==1 && g.level==1)) worldTexture(g, assets.scenery.flagpoleFlag,
                  g.flagX - 8.0, g.displayFlagY + 1.0, 16.0, 16.0);
 }
 
@@ -1024,7 +1037,7 @@ function drawFireworks(g) {
 }
 
 function drawCastle(g) {
-    if((isWorld22(g) || isWorld42(g)) && g.stage=="intro") return;
+    if((isWorld12(g) || isWorld22(g) || isWorld42(g)) && g.stage=="intro") return;
     if(usesGroundObjectRuntime(g)) {
         if(g.castleFlagVisible && !isWorld83(g)) worldTexture(g,assets.scenery.castleFlag,
             g.castleX+32,g.displayCastleFlagY+1,16,16);
@@ -1040,7 +1053,7 @@ function drawCastle(g) {
     // castleFlagY is the ROM OAM coordinate; pixels start one scanline later.
     if (g.castleFlagVisible)
         worldTexture(g, assets.scenery.castleFlag,
-                     x + 32.0, (isWorld22(g)?g.displayCastleFlagY:g.castleFlagY) + 1.0, 16.0, 16.0);
+                     x + 32.0, (isWorld22(g)?g.displayCastleFlagY:((g.world==1 && g.level==1 && g.state=="raiseFlag")?g.displayCastleFlagY:g.castleFlagY)) + 1.0, 16.0, 16.0);
     // First five rows of CastleMetatiles ($45-$4b), consumed row-major by
     // CastleObject in World 1-1.  Keeping the ROM's metatile identities here
     // matters: several shapes look interchangeable at a glance but use
@@ -1092,11 +1105,11 @@ function coinEffectDrawY(effect) {
 }
 
 function drawCoinEffect(g, effect) {
-    if (effect.active || ((usesGroundObjectRuntime(g) || isWorld14(g) || isWorld84(g)) && effect.displayActive)) {
+    if (effect.active || ((usesGroundObjectRuntime(g) || isWorld14(g) || isWorld84(g) || (g.world==1 && g.level==1)) && effect.displayActive)) {
         if (effect.displayPhase == "coin") {
             // The misc object is initialized in RAM before its two OAM sprites
             // reach the visible DMA page.
-            if (effect.frame <= ((usesGroundObjectRuntime(g) || isWorld14(g) || isWorld84(g))?1:2)) return;
+            if (effect.frame <= ((usesGroundObjectRuntime(g) || isWorld14(g) || isWorld84(g) || (g.world==1 && g.level==1))?1:2)) return;
             // JCoinGfxHandler selects $60-$63 directly from
             // (FrameCounter >> 1) & 3.  The visible DMA page is three counter
             // values behind the render-side counter at this capture point.
@@ -1323,7 +1336,7 @@ function drawHud(g) {
     if (!(parityIsEnabled() && g.parity.originPending) &&
         g.state != "nextStageLoad" && g.stageLoadFrames != 166 &&
         !(hasPipeAreaTasks(g) && !pipeAreaTaskState(g).hudTimeReady) &&
-        g.state != "areaExitEntrance" && !(usesGroundObjectRuntime(g) &&
+        g.state != "areaExitEntrance" && !(g.world==1 && g.level==1 && (g.state=="areaEntrance" || ("world11HudTimeHidden" in g && g.world11HudTimeHidden))) && !(usesGroundObjectRuntime(g) &&
             (g.state=="areaEntrance" || ("hudTimeHidden" in groundObjectState(g) && groundObjectState(g).hudTimeHidden))) &&
         !(isWorld84(g) && "hudTimeHidden" in g.world84 && g.world84.hudTimeHidden > 0) && g.state != "gameOverScreen" && g.state != "titleScreen")
         drawHudNumber(g.displayTime, 3, 208.0, 24.0,
@@ -1335,7 +1348,7 @@ function drawHud(g) {
         screenRect(0.0, 0.0, LOGICAL_WIDTH, LOGICAL_HEIGHT, 0.0, 0.0, 0.0);
         drawHudGlyphs([0x10, 0x0A, 0x16, 0x0E, 0x24,
                        0x18, 0x1F, 0x0E, 0x1B], 92.0, 112.0);
-    } else if (g.state == "levelComplete" && g.level != 3 && !isWorld21(g) && !isWorld22(g) && !isWorld31(g) && !isWorld32(g) && !isWorld41(g) && !isWorld42(g) && !isWorld51(g) && !isWorld52(g) && !isWorld61(g) && !isWorld62(g) && !isWorld71(g) && !isWorld81(g) && !isWorld82(g)) {
+    } else if (g.state == "levelComplete" && !(g.world==1 && g.level==1) && g.level != 3 && !isWorld21(g) && !isWorld22(g) && !isWorld31(g) && !isWorld32(g) && !isWorld41(g) && !isWorld42(g) && !isWorld51(g) && !isWorld52(g) && !isWorld61(g) && !isWorld62(g) && !isWorld71(g) && !isWorld81(g) && !isWorld82(g)) {
         drawHudGlyphs([0x20, 0x18, 0x1B, 0x15, 0x0D], 88.0, 96.0);
         drawHudGlyphs([g.world, 0x28, g.level], 112.0, 112.0);
     } else if (g.state == "warpComplete") {
@@ -1408,7 +1421,7 @@ function areaTransitionOverlay(g) {
 }
 
 function renderGame(g) {
-    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld73(g) || isWorld33(g) || isWorld43(g) || isWorld63(g)) && g.area=="main" && (g.state=="playing" || g.state=="areaExitEntrance") || isWaterArea(g) || isWorld42(g) && g.state=="playing" || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld54(g) && (g.state=="playing" || g.state=="world54Axe" || g.state=="world54VictoryWalk") || isWorld64(g) && (g.state=="playing" || g.state=="world64Axe" || g.state=="world64VictoryWalk") || isWorld74(g) && (g.state=="playing" || g.state=="world74Axe" || g.state=="world74VictoryWalk") || isWorld84(g) && (g.state=="playing" || g.state=="pipeDown" || g.state=="areaExitEntrance" || g.state=="world84Axe" || g.state=="world84VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk") || isWorld14(g) && (g.state=="playing" || g.state=="world14Axe" || g.state=="world14VictoryWalk"))) {
+    if(!oamCollecting && ((usesGroundObjectRuntime(g) || (g.world==1 && g.level==1) || isWorld23(g) || isWorld73(g) || isWorld33(g) || isWorld43(g) || isWorld63(g)) && g.area=="main" && (g.state=="playing" || g.state=="areaExitEntrance") || isWaterArea(g) || isWorld42(g) && g.state=="playing" || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld54(g) && (g.state=="playing" || g.state=="world54Axe" || g.state=="world54VictoryWalk") || isWorld64(g) && (g.state=="playing" || g.state=="world64Axe" || g.state=="world64VictoryWalk") || isWorld74(g) && (g.state=="playing" || g.state=="world74Axe" || g.state=="world74VictoryWalk") || isWorld84(g) && (g.state=="playing" || g.state=="pipeDown" || g.state=="areaExitEntrance" || g.state=="world84Axe" || g.state=="world84VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk") || isWorld14(g) && (g.state=="playing" || g.state=="world14Axe" || g.state=="world14VictoryWalk"))) {
         try {
             oamEntries={};oamEntries[0] <- {y=25}; // fixed HUD sprite zero
             oamCollecting=true;
@@ -1433,12 +1446,12 @@ function renderGameScene(g) {
         local t=pipeAreaTaskState(g);
         if(t.phase=="initialize" || t.phase=="screen" || t.phase=="secondary" || t.phase=="setup") {
             local sky=t.phase!="screen" || g.nesFrameCounter<=1 || t.screenTask>=(t.target=="water"?11:12);
-            if(isWorld42(g) && g.area=="underground" && t.screenTask>=9) sky=false;
-            if(isWorld42(g) && t.sourceUnderground && (t.phase=="initialize" || t.phase=="screen" && t.screenTask<=1)) sky=false;
+            if((isWorld12(g) || isWorld42(g)) && g.area=="underground" && t.screenTask>=9) sky=false;
+            if((isWorld12(g) || isWorld42(g)) && t.sourceUnderground && (t.phase=="initialize" || t.phase=="screen" && t.screenTask<=1)) sky=false;
             screenRect(0,0,256,240,sky?146.0/255:0,sky?144.0/255:0,sky?1.0:0);return;
         }
     }
-    if(usesGroundObjectRuntime(g) && g.state=="areaReload" && g.areaReloadFrames==0) {
+    if((usesGroundObjectRuntime(g) || (g.world==1 && g.level==1)) && g.state=="areaReload" && g.areaReloadFrames==0) {
         g.state=g.areaReloadTarget=="underground"?"pipeDown":"pipeSide";
         renderGame(g);g.state="areaReload";
         return;
@@ -1541,7 +1554,7 @@ function renderGameScene(g) {
         return;
     }
     if (g.state == "nextStageLoad" && g.stageLoadFrames < 165) {
-        if((isWorld22(g) || isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld82(g)) && g.stageLoadFrames>=162) {
+        if((isWorld12(g) || isWorld22(g) || isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld82(g)) && g.stageLoadFrames>=162) {
             screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;
         }
         // Castle-to-daylight loading first blanks with the old black palette;
@@ -1603,7 +1616,7 @@ function renderGameScene(g) {
         (g.level == 2 && g.state == "world12Pipe") ||
         (hasPipeAreaTasks(g) &&
             (pipeAreaTaskState(g).behindPipe || pipeAreaTaskState(g).phase=="rise"));
-    if((usesGroundObjectRuntime(g) || hasPipeAreaTasks(g) || isWorld84(g)) && "displayBehindBackground" in g.player)
+    if((usesGroundObjectRuntime(g) || hasPipeAreaTasks(g) || isWorld84(g) || (g.world==1 && g.level==1)) && "displayBehindBackground" in g.player)
         playerBehindBackground=g.player.displayBehindBackground;
     local playerHidden = (g.state == "areaReload" && (!isWorld84(g) || g.areaReloadFrames > 0)) || (usesGroundObjectRuntime(g) && g.state=="deathEntrance") || ("displayVisible" in g.player && !g.player.displayVisible) || (isWorld44(g) && g.world44.drawAllHidden) || (isWorld54(g) && g.world54.drawAllHidden) || (isWorld64(g) && g.world64.drawAllHidden) || (isWorld74(g) && g.world74.drawAllHidden) || (isWorld84(g) && g.world84.drawAllHidden) || (isWorld34(g) && g.world34.drawAllHidden) || (isWorld24(g) && g.world24.drawAllHidden) || (isWorld14(g) && g.world14.drawAllHidden);
     if (playerBehindBackground && !playerHidden) drawPlayer(g);

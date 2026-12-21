@@ -1,4 +1,129 @@
 // World 1-2 uses ROM area streams; the emulator is only an offline oracle.
+function isWorld12(g) {return g.world==1 && g.level==2 && !isWorld12Strict(g);}
+
+function initializeWorld12Transition(g,target,phase) {
+    local t={phase=phase,target=target,behindPipe=phase=="side" || phase=="down",areaTimer=0,
+        screenTask=12,columns=0,operTask=3,engineTask=7,screenDisabled=false,
+        playerYHigh=1,hudTimeReady=phase!="intro",sourceUnderground=g.area=="underground"};
+    if(phase=="side") {t.areaTimer=g.cameraX>=256?0x34:0xa0;t.engineTask=2;}
+    if(phase=="down") {t.areaTimer=0x30;t.engineTask=3;}
+    if("world12Transition" in g) g.world12Transition=t;else g.world12Transition <- t;
+}
+
+function finishWorld12NextStageLoad(g,frameCounter) {
+    initializeWorld12Transition(g,"underground","intro");
+    g.state="world12Intro";g.stageLoadFrames=167;
+    g.nesFrameCounter=(frameCounter+255)&255;
+    g.time=0;g.displayTime=0;
+    g.player.movingDir=0;
+    g.world12Transition.hudTimeReady=false;
+    g.player.displayVisible <- false;g.player.preparedVisible <- true;
+}
+
+function world12EntranceControl(g,pipe) {
+    local p=g.player,t=g.world12Transition,direction=1;
+    local animationSpeed=abs(p.nesXSpeed);
+    p.playerAnimTimerSet=animationSpeed>=0x1c?2:(animationSpeed>=0x0e?4:7);
+    if(pipe) {p.nesXSpeed=(p.x.tointeger()&15)?8:0;direction=p.nesXSpeed?1:0;}
+    if(direction) {
+        local force=p.movingDir==1 && p.runningTimer>0?0xe4:0x98;
+        if(p.facing!=(p.movingDir==1?1:-1)) force*=2;p.movingDir=1;p.facing=1;
+        applyNesXAcceleration(p,1,force);if(p.nesXSpeed>12) p.nesXSpeed=12;
+    }
+    p.nesXSpeedAbsolute=abs(p.nesXSpeed);p.nesXScroll=nesHorizontalDelta(p);
+    p.x+=p.nesXScroll;p.vx=p.nesXSpeed*3.75;
+    if(t.phase=="intro" && p.x>=g.sidePipeX*16-13 && (p.x.tointeger()&15)!=0) {
+        if(!t.behindPipe) {emitSound(g,"pipe");t.behindPipe=true;}
+        t.areaTimer=g.cameraX>=256?0x34:0xa0;
+    }
+    if(pipe) t.areaTimer-=1;
+}
+
+function updateWorld12PipeTasks(g) {
+    if(!("world12Transition" in g)) return false;
+    local t=g.world12Transition,p=g.player;
+    t.risePass <- t.phase=="rise";
+    if(t.phase=="done") {t.behindPipe=false;return false;}
+    if(g.colorPhasePending && g.vramBufferAddrCtrl!=6) {
+        g.displayColorPhase=g.pendingColorPhase;g.colorPhasePending=false;
+    }
+    g.vramBufferAddrCtrl=0;
+    local initialize=t.phase=="initialize";
+    if(!initialize) {
+        g.intervalTimerControl-=1;if(g.intervalTimerControl<0) g.intervalTimerControl=20;
+    }
+    p.previousX=p.x;p.previousY=p.y;
+    if(p.runningTimer>0) p.runningTimer-=1;
+    if(p.sideCollisionFrames>0) p.sideCollisionFrames-=1;
+    p.scrollSideCollisionTimer=p.sideCollisionFrames>0;
+    local actorPass=["intro","side","down","setup","rise","drop"].find(t.phase)!=null;
+    if(t.phase=="intro" || t.phase=="side" || t.phase=="down") {
+        if(t.phase=="down") {p.y+=1;t.areaTimer-=1;}
+        else world12EntranceControl(g,t.behindPipe || t.phase=="side");
+        if(t.areaTimer==0 && (t.behindPipe || t.phase=="down")) {
+            if(t.phase=="intro") parityRecordEvent(g,"music","silence");
+            t.phase="header";t.operTask=0;t.screenDisabled=true;g.state="world12Load";
+        }
+    } else if(t.phase=="header") {
+        t.phase="initialize";t.screenTask=0;g.cameraX=0;g.displayCameraX=0;
+        g.vramScrollThirtyTwo=0;g.vramAreaParserTask=0;g.colorRotateOffset=0;
+        g.colorPhasePending=false;g.pendingColorPhase=0;
+        p.nesXForce=0;p.nesXMoveForce=0;p.nesYDummy=0;t.behindPipe=false;
+    } else if(t.phase=="initialize") {
+        local remaining=g.time;
+        buildWorld12(g,t.target=="return"?"underground":t.target);
+        g.soundEvents.clear();parityRecordEvent(g,"music","silence");
+        p=g.player;g.time=remaining;g.displayTime=remaining;g.gameTimerControl=0;
+        p.x=0;p.y=p.big?0:16;p.facing=0;p.grounded=true;p.movingDir=0;
+        p.nesXSpeed=0;p.nesYSpeed=0;p.nesYMoveForce=0;p.nesYDummy=0;t.playerYHigh=0;
+        p.playerAnimTimerSet=0;
+        g.nesFrameCounter=0;g.colorRotateOffset=0;g.displayColorPhase=0;
+        t.hudTimeReady=false;t.operTask=1;t.engineTask=0;t.phase="screen";
+        t.screenTask=0;t.columns=11;g.state="world12Load";
+    } else if(t.phase=="screen") {
+        if(t.screenTask==0) g.vramBufferAddrCtrl=3;
+        else if(t.screenTask==8) g.vramBufferAddrCtrl=6;
+        else if(t.screenTask==9) g.vramBufferAddrCtrl=g.area=="underground"?3:2;
+        switch(t.screenTask) {
+        case 4:t.screenTask=6;break;
+        case 6:t.screenTask=8;break;
+        case 8:t.columns-=1;if(t.columns<0) t.screenTask=9;break;
+        case 12:t.operTask=2;t.phase="secondary";break;
+        default:t.screenTask+=1;break;
+        }
+    } else if(t.phase=="secondary") {
+        t.operTask=3;t.screenDisabled=false;t.phase="setup";
+        parityRecordEvent(g,"music",g.area=="underground"?"underground":"overworld");
+        g.soundEvents.append("resume_music");
+    } else if(t.phase=="setup") {
+        local rising=t.target=="return" || t.target=="exit";
+        if(t.target=="underground" && g.time==0) {g.time=401;g.displayTime=401;}
+        resetPlayerForArea(g,g.cameraX+(rising?56:(t.target=="bonus"?24:40)),rising?240:32);
+        t.playerYHigh=1;p=g.player;p.grounded=true;p.movingDir=0;p.preparedVisible <- false;p.playerAnimTimerSet=0;
+        p.fallForce=40;t.engineTask=7;t.phase=rising?"rise":"drop";g.state="world12Entrance";
+        if(g.stage=="underground") updateGoombas(g,FIXED_DT);
+    } else if(t.phase=="rise") {
+        if(g.stage=="underground") updateGoombas(g,FIXED_DT);
+        p.y-=1;
+        if(p.y-(p.big?0:16)<145) {t.phase="done";t.engineTask=8;g.state="playing";updateTimer(g);}
+    } else if(t.phase=="drop") {
+        if(g.stage=="underground") updateGoombas(g,FIXED_DT);
+        local y=p.y-(p.big?0:16);
+        if(y>=48) {t.phase="done";t.engineTask=8;g.state="playing";g.gameTimerControl=24;g.time-=1;}
+        else if(p.grounded) {p.playerAnimTimerSet=7;p.grounded=false;p.entranceFalling=true;}
+        else {p.y+=nesVerticalDelta(p,false);p.vy=p.nesYSpeed*NES_FRAME_RATE;}
+    }
+    if(actorPass && t.phase!="header" && ((g.nesFrameCounter+1)&7)==0) {
+        g.pendingColorPhase=g.colorRotateOffset;g.colorPhasePending=true;
+        g.colorRotateOffset=(g.colorRotateOffset+1)%6;
+    }
+    if(!initialize) g.nesFrameCounter=(g.nesFrameCounter+1)&255;
+    if(p.playerAnimTimer>0) p.playerAnimTimer-=1;
+    updatePlayerAnimationState(g,false);preparePlayerPresentation(g);
+    if(t.phase=="done") {g.input.jumpDown=false;g.input.runDown=false;}
+    return true;
+}
+
 function world12Pipe(g, x, row, height) {
     setTile(g, x, row, TILE_PIPE_TOP_LEFT);
     setTile(g, x + 1, row, TILE_PIPE_TOP_RIGHT);
