@@ -5,10 +5,28 @@ dofile("scripts/generated/world42_underground_map.nut");
 dofile("scripts/generated/world42_bonus_map.nut");
 dofile("scripts/generated/world42_vine_warp_map.nut");
 dofile("scripts/generated/world42_exit_map.nut");
+dofile("scripts/generated/world12_strict_underground_map.nut");
+dofile("scripts/generated/world12_strict_bonus_map.nut");
 
-function isWorld42(g) {return (g.world==4 && g.level==2) || ("world42WarpPending" in g && g.world42WarpPending);}
+function isWorld12Strict(g) {return (g.world==1 && g.level==2 && "world12Strict" in g && g.world12Strict) || ("world12WarpPending" in g && g.world12WarpPending);}
+function isWorld42(g) {return (g.world==4 && g.level==2) || ("world42WarpPending" in g && g.world42WarpPending) || isWorld12Strict(g);}
+function world42SourceWorld(g) {return ("world42SourceWorld" in g && g.world42SourceWorld!=null)?g.world42SourceWorld:(isWorld12Strict(g)?1:4);}
 
-function world42AreaDescriptor(stage) {
+function world42AreaDescriptor(stage,sourceWorld=4) {
+    if(sourceWorld==1) {
+        local descriptors12={
+            intro={pointer=0x29,firstPage=0,width=24,
+                area=ROM_WORLD_4_2_INTRO_AREA,enemies=ROM_WORLD_4_2_INTRO_ENEMIES},
+            underground={pointer=0xc0,firstPage=0,width=208,
+                area=ROM_WORLD_1_2_AREA,enemies=ROM_WORLD_1_2_ENEMIES},
+            bonus={pointer=0xc2,firstPage=2,width=32,
+                area=ROM_WORLD_1_2_BONUS,enemies=ROM_WORLD_4_2_BONUS_ENEMIES},
+            exit={pointer=0x25,firstPage=11,width=48,
+                area=ROM_WORLD_4_2_EXIT_AREA,enemies=ROM_WORLD_4_2_EXIT_ENEMIES}
+        };
+        if(!(stage in descriptors12)) throw "Unknown World 1-2 area";
+        return descriptors12[stage];
+    }
     local descriptors={
         intro={pointer=0x29,firstPage=0,width=24,
             area=ROM_WORLD_4_2_INTRO_AREA,enemies=ROM_WORLD_4_2_INTRO_ENEMIES},
@@ -25,8 +43,8 @@ function world42AreaDescriptor(stage) {
     return descriptors[stage];
 }
 
-function world42EnemyStream(stage) {
-    local descriptor=world42AreaDescriptor(stage),data=descriptor.enemies;
+function world42EnemyStream(stage,sourceWorld=4) {
+    local descriptor=world42AreaDescriptor(stage,sourceWorld),data=descriptor.enemies;
     local records=[],page=0,selected=false,cursor=0;
     while(cursor<data.len() && data[cursor]!=0xff) {
         local a=data[cursor],b=data[cursor+1],row=a&15;
@@ -67,7 +85,16 @@ function world42DestinationAvailable(world,stage) {
     return false;
 }
 
-function world42Map(stage) {
+function world42Map(stage,sourceWorld=4) {
+    if(sourceWorld==1) {
+        switch(stage) {
+        case "intro":return [ROM_WORLD_4_2_INTRO_METATILES,ROM_WORLD_4_2_INTRO_BLOCKS];
+        case "underground":return [ROM_WORLD_1_2_STRICT_UNDERGROUND_METATILES,ROM_WORLD_1_2_STRICT_UNDERGROUND_BLOCKS];
+        case "bonus":return [ROM_WORLD_1_2_STRICT_BONUS_METATILES,ROM_WORLD_1_2_STRICT_BONUS_BLOCKS];
+        case "exit":return [ROM_WORLD_4_2_EXIT_METATILES,ROM_WORLD_4_2_EXIT_BLOCKS];
+        }
+        throw "Unknown World 1-2 map";
+    }
     switch(stage) {
     case "intro":return [ROM_WORLD_4_2_INTRO_METATILES,ROM_WORLD_4_2_INTRO_BLOCKS];
     case "underground":return [ROM_WORLD_4_2_UNDERGROUND_METATILES,ROM_WORLD_4_2_UNDERGROUND_BLOCKS];
@@ -83,11 +110,13 @@ function loadWorld42Assets() {
     if("world42" in assets) return;
     dofile("scripts/generated/world42_oam_cells.nut");
     foreach(entry in WORLD42_OAM_CELLS) OAM_TEXTURE_CELLS.append(entry);
+    dofile("scripts/generated/world12_oam_cells.nut");
+    foreach(entry in WORLD12_OAM_CELLS) OAM_TEXTURE_CELLS.append(entry);
     local ground={};
     foreach(stage in ["intro","vineWarp","exit"]) foreach(column in world42Map(stage)[0]) foreach(meta in column)
         if(meta!=0 && !(meta in ground)) ground[meta] <- loadTexture("assets/world13/metatile-"+meta+".png");
     local underground={};
-    foreach(stage in ["underground","bonus"]) foreach(column in world42Map(stage)[0]) foreach(meta in column)
+    foreach(sw in [4,1]) foreach(stage in ["underground","bonus"]) foreach(column in world42Map(stage,sw)[0]) foreach(meta in column)
         if(!(meta in underground)) underground[meta] <- loadTexture("assets/world12/metatile-"+meta+".png");
     underground[0xc4] <- loadTexture("assets/world42/used-underground-bg.png");
     local mushroom={};
@@ -109,6 +138,7 @@ function loadWorld42Assets() {
         goombas=[loadTexture("assets/world42/goomba-0.png"),loadTexture("assets/world42/goomba-1.png")],
         goombaDefeated=loadTexture("assets/world42/goomba-defeated.png"),
         plants=[loadTexture("assets/world42/piranha-0.png"),loadTexture("assets/world42/piranha-1.png")],
+        redShell=[loadTexture("assets/world12/red-shell-0.png"),loadTexture("assets/world12/red-shell-1.png")],
         platform=loadTexture("assets/world42/platform.png")};
     assets.world42.spriteZeroMasks <- [];
     for(local phase=0;phase<6;phase+=1) assets.world42.spriteZeroMasks.append(loadTexture("assets/world42/hud-sprite0-underground-"+phase+".png"));
@@ -117,12 +147,13 @@ function loadWorld42Assets() {
 }
 
 function buildWorld42Area(g,stage) {
-    local descriptor=world42AreaDescriptor(stage),maps=world42Map(stage);
+    local sw=world42SourceWorld(g);
+    local descriptor=world42AreaDescriptor(stage,sw),maps=world42Map(stage,sw);
     descriptor.metatiles <- maps[0];descriptor.blocks <- maps[1];
     descriptor.groundObjectRuntime <- stage!="intro";
     descriptor.checkpoint <- {cameraThreshold=1536,page=6};
     descriptor.undergroundEntrancePage <- descriptor.firstPage;
-    g.world=4;g.level=2;g.stage=stage;
+    g.world=sw;g.level=2;g.stage=stage;
     g.area=(stage=="underground" || stage=="bonus")?"underground":"main";
     g.areaWidth=descriptor.firstPage*16+descriptor.width;
     world12ResetObjects(g);g.romBackgroundCollision=true;
@@ -162,14 +193,14 @@ function buildWorld42Area(g,stage) {
         if(meta==0x1c) {g.sidePipeX=x;g.world12SidePipeBottomRow <- r+3;}
     }
     state.baseTiles=clone g.tiles;g.world12BaseTiles=clone g.tiles;
-    foreach(record in world42EnemyStream(stage)) {
+    foreach(record in world42EnemyStream(stage,sw)) {
         if(record.kind!="enemy" || record.hardOnly) continue;
         local first=g.goombas.len(),firstPlatform=g.platforms.len();
         local id=record.id,x=record.column*16.0;
         if(id>=0x37 && id<0x3f) appendEnemyGroup(g,record.column,id);
-        else if(id==0 || id==2 || id==6) {
+        else if(id==0 || id==2 || id==3 || id==6) {
             local e=makeEnemyAt(x,record.row+1,id==6?"goomba":"koopa");
-            e.romEnemyId <- id;e.beetle <- id==2;
+            e.romEnemyId <- id;e.beetle <- id==2;if(id==3) e.red <- true;
             g.goombas.append(e);
         } else if(id==0x26 || id==0x27) {
             local y=record.row*16.0;
@@ -198,13 +229,34 @@ function world42PrimeLoadedActors(g) {
 }
 
 function startWorld42(g) {
-    loadWorld42Assets();buildWorld42Area(g,"intro");
+    loadWorld42Assets();
+    g.world42SourceWorld <- 4;
+    buildWorld42Area(g,"intro");
     resetPlayerForArea(g,40,176);g.player.grounded=true;g.player.movingDir=0;
     g.player.parityOriginFriction=false;g.state="world12Intro";
     g.checkpointPage=0;g.time=401;g.displayTime=401;g.gameTimerControl=0;
     g.hurryActive=false;g.nesFrameCounter=24;
     initializeWorld42Transition(g,"underground","intro");
     g.soundEvents.append("resume_music");
+}
+
+function startWorld12Strict(g) {
+    loadWorld42Assets();
+    g.world12Strict <- true;
+    g.world42SourceWorld <- 1;
+    buildWorld42Area(g,"intro");
+    resetPlayerForArea(g,40,176);g.player.grounded=true;g.player.movingDir=0;
+    g.player.parityOriginFriction=false;g.state="world12Intro";
+    g.checkpointPage=0;g.time=401;g.displayTime=401;g.gameTimerControl=0;
+    g.hurryActive=false;g.nesFrameCounter=24;
+    initializeWorld42Transition(g,"underground","intro");
+    g.soundEvents.append("resume_music");
+}
+
+function initializeWorld12StrictParity(g) {
+    startWorld12Strict(g);g.intervalTimerControl=3;
+    updateWorld42Transition(g);
+    g.world42Transition.random=[145,90,120,204,61,165,222];
 }
 
 function world42TileTexture(g,tx,ty,tile) {
@@ -224,6 +276,11 @@ function world42TileTexture(g,tx,ty,tile) {
 
 function world42EnemyTexture(g,e,state) {
     if(e.kind!="koopa" || g.area!="underground") return null;
+    if("red" in e && e.red) {
+        if(state=="shell" || state=="shellMoving")
+            return assets.world42.redShell[state=="shellMoving"?0:e.displayShellFrame];
+        return e.displayFacing<0?assets.world13.redKoopaLeft[e.displayGfxFrame]:assets.world13.redKoopaRight[e.displayGfxFrame];
+    }
     local kind="beetle" in e && e.beetle?"beetle":"koopa";
     local frames=assets.world42.actors[kind];
     if(state=="shell" || state=="shellMoving")
@@ -238,9 +295,10 @@ function drawWorld42Actors(g) {
         screenOamTexture(assets.world42.platform,floor(platform.x)-visualCameraX(g),floor(platform.previousY)+1,48,8);
     }
     if(!g.world42.warpDisplay) return;
+    local sw=world42SourceWorld(g);
     drawHudGlyphs([0x20,0x0e,0x15,0x0c,0x18,0x16,0x0e,0x24,0x1d,0x18,0x24,
-        0x20,0x0a,0x1b,0x19,0x24,0x23,0x18,0x17,0x0e,0x2b],32,96);
-    local entries=g.stage=="underground"?[[214,5]]:[[50,8],[54,7],[58,6]];
+        0x20,0x0a,0x1b,0x19,0x24,0x23,0x18,0x17,0x0e,0x2b],sw==1?(2848-visualCameraX(g)):32,96);
+    local entries=sw==1?[[178,4],[182,3],[186,2]]:(g.stage=="underground"?[[214,5]]:[[50,8],[54,7],[58,6]]);
     foreach(entry in entries) worldTexture(g,assets.hudFont[entry[1]],entry[0]*16+8,136,8,8);
 }
 

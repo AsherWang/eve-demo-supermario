@@ -295,6 +295,9 @@ def build_movie_origin_lua(movie: dict) -> str:
             from world24_reference import build_world24_origin_lua
             return build_world24_origin_lua(movie.get('checkpoint_page', 0))
         return build_world21_origin_lua(movie.get("checkpoint_page", 0))
+    if movie.get("world", 1) == 1 and movie.get("level") == 2 and movie.get("origin") == "normal-entrance":
+        from world12_reference import build_world12_origin_lua
+        return build_world12_origin_lua()
     return build_origin_lua(movie.get("level", 1))
 
 

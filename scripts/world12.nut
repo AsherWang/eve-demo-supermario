@@ -279,9 +279,7 @@ function updateWorld12Transition(g) {
     } else if(f==entryFrames+26) {
         local target=g.world12Target;
         if(target=="warp") {
-            // The selected destination is outside the currently implemented
-            // worlds. Expose that boundary instead of loading an incorrect map.
-            g.state="warpComplete";
+            startLevel(g, g.warpWorld, 1);
             return true;
         }
         if(target=="water" && isWorld22(g)) {

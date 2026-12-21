@@ -3,7 +3,7 @@
 dofile("scripts/generated/world41_data.nut");
 dofile("scripts/generated/world41_map.nut");
 dofile("scripts/generated/world41_branch_maps.nut");
-function isWorld41(g) {return g.world==4 && g.level==1;}
+function isWorld41(g) {return g.world==4 && g.level==1 && !isWorld42(g);}
 function world41LevelDescriptor() {
     return {world=4,level=1,stage="world41",metatiles=ROM_WORLD_4_1_METATILES,
         blocks=ROM_WORLD_4_1_BLOCKS,enemies=ROM_WORLD_4_1_ENEMIES,

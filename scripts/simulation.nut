@@ -560,8 +560,14 @@ function collectCoinAboveBlock(g, tx, ty) {
         g.vramBufferAddrCtrl=6;
         startJumpingCoin(g,tx,ty);
         // SetupJumpCoin uses ADC for the background coin origin, not CoinBlock SBC.
-        if(isWorld42(g) || isWorld81(g) || isWorld82(g)) g.coinEffect.spawnCarryYOffset=1;
-        if(isWorld81(g) || isWorld82(g)) g.coinEffect.scoreOriginOffset=1;
+        if(isWorld12Strict(g)) {
+            local carry = (g.coinEffect.spawnCarryYOffset != 0 || ("slot" in g.bump && g.bump.slot != 0)) ? 1 : 0;
+            g.coinEffect.spawnCarryYOffset = 1 + carry;
+            g.coinEffect.scoreOriginOffset = carry;
+        } else {
+            if(isWorld42(g) || isWorld81(g) || isWorld82(g)) g.coinEffect.spawnCarryYOffset=1;
+            if(isWorld81(g) || isWorld82(g)) g.coinEffect.scoreOriginOffset=1;
+        }
         awardCoin(g,true);
         return;
     }
@@ -736,7 +742,7 @@ function movePlayerY(g, p, dt, fallingOrStationary = false) {
 
     // Castle maze jumps can reach a ceiling on the exact gravity apex.
     // ROM collision uses the updated speed, not the preceding displacement.
-    local world44VerticalDirection=isWorld14(g) || isWorld44(g) || isWorld54(g) || isWorld64(g) || isWorld74(g) || isWorld84(g) || isWorld52Water(g) || isWorld72(g);
+    local world44VerticalDirection=isWorld12Strict(g) || isWorld14(g) || isWorld44(g) || isWorld54(g) || isWorld64(g) || isWorld74(g) || isWorld84(g) || isWorld52Water(g) || isWorld72(g);
     if (world44VerticalDirection ? fallingOrStationary :
         (p.vy > 0.0 || (p.vy == 0.0 && fallingOrStationary))) {
         local ty = floor((nextY + p.height) / TILE_SIZE).tointeger();
@@ -1896,8 +1902,8 @@ function moveEnemyBody(g, e, dt) {
     local tx = floor(probeX / TILE_SIZE).tointeger();
     local top = floor((e.y + 1.0) / TILE_SIZE).tointeger();
     local bottom = floor((e.y + e.height - 1.0) / TILE_SIZE).tointeger();
-    if(usesGroundObjectRuntime(g) && greenJump) {
-        // EnemyJump checks one side probe at Y+$14, not the feet/ground row.
+    if(usesGroundObjectRuntime(g) && (greenJump || (isWorld12Strict(g) && e.kind=="koopa"))) {
+        // EnemyBGColl checks one side probe at Y+$14 (row 12 for ground Koopas).
         top=floor((e.y+20)/TILE_SIZE).tointeger();bottom=top;
         if(e.y<32) bottom=top-1;
     }
@@ -2727,7 +2733,7 @@ function updateCamera(g) {
     local scrollAmount = 0;
     local pipeDownFinalScroll = isWorld21(g) && g.state == "areaReload" && g.areaReloadFrames == 0 && g.areaReloadTarget == "underground";
     if ((g.state == "playing" || g.state == "pipeDown" || pipeDownFinalScroll ||
-         (isWorld42(g) && g.state=="world12Pipe" && g.world42Transition.phase=="down") ||
+         (isWorld42(g) && g.state=="world12Pipe" && (g.world42Transition.phase=="down" || (g.world42Transition.phase=="side" && g.stage=="underground"))) ||
          g.flagContactScrollPending ||
          (g.state == "endLevel" && !g.endLevelScrollLocked)) &&
         (!p.dead || p.deadTimer == 0.0) &&
@@ -3091,7 +3097,7 @@ function updateCourseClear(g, dt) {
                 y = yPositions[index].tofloat(),
                 // The integrated clear dispatcher has already consumed the first
                 // explosion pass (ROM counter 8 -> 7) when this is queued.
-                frames = (isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld81(g) || isWorld82(g) || isWorld83(g))?23:24
+                frames = (isWorld12Strict(g) || isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld81(g) || isWorld82(g) || isWorld83(g))?23:24
             });
             g.fireworkSpawnFrames = 32;
             // The star flag sees the exhausted counter on the next pass.
@@ -3226,7 +3232,7 @@ function updateFireworks(g, dt) {
         if (g.fireworks[i].frames <= 0) {
             g.fireworks.remove(i);
             g.score += 500;
-            if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld53(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld73(g) || isWorld82(g) || isWorld83(g)) g.queuedScore=g.score;
+            if(isWorld12Strict(g) || isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld53(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld73(g) || isWorld82(g) || isWorld83(g)) g.queuedScore=g.score;
             emitSound(g, "blast");
         }
     }
@@ -3410,7 +3416,7 @@ function updateNextStageLoad(g) {
         g.player.previousY = 16.0;
         g.player.preparedRelX = 0.0;
         g.player.preparedRelY = 0.0;
-        if(isWorld14(g) || isWorld44(g) || isWorld54(g) || isWorld62(g) || isWorld64(g) || (g.world==7 && g.level==3) || isWorld74(g) || isWorld84(g) || ("loadingWorldTransition" in g && g.loadingWorldTransition)) {
+        if((g.world==1 && g.level==3) || isWorld14(g) || isWorld44(g) || isWorld54(g) || isWorld62(g) || isWorld64(g) || (g.world==7 && g.level==3) || isWorld74(g) || isWorld84(g) || ("loadingWorldTransition" in g && g.loadingWorldTransition)) {
             // Area loading clears motion RAM, not the retained player ability.
             g.player.big=g.loadingPlayerBig;g.player.fire=g.loadingPlayerFire;
             g.player.height=g.player.big?32.0:16.0;
@@ -3457,7 +3463,7 @@ function updateNextStageLoad(g) {
         g.player.big = g.loadingPlayerBig;
         g.player.fire = g.loadingPlayerFire;
         startLevel(g, g.world, stage);
-        if(isWorld14(g) || isWorld44(g) || isWorld54(g) || isWorld62(g) || isWorld64(g) || (g.world==7 && g.level==3) || isWorld74(g) || isWorld84(g) || ("loadingWorldTransition" in g && g.loadingWorldTransition)) {
+        if((g.world==1 && g.level==3) || isWorld14(g) || isWorld44(g) || isWorld54(g) || isWorld62(g) || isWorld64(g) || (g.world==7 && g.level==3) || isWorld74(g) || isWorld84(g) || ("loadingWorldTransition" in g && g.loadingWorldTransition)) {
             // InitializeGame retains the entrance acceleration until the
             // first directional input after the normal 4-3 -> 4-4 load.
             g.player.movingDir=0;
@@ -3472,7 +3478,7 @@ function updateNextStageLoad(g) {
         if(isWorld63(g)) g.world63ColorRotated <- false;
         g.state = "nextStageLoad";
         g.stageLoadFrames = 165;
-        if("loadingRenderWorld" in g && g.loadingRenderWorld==4 && g.loadingRenderLevel==2 ||
+        if("loadingRenderWorld" in g && (g.loadingRenderWorld==4 || g.loadingRenderWorld==1) && g.loadingRenderLevel==2 ||
            isWorld43(g) && "loadingRenderLevel" in g && g.loadingRenderLevel==2) g.player.playerAnimTimerSet=0;
         if(isWorld42(g)) {finishWorld42NextStageLoad(g,frameCounter);return;}
         if(isWorld22(g)) {finishWorld72NextStageLoad(g,frameCounter);return;}
@@ -3560,7 +3566,7 @@ function simulateFixed(g, dt) {
     if(isWorld53(g) && !(g.state=="nextStageLoad" && g.stageLoadFrames==1 && "world52Random" in g)) advanceWorld53Random(g);
     if(isWorld63(g)) advanceWorld63Random(g);
     if(isWorld22(g) && g.state=="nextStageLoad" && g.stageLoadFrames!=1 && "nesRandom" in g) world22AdvanceRandom(g.nesRandom);
-    if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld73(g) || isWorld82(g) || isWorld83(g)) {
+    if(isWorld12Strict(g) || isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld63(g) || isWorld71(g) || isWorld73(g) || isWorld82(g) || isWorld83(g)) {
         g.displayFireworks <- [];foreach(burst in g.fireworks) g.displayFireworks.append(clone burst);
     }
     g.simTime += dt;
@@ -3589,13 +3595,13 @@ function simulateFixed(g, dt) {
         // Preserve the established 1-1 parity endpoint; newer whole-route
         // movies include the next stage and therefore must cross this edge.
         if(!(g.level==1 && parityIsEnabled())) {
-            if (g.level == 3) beginNextStageLoad(g, dt);
+            if (g.level == 3 || isWorld12Strict(g)) beginNextStageLoad(g, dt);
             else startWorld1Stage(g,g.level+1);
         }
         return;
     }
     if(isWorld42(g) && updateWorld42Transition(g)) return;
-    if (g.level == 2 && !isWorld52(g) && !isWorld62(g) && updateWorld12Transition(g)) {
+    if (g.level == 2 && !isWorld12Strict(g) && !isWorld52(g) && !isWorld62(g) && updateWorld12Transition(g)) {
         if(isWorld22(g)) {
             if(g.player.playerAnimTimer>0) g.player.playerAnimTimer-=1;
             updatePlayerAnimationState(g,false);preparePlayerPresentation(g);
@@ -3761,7 +3767,7 @@ function simulateFixed(g, dt) {
             updateFireballs(g, dt);
             updateGoombas(g, dt);
             updateLevelCoins(g);
-            if ((g.world==1 || (isWorld22(g) && g.area=="main")) && g.level == 2) updateWorld12Actors(g);
+            if ((g.world==1 || (isWorld22(g) && g.area=="main")) && g.level == 2 && !isWorld12Strict(g)) updateWorld12Actors(g);
             if (isWorld43(g)) {updateWorld43Actors(g);updatePowerUps(g,dt);}
             else if (isWorld33(g)) updateWorld33Actors(g);
             else if (isWorld23(g)) updateWorld23Actors(g);

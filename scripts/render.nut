@@ -1014,12 +1014,12 @@ function drawFlag(g) {
 }
 
 function drawFireworks(g) {
-    foreach (burst in ((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld81(g) || isWorld82(g) || isWorld83(g)) && "displayFireworks" in g?g.displayFireworks:g.fireworks)) {
+    foreach (burst in ((isWorld12Strict(g) || isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld81(g) || isWorld82(g) || isWorld83(g)) && "displayFireworks" in g?g.displayFireworks:g.fireworks)) {
         local frame = floor((24 - burst.frames) / 8).tointeger();
         if (frame < 0) frame = 0;
         if (frame > 2) frame = 2;
         worldTexture(g, assets.items.fireballExplosions[frame],
-                     burst.x-((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld81(g) || isWorld82(g) || isWorld83(g))?4:0), burst.y-((isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld81(g) || isWorld82(g) || isWorld83(g))?3:0), 16.0, 16.0);
+                     burst.x-((isWorld12Strict(g) || isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld81(g) || isWorld82(g) || isWorld83(g))?4:0), burst.y-((isWorld12Strict(g) || isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld71(g) || isWorld73(g) || isWorld81(g) || isWorld82(g) || isWorld83(g))?3:0), 16.0, 16.0);
     }
 }
 
@@ -1318,7 +1318,7 @@ function drawHud(g) {
     screenTexture(assets.hudFont[0x29], 96.0, 24.0, 8.0, 8.0);
     drawHudNumber(g.displayCoins, 2, 104.0, 24.0);
     drawHudGlyphs([0x20, 0x18, 0x1B, 0x15, 0x0D], 144.0, 16.0); // WORLD
-    drawHudGlyphs([isWorld42(g)?4:g.world, 0x28, isWorld42(g)?2:g.level], 152.0, 24.0);
+    drawHudGlyphs([isWorld42(g)?world42SourceWorld(g):g.world, 0x28, isWorld42(g)?2:g.level], 152.0, 24.0);
     drawHudGlyphs([0x1D, 0x12, 0x16, 0x0E], 200.0, 16.0); // TIME
     if (!(parityIsEnabled() && g.parity.originPending) &&
         g.state != "nextStageLoad" && g.stageLoadFrames != 166 &&
@@ -1352,7 +1352,7 @@ function drawIntermediateLives(g) {
     screenTexture(assets.hudFont[0x29], 96.0, 24.0, 8.0, 8.0);
     drawHudNumber(g.coins, 2, 104.0, 24.0);
     drawHudGlyphs([0x20, 0x18, 0x1B, 0x15, 0x0D], 144.0, 16.0);
-    drawHudGlyphs([isWorld42(g)?4:g.world, 0x28, isWorld42(g)?2:g.level], 152.0, 24.0);
+    drawHudGlyphs([isWorld42(g)?world42SourceWorld(g):g.world, 0x28, isWorld42(g)?2:g.level], 152.0, 24.0);
     drawHudGlyphs([0x1D, 0x12, 0x16, 0x0E], 200.0, 16.0);
 
     drawHudGlyphs([0x20, 0x18, 0x1B, 0x15, 0x0D, 0x24,
@@ -1553,7 +1553,7 @@ function renderGameScene(g) {
             return;
         }
 
-        if((isWorld23(g) || isWorld53(g) || isWorld73(g) || isWorld83(g)) && "loadingRenderLevel" in g && g.loadingRenderLevel==2 && g.stageLoadFrames>=162) {
+        if(((g.world==1 && g.level==3) || isWorld23(g) || isWorld53(g) || isWorld73(g) || isWorld83(g)) && "loadingRenderLevel" in g && g.loadingRenderLevel==2 && g.stageLoadFrames>=162) {
             screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;
         }
         if (g.stageLoadFrames <= 3) {
@@ -1580,7 +1580,7 @@ function renderGameScene(g) {
     renderOffsetY=0.0;
     drawPowerUps(g, true);
     drawFireballs(g);
-    if ((g.world==1 || isWorld22(g)) && g.level == 2) drawWorld12Actors(g, true);
+    if ((g.world==1 || isWorld22(g)) && g.level == 2 && !isWorld12Strict(g)) drawWorld12Actors(g, true);
     if(isWorld63(g)) drawWorld63Actors(g,true);
     else if(isWorld53(g)) drawWorld53Actors(g,true);
     else if(isWorld43(g)) drawWorld43Actors(g,true);
@@ -1666,7 +1666,7 @@ function renderGameScene(g) {
     if (world71BlockOffset >= 0) { if (isWorld83(g)) drawWorld83MovingBlock(g); else if (isWorld82(g)) drawWorld82MovingBlock(g); else if (isWorld81(g)) drawWorld81MovingBlock(g); else drawWorld71MovingBlock(g); }
     drawEffects(g);
     if(isWorld31(g) || isWorld52(g) || isWorld71(g) || isWorld83(g)) drawHammerBroProjectiles(g);
-    if (g.world==1 && g.level == 2) drawWorld12Actors(g, false);
+    if (g.world==1 && g.level == 2 && !isWorld12Strict(g)) drawWorld12Actors(g, false);
     if(isWorld63(g)) drawWorld63Actors(g,false);
     else if(isWorld53(g)) drawWorld53Actors(g,false);
     else if(isWorld43(g)) drawWorld43Actors(g,false);

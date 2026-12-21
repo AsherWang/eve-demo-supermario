@@ -17,18 +17,21 @@ function beginWorld42Pipe(g,target,mode) {
 }
 
 function tryWorld42Pipe(g) {
-    local p=g.player;
+    local p=g.player,sw=world42SourceWorld(g);
     if(g.input.down && p.grounded) foreach(pipe in g.enterablePipes) {
         if(floor((p.x+3)/16)!=pipe.x || floor((p.x+12)/16)!=pipe.x+1 ||
             abs(p.y+p.height-pipe.row*16)>=1) continue;
-        if(g.stage=="underground" && pipe.x==84) {beginWorld42Pipe(g,"bonus","down");return true;}
+        if(g.stage=="underground" && pipe.x==(sw==1?103:84)) {beginWorld42Pipe(g,"bonus","down");return true;}
         local destination=0;
-        if(g.stage=="underground" && pipe.x==214 && g.world42.warpActive) destination=5;
-        if(g.stage=="vineWarp" && g.world42.warpActive)
+        if(sw==1 && g.stage=="underground" && g.world42.warpActive)
+            destination=pipe.x==178?4:(pipe.x==182?3:(pipe.x==186?2:0));
+        if(sw==4 && g.stage=="underground" && pipe.x==214 && g.world42.warpActive) destination=5;
+        if(sw==4 && g.stage=="vineWarp" && g.world42.warpActive)
             destination=pipe.x==50?8:(pipe.x==54?7:(pipe.x==58?6:0));
         if(destination) {
             g.warpWorld=destination;beginWorld42Pipe(g,"warp","down");
-            g.world42WarpPending <- true;g.world=destination;g.level=1;
+            if(sw==1) g.world12WarpPending <- true; else g.world42WarpPending <- true;
+            g.world=destination;g.level=1;
             parityRecordEvent(g,"music","silence");return true;
         }
     }
@@ -77,7 +80,7 @@ function updateWorld42Transition(g) {
         g.displayColorPhase=g.pendingColorPhase;g.colorPhasePending=false;
     }
     g.vramBufferAddrCtrl=0;
-    if(g.input.resetQueued) {startWorld42(g);return true;}
+    if(g.input.resetQueued) {if(world42SourceWorld(g)==1) startWorld12Strict(g); else startWorld42(g);return true;}
     local initialize=t.phase=="initialize";
     if(!initialize) {
         g.intervalTimerControl-=1;if(g.intervalTimerControl<0) g.intervalTimerControl=20;
@@ -118,15 +121,15 @@ function updateWorld42Transition(g) {
             // other normal world transitions, retaining the old timer until setup.
             g.loadingWorldTransition <- true;g.loadingWaited <- true;
             g.world42WarpLoading <- {interval=g.intervalTimerControl,screenTimer=0,sourceUnderground=t.sourceUnderground};
-            g.loadingRenderWorld <- 4;g.loadingRenderLevel <- 2;
+            g.loadingRenderWorld <- world42SourceWorld(g);g.loadingRenderLevel <- 2;
             g.loadingPlayerBig <- p.big;g.loadingPlayerFire <- p.fire;
             g.loadingRemainingTime <- g.time;
-            g.world42WarpPending=false;g.state="nextStageLoad";g.stageLoadFrames=1;
+            g.world42WarpPending <- false;g.world12WarpPending <- false;g.state="nextStageLoad";g.stageLoadFrames=1;
             updateNextStageLoad(g);return true;
         }
         local remaining=g.time;
         buildWorld42Area(g,t.target=="return"?"underground":t.target);
-        if(t.target=="return") {g.cameraX=8*256.0;g.displayCameraX=g.cameraX;world42PrimeLoadedActors(g);}
+        if(t.target=="return") {g.cameraX=(world42SourceWorld(g)==1?7:8)*256.0;g.displayCameraX=g.cameraX;world42PrimeLoadedActors(g);}
         g.soundEvents.clear();parityRecordEvent(g,"music","silence");
         p=g.player;g.time=remaining;g.displayTime=remaining;g.gameTimerControl=0;
         p.x=0;p.y=p.big?0:16;p.facing=0;p.grounded=true;p.movingDir=0;
@@ -160,6 +163,7 @@ function updateWorld42Transition(g) {
         resetPlayerForArea(g,g.cameraX+(rising?56:(t.target=="vineWarp"?64:(t.target=="bonus"?24:40))),rising?240:32);
         t.playerYHigh=1;p=g.player;p.grounded=true;p.movingDir=0;p.preparedVisible <- false;p.playerAnimTimerSet=0;
         p.fallForce=40;t.engineTask=7;t.phase=rising?"rise":"drop";g.state="world42Entrance";
+        if(isWorld12Strict(g)) updateGoombas(g,FIXED_DT);
         if(t.target=="vineWarp") {
             g.world42.vines=[{x=64.0,y=240.0,height=0.0,maximum=96}];
             p.x=56;p.y=p.big?240:256;p.vineClimbing <- true;
@@ -222,7 +226,13 @@ function updateWorld42Climbing(g,sharedClimbing) {
 function world42UpdateWarpActivation(g) {
     g.world42.warpDisplay=g.world42.warpActive;
     foreach(plant in g.plants)
-        if("warpRetiredFrames" in plant && plant.warpRetiredFrames>0) plant.warpRetiredFrames-=1;
+        if("warpRetiredFrames" in plant && plant.warpRetiredFrames>0) {
+            plant.warpRetiredFrames-=1;
+            if(plant.warpRetiredFrames==1) {
+                plant.displayY <- "previousY" in plant?plant.previousY:plant.y;
+                if("preparedGfxFrame" in plant) plant.displayGfxFrame <- plant.preparedGfxFrame;
+            }
+        }
 }
 
 function world42ParseAreaColumn(g,task) {
@@ -230,8 +240,10 @@ function world42ParseAreaColumn(g,task) {
     if(task==7) g.world42.warpParserColumn <- floor(g.cameraX/32).tointeger()*2+22;
     if(!("warpParserColumn" in g.world42)) return;
     local column=g.world42.warpParserColumn+(task==3?1:0);
-    local target=g.stage=="underground"?230:(g.stage=="vineWarp"?70:-1);
-    if(g.stage=="underground" && column==196) g.world42.scrollLocked=!g.world42.scrollLocked;
+    local sw=world42SourceWorld(g);
+    local lockCol=sw==1?178:196;
+    local target=sw==1?(g.stage=="underground"?198:-1):(g.stage=="underground"?230:(g.stage=="vineWarp"?70:-1));
+    if(g.stage=="underground" && column==lockCol) g.world42.scrollLocked=!g.world42.scrollLocked;
     if(column==target) {
         g.world42.scrollLocked=!g.world42.scrollLocked;
         g.world42.warpActive=true;
@@ -333,7 +345,7 @@ function updateWorld42WarpLoading(g) {
 
 function drawWorld42WarpLoad(g) {
     if(g.state!="nextStageLoad" || !("loadingRenderWorld" in g) ||
-       g.loadingRenderWorld!=4 || g.loadingRenderLevel!=2 ||
+       (g.loadingRenderWorld!=4 && g.loadingRenderWorld!=1) || g.loadingRenderLevel!=2 ||
        !("loadingWorldTransition" in g) || !g.loadingWorldTransition ||
        g.stageLoadFrames>=165) return false;
     local frame=g.stageLoadFrames;
@@ -343,7 +355,7 @@ function drawWorld42WarpLoad(g) {
     }
     else if(frame>=162) {
         if(isWarpDestinationEntry(g)) drawWarpDestinationBackground(g);
-        else if(isWorld61(g)) screenRect(0,0,256,240,0,0,0);
+        else if(isWorld61(g) || isWorld31(g)) screenRect(0,0,256,240,0,0,0);
         else screenRect(0,0,256,240,146.0/255,144.0/255,1.0);
     } else if(frame>=8 && frame<149 && !("world42WarpLoading" in g && g.world42WarpLoading.firstLifeScreen)) drawIntermediateLives(g);
     else screenRect(0,0,256,240,0,0,0);

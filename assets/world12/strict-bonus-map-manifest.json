@@ -1,0 +1,13 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "script_sha256": "f8372d2da5e2a44539b4b8d449feb0b8711c964932728ed2c978e860c633a603",
+  "generator_sha256": "461962b297d7774d5ff21690d51ef20413de9fea0c42c22108be1f5a99ce0c37",
+  "area": "bonus",
+  "fixture": true,
+  "area_pointer": 194,
+  "area_data_address": "0xad7b",
+  "first_page": 2,
+  "width": 32,
+  "output_sha256": "f96168c8b06cdbb1ec1cd78c50ec99dc2fbe0ea1df1ee10a246b020f27248a2a",
+  "columns_sha256": "986c4020e77d8329f804a9833c1140c2d631cd0b8a3cea668b0caa0dbeb687ef"
+}

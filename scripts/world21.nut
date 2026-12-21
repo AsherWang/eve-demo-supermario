@@ -40,7 +40,7 @@ function world21LevelDescriptor() {
         bonusPipeColumn=103,bonusPipeRow=9,bonusReturnPage=7,skyReturnPage=10,skyScrollColumns=62};
 }
 
-function isWorld21(g) {return g.world==2 && g.level==1;}
+function isWorld21(g) {return g.world==2 && g.level==1 && !isWorld42(g);}
 
 // A runtime capability, independent of world identity and area destinations.
 function groundObjectStateKey(g) {return isWorld42(g)?"world42":"world"+g.world+g.level;}

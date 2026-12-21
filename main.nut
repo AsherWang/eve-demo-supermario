@@ -103,8 +103,12 @@ eve_init = function() {
     if ("startLevel" in config && config.startLevel == 3) startWorld1Stage(game,3);
     if ("startLevel" in config && config.startLevel == 4) startWorld1Stage(game,4);
     if("startWorld" in config && config.startWorld>=2) startLevel(game,config.startWorld,config.startLevel);
-    if (parityIsEnabled() && (!("PARITY_START_WORLD" in getroottable()) || PARITY_START_WORLD==1) && "PARITY_START_LEVEL" in getroottable() && PARITY_START_LEVEL == 2)
-        initializeWorld12Parity(game);
+    if (parityIsEnabled() && (!("PARITY_START_WORLD" in getroottable()) || PARITY_START_WORLD==1) && "PARITY_START_LEVEL" in getroottable() && PARITY_START_LEVEL == 2) {
+        if ("PARITY_NORMAL_ENTRANCE" in getroottable() && PARITY_NORMAL_ENTRANCE)
+            initializeWorld12StrictParity(game);
+        else
+            initializeWorld12Parity(game);
+    }
     if (parityIsEnabled() && (!("PARITY_START_WORLD" in getroottable()) || PARITY_START_WORLD==1) && "PARITY_START_LEVEL" in getroottable() && PARITY_START_LEVEL == 3) {
         startWorld1Stage(game,3);
         initializeWorld13Parity(game);

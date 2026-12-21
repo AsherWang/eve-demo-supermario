@@ -1,0 +1,29 @@
+// Generated from verified ROM underground sprite palette 2.
+WORLD12_OAM_CELLS <- [
+  [
+    "assets/world12/red-shell-0.png",
+    2,
+    3,
+    [
+      "assets/oam-cells/world12/red-shell-0/0-0.png",
+      "assets/oam-cells/world12/red-shell-0/0-1.png",
+      "assets/oam-cells/world12/red-shell-0/1-0.png",
+      "assets/oam-cells/world12/red-shell-0/1-1.png",
+      "assets/oam-cells/world12/red-shell-0/2-0.png",
+      "assets/oam-cells/world12/red-shell-0/2-1.png"
+    ]
+  ],
+  [
+    "assets/world12/red-shell-1.png",
+    2,
+    3,
+    [
+      "assets/oam-cells/world12/red-shell-1/0-0.png",
+      "assets/oam-cells/world12/red-shell-1/0-1.png",
+      "assets/oam-cells/world12/red-shell-1/1-0.png",
+      "assets/oam-cells/world12/red-shell-1/1-1.png",
+      "assets/oam-cells/world12/red-shell-1/2-0.png",
+      "assets/oam-cells/world12/red-shell-1/2-1.png"
+    ]
+  ]
+];
