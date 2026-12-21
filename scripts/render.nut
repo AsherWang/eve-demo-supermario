@@ -622,7 +622,7 @@ function drawTiles(g) {
                 continue;
             }
             if(g.level>=3) {
-                if(((isWorld43(g) || isWorld53(g) || isWorld63(g) || isWorld73(g)) && g.bump.frame>1 || isWorld84(g) && g.bump.frame>1 && g.bump.frame<("hideUntilFrame" in g.bump ? g.bump.hideUntilFrame : 16) || (isWorld64(g) || isWorld74(g)) && g.bump.frame>1 && g.bump.frame<16) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty) {
+                if(((isWorld43(g) || isWorld53(g) || isWorld63(g) || isWorld73(g)) && g.bump.frame>1 || isWorld84(g) && g.bump.frame>1 && g.bump.frame<("hideUntilFrame" in g.bump ? g.bump.hideUntilFrame : 16) || isWorld14(g) && g.bump.frame>1 && (g.bump.frame<16 || ("restorePending" in g.bump && g.bump.restorePending)) || (isWorld64(g) || isWorld74(g)) && g.bump.frame>1 && g.bump.frame<16) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty) {
                     if(isWorld73(g) && "backgroundErasePending" in g.bump && g.bump.backgroundErasePending)
                         worldTexture(g,assets.world73.questions[g.displayColorPhase%6],tx*TILE_SIZE,ty*TILE_SIZE,TILE_SIZE,TILE_SIZE);
                     continue; // Moving block OAM is composed after HUD background.
@@ -631,7 +631,7 @@ function drawTiles(g) {
                     (isWorld24(g)?world24TileTexture(g,tx,ty,tile):
                     (g.level==3?world13TileTexture(g,tx,ty,tile):world14TileTexture(g,tx,ty,tile)));
                 local offsetY=0.0;
-                if((isWorld24(g) || isWorld34(g) || isWorld44(g) || isWorld54(g) || isWorld64(g) || isWorld74(g) || isWorld84(g) || isWorld43(g)) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1) {
+                if((isWorld14(g) || isWorld24(g) || isWorld34(g) || isWorld44(g) || isWorld54(g) || isWorld64(g) || isWorld74(g) || isWorld84(g) || isWorld43(g)) && g.bump.active && g.bump.tx==tx && g.bump.ty==ty && g.bump.frame>1) {
                     local offsets=[-1,-3,-5,-6,-6,-7,-7,-7,-6,-5,-4,-3,-1,1,0];
                     local index=g.bump.frame-2;if(index>=offsets.len()) index=offsets.len()-1;
                     offsetY=offsets[index].tofloat();
@@ -736,14 +736,14 @@ function marioTextureFromSet(g, set) {
 
 function marioTexture(g) {
     local p = g.player;
-    if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g) || isWorld83(g) || isWorld84(g)) && !p.dead && !p.fire &&
+    if((isWorld14(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g) || isWorld83(g) || isWorld84(g)) && !p.dead && !p.fire &&
        p.displayAnimationFrame<=-30 && p.displayAnimationFrame>=-32)
         return assets.world43.growth[-30-p.displayAnimationFrame][p.displayFacing>0?0:1];
     if(isWaterArea(g) && !p.dead && p.displayAnimationFrame<=-10)
         return ((((isWorld52Water(g) || isWorld84Water(g))?(g.nesFrameCounter+254):(g.nesFrameCounter+255))&4)==0?assets.world22.swimKick:assets.world22.swim)[p.big?"big":"small"][p.displayAnimationFrame<=-10?(-10-p.displayAnimationFrame)%3:0][p.displayFacing>0?0:1];
     if (usesGroundObjectRuntime(g)?p.displayAnimationFrame==-7:p.dead)
         return p.facing > 0 ? assets.mario.deadRight : assets.mario.deadLeft;
-    local visualBig=(isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g) || isWorld83(g) || isWorld84(g)) && "world43DisplaySize" in p?p.world43DisplaySize==0:p.big;
+    local visualBig=(isWorld14(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g) || isWorld83(g) || isWorld84(g)) && "world43DisplaySize" in p?p.world43DisplaySize==0:p.big;
     local palettePhase = playerPalettePhase(g);
     if (palettePhase > 0) {
         local set = visualBig ? assets.marioPalettes[palettePhase].big :
@@ -772,7 +772,7 @@ function drawPlayer(g) {
     local spriteWorldY = p.previousY;
     local drawY = p.big && !p.crouching ? spriteWorldY : spriteWorldY - 16.0;
     local texture = marioTexture(g);
-    if (p.transformFrames > 0 && p.transformKind != "fire" && !isWorld43(g) && !isWorld53(g) && !isWorld61(g) && !isWorld63(g) && !isWorld64(g) && !isWorld71(g) && !isWorld73(g) && !isWorld74(g) && !isWorld82(g) && !isWorld83(g) && !isWorld84(g)) {
+    if (p.transformFrames > 0 && p.transformKind != "fire" && !isWorld14(g) && !isWorld43(g) && !isWorld53(g) && !isWorld61(g) && !isWorld63(g) && !isWorld64(g) && !isWorld71(g) && !isWorld73(g) && !isWorld74(g) && !isWorld82(g) && !isWorld83(g) && !isWorld84(g)) {
         local frame = floor(p.transformFrames / 4).tointeger() % 2;
         if (p.transformKind == "grow" && frame == 0) {
             texture = p.facing > 0 ? assets.mario.standRight : assets.mario.standLeft;
@@ -807,8 +807,8 @@ function drawPowerUps(g, behindTiles, afterHud=false) {
         if (item.kind == "oneup") texture = assets.items.oneUp;
         if (item.kind == "star") texture = usesGroundObjectRuntime(g)?
             assets.world21.starPalettes[item.displayPalette]:assets.items.star;
-        if(usesGroundObjectRuntime(g) || isWorld64(g) || isWorld74(g) || isWorld84(g)) {
-            oamBase=isWorld84(g)?world84OamOffset(g,5):isWorld74(g)?world74OamOffset(g,5):isWorld64(g)?world64OamOffset(g,5):world21OamOffset(g,5);
+        if(usesGroundObjectRuntime(g) || isWorld14(g) || isWorld64(g) || isWorld74(g) || isWorld84(g)) {
+            oamBase=isWorld84(g)?world84OamOffset(g,5):isWorld74(g)?world74OamOffset(g,5):isWorld64(g)?world64OamOffset(g,5):isWorld14(g)?world14OamOffset(g,5):world21OamOffset(g,5);
             local drawX=floor(item.displayX-visualCameraX(g));
             local drawY=floor(item.displayRomY+POWERUP_DRAW_Y_OFFSET);
             if(isWorld83(g) && item.kind=="mushroom" && "hammerBros" in g && g.hammerBros.integrated) {
@@ -1086,11 +1086,11 @@ function coinEffectDrawY(effect) {
 }
 
 function drawCoinEffect(g, effect) {
-    if (effect.active || ((usesGroundObjectRuntime(g) || isWorld84(g)) && effect.displayActive)) {
+    if (effect.active || ((usesGroundObjectRuntime(g) || isWorld14(g) || isWorld84(g)) && effect.displayActive)) {
         if (effect.displayPhase == "coin") {
             // The misc object is initialized in RAM before its two OAM sprites
             // reach the visible DMA page.
-            if (effect.frame <= ((usesGroundObjectRuntime(g) || isWorld84(g))?1:2)) return;
+            if (effect.frame <= ((usesGroundObjectRuntime(g) || isWorld14(g) || isWorld84(g))?1:2)) return;
             // JCoinGfxHandler selects $60-$63 directly from
             // (FrameCounter >> 1) & 3.  The visible DMA page is three counter
             // values behind the render-side counter at this capture point.
@@ -1216,16 +1216,16 @@ function drawEffects(g) {
         local texture = score.control == 1 ? assets.items.score100 :
                         (score.control == 2 ? assets.items.score200 :
                          (score.control == 3 ? assets.items.flagScores[3] :
-                          ((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld73(g) || isWorld74(g) || isWorld84(g)) && score.control==6?assets.world43.score1000:
+                          ((isWorld14(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld73(g) || isWorld74(g) || isWorld84(g)) && score.control==6?assets.world43.score1000:
                            (isWorld52(g) && score.control==6?assets.world52.score1000:
                             ((isWorld71(g) || isWorld82(g) || isWorld83(g)) && score.control==6?(isWorld83(g)?assets.world83.score1000:isWorld82(g)?assets.world82.score1000:assets.world71.score1000):null)))));
         if (texture != null) {
             // The first enemy OAM row is replaced, not an additional pair.
             local y=floatingScoreDrawY(g,score);
-            if(usesGroundObjectRuntime(g) || isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld63(g) || isWorld64(g) || isWorld73(g) || isWorld74(g) || isWorld84(g)) {
+            if(usesGroundObjectRuntime(g) || isWorld14(g) || isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld63(g) || isWorld64(g) || isWorld73(g) || isWorld74(g) || isWorld84(g)) {
                 local slot=score.owner.slot>=0?score.owner.slot:score.owner.erasedSlot;
                 if(slot>=0) {
-                    local offset=isWorld84(g)?world84OamOffset(g,slot):isWorld74(g)?world74OamOffset(g,slot):isWorld73(g)?world73OamOffset(g,slot):isWorld64(g)?world64OamOffset(g,slot):(isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld63(g))?world33OamOffset(g,slot):
+                    local offset=isWorld84(g)?world84OamOffset(g,slot):isWorld74(g)?world74OamOffset(g,slot):isWorld73(g)?world73OamOffset(g,slot):isWorld64(g)?world64OamOffset(g,slot):isWorld14(g)?world14OamOffset(g,slot):(isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld63(g))?world33OamOffset(g,slot):
                         (isWorld82(g)?world21ShuffledOamOffset(g,0xd8):((isWorld52(g) || isWorld71(g) || isWorld83(g))?world21ShuffledOamOffset(g,0xd8+slot*8):world21OamOffset(g,slot)));
                     if(oamCollecting) {
                         if((isWorld52(g) || isWorld71(g) || isWorld82(g) || isWorld83(g)) && texture in oamTextureCells) {
@@ -1294,6 +1294,7 @@ function drawHud(g) {
         else if(isWorld44(g)) screenTexture(world44Assets.spriteZero,88,25,8,8);
         else if(isWorld34(g)) screenTexture(world34Assets.spriteZero,88,25,8,8);
         else if(isWorld24(g)) screenTexture(world24Assets.spriteZero,88,25,8,8);
+        else if(isWorld14(g)) screenTexture(world14Assets.spriteZero,88,25,8,8);
         return;
     }
     drawHudGlyphs([0x16, 0x0A, 0x1B, 0x12, 0x18], 24.0, 16.0); // MARIO
@@ -1400,7 +1401,7 @@ function areaTransitionOverlay(g) {
 }
 
 function renderGame(g) {
-    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld73(g) || isWorld33(g) || isWorld43(g) || isWorld63(g)) && g.area=="main" && (g.state=="playing" || g.state=="areaExitEntrance") || isWaterArea(g) || isWorld42(g) && g.state=="playing" || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld54(g) && (g.state=="playing" || g.state=="world54Axe" || g.state=="world54VictoryWalk") || isWorld64(g) && (g.state=="playing" || g.state=="world64Axe" || g.state=="world64VictoryWalk") || isWorld74(g) && (g.state=="playing" || g.state=="world74Axe" || g.state=="world74VictoryWalk") || isWorld84(g) && (g.state=="playing" || g.state=="pipeDown" || g.state=="areaExitEntrance" || g.state=="world84Axe" || g.state=="world84VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk"))) {
+    if(!oamCollecting && ((usesGroundObjectRuntime(g) || isWorld23(g) || isWorld73(g) || isWorld33(g) || isWorld43(g) || isWorld63(g)) && g.area=="main" && (g.state=="playing" || g.state=="areaExitEntrance") || isWaterArea(g) || isWorld42(g) && g.state=="playing" || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld54(g) && (g.state=="playing" || g.state=="world54Axe" || g.state=="world54VictoryWalk") || isWorld64(g) && (g.state=="playing" || g.state=="world64Axe" || g.state=="world64VictoryWalk") || isWorld74(g) && (g.state=="playing" || g.state=="world74Axe" || g.state=="world74VictoryWalk") || isWorld84(g) && (g.state=="playing" || g.state=="pipeDown" || g.state=="areaExitEntrance" || g.state=="world84Axe" || g.state=="world84VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk") || isWorld14(g) && (g.state=="playing" || g.state=="world14Axe" || g.state=="world14VictoryWalk"))) {
         try {
             oamEntries={};oamEntries[0] <- {y=25}; // fixed HUD sprite zero
             oamCollecting=true;
@@ -1453,7 +1454,7 @@ function renderGameScene(g) {
     if(g.state=="nextStageLoad" && "loadingWorldTransition" in g && g.loadingWorldTransition && g.stageLoadFrames<=2) {
         local scene=g.loadingScene;
         if(g.stageLoadFrames>=1) {
-            if(isWorld84(scene)) scene.world84.hideRetainer <- true;else if(isWorld74(scene)) scene.world74.hideRetainer <- true;else if(isWorld64(scene)) scene.world64.hideRetainer <- true;else if(isWorld54(scene)) scene.world54.hideRetainer <- true;else if(isWorld44(scene)) scene.world44.hideRetainer <- true;else if(isWorld34(scene)) scene.world34.hideRetainer <- true;else scene.world24.hideRetainer <- true;
+            if(isWorld84(scene)) scene.world84.hideRetainer <- true;else if(isWorld74(scene)) scene.world74.hideRetainer <- true;else if(isWorld64(scene)) scene.world64.hideRetainer <- true;else if(isWorld54(scene)) scene.world54.hideRetainer <- true;else if(isWorld44(scene)) scene.world44.hideRetainer <- true;else if(isWorld34(scene)) scene.world34.hideRetainer <- true;else if(isWorld24(scene)) scene.world24.hideRetainer <- true;else scene.world14.hideRetainer <- true;
         }
         scene.loadingHideHud <- g.stageLoadFrames==2;
         renderGame(scene);return;
@@ -1471,7 +1472,7 @@ function renderGameScene(g) {
         g.level = "loadingRenderLevel" in g?g.loadingRenderLevel:3;
         local worldTransition="loadingWorldTransition" in g && g.loadingWorldTransition;
         if(worldTransition) g.world=g.loadingRenderWorld;
-        g.state = worldTransition?(isWorld84(g)?"world84EndWorld":isWorld74(g)?"world74EndWorld":isWorld64(g)?"world64EndWorld":isWorld54(g)?"world54EndWorld":isWorld44(g)?"world44EndWorld":isWorld34(g)?"world34EndWorld":"world24EndWorld"):"postClearDelay";
+        g.state = worldTransition?(isWorld84(g)?"world84EndWorld":isWorld74(g)?"world74EndWorld":isWorld64(g)?"world64EndWorld":isWorld54(g)?"world54EndWorld":isWorld44(g)?"world44EndWorld":isWorld34(g)?"world34EndWorld":isWorld24(g)?"world24EndWorld":"world14EndWorld"):"postClearDelay";
         g.cameraX = g.loadingRenderCameraX;
         g.displayCameraX = g.loadingRenderCameraX;
         g.player.dead = true;
@@ -1538,7 +1539,7 @@ function renderGameScene(g) {
         }
         // Castle-to-daylight loading first blanks with the old black palette;
         // the destination universal color transfers before entrance sprites.
-        if((isWorld41(g) || isWorld51(g) || isWorld61(g) || isWorld71(g) || isWorld81(g) || isWarpDestinationEntry(g)) && "loadingWorldTransition" in g && g.loadingWorldTransition) {
+        if((isWorld21(g) || isWorld41(g) || isWorld51(g) || isWorld61(g) || isWorld71(g) || isWorld81(g) || isWarpDestinationEntry(g)) && "loadingWorldTransition" in g && g.loadingWorldTransition) {
             if(g.stageLoadFrames>=162) {if(isWarpDestinationEntry(g)) drawWarpDestinationBackground(g);else if(isWorld61(g)) screenRect(0,0,256,240,0,0,0);else screenRect(0,0,256,240,146.0/255,144.0/255,1.0);}
             else if(g.stageLoadFrames<=7 || g.stageLoadFrames>=149) screenRect(0,0,256,240,0,0,0);
             else drawIntermediateLives(g);
@@ -1597,7 +1598,7 @@ function renderGameScene(g) {
             (pipeAreaTaskState(g).behindPipe || pipeAreaTaskState(g).phase=="rise"));
     if((usesGroundObjectRuntime(g) || hasPipeAreaTasks(g) || isWorld84(g)) && "displayBehindBackground" in g.player)
         playerBehindBackground=g.player.displayBehindBackground;
-    local playerHidden = (g.state == "areaReload" && (!isWorld84(g) || g.areaReloadFrames > 0)) || (usesGroundObjectRuntime(g) && g.state=="deathEntrance") || ("displayVisible" in g.player && !g.player.displayVisible) || (isWorld44(g) && g.world44.drawAllHidden) || (isWorld54(g) && g.world54.drawAllHidden) || (isWorld64(g) && g.world64.drawAllHidden) || (isWorld74(g) && g.world74.drawAllHidden) || (isWorld84(g) && g.world84.drawAllHidden) || (isWorld34(g) && g.world34.drawAllHidden) || (isWorld24(g) && g.world24.drawAllHidden);
+    local playerHidden = (g.state == "areaReload" && (!isWorld84(g) || g.areaReloadFrames > 0)) || (usesGroundObjectRuntime(g) && g.state=="deathEntrance") || ("displayVisible" in g.player && !g.player.displayVisible) || (isWorld44(g) && g.world44.drawAllHidden) || (isWorld54(g) && g.world54.drawAllHidden) || (isWorld64(g) && g.world64.drawAllHidden) || (isWorld74(g) && g.world74.drawAllHidden) || (isWorld84(g) && g.world84.drawAllHidden) || (isWorld34(g) && g.world34.drawAllHidden) || (isWorld24(g) && g.world24.drawAllHidden) || (isWorld14(g) && g.world14.drawAllHidden);
     if (playerBehindBackground && !playerHidden) drawPlayer(g);
     foreach(e in g.goombas) if(isCannonBullet(e)) drawCannonBullet(g,e,true);
     // DrawStarFlag uses OAM attribute $22: opaque castle metatiles
@@ -1619,6 +1620,7 @@ function renderGameScene(g) {
         drawHud(g);
         renderOffsetY=0.0;
     }
+    if(isWorld14(g)) drawWorld14MovingBlock(g);
     if(isWorld42(g)) drawWorld42MovingBlock(g);
     if(isWorld43(g)) drawWorld43MovingBlock(g);
     if(isWorld53(g)) drawWorld53MovingBlock(g);
@@ -1683,6 +1685,8 @@ function renderGameScene(g) {
     if(isWorld43(g)) screenTexture(assets.world43.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld63(g) && !("world63ColorRotated" in g && !g.world63ColorRotated)) screenTexture(assets.world63.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld73(g)) screenTexture(assets.world21.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
+    if(isWorld14(g) && hudBeforeSprites && !("loadingHideHud" in g && g.loadingHideHud))
+        screenTexture(world14Assets.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld64(g) && hudBeforeSprites && !("loadingHideHud" in g && g.loadingHideHud))
         screenTexture(world64Assets.spriteZeroMasks[g.displayColorPhase],88,25,8,8);
     if(isWorld74(g) && hudBeforeSprites && !("loadingHideHud" in g && g.loadingHideHud))

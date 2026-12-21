@@ -1,0 +1,188 @@
+{
+  "schema": "world14-whole-route-evidence-v1",
+  "whole_level_accepted": true,
+  "routes": {
+    "main": {
+      "passed": true,
+      "frames": 1805,
+      "exit_frame": 1804,
+      "normal_origin": true,
+      "normal_destination": [
+        2,
+        1
+      ],
+      "route": "main",
+      "normal_mode_verified": true,
+      "powerup_verified": true,
+      "castle_clear_verified": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa1b1",
+        "0xa7cf"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "control_tail_start": 1765,
+          "control_tail_end": 1804,
+          "control_tail_x": [
+            40,
+            85
+          ],
+          "destination": [
+            2,
+            1
+          ],
+          "first_destination_control": 1764,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "control_tail_start": 1765,
+          "control_tail_end": 1804,
+          "control_tail_x": [
+            40,
+            85
+          ],
+          "destination": [
+            2,
+            1
+          ],
+          "first_destination_control": 1764,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world14-8378758c\\local-parity\\world14-accepted",
+      "movie_sha256": "7b25268ac1deb978bb7b588ab88adccb89230666575362ec2d05e3d41488dcdb",
+      "report_sha256": {
+        "apu-report.json": "2063b4b7bcf6bfa79b3082d25f1cd4377704ff4b852d2d3be696c41bf745ea22",
+        "artifact-report.json": "4d048a394bfa4a718a4c65db119a27edbbb9faf9ada04b2fb62481b68472b638",
+        "audio-report.json": "8b614c07f8b8aec229368a39e8a90fc344b84ea4e4dcc9d8c4783aa2a83c932a",
+        "event-report.json": "1110d964f2cc6a0648f7ede1a19a12845bafa3dcfe2d156c0988e2dbbc769462",
+        "report.json": "aca993ed2795f58238067ddab7608106767120956a1001d84307474bb2fd7551",
+        "state-report.json": "74beea021641c3cee5952e430809b731b56c416dad194a218058f1e82492543d",
+        "summary.json": "f69d0e833bf1df27a5fd20d2709135edad2271dde8a3b789c9bd065925de6a0f"
+      }
+    },
+    "powerup": {
+      "passed": true,
+      "frames": 1948,
+      "exit_frame": 1947,
+      "normal_origin": true,
+      "normal_destination": [
+        2,
+        1
+      ],
+      "route": "powerup",
+      "normal_mode_verified": true,
+      "powerup_verified": true,
+      "castle_clear_verified": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xa1b1",
+        "0xa7cf"
+      ],
+      "route_topology": true,
+      "traces": {
+        "reference": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "control_tail_start": 1908,
+          "control_tail_end": 1947,
+          "control_tail_x": [
+            40,
+            85
+          ],
+          "destination": [
+            2,
+            1
+          ],
+          "first_destination_control": 1907,
+          "death_or_life_loss_frames": []
+        },
+        "actual": {
+          "passed": true,
+          "control_tail_frames": 40,
+          "control_tail_start": 1908,
+          "control_tail_end": 1947,
+          "control_tail_x": [
+            40,
+            85
+          ],
+          "destination": [
+            2,
+            1
+          ],
+          "first_destination_control": 1907,
+          "death_or_life_loss_frames": []
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world14-8378758c\\local-parity\\world14-accepted",
+      "movie_sha256": "c122fa1a27c1ca64fb171620e919834c9724cd0222aef56e1f7c114ee08e55b7",
+      "report_sha256": {
+        "apu-report.json": "6a7e287d5e6fef39d75f04ec760104f8b00c4499ef491a7cf8b3d8fa7501bb7d",
+        "artifact-report.json": "e6c742320d023a8740e95cf6517affba2afc52fb4a51c7412bbe1b4366ae8698",
+        "audio-report.json": "4b02de356bfb913206d5595a7733e63bb4ecdc3f1efbd3df7c34bbf815b2cc22",
+        "event-report.json": "63b9e110a08107bcb257367622ebd0826016809504b83f9764160b2117996e95",
+        "report.json": "1a59c5fbb572aad36197c5709572f7c2297bc4554b9135082d1451c10e2ecbea",
+        "state-report.json": "10e9aca2ce6a338553ba4522d4295c4210e888a6d50bf7ccbf003a431c219906",
+        "summary.json": "ec6bd2b56a0098a31251c935e5e3ba9f91e6f7aae51663eee342477fa2c58879"
+      }
+    }
+  }
+}
