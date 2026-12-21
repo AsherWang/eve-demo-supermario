@@ -4,11 +4,17 @@
 
 ## 当前状态（2026-12-21）
 
+**第七大关 7-1～7-4 主线及全部奖励/变大/双迷宫回环恢复路线已完成严格整关验收。** 共 9 条固定输入路线、24,469 帧，文件完整性、逐像素零容差画面、状态、事件、有序 APU 写入、音频六项门禁全部通过；统一 `main` 合并后全部 9 条路线与旧关基线 `world-6-4-main-complete`、`world-4-2-warp-7`、`world-2-2-strict-clear`、`world-2-3-strict-clear` 交叉验证零回归（13/13）。完整证据见 [World 7 集成记录](WORLD_7_INTEGRATION.md) 和 `tests/fixtures/world7*_evidence.json`。
+
+正式清单更新为 **23/32（2-2～7-4）**。第七大关连续固定输入回放 9,995 帧无死亡进入 8-1 并恢复操作（`tests/fixtures/world7_campaign_gameplay_evidence.json`）；四关起点及中点死亡复活 8 种情况（`tools/regression/world7_lifecycle.nut`，原版中点页 `[6, 5, 7, 0]`）与全量 149 项 Python 单元测试（2 项跳过）通过。版本保持 0.0.7，本次交付第七大关 Windows 包（`dist/super-mario-world7-20261221-win64/SuperMario.exe` 与 `.zip`），交付证据见 `tests/fixtures/world7_delivery_evidence.json`。
+
+后续依次补齐 1-1～2-1 严格整关证据，并推进 8-1～8-4。现有 8-1 入口实现只验证 7-4/4-2 出口，不算第八大关整关完成。
+
+## 历史状态（2026-12-21 — World 6）
+
 **第六大关 6-1～6-4 主线及全部奖励/变大路线已完成严格整关验收。** 共 11 条固定输入路线、26,526 帧，文件完整性、逐像素零容差画面、状态、事件、有序 APU 写入、音频六项门禁全部通过；统一 `main` 合并后全部 11 条路线与旧关基线 `world-5-4-main-lower`、`world-4-2-warp-6` 交叉验证零回归（13/13）。完整证据见 [World 6 集成记录](WORLD_6_INTEGRATION.md) 和 `tests/fixtures/world6*_evidence.json`。
 
 正式清单更新为 **19/32（2-2～6-4）**。第六大关连续固定输入回放 8,210 帧无死亡进入 7-1 并恢复操作（`tests/fixtures/world6_campaign_gameplay_evidence.json`）；四关起点及中点死亡复活 8 种情况（`tools/regression/world6_lifecycle.nut`，原版中点页 `[6, 6, 6, 0]`）与全量 147 项 Python 单元测试（2 项跳过）通过。版本保持 0.0.7，本次交付第六大关 Windows 包（`dist/super-mario-world6-20261221-win64/SuperMario.exe` 与 `.zip`），交付证据见 `tests/fixtures/world6_delivery_evidence.json`。
-
-后续依次补齐 1-1～2-1 严格整关证据，并推进 7-1～8-4。现有 7-1 入口实现只验证 6-4 出口，不算第七大关整关完成。
 
 ## 历史状态（2026-12-21 — World 5）
 

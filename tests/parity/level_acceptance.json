@@ -717,41 +717,120 @@
       "id": "7-1",
       "world": 7,
       "stage": 1,
-      "required_cases": [],
+      "required_cases": [
+        "world-7-1-main-complete",
+        "world-7-1-branch-underground"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
-      "required_branches": [],
-      "branch_review": null
+      "route_review": {
+        "case": "world-7-1-main-complete",
+        "movie_sha256": "b72216410e5755e8a40ee21ead3ad27468104748882e9bd38e89228d061173c9",
+        "entrance_frame": 0,
+        "exit_frame": 2410,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Reviewed normal entrance (0xab80), SecondaryHardMode=1 cannons and Hammer Bros., flagpole, castle settlement, 7-2 pipe intro (0xa834), and real 7-2 water control 2410 with 40 directional frames (x: 40->69). Main (2450f) and underground round-trip (2914f) routes both pass all six zero-tolerance gates with three lives and zero deaths. Full proof: tests/fixtures/world71_evidence.json."
+      },
+      "required_branches": [
+        "underground-roundtrip"
+      ],
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Original 7-1 enemy stream contains one physically reachable underground bonus area (0xad7b page 0 via col 93 row 8 pipe, returning to 0xab80 page 7 x=1848) and no sky or warp branch; see tests/fixtures/world71_branch_matrix.json.",
+        "branches": [
+          {
+            "id": "underground-roundtrip",
+            "case": "world-7-1-branch-underground",
+            "frame": 1224,
+            "movie_sha256": "35758cc7ced587171002a6b07bfe51508687397a945560f2aeadd53cb8beb2d2",
+            "evidence": "Normal-entrance pipe into underground bonus (0xad7b p0) at frame 765, room traversal, side-pipe return to main (0xab80 p7 x=1848) at frame 1224, and completion through 7-2 pipe intro into 7-2 water with 40 controlled movement frames. All 2914 frames and six gates pass; zero deaths, three lives."
+          }
+        ]
+      }
     },
     {
       "id": "7-2",
       "world": 7,
       "stage": 2,
-      "required_cases": [],
+      "required_cases": [
+        "world-7-2-main-complete"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
+      "route_review": {
+        "case": "world-7-2-main-complete",
+        "movie_sha256": "2ddebfe2fc264a7147432e408c15cc23bc4b3c14d0fcf9d49df4a76682ab6620",
+        "entrance_frame": 0,
+        "exit_frame": 3553,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Reviewed normal pipe entrance (0xa834), SecondaryHardMode=1 underwater course (0xae47) with Bloopers and red Cheep-Cheeps, side-pipe surface exit (0xa690), flagpole, fireworks/castle settlement, and real 7-3 control 3553 with 40 directional frames (x: 40->70). All 3594 frames pass all six zero-tolerance gates with three lives and zero deaths. Full proof: tests/fixtures/world72_evidence.json."
+      },
       "required_branches": [],
-      "branch_review": null
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Original 7-2 intro/water/exit streams (0x29/0x01/0x25) share the single mandatory underwater route with no optional bonus area or warp branch; see tests/fixtures/world72_branch_matrix.json.",
+        "branches": []
+      }
     },
     {
       "id": "7-3",
       "world": 7,
       "stage": 3,
-      "required_cases": [],
+      "required_cases": [
+        "world-7-3-main-complete",
+        "world-7-3-powerup-complete"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
+      "route_review": {
+        "case": "world-7-3-main-complete",
+        "movie_sha256": "af775b3e3d5aebcccbbbc26f00699f4d32e2e37cc524745193217da7005efedb",
+        "entrance_frame": 0,
+        "exit_frame": 2143,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Reviewed normal bridge entrance (0xa74a), SecondaryHardMode=1 leaping Cheep-Cheeps and Koopas, flagpole, castle settlement, and real 7-4 control 2143 with 40 directional frames (x: 40->78). Main (2184f) and powerup (2516f, Super Mushroom from (102,3) retained into 7-4) routes both pass all six zero-tolerance gates with three lives and zero deaths. Full proof: tests/fixtures/world73_evidence.json."
+      },
       "required_branches": [],
-      "branch_review": null
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Original 7-3 bridge area (0xa74a) has no optional bonus-area or warp links; see tests/fixtures/world73_branch_matrix.json. Super Mushroom collection route (world-7-3-powerup-complete) is included as a mandatory required case.",
+        "branches": []
+      }
     },
     {
       "id": "7-4",
       "world": 7,
       "stage": 4,
-      "required_cases": [],
+      "required_cases": [
+        "world-7-4-correct-clear",
+        "world-7-4-maze1-recover",
+        "world-7-4-maze2-recover",
+        "world-7-4-repeated-loops-recover"
+      ],
       "supplemental_cases": [],
-      "route_review": null,
+      "route_review": {
+        "case": "world-7-4-correct-clear",
+        "movie_sha256": "f1726a30bb4a740336b8e84f6c1acfedd73fb94986a34d5a70ef00ded55a30a4",
+        "entrance_frame": 0,
+        "exit_frame": 2247,
+        "endpoint_kind": "transition",
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Reviewed normal castle entrance (0xa371, CastleArea5), SecondaryHardMode=1, both 3-step mazes (lower->middle->upper and upper->middle->upper), falling platforms, Podoboos, firebar, hammer-throwing Bowser, axe bridge, retainer rescue, and real 8-1 control 2247 with 40 directional frames (x: 40->85). All four fixed controller routes (correct-clear 2288f, maze1-recover 2708f, maze2-recover 2708f, repeated-loops-recover 3107f; 10811 total frames) pass all six zero-tolerance gates with three lives and zero deaths. Full proof: tests/fixtures/world74_evidence.json. 8-1 is entry/control coverage only."
+      },
       "required_branches": [],
-      "branch_review": null
+      "branch_review": {
+        "reviewed_by": "Codex",
+        "reviewed_at": "2026-12-21",
+        "evidence": "Original 7-4 castle area (0xa371) has no optional bonus area or warp branch; see tests/fixtures/world74_branch_matrix.json. Wrong-maze loopback recoveries for Maze 1, Maze 2, and repeated consecutive loops verifying MultiLoopPassCntr/MultiLoopCorrectCntr resets are mandatory required cases alongside the correct clear.",
+        "branches": []
+      }
     },
     {
       "id": "8-1",

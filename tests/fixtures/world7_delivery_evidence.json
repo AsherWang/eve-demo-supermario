@@ -1,0 +1,53 @@
+{
+  "schema": "world7-delivery-evidence-v1",
+  "date": "2026-12-21",
+  "build": {
+    "version": "0.0.7",
+    "source_commit": "82db5e9511e87a69047e3d5f6cb36236105dd666",
+    "start_world": 7,
+    "start_level": 1,
+    "strict_world7_routes": 9,
+    "strict_world7_frames": 24469,
+    "scope": "World 7 routes accepted; 8-1 entrance/control coverage only"
+  },
+  "exe": "dist/super-mario-world7-20261221-win64/SuperMario.exe",
+  "archive": {
+    "archive": "dist/super-mario-world7-20261221-win64.zip",
+    "files": 6162,
+    "bytes": 103537009,
+    "sha256": "515c3cfb90f3989925f8a9d9420056b55c397d3ee139320b0aab1fa55567c358",
+    "exe_sha256": "c466f2cf2473cbdae4899290be210a9646282fb46ac67d1c3057ef11946c2e61"
+  },
+  "startup": {
+    "passed": true,
+    "visible_before_present": false,
+    "first_present_ms": 3657,
+    "visible_ms": 3672,
+    "error_dialog": false,
+    "window_title": "Super Mario Bros. - EVEngine",
+    "small_icon": true,
+    "large_icon": true,
+    "exe_icon_count": 1,
+    "close_exit_code": 0
+  },
+  "validation": {
+    "strict_routes": 9,
+    "strict_frames": 24469,
+    "formal_complete_levels": 23,
+    "formal_total_levels": 32,
+    "python_tests_run": 149,
+    "python_tests_skipped": 2,
+    "python_suite_passed": true,
+    "native_audio_ctest_passed": true,
+    "world7_lifecycle_passed": true,
+    "unified_main_cross_stage_routes_passed": 9,
+    "prior_world_baselines_passed": [
+      "world-6-4-main-complete",
+      "world-4-2-warp-7",
+      "world-2-2-strict-clear",
+      "world-2-3-strict-clear"
+    ],
+    "continuous_gameplay_frames": 9995,
+    "continuous_gameplay_passed": true
+  }
+}
