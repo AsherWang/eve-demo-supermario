@@ -166,15 +166,16 @@ def main() -> None:
         save_sprite(f"green-fish-{frame}-dead", flip_dead_sprite(green_left))
 
     # Green Koopa (SPR1), Red Koopa (SPR2), Green Paratroopa (SPR1), Shells (SPR1/SPR2).
+    # ROM CHR Koopa/Paratroopa tiles face RIGHT; flip horizontally for LEFT.
     for color_name, pal in (("green", sprite_palettes[1]), ("red", sprite_palettes[2])):
         for frame, index in enumerate((2, 3)):
-            left = compose_sprite(
+            right = compose_sprite(
                 chr_data,
                 prg[enemy_graphics + index * 6 : enemy_graphics + (index + 1) * 6],
                 pal,
                 3,
             )
-            right = left.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+            left = right.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
             save_sprite(f"{color_name}-koopa-{frame}-left", left)
             save_sprite(f"{color_name}-koopa-{frame}-right", right)
         shell_idle = compose_sprite(
@@ -207,13 +208,13 @@ def main() -> None:
         save_sprite(f"{color_name}-shell-dead-1", shell_upside_revive)
 
     for frame, index in enumerate((4, 5)):
-        left = compose_sprite(
+        right = compose_sprite(
             chr_data,
             prg[enemy_graphics + index * 6 : enemy_graphics + (index + 1) * 6],
             sprite_palettes[1],
             3,
         )
-        right = left.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+        left = right.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
         save_sprite(f"green-paratroopa-{frame}-left", left)
         save_sprite(f"green-paratroopa-{frame}-right", right)
 

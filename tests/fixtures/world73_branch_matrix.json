@@ -1,0 +1,115 @@
+{
+  "schema": "world73-branch-matrix-v1",
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "world_area_table": [
+    "0x33",
+    "0x29",
+    "0x01",
+    "0x27",
+    "0x64"
+  ],
+  "area_pointer": "0x27",
+  "area_data_header": "0xa748",
+  "loaded_area_data": "0xa74a",
+  "enemy_data": "0x9f3c",
+  "enemy_stream_sha256": "8e9d4b454d401c226c2a8450f95ec08e4b4e02cf9f6e49a4bc9589be741477ba",
+  "checkpoint_page": 7,
+  "flagpole_column": 225,
+  "powerup_blocks": [
+    {
+      "column": 102,
+      "map_row": 3,
+      "screen_row": 5,
+      "metatile": "0xc1",
+      "object_id": "0x00"
+    }
+  ],
+  "independent_bonus_links": [],
+  "enemy_records": [
+    {
+      "column": 39,
+      "row": 8,
+      "id": "0x00",
+      "kind": "green_koopa",
+      "hard_only": true
+    },
+    {
+      "column": 52,
+      "row": 8,
+      "id": "0x0e",
+      "kind": "green_paratroopa_jumping",
+      "hard_only": true
+    },
+    {
+      "column": 79,
+      "row": 8,
+      "id": "0x03",
+      "kind": "red_koopa",
+      "hard_only": true
+    },
+    {
+      "column": 95,
+      "row": 8,
+      "id": "0x03",
+      "kind": "red_koopa",
+      "hard_only": true
+    },
+    {
+      "column": 119,
+      "row": 11,
+      "id": "0x03",
+      "kind": "red_koopa",
+      "hard_only": true
+    },
+    {
+      "column": 140,
+      "row": 6,
+      "id": "0x10",
+      "kind": "green_paratroopa_horizontal",
+      "hard_only": true
+    },
+    {
+      "column": 144,
+      "row": 15,
+      "id": "0x0a",
+      "kind": "green_cheep_swimming",
+      "hard_only": false
+    },
+    {
+      "column": 156,
+      "row": 8,
+      "id": "0x10",
+      "kind": "green_paratroopa_horizontal",
+      "hard_only": true
+    }
+  ],
+  "frenzy_commands": [
+    {
+      "column": 26,
+      "command": "0x48",
+      "enabled": true
+    },
+    {
+      "column": 197,
+      "command": "0x4a",
+      "enabled": false
+    }
+  ],
+  "required_routes": [
+    "main-complete",
+    "powerup-complete"
+  ],
+  "normal_destination": {
+    "world": 7,
+    "level": 4,
+    "area_pointer": "0x64",
+    "loaded_area_data": "0xa371",
+    "controlled_tail_frames": 40
+  },
+  "notes": [
+    "World 7-3 shares bridge area 0x27 (0xa748) and enemy stream 0x9f3c with World 2-3, using standard daytime overworld palette (sky 0x22) and zero bonus links.",
+    "SecondaryHardMode ($06cc=1) raises the Flying Cheep-Cheep frenzy cap from 3 to 4 slots and activates all 7 hard-only bridge enemies: Green Koopa (39,8,0x00), bouncing Green Paratroopa (52,8,0x0e), Red Koopas (79,8/95,8/119,11,0x03), and horizontal flying Green Paratroopas (140,6/156,8,0x10), alongside the swimming Cheep (144,15,0x0a).",
+    "Single powerup Q-block sits at column 102 map row 3 (screen row 5, metatile 0xc1); collecting it clears EnemyFrameTimer[5]/FrenzyEnemyTimer ($078f) via EraseEnemyObject(5)."
+  ],
+  "strict_accepted": true
+}
