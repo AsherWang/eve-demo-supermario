@@ -3,7 +3,8 @@ dofile("scripts/generated/world22_data.nut");
 dofile("scripts/generated/world22_map.nut");
 dofile("scripts/generated/world22_intro_map.nut");
 
-function isWorld22(g) {return g.world==2 && g.level==2;}
+function isWorld72(g) {return g.world==7 && g.level==2;}
+function isWorld22(g) {return (g.world==2 || g.world==7) && g.level==2;}
 
 function startWorld22(g) {
     loadWorld22Assets();
@@ -12,7 +13,7 @@ function startWorld22(g) {
     initializeWorld22Transition(g);
 }
 
-function isWorld22Water(g) {return g.world==2 && g.level==2 && g.area=="water";}
+function isWorld22Water(g) {return (g.world==2 || g.world==7) && g.level==2 && g.area=="water";}
 
 function loadWorld22Assets() {
     if("world22" in assets) return;
@@ -93,7 +94,7 @@ function updateWorld22Whirlpools(g) {
 }
 
 function startWorld22Water(g, page=0, recordMusic=true) {
-    g.world=2;g.level=2;g.stage="water";g.area="water";
+    g.world=g.world==7?7:2;g.level=2;g.stage="water";g.area="water";
     g.areaWidth=ROM_WORLD_2_2_METATILES.len();g.romBackgroundCollision=true;
     clearAreaObjects(g);g.plants=[];g.platforms=[];g.enterablePipes=[];
     g.sidePipeX=189;g.world12SidePipeBottomRow <- 8;g.cameraX=page*256.0;g.displayCameraX=g.cameraX;

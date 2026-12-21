@@ -207,6 +207,9 @@ def run_command(command: list[str], stdout_path: Path, stderr_path: Path) -> tup
 
 
 def build_movie_origin_lua(movie: dict) -> str:
+    if movie.get("world", 1)==7 and movie.get("level")==2:
+        from world72_reference import build_world72_origin_lua
+        return build_world72_origin_lua()
     if movie.get("world", 1)==6 and movie.get("level")==2:
         from world62_reference import build_world62_origin_lua
         return build_world62_origin_lua()

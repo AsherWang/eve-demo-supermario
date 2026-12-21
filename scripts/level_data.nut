@@ -9,6 +9,7 @@ LEVEL_DATA <- [
     {world=6,stage=3,checkpointPage=6,load=function(g) {startWorld63(g);}},
     {world=6,stage=4,checkpointPage=0,load=function(g) {startWorld64(g);}},
     {world=7,stage=1,checkpointPage=0,entryOnly=true,load=function(g) {startWarpDestination(g,7);}},
+    {world=7,stage=2,checkpointPage=5,load=function(g) {startWorld72(g);}},
     {world=8,stage=1,checkpointPage=0,entryOnly=true,load=function(g) {startWarpDestination(g,8);}},
 
     {world=1, stage=1, load=function(g) {

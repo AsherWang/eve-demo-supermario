@@ -101,6 +101,7 @@ function updateWorld22Transition(g) {
         t.operTask=3;t.screenDisabled=false;t.phase="setup";
         parityRecordEvent(g,"music",t.target=="water"?"water":"overworld");g.soundEvents.append("resume_music");
     } else if(t.phase=="setup") {
+        if(t.target=="water" && g.time==0) {g.time=401;g.displayTime=401;}
         resetPlayerForArea(g,t.target=="water"?40:11*256+56,t.target=="water"?0:240);
         t.playerYHigh=1;p=g.player;p.grounded=true;p.movingDir=0;p.preparedVisible <- false;
         p.swimTimer <- 0;p.swimPreviousA <- false;p.swimGravity <- 0;p.swimWhirlpool <- false;

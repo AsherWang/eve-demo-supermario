@@ -1482,7 +1482,7 @@ function renderGameScene(g) {
         return;
     }
     if (g.state == "nextStageLoad" && g.stageLoadFrames < 165) {
-        if((isWorld42(g) || isWorld43(g) || isWorld52(g)) && g.stageLoadFrames>=162) {
+        if((isWorld42(g) || isWorld43(g) || isWorld52(g) || isWorld72(g)) && g.stageLoadFrames>=162) {
             screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;
         }
         // Castle-to-daylight loading first blanks with the old black palette;

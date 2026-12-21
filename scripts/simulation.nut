@@ -3105,7 +3105,7 @@ function updatePlayerAnimationState(g, allowInput=true, forcedWalk=false) {
     if (p.dead) return;
     if(isWaterArea(g) && !p.grounded) {
         p.animationFrame=-10-p.playerAnimCtrl;
-        if((p.swimTimer>0 || p.playerAnimCtrl>0 || g.input.jumpDown) && p.playerAnimTimer==0) {
+        if((p.swimTimer>0 || p.playerAnimCtrl>0 || (allowInput && g.input.jumpDown)) && p.playerAnimTimer==0) {
             p.playerAnimTimer=p.playerAnimTimerSet;
             p.playerAnimCtrl=(p.playerAnimCtrl+1)%3;
         }
@@ -3412,7 +3412,7 @@ function updateNextStageLoad(g) {
         (isWarpDestinationEntry(g) && g.world==7)))
         g.vramBufferAddrCtrl=isWorld63(g)?4:((isWorld51(g) || isWorld52(g) || g.world==7)?9:10); // Alternate entrance palette packet.
     if (g.stageLoadFrames == 164) {
-        parityRecordEvent(g, "music", isWorld42(g)?"pipe_intro":(g.level==4?"castle":"overworld"));
+        parityRecordEvent(g, "music", (isWorld42(g) || isWorld72(g))?"pipe_intro":(g.level==4?"castle":"overworld"));
         g.soundEvents.append("resume_music");
     }
     if (g.stageLoadFrames == 165) {
@@ -3441,6 +3441,7 @@ function updateNextStageLoad(g) {
         if("loadingRenderWorld" in g && g.loadingRenderWorld==4 && g.loadingRenderLevel==2 ||
            isWorld43(g) && "loadingRenderLevel" in g && g.loadingRenderLevel==2) g.player.playerAnimTimerSet=0;
         if(isWorld42(g)) {finishWorld42NextStageLoad(g,frameCounter);return;}
+        if(isWorld72(g)) {finishWorld72NextStageLoad(g,frameCounter);return;}
         g.time += 1; // InitializeGameTimer uses the selected stage's time limit.
         g.displayTime = g.time;
         if(isWorld32(g) || isWorld51(g) || isWorld52(g) || isWorld53(g) || isWorld61(g) || isWarpDestinationEntry(g)) {
@@ -3519,6 +3520,7 @@ function simulateFixed(g, dt) {
     if(isWorld41(g) || isWorld61(g)) hammerBrosAdvanceRandom(world41SharedRandom(g));
     if(isWorld53(g) && !(g.state=="nextStageLoad" && g.stageLoadFrames==1 && "world52Random" in g)) advanceWorld53Random(g);
     if(isWorld63(g)) advanceWorld63Random(g);
+    if(isWorld72(g) && g.state=="nextStageLoad" && g.stageLoadFrames!=1 && "nesRandom" in g) world22AdvanceRandom(g.nesRandom);
     if(isWorld22(g) || g.world==3 || isWorld43(g) || isWorld51(g) || isWorld61(g) || isWorld62(g) || isWorld63(g)) {
         g.displayFireworks <- [];foreach(burst in g.fireworks) g.displayFireworks.append(clone burst);
     }

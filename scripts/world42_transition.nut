@@ -245,7 +245,7 @@ function world42ParseAreaColumn(g,task) {
 // aliasing one world's mutable state under another world's key.
 function pipeAreaTaskState(g) {
     if(isWorld42(g) && g.state!="nextStageLoad" && "world42Transition" in g) return g.world42Transition;
-    if(isWorld22(g) && "world22Transition" in g) return g.world22Transition;
+    if(isWorld22(g) && g.state!="nextStageLoad" && "world22Transition" in g) return g.world22Transition;
     return null;
 }
 function hasPipeAreaTasks(g) {return pipeAreaTaskState(g)!=null;}

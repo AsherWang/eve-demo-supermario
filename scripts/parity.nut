@@ -314,7 +314,7 @@ function parityStateJson(g, frame) {
         ",\"camera_x\":" + ((isWorld64(g) || isWorld54(g) || isWorld44(g))?(g.cameraX.tointeger()&65535):g.cameraX) +
         ",\"display_camera_x\":" + g.displayCameraX +
         ",\"previous_scroll_amount\":" + g.previousScrollAmount +
-        ",\"frame_counter\":" + ((g.nesFrameCounter + (world22Tasks || (g.state=="nextStageLoad" && g.stageLoadFrames<=1 && g.world==2 && "loadingRenderLevel" in g && g.loadingRenderLevel==2)?0:255)) & 0xFF) +
+        ",\"frame_counter\":" + ((g.nesFrameCounter + (world22Tasks || (g.state=="nextStageLoad" && g.stageLoadFrames<=1 && (g.world==2 || g.world==7) && "loadingRenderLevel" in g && g.loadingRenderLevel==2)?0:255)) & 0xFF) +
         ",\"color_rotation_offset\":" + g.colorRotateOffset +
         ",\"vram_scheduler\":{\"scroll_thirty_two\":" + g.vramScrollThirtyTwo +
         ",\"area_parser_task\":" + g.vramAreaParserTask +
