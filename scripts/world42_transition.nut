@@ -199,6 +199,7 @@ function updateWorld42Transition(g) {
 function initializeWorld42Parity(g) {
     startWorld42(g);g.intervalTimerControl=3;
     updateWorld42Transition(g);
+    g.world42Transition.random=[145,90,120,204,61,165,222];
 }
 
 function updateWorld42Climbing(g,sharedClimbing) {

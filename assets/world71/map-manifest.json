@@ -1,0 +1,22 @@
+{
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "parser_cpu_address": "0x88ae",
+  "main": {
+    "area_data": "0xab80",
+    "width": 196,
+    "height": 13,
+    "observed_max_x": 227,
+    "output": "scripts/generated/world71_map.nut",
+    "output_sha256": "79fd203bf39aa2e89184acf502ee6c3fc8f2d4908302379f92768f414ed29ddc"
+  },
+  "underground": {
+    "name": "underground",
+    "area_pointer": 66,
+    "area_data": "0xad7b",
+    "entrance_page": 0,
+    "width": 16,
+    "height": 13,
+    "output": "scripts/generated/world71_branch_maps.nut",
+    "output_sha256": "83affe12c4f3d78109dc2bced97b9cfbcc5761caa585afa3d1648ce822c8dcc0"
+  }
+}

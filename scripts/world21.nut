@@ -69,11 +69,12 @@ function initializeWorld21Parity(g) {
 
 function initializeWorld21Checkpoint(g,page,entryCounter=null) {
     if(isWorld51(g)) initializeCannons(g,world51SharedRandom(g),ROM_WORLD_5_1_METATILES,page*16);
+    if(isWorld71(g)) {initializeCannons(g,world71SharedRandom(g),ROM_WORLD_7_1_METATILES,page*16);g.cannons.hard=true;}
     if(isWorld41(g)) resetWorld41EnemyArea(g);
     g.cameraX=page*256.0;g.displayCameraX=g.cameraX;
     resetPlayerForArea(g,page*256+40,176);g.player.grounded=true;
     g.player.movingDir=0;g.checkpointPage=page;
-    if(!isWorld51(g)) foreach(e in g.goombas) {
+    if(!isWorld51(g) && !isWorld71(g)) foreach(e in g.goombas) {
         local trigger=e.groupIndex>=0?e.groupCommandX:e.x;
         // The enemy stream skips commands left of ScreenRight, not just
         // those left of the camera, when loading a checkpoint.
@@ -199,7 +200,8 @@ function tryWorld21BonusPipe(g) {
         abs(p.y+p.height-descriptor.bonusPipeRow*16)<1;
     local leaving=g.area=="underground" && p.grounded && g.input.right &&
         // ROM block probes use integer X and the inclusive X+13 edge.
-        p.facing>0 && floor(p.x)+13>=g.sidePipeX*16;
+        p.facing>0 && floor(p.x)+13>=g.sidePipeX*16 &&
+        abs(p.y+p.height-(g.world12SidePipeBottomRow+1)*16)<1;
     if(!entering && !leaving) return false;
     g.transitionTimer=0;g.areaTransitionFrames=0;
     g.areaReloadTarget=entering?"underground":"main";
@@ -208,8 +210,9 @@ function tryWorld21BonusPipe(g) {
 }
 
 function loadWorld21Underground(g) {
-    if(isWorld51(g) && "cannons" in g) g.cannons.enabled=false;
+    if((isWorld51(g) || isWorld71(g)) && "cannons" in g) g.cannons.enabled=false;
     if(isWorld31(g)) deactivateWorld31HammerBros(g);
+    if(isWorld71(g)) deactivateWorld71HammerBros(g);
     saveMainArea(g);
     g[groundObjectStateKey(g)].savedActors <- {plants=g.plants,checkpoint=g.checkpointPage};
     // Snapshot mutable objects without sharing the new branch's actor arrays.
@@ -254,6 +257,7 @@ function restoreWorld21Main(g,page=7) {
     if(isWorld31(g)) initializeWorld31EnemySchedule(g);
     if(isWorld41(g)) initializeWorld41EnemySchedule(g);
     if(isWorld51(g)) initializeWorld51EnemySchedule(g);
+    if(isWorld71(g)) initializeWorld71EnemySchedule(g);
     foreach(plant in g.plants) {
         plant.y=plant.baseY;plant.direction=1;plant.moving=false;plant.timer=0;
         plant.active=false;plant.awake=false;plant.retired=false;plant.slot=-1;
@@ -320,7 +324,7 @@ function updateWorld21BonusReload(g) {
     else if(frame==21) g.vramBufferAddrCtrl=2;
     else if(frame>=9 && frame<=20) g.vramBufferAddrCtrl=6;
     else if(frame==22 && isWorld31(g) && g.area!="underground") g.vramBufferAddrCtrl=10;
-    else if(frame==22 && isWorld51(g) && g.area!="underground") g.vramBufferAddrCtrl=9;
+    else if(frame==22 && (isWorld51(g) || isWorld71(g)) && g.area!="underground") g.vramBufferAddrCtrl=9;
 }
 
 function beginWorld21Block(g) {
@@ -422,8 +426,8 @@ function world21PlantLeftBound(cameraX) {
     return (camera&0xff00)+(low<0?-256:0)+(low&255);
 }
 
-function retireWorld21Plants(g) {
-    local leftBound=world21PlantLeftBound(g.cameraX);
+function retireWorld21Plants(g,camera=null) {
+    local leftBound=world21PlantLeftBound(camera==null?g.cameraX:camera);
     foreach(plant in g.plants) if(plant.awake &&
         (!plant.active || floor(plant.x)<leftBound)) {
         if(plant.slot>=0) {
@@ -590,6 +594,7 @@ function updateWorld21DeathReload(g) {
     if(isWorld31(g) && g.deathReloadFrames==0) deactivateWorld31HammerBros(g);
     if(isWorld41(g) && g.deathReloadFrames==0) deactivateWorld41Enemies(g);
     if(isWorld61(g) && g.deathReloadFrames==0) deactivateWorld61Enemies(g);
+    if(isWorld71(g) && g.deathReloadFrames==0) deactivateWorld71HammerBros(g);
     g.deathReloadFrames+=1;
     local frame=g.deathReloadFrames;
     if(frame==1) {
