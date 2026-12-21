@@ -1,0 +1,171 @@
+{
+  "schema": "world83-branch-matrix-v1",
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "world_area_table": [
+    "0x30",
+    "0x32",
+    "0x21",
+    "0x65"
+  ],
+  "area_pointer": "0x21",
+  "area_data_header": "0xa4ce",
+  "loaded_area_data": "0xa4d0",
+  "enemy_data": "0x9e7e",
+  "enemy_stream_sha256": "f07411e95fd0d278d59e315012b6f8ef696577b43500732a8fcbf191c6e97e92",
+  "checkpoint_page": 0,
+  "time_limit": 300,
+  "flagpole_column": 214,
+  "powerup_blocks": [
+    {
+      "column": 66,
+      "map_row": 3,
+      "screen_row": 5,
+      "metatile": "0x55",
+      "kind": "brick_powerup"
+    },
+    {
+      "column": 116,
+      "map_row": 3,
+      "screen_row": 5,
+      "metatile": "0x55",
+      "kind": "brick_powerup"
+    }
+  ],
+  "multi_coin_blocks": [
+    {
+      "column": 190,
+      "map_row": 7,
+      "screen_row": 9,
+      "metatile": "0x58",
+      "kind": "brick_multi_coin"
+    }
+  ],
+  "cannons": [
+    {
+      "column": 18,
+      "screen_row": 11
+    },
+    {
+      "column": 34,
+      "screen_row": 10
+    },
+    {
+      "column": 86,
+      "screen_row": 11
+    }
+  ],
+  "pipes": [
+    {
+      "column": 53,
+      "screen_row": 9,
+      "metatile": "0x12"
+    },
+    {
+      "column": 126,
+      "screen_row": 9,
+      "metatile": "0x12"
+    },
+    {
+      "column": 168,
+      "screen_row": 10,
+      "metatile": "0x12"
+    }
+  ],
+  "independent_bonus_links": [],
+  "enemy_records": [
+    {
+      "column": 30,
+      "row": 11,
+      "id": "0x0e",
+      "kind": "green_paratroopa_jumping",
+      "hard_only": false
+    },
+    {
+      "column": 63,
+      "row": 11,
+      "id": "0x05",
+      "kind": "hammer_bro",
+      "hard_only": false
+    },
+    {
+      "column": 65,
+      "row": 7,
+      "id": "0x05",
+      "kind": "hammer_bro",
+      "hard_only": false
+    },
+    {
+      "column": 93,
+      "row": 11,
+      "id": "0x0e",
+      "kind": "green_paratroopa_jumping",
+      "hard_only": false
+    },
+    {
+      "column": 117,
+      "row": 7,
+      "id": "0x05",
+      "kind": "hammer_bro",
+      "hard_only": false
+    },
+    {
+      "column": 119,
+      "row": 11,
+      "id": "0x05",
+      "kind": "hammer_bro",
+      "hard_only": false
+    },
+    {
+      "column": 137,
+      "row": 11,
+      "id": "0x00",
+      "kind": "green_koopa",
+      "hard_only": false
+    },
+    {
+      "column": 146,
+      "row": 11,
+      "id": "0x05",
+      "kind": "hammer_bro",
+      "hard_only": false
+    },
+    {
+      "column": 159,
+      "row": 11,
+      "id": "0x05",
+      "kind": "hammer_bro",
+      "hard_only": false
+    },
+    {
+      "column": 177,
+      "row": 11,
+      "id": "0x05",
+      "kind": "hammer_bro",
+      "hard_only": false
+    },
+    {
+      "column": 185,
+      "row": 11,
+      "id": "0x05",
+      "kind": "hammer_bro",
+      "hard_only": false
+    }
+  ],
+  "required_routes": [
+    "main-complete",
+    "powerup-complete"
+  ],
+  "normal_destination": {
+    "world": 8,
+    "level": 4,
+    "area_pointer": "0x65",
+    "loaded_area_data": "0xa3fc",
+    "controlled_tail_frames": 40
+  },
+  "notes": [
+    "World 8-3 uses castle-wall ground area 0x21 (0xa4ce, header 0x90/0xb1, time=300, standard daytime overworld palette 0x22) with checkpointPage=0 and zero bonus links.",
+    "SecondaryHardMode (=1) is active in World 8-3: Hammer Bros use intervalTimer=0x50, throwTimer=0x1c, hard jump frameTimer=0x37; Bullet Bill cannons use hard RNG mask 7; Piranha Plants use hard-mode behavior.",
+    "Two powerup bricks sit at (66,3) and (116,3) (screen row 5, metatile 0x55), and a multi-coin brick sits at (190,7) (screen row 9, metatile 0x58)."
+  ],
+  "strict_accepted": false
+}
