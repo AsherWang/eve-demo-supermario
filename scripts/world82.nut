@@ -52,7 +52,11 @@ function loadWorld82Assets() {
             loadTexture("assets/world52/score-1000-cell-1.png")
         ]
     };
-    assets.world82 <- { metatiles = metatiles, score1000 = score1000 };
+    assets.world82 <- {
+        metatiles = metatiles,
+        score1000 = score1000,
+        undergroundBrickBlock = loadTexture("assets/world42/block-underground-brick.png")
+    };
 }
 
 function world82SharedRandom(g) {
@@ -302,7 +306,10 @@ function world82EnemyPass(g, camera) {
 function drawWorld82MovingBlock(g) {
     if (!g.bump.active || g.bump.frame <= 1 || g.bump.tile == TILE_BRICK_VINE) return;
     local tile = getTile(g, g.bump.tx, g.bump.ty);
-    local texture = world82TileTexture(g, g.bump.tx, g.bump.ty, tile);
+    local texture = (g.area == "underground" && (tile == TILE_BRICK || tile == TILE_BRICK_COIN ||
+                     tile == TILE_BRICK_POWERUP || tile == TILE_BRICK_ONEUP || tile == TILE_BRICK_STAR))
+        ? assets.world82.undergroundBrickBlock
+        : world82TileTexture(g, g.bump.tx, g.bump.ty, tile);
     if (texture != null)
         worldTexture(g, texture, g.bump.tx * 16.0, g.bump.ty * 16.0 + world21BlockBumpOffset(g), 16.0, 16.0);
 }

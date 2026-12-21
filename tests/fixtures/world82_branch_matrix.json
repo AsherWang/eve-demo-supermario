@@ -1,0 +1,82 @@
+{
+  "schema": "smb-world-branch-matrix-v1",
+  "world": 8,
+  "level": 2,
+  "area_pointer": "0x32",
+  "area_address": "0xab05",
+  "area_data_base": "0xab07",
+  "enemy_address": "0xa060",
+  "header": [80, 177],
+  "area_style": 2,
+  "theme": "day-ground",
+  "checkpoint_page": 0,
+  "flagpole_column": 216,
+  "castle_column": 220,
+  "secondary_hard_mode": true,
+  "rom_area_links": [
+    {
+      "stream_offset": 24,
+      "parser_column": 127,
+      "destination_area_pointer": "0x42",
+      "destination_area_address": "0xad79",
+      "destination_area_data_base": "0xad7b",
+      "destination_entrance_page": 8,
+      "world": 8,
+      "entry_pipe_column": 156,
+      "entry_pipe_row": 7,
+      "entry_pipe_metatile": "0x10",
+      "return_stream_offset": 41,
+      "return_parser_column": 146,
+      "return_area_pointer": "0x32",
+      "return_entrance_page": 10
+    }
+  ],
+  "reachable_bonus_branches": [
+    {
+      "name": "underground",
+      "destination_area_pointer": "0x42",
+      "entrance_page": 8,
+      "entry_pipe_column": 156,
+      "entry_pipe_row": 7,
+      "return_page": 10
+    }
+  ],
+  "special_blocks": [
+    {"column": 29, "row": 7, "metatile": "0xc0", "kind": "coin_question_block"},
+    {"column": 30, "row": 7, "metatile": "0xc0", "kind": "coin_question_block"},
+    {"column": 31, "row": 7, "metatile": "0xc0", "kind": "coin_question_block"},
+    {"column": 32, "row": 7, "metatile": "0xc0", "kind": "coin_question_block"},
+    {"column": 44, "row": 3, "metatile": "0x59", "kind": "1up_brick"},
+    {"column": 44, "row": 9, "metatile": "0x67", "kind": "spring"},
+    {"column": 100, "row": 7, "metatile": "0x55", "kind": "powerup_brick"},
+    {"column": 120, "row": 7, "metatile": "0x58", "kind": "multi_coin_brick"}
+  ],
+  "enemies": [
+    {"column": 18, "row": 9, "id": "0x0e", "kind": "green_paratroopa", "hard_only": false},
+    {"column": 21, "row": 2, "id": "0x11", "kind": "lakitu", "hard_only": false},
+    {"column": 24, "row": 3, "id": "0x0e", "kind": "green_paratroopa", "hard_only": false},
+    {"column": 57, "row": 11, "id": "0x0e", "kind": "green_paratroopa", "hard_only": false},
+    {"column": 66, "row": 11, "id": "0x0e", "kind": "green_paratroopa", "hard_only": false},
+    {"column": 69, "row": 11, "id": "0x0e", "kind": "green_paratroopa", "hard_only": false},
+    {"column": 92, "row": 11, "id": "0x0e", "kind": "green_paratroopa", "hard_only": false},
+    {"column": 95, "row": 11, "id": "0x0e", "kind": "green_paratroopa", "hard_only": false},
+    {"column": 111, "row": 11, "id": "0x02", "kind": "buzzy_beetle", "hard_only": false},
+    {"column": 121, "row": 11, "id": "0x02", "kind": "buzzy_beetle", "hard_only": false},
+    {"column": 123, "row": 11, "id": "0x02", "kind": "buzzy_beetle", "hard_only": false},
+    {"column": 139, "row": 11, "id": "0x0e", "kind": "green_paratroopa", "hard_only": false},
+    {"column": 170, "row": 11, "id": "0x0e", "kind": "green_paratroopa", "hard_only": false},
+    {"column": 172, "row": 11, "id": "0x0e", "kind": "green_paratroopa", "hard_only": false},
+    {"column": 175, "row": 9, "id": "0x0e", "kind": "green_paratroopa", "hard_only": false},
+    {"column": 184, "row": 8, "id": "0x06", "kind": "goomba", "hard_only": false},
+    {"column": 186, "row": 6, "id": "0x06", "kind": "goomba", "hard_only": false},
+    {"column": 189, "row": 11, "id": "0x02", "kind": "buzzy_beetle", "hard_only": false},
+    {"column": 203, "row": 6, "id": "0x0e", "kind": "green_paratroopa", "hard_only": false}
+  ],
+  "stop_frenzy_columns": [62],
+  "cannon_columns": [85, 93, 105, 115, 119, 125, 175, 191],
+  "pipe_columns": [131, 142, 156, 163],
+  "required_complete_routes": [
+    "world-8-2-main-complete",
+    "world-8-2-branch-underground"
+  ]
+}

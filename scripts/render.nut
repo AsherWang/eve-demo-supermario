@@ -1171,8 +1171,19 @@ function drawEffects(g) {
         worldTexture(g, assets.items.brickFragment,
                      floor(piece.x), floor(piece.y), 8.0, 8.0);
     }
+    local w82TopScoreSlot = -1;
+    if (isWorld82(g)) {
+        foreach (sc in g.floatingScores) if (sc.age > 0) {
+            local s = sc.owner.slot >= 0 ? sc.owner.slot : sc.owner.erasedSlot;
+            if (s > w82TopScoreSlot) w82TopScoreSlot = s;
+        }
+    }
     foreach (score in g.floatingScores) {
         if (score.age <= 0) continue;
+        if (isWorld82(g) && w82TopScoreSlot >= 0) {
+            local s = score.owner.slot >= 0 ? score.owner.slot : score.owner.erasedSlot;
+            if (s >= 0 && s < w82TopScoreSlot) continue;
+        }
         local texture = score.control == 1 ? assets.items.score100 :
                         (score.control == 2 ? assets.items.score200 :
                          (score.control == 3 ? assets.items.flagScores[3] :
@@ -1186,9 +1197,9 @@ function drawEffects(g) {
                 local slot=score.owner.slot>=0?score.owner.slot:score.owner.erasedSlot;
                 if(slot>=0) {
                     local offset=isWorld74(g)?world74OamOffset(g,slot):isWorld73(g)?world73OamOffset(g,slot):isWorld64(g)?world64OamOffset(g,slot):(isWorld33(g) || isWorld43(g) || isWorld53(g) || isWorld63(g))?world33OamOffset(g,slot):
-                        ((isWorld52(g) || isWorld71(g) || isWorld83(g))?world21ShuffledOamOffset(g,0xd8+slot*8):world21OamOffset(g,slot));
+                        (isWorld82(g)?world21ShuffledOamOffset(g,0xd8):((isWorld52(g) || isWorld71(g) || isWorld83(g))?world21ShuffledOamOffset(g,0xd8+slot*8):world21OamOffset(g,slot)));
                     if(oamCollecting) {
-                        if((isWorld52(g) || isWorld71(g) || isWorld83(g)) && texture in oamTextureCells) {
+                        if((isWorld52(g) || isWorld71(g) || isWorld82(g) || isWorld83(g)) && texture in oamTextureCells) {
                             local cells=oamTextureCells[texture].cells;
                             oamEntries[offset] <- {x=floor(score.x).tointeger(),y=floor(y).tointeger(),texture=cells[0]};
                             oamEntries[(offset+4)&255] <- {x=floor(score.x).tointeger()+8,y=floor(y).tointeger(),texture=cells[1]};
@@ -1284,7 +1295,7 @@ function drawHud(g) {
         screenRect(0.0, 0.0, LOGICAL_WIDTH, LOGICAL_HEIGHT, 0.0, 0.0, 0.0);
         drawHudGlyphs([0x10, 0x0A, 0x16, 0x0E, 0x24,
                        0x18, 0x1F, 0x0E, 0x1B], 92.0, 112.0);
-    } else if (g.state == "levelComplete" && g.level != 3 && !isWorld22(g) && !isWorld31(g) && !isWorld32(g) && !isWorld41(g) && !isWorld42(g) && !isWorld51(g) && !isWorld52(g) && !isWorld61(g) && !isWorld62(g) && !isWorld71(g)) {
+    } else if (g.state == "levelComplete" && g.level != 3 && !isWorld22(g) && !isWorld31(g) && !isWorld32(g) && !isWorld41(g) && !isWorld42(g) && !isWorld51(g) && !isWorld52(g) && !isWorld61(g) && !isWorld62(g) && !isWorld71(g) && !isWorld82(g)) {
         drawHudGlyphs([0x20, 0x18, 0x1B, 0x15, 0x0D], 88.0, 96.0);
         drawHudGlyphs([g.world, 0x28, g.level], 112.0, 112.0);
     } else if (g.state == "warpComplete") {
@@ -1501,7 +1512,7 @@ function renderGameScene(g) {
             return;
         }
 
-        if((isWorld23(g) || isWorld53(g) || isWorld73(g)) && "loadingRenderLevel" in g && g.loadingRenderLevel==2 && g.stageLoadFrames>=162) {
+        if((isWorld23(g) || isWorld53(g) || isWorld73(g) || isWorld83(g)) && "loadingRenderLevel" in g && g.loadingRenderLevel==2 && g.stageLoadFrames>=162) {
             screenRect(0,0,256,240,146.0/255,144.0/255,1.0);return;
         }
         if (g.stageLoadFrames <= 3) {

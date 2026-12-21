@@ -271,6 +271,7 @@ function restoreWorld21Main(g,page=7) {
         if("displayGfxFrame" in plant) delete plant.displayGfxFrame;
     }
     g[groundObjectStateKey(g)].slotXFractions=[0.0,0.0,0.0,0.0,0.0];
+    if(isWorld82(g)) {g.world82.slotYRegisters <- array(5,null);g.world82.slotLakituBoxes <- array(5,null);}
     local checkpoint=g.checkpointPage;initializeWorld21Checkpoint(g,page,0);
     g.checkpointPage=checkpoint;
 }

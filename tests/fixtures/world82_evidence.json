@@ -1,0 +1,178 @@
+{
+  "schema": "world82-whole-route-evidence-v1",
+  "whole_level_accepted": true,
+  "routes": {
+    "main": {
+      "passed": true,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xab07",
+        "0xa4d0"
+      ],
+      "traces": {
+        "reference": {
+          "passed": true,
+          "normal_entrance_x": 40,
+          "death_frames": [],
+          "underground_entered_frame": null,
+          "underground_returned_frame": null,
+          "underground_return_x": null,
+          "controlled_tail_frames": 40,
+          "destination": [
+            8,
+            3,
+            "main"
+          ],
+          "tail_x": [
+            40,
+            83
+          ]
+        },
+        "actual": {
+          "passed": true,
+          "normal_entrance_x": 40,
+          "death_frames": [],
+          "underground_entered_frame": null,
+          "underground_returned_frame": null,
+          "underground_return_x": null,
+          "controlled_tail_frames": 40,
+          "destination": [
+            8,
+            3,
+            "main"
+          ],
+          "tail_x": [
+            40,
+            83
+          ]
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world82-a7075c67\\local-parity\\w82-main-f2",
+      "movie_sha256": "35b1c957889196f850928cdd943f4d85de5f0a84420175837fcbf86b52f0e08e",
+      "frozen_manifest_sha256": "0ed350cfdbe14e9226bfde672916af153fca49bfbbf27b6518da5819a8d83f43",
+      "report_sha256": {
+        "apu-report.json": "e7303000c36d576fc067756baa559fd32a706bc285e89911aeb3966bca1050a9",
+        "artifact-report.json": "01675d20e346fca886e6aea9428fd96f9d2e224b0059fc68977d0132029d1a54",
+        "audio-report.json": "ea94eaa76d0a47006ea5b804e16b186361e06f475b6a82aec827f57f5da0b97e",
+        "event-report.json": "93e9c3dced62502dd7cb1f6da51e8b34ab170ff2d68df03b49fe0694fe973218",
+        "report.json": "8c0d5f37421ce491d755e02d233bed5aeef51b062352392ee198ef6b44c29f0b",
+        "state-report.json": "f5f5833e32c3a634e475651ab277a2b55e7016b3a30a9b2f21deb81cff95fc17",
+        "summary.json": "aa6a1ae999f0e11bf7c22cd4496a711824c7c95d7874317c3fe89e91cf77e959"
+      }
+    },
+    "underground": {
+      "passed": true,
+      "normal_origin": true,
+      "canonical_identity": true,
+      "loaded_area_sequence": [
+        "0xab07",
+        "0xad7b",
+        "0xab07",
+        "0xa4d0"
+      ],
+      "traces": {
+        "reference": {
+          "passed": true,
+          "normal_entrance_x": 40,
+          "death_frames": [],
+          "underground_entered_frame": 1152,
+          "underground_returned_frame": 1425,
+          "underground_return_x": 2616,
+          "controlled_tail_frames": 40,
+          "destination": [
+            8,
+            3,
+            "main"
+          ],
+          "tail_x": [
+            40,
+            83
+          ]
+        },
+        "actual": {
+          "passed": true,
+          "normal_entrance_x": 40,
+          "death_frames": [],
+          "underground_entered_frame": 1152,
+          "underground_returned_frame": 1425,
+          "underground_return_x": 2616,
+          "controlled_tail_frames": 40,
+          "destination": [
+            8,
+            3,
+            "main"
+          ],
+          "tail_x": [
+            40,
+            83
+          ]
+        }
+      },
+      "six_gates": {
+        "artifacts": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "frames": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "states": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "events": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "apu": {
+          "passed": true,
+          "exit_code": 0
+        },
+        "audio": {
+          "passed": true,
+          "exit_code": 0
+        }
+      },
+      "evidence_directory": "C:\\Users\\ash\\.gemini\\antigravity\\worktrees\\5d5a3bdb-4581-450f-87e5-ce72a7cde3c0\\swarm-world82-a7075c67\\local-parity\\w82-ug-f",
+      "movie_sha256": "ebe87f3c4d8552eaedc5f7daf12c4d6e318fd8387ecc73ebed3af7e843a9199d",
+      "frozen_manifest_sha256": "0ed350cfdbe14e9226bfde672916af153fca49bfbbf27b6518da5819a8d83f43",
+      "report_sha256": {
+        "apu-report.json": "63fd7d937c44b7c99666a5650409f34ec7d6ead15eb253122ed3403170f4573e",
+        "artifact-report.json": "35993f989dfe8994465e595fef7c95047d70dce84301333cb58e60f04a71617a",
+        "audio-report.json": "9ff7c593a71b19d849f47990de319f7fa16c0c0acfbffb3b103014ef3d8dc74a",
+        "event-report.json": "0184e5c1349336305fc8e5f65f5298495d9acb520d933ff9d1798c11c8609304",
+        "report.json": "df14e30a781f0c4348b8bfb2a4a5f1c4c646c0b76780e196f111ae7e5d2ecb60",
+        "state-report.json": "f8dd3c866655dd4ee4a8d4623bb185df3e3203896902defa981a23b450b11f0c",
+        "summary.json": "64816cbde1119dcb6cc220714c705f3a60f9a4acda90e7757f2023bc51f35aa9"
+      }
+    }
+  }
+}
