@@ -249,8 +249,8 @@ function parityStateJson(g, frame) {
     } else if (g.state == "flagSlide") {
         engineSubroutine = 4;
     }
-    if(isWorld24(g) || isWorld34(g) || isWorld44(g) || isWorld54(g) || isWorld64(g)) {
-        local mode=isWorld64(g)?world64RomMode(g):isWorld54(g)?world54RomMode(g):isWorld44(g)?world44RomMode(g):isWorld34(g)?world34RomMode(g):world24RomMode(g);
+    if(isWorld24(g) || isWorld34(g) || isWorld44(g) || isWorld54(g) || isWorld64(g) || isWorld74(g)) {
+        local mode=isWorld74(g)?world74RomMode(g):isWorld64(g)?world64RomMode(g):isWorld54(g)?world54RomMode(g):isWorld44(g)?world44RomMode(g):isWorld34(g)?world34RomMode(g):world24RomMode(g);
         if(mode!=null) {operMode=mode.oper_mode;operModeTask=mode.oper_mode_task;engineSubroutine=mode.game_engine_subroutine;}
     }
     local world22Tasks=hasPipeAreaTasks(g);
@@ -258,7 +258,7 @@ function parityStateJson(g, frame) {
         operModeTask=pipeAreaTaskState(g).operTask;
         engineSubroutine=pipeAreaTaskState(g).engineTask;
     }
-    if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g)) && p.transformFrames>0 && p.transformKind=="grow") engineSubroutine=9;
+    if((isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld74(g)) && p.transformFrames>0 && p.transformKind=="grow") engineSubroutine=9;
     local playerStateRaw = 0;
     if(g.state=="areaReload" && g.area=="sky" && g.areaReloadFrames<=1) {
         playerStateRaw=2;
@@ -311,7 +311,7 @@ function parityStateJson(g, frame) {
         ",\"control\":" + p.playerAnimCtrl +
         ",\"prepared_frame\":" + p.animationFrame +
         ",\"display_frame\":" + p.displayAnimationFrame + "}" +
-        ",\"camera_x\":" + ((isWorld64(g) || isWorld54(g) || isWorld44(g))?(g.cameraX.tointeger()&65535):g.cameraX) +
+        ",\"camera_x\":" + ((isWorld74(g) || isWorld64(g) || isWorld54(g) || isWorld44(g))?(g.cameraX.tointeger()&65535):g.cameraX) +
         ",\"display_camera_x\":" + g.displayCameraX +
         ",\"previous_scroll_amount\":" + g.previousScrollAmount +
         ",\"frame_counter\":" + ((g.nesFrameCounter + (world22Tasks || (g.state=="nextStageLoad" && g.stageLoadFrames<=1 && (g.world==2 || g.world==7) && "loadingRenderLevel" in g && g.loadingRenderLevel==2)?0:255)) & 0xFF) +
