@@ -44,7 +44,23 @@ function loadWorld83Assets() {
             loadTexture("assets/world52/score-1000-cell-1.png")
         ]
     };
-    assets.world83 <- { metatiles = metatiles, score1000 = score1000 };
+    local mushroom = loadTexture("assets/items/mushroom.png");
+    local mushroomTop = loadTexture("assets/world83/mushroom-top.png");
+    local mushroomBottom = loadTexture("assets/world83/mushroom-bottom.png");
+    local m0 = loadTexture("assets/world83/mushroom-cell-0.png");
+    local m1 = loadTexture("assets/world83/mushroom-cell-1.png");
+    local m2 = loadTexture("assets/world83/mushroom-cell-2.png");
+    local m3 = loadTexture("assets/world83/mushroom-cell-3.png");
+    oamTextureCells[mushroom] <- { columns = 2, rows = 2, cells = [m0, m1, m2, m3] };
+    oamTextureCells[mushroomTop] <- { columns = 2, rows = 1, cells = [m0, m1] };
+    oamTextureCells[mushroomBottom] <- { columns = 2, rows = 1, cells = [m2, m3] };
+    assets.world83 <- {
+        metatiles = metatiles,
+        score1000 = score1000,
+        mushroom = mushroom,
+        mushroomTop = mushroomTop,
+        mushroomBottom = mushroomBottom
+    };
 }
 
 function world83SharedRandom(g) {

@@ -30,7 +30,7 @@ def main() -> int:
     movie["capture_frames"] = list(range(movie["frames"]))
     out = a.output.resolve()
     out.mkdir(parents=True, exist_ok=False)
-    frozen = out / "frozen-project"
+    frozen = out / "f"
     frozen.mkdir()
     for name in ("main.nut", "config.nut"):
         shutil.copy2(ROOT / name, frozen / name)
@@ -55,7 +55,7 @@ def main() -> int:
         "--movie",
         str(movie_path),
         "--artifacts",
-        str(out / "capture"),
+        str(out / "c"),
         "--actual-timeout",
         "600",
     ]

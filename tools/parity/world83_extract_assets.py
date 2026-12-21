@@ -50,6 +50,17 @@ def main() -> None:
 
     out = ROOT / "assets/world83"
     out.mkdir(parents=True, exist_ok=True)
+    # Also emit top/bottom 16x8 OAM rows and 8x8 OAM cells of the mushroom sprite
+    # (CHR $76-$79) so drawPowerUps has exact 8x8 edge clipping and misc-slot aliasing.
+    from PIL import Image as _Image
+    mushroom_img = _Image.open(ROOT / "assets/items/mushroom.png").convert("RGBA")
+    mushroom_img.crop((0, 0, 16, 8)).save(out / "mushroom-top.png")
+    mushroom_img.crop((0, 8, 16, 16)).save(out / "mushroom-bottom.png")
+    for row in range(2):
+        for col in range(2):
+            mushroom_img.crop((col * 8, row * 8, col * 8 + 8, row * 8 + 8)).save(
+                out / f"mushroom-cell-{row * 2 + col}.png"
+            )
     cursor = graphics
     for group, count in enumerate(METATILE_COUNTS):
         for i in range(count):

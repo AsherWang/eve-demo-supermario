@@ -809,8 +809,22 @@ function drawPowerUps(g, behindTiles, afterHud=false) {
             assets.world21.starPalettes[item.displayPalette]:assets.items.star;
         if(usesGroundObjectRuntime(g) || isWorld64(g) || isWorld74(g) || isWorld84(g)) {
             oamBase=isWorld84(g)?world84OamOffset(g,5):isWorld74(g)?world74OamOffset(g,5):isWorld64(g)?world64OamOffset(g,5):world21OamOffset(g,5);
-            screenOamTexture(texture,floor(item.displayX-visualCameraX(g)),
-                floor(item.displayRomY+POWERUP_DRAW_Y_OFFSET),16,16);
+            local drawX=floor(item.displayX-visualCameraX(g));
+            local drawY=floor(item.displayRomY+POWERUP_DRAW_Y_OFFSET);
+            if(isWorld83(g) && item.kind=="mushroom" && "hammerBros" in g && g.hammerBros.integrated) {
+                // Misc slots 3 and 4 share OAM bytes $a8/$ac (top row) and $b0/$b4 (bottom row)
+                // with enemy slot 5 (PowerUp). DrawHammer runs after DrawPowerUp and overwrites them.
+                local hitTop=false,hitBottom=false;
+                foreach(h in g.hammerBros.displayHammers) if(h!=null) {
+                    if(h.slot==3) hitTop=true;
+                    if(h.slot==4) hitBottom=true;
+                }
+                if(hitTop && hitBottom) continue;
+                if(hitBottom) {screenOamTexture(assets.world83.mushroomTop,drawX,drawY,16,8);continue;}
+                if(hitTop) {screenOamTexture(assets.world83.mushroomBottom,drawX,drawY+8,16,8);continue;}
+                texture=assets.world83.mushroom;
+            }
+            screenOamTexture(texture,drawX,drawY,16,16);
         } else worldTexture(g, texture, floor(item.displayX),
                      floor(item.displayRomY + POWERUP_DRAW_Y_OFFSET), 16.0, 16.0);
     }
@@ -983,7 +997,7 @@ function drawFlag(g) {
     renderOffsetY=0.0;
     // OAM Y is the scanline immediately above a sprite.  EnemyGfxHandler
     // writes the flag at g.flagY, and the PPU exposes its first pixel at +1.
-    if((g.level==3 || usesGroundObjectRuntime(g) || isWorld22(g)) && (!isWorld61(g) || g.flagX-8.0-visualCameraX(g)>=0.0) && g.flagX-8.0-visualCameraX(g)<240.0)
+    if((g.level==3 || usesGroundObjectRuntime(g) || isWorld22(g)) && (!isWorld61(g) || g.flagX-8.0-visualCameraX(g)>=0.0) && (!isWorld83(g) || g.flagX-8.0-visualCameraX(g)>0.0) && g.flagX-8.0-visualCameraX(g)<240.0)
         screenOamTexture(isWorld63(g)?assets.world63.flag:assets.scenery.flagpoleFlag,g.flagX-8.0-visualCameraX(g),
             g.displayFlagY+1.0,16.0,16.0,g.flagX-g.cameraX,
             // FlagpoleGfxHandler adds 8 then 12 to relative X for the score
@@ -1179,11 +1193,25 @@ function drawEffects(g) {
             if (s > w82TopScoreSlot) w82TopScoreSlot = s;
         }
     }
+    local maxWorld83HbScoreSlot = -1;
+    if (isWorld83(g)) {
+        // FloateyNumbersRoutine ($8523) writes every Hammer Bro's score to the
+        // same shared OAM offset ($06ec); the highest active slot overwrites lower slots.
+        foreach (s in g.floatingScores) {
+            if (s.age <= 0 || s.owner.kind != "hammerBro") continue;
+            local sl = s.owner.slot >= 0 ? s.owner.slot : s.owner.erasedSlot;
+            if (sl > maxWorld83HbScoreSlot) maxWorld83HbScoreSlot = sl;
+        }
+    }
     foreach (score in g.floatingScores) {
         if (score.age <= 0) continue;
         if (isWorld82(g) && w82TopScoreSlot >= 0) {
             local s = score.owner.slot >= 0 ? score.owner.slot : score.owner.erasedSlot;
             if (s >= 0 && s < w82TopScoreSlot) continue;
+        }
+        if (isWorld83(g) && score.owner.kind == "hammerBro") {
+            local sl = score.owner.slot >= 0 ? score.owner.slot : score.owner.erasedSlot;
+            if (sl < maxWorld83HbScoreSlot) continue;
         }
         local texture = score.control == 1 ? assets.items.score100 :
                         (score.control == 2 ? assets.items.score200 :
@@ -1233,7 +1261,8 @@ function drawEffects(g) {
     // the other enemy-object sprites.  It is composed before Mario, whose
     // lower OAM index masks the overlapping digits while he changes sides.
     if (g.flagScoreAge >= 1 && g.flagScoreIndex >= 0 && g.flagScoreIndex < 5 &&
-        (!isWorld61(g) || g.flagX - 8.0 - visualCameraX(g) >= 0.0))
+        (!isWorld61(g) || g.flagX - 8.0 - visualCameraX(g) >= 0.0) &&
+        (!isWorld83(g) || g.flagX - 8.0 - visualCameraX(g) > 0.0))
         worldTexture(g, isWorld63(g)?assets.world63.flagScores[g.flagScoreIndex]:assets.items.flagScores[g.flagScoreIndex],
                      g.flagX + 12.0, g.displayFlagScoreY + 1.0, 16.0, 8.0);
 }

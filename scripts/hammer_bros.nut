@@ -220,43 +220,46 @@ function stepHammerBro(g,e,cameraX=null) {
 
 function updateHammerBroProjectiles(g) {
     local s=g.hammerBros,cameraX=hammerBrosProjectedCamera(g);
+    local frozen=isWorld83(g) && (g.player.dead || g.player.transformFrames>0);
     if(s.integrated) {s.displayHammers=s.preparedHammers;s.preparedHammers=[];}
     for(local i=0;i<9;i+=1) {
         local h=s.hammers[i];if(h==null) continue;
         local phase=h.state&127,oldX=h.x,oldY=h.y;
-        if(phase>=2) {
-            if(phase==2) {
-                h.nesYSpeed=-2;h.xSpeed=h.owner.facing;
-                h.owner.hbState=h.owner.hbState&~8;
-            }
-            h.state-=1;h.x=h.owner.x+2;h.y=h.owner.y-10;
-        } else {
-            hammerBrosGravity(h,0x10,4);h.x+=h.xSpeed;
-            s.miscMoveForce[i]=h.nesYMoveForce;s.miscDummy[i]=h.nesYDummy;
-            if(g.state=="playing" && !g.player.dead && (g.nesFrameCounter&1)!=0 && h.x>=g.cameraX && h.x+8<=g.cameraX+256 && h.y>=0) {
-                local contact=false;
-                if(isWorld83(g) && "prevBox" in h && h.prevBox!=null) {
-                    local p=g.player,small=!p.big || p.crouching,canonical=p.y-(small?16:0);
-                    local px=floor(p.x).tointeger()-cameraX.tointeger();
-                    local left=px+(small?3:2),right=px+(small?13:14);
-                    local top=floor(canonical).tointeger()+(small?20:8),bottom=floor(canonical).tointeger()+32;
-                    contact=h.prevBox.relX<=right && h.prevBox.relX+8>=left && h.prevBox.y<=bottom && h.prevBox.y+8>=top;
-                } else {
-                    contact=(isWorld52(g) || isWorld71(g) || isWorld83(g))?world52HammerContact(g,oldX,oldY):hammerBrosPlayerOverlap(g,h.x,h.y,8,8);
+        if(!frozen) {
+            if(phase>=2) {
+                if(phase==2) {
+                    h.nesYSpeed=-2;h.xSpeed=h.owner.facing;
+                    h.owner.hbState=h.owner.hbState&~8;
                 }
-                if(contact && !h.contact) {
-                    h.xSpeed=-h.xSpeed;
-                    if(g.player.starTimer<=0) hurtPlayer(g);
+                h.state-=1;h.x=h.owner.x+2;h.y=h.owner.y-10;
+            } else {
+                hammerBrosGravity(h,0x10,4);h.x+=h.xSpeed;
+                s.miscMoveForce[i]=h.nesYMoveForce;s.miscDummy[i]=h.nesYDummy;
+                if(g.state=="playing" && !g.player.dead && (g.nesFrameCounter&1)!=0 && h.x>=g.cameraX && h.x+8<=g.cameraX+256 && h.y>=0) {
+                    local contact=false;
+                    if(isWorld83(g) && "prevBox" in h && h.prevBox!=null) {
+                        local p=g.player,small=!p.big || p.crouching,canonical=p.y-(small?16:0);
+                        local px=floor(p.x).tointeger()-cameraX.tointeger();
+                        local left=px+(small?3:2),right=px+(small?13:14);
+                        local top=floor(canonical).tointeger()+(small?20:8),bottom=floor(canonical).tointeger()+32;
+                        contact=h.prevBox.relX<=right && h.prevBox.relX+8>=left && h.prevBox.y<=bottom && h.prevBox.y+8>=top;
+                    } else {
+                        contact=(isWorld52(g) || isWorld71(g) || isWorld83(g))?world52HammerContact(g,oldX,oldY):hammerBrosPlayerOverlap(g,h.x,h.y,8,8);
+                    }
+                    if(contact && !h.contact) {
+                        h.xSpeed=-h.xSpeed;
+                        if(g.player.starTimer<=0) hurtPlayer(g);
+                    }
+                    h.contact=contact;
                 }
-                h.contact=contact;
             }
+            if(isWorld83(g)) h.prevBox={relX=floor(h.x).tointeger()-cameraX.tointeger(),y=floor(h.y).tointeger()};
         }
-        if(isWorld83(g)) h.prevBox={relX=floor(h.x).tointeger()-cameraX.tointeger(),y=floor(h.y).tointeger()};
         // DrawHammer nullifies Misc_State when Misc_OffscreenBits & $fc is
         // nonzero, hiding BOTH cells even if one still overlaps the viewport.
         if(!hammerBroCanThrow(h.x,cameraX) || h.y>=224) s.hammers[i]=null;
         else if(s.integrated && h.y>=-8) s.preparedHammers.append({slot=i,x=h.x,y=h.y,
-            frame=(h.state&127)==1?(g.nesFrameCounter>>2)&3:0});
+            frame=(!frozen && (h.state&127)==1)?((g.nesFrameCounter>>2)&3):0});
     }
 }
 

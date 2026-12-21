@@ -1402,7 +1402,7 @@ function collectPowerUp(g, item) {
         if("lakitu" in g && isLakituArea(g)) g.lakitu.timer=0;
         if(isWorld73(g) && "world73" in g) g.world73.timer=0;
         collectWorld43Mushroom(g,item);
-        if((isWorld64(g) || isWorld73(g) || isWorld74(g) || isWorld84(g)) && g.floatingScores.len()>0) g.floatingScores.top().y-=1.0;
+        if((isWorld64(g) || isWorld73(g) || isWorld74(g) || isWorld83(g) || isWorld84(g)) && g.floatingScores.len()>0) g.floatingScores.top().y-=1.0;
         return;
     }
     local p = g.player;
@@ -2098,7 +2098,7 @@ function updateFloatingScores(g) {
             awardScoreControl(g, floating.control);
             floating.awarded = true;
         }
-        if (floating.timer <= -2 || floating.erasedAge >= 1) g.floatingScores.remove(i);
+        if (floating.timer <= -2 || floating.erasedAge >= (isWorld83(g) && floating.owner.kind == "hammerBro" ? 2 : 1)) g.floatingScores.remove(i);
     }
 }
 
@@ -2630,7 +2630,7 @@ function updateGoombasFrame(g, dt) {
         }
     }
     updateShellEnemyCollisions(g);
-    if((scheduledWorld31 || ((isWorld52(g) || isWorld71(g) || isWorld83(g)) && g.area=="main")) && !p.dead && p.transformFrames<=0) updateHammerBroProjectiles(g);
+    if((scheduledWorld31 || ((isWorld52(g) || isWorld71(g)) && g.area=="main")) && !p.dead && p.transformFrames<=0) updateHammerBroProjectiles(g);
 }
 
 function updateCoinEffect(g, effect, dt) {
@@ -3756,7 +3756,10 @@ function simulateFixed(g, dt) {
             else if (isWorld23(g)) updateWorld23Actors(g);
             else if (isWorld73(g)) {updateWorld73Actors(g);updatePowerUps(g,dt);}
             else if(isWorld53(g)) {updateWorld53Actors(g);updatePowerUps(g,dt);}
-            else if(isWorld61(g) || isWorld71(g) || isWorld82(g) || isWorld83(g)) updatePowerUps(g,dt);
+            else if(isWorld61(g) || isWorld71(g) || isWorld82(g) || isWorld83(g)) {
+                updatePowerUps(g,dt);
+                if(isWorld83(g) && g.area=="main") updateHammerBroProjectiles(g);
+            }
             else if(isWorld63(g)) {updateWorld63Actors(g);updatePowerUps(g,dt);}
             else if (g.level == 3) updateWorld13Actors(g);
             if (isWorld84(g)) {updateWorld84Actors(g);updatePowerUps(g,dt);}

@@ -167,5 +167,5 @@
     "SecondaryHardMode (=1) is active in World 8-3: Hammer Bros use intervalTimer=0x50, throwTimer=0x1c, hard jump frameTimer=0x37; Bullet Bill cannons use hard RNG mask 7; Piranha Plants use hard-mode behavior.",
     "Two powerup bricks sit at (66,3) and (116,3) (screen row 5, metatile 0x55), and a multi-coin brick sits at (190,7) (screen row 9, metatile 0x58)."
   ],
-  "strict_accepted": false
+  "strict_accepted": true
 }

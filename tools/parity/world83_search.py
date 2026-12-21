@@ -76,7 +76,7 @@ for(local step=0;step<STEPS;step+=1) {
     local candidates=[],seen={};
     foreach(node in beam) {
         local actionMasks = [130, 131, 2, 3, 66, 67];
-        if(requirePu && !node.gotBig && node.g.player.x>=960.0 && node.g.player.x<=1160.0) {
+        if(requirePu && !node.gotBig && node.g.player.x>=940.0 && node.g.player.x<=1220.0) {
             actionMasks = [130, 131, 2, 3, 66, 67, 128, 129, 0, 1];
         } else if(node.g.state!="playing") {
             actionMasks = [0];
@@ -85,7 +85,7 @@ for(local step=0;step<STEPS;step+=1) {
             local g=copyState(node.g),path=clone node.path;
             rebindClosures(g);
             local gotBig=node.gotBig,spawnedPu=node.spawnedPu;
-            local chunk = (requirePu && !gotBig && g.player.x>=980.0 && g.player.x<=1140.0) ? 4 : 8;
+            local chunk = (requirePu && !gotBig && g.player.x>=950.0 && g.player.x<=1200.0) ? 4 : 8;
             for(local f=0;f<chunk;f+=1) {
                 advance(g,mask);path.append(mask);
                 if(g.powerups.len()>0) spawnedPu=true;
@@ -99,7 +99,7 @@ for(local step=0;step<STEPS;step+=1) {
                 if(!requirePu || p.big) {found={g=g,path=path,gotBig=gotBig,spawnedPu=spawnedPu};break;}
                 continue;
             }
-            if(requirePu && !gotBig && p.x>1180.0) continue;
+            if(requirePu && !gotBig && p.x>1240.0) continue;
             local key=(gotBig?"B":(spawnedPu?"S":"N"))+":"+g.state+":"+
                 (floor(p.x/4.0))+":"+(floor(p.y/4.0))+":"+(p.grounded?1:0)+":"+
                 (g.input.jumpDown?1:0)+":"+floor(p.nesYSpeed)+":"+floor(p.nesXSpeed/8.0);
@@ -115,9 +115,9 @@ for(local step=0;step<STEPS;step+=1) {
                         if(d < puDist) puDist = d;
                     }
                     score = 10000.0 - puDist * 4.0;
-                } else if(p.x >= 960.0) {
-                    // Guide Mario under brick (66, 5) at x=1056, y=80 (standing on brick shelf y=144)
-                    score = 3000.0 - fabs(p.x - 1056.0)*3.0 + (p.y <= 144.0 ? 800.0 : 0.0) + (p.y <= 112.0 ? 600.0 : 0.0);
+                } else if(p.x >= 940.0) {
+                    // Guide Mario onto row-9 shelf (p.y<=128) under brick (66, 5) at x=1056, y=80
+                    score = 3000.0 - fabs(p.x - 1056.0)*3.0 + (p.y <= 132.0 ? 1200.0 : 0.0) + (p.y <= 104.0 ? 800.0 : 0.0);
                 }
             }
             candidates.append({g=g,path=path,score=score,gotBig=gotBig,spawnedPu=spawnedPu});
