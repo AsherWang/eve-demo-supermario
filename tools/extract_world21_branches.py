@@ -4,10 +4,18 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from extract_world21 import EXPECTED
-from extract_smb_assets import find_once
 
 ROOT = Path(__file__).resolve().parents[1]
+EXPECTED = "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de"
+
+
+def find_once(data: bytes, signature: bytes, label: str) -> int:
+    offset = data.find(signature)
+    if offset < 0:
+        raise SystemExit(f"Could not find {label}; this ROM is not structurally compatible")
+    if data.find(signature, offset + 1) >= 0:
+        raise SystemExit(f"Found multiple {label} signatures; refusing to guess")
+    return offset
 
 
 def stream(prg: bytes, pointer: int, enemies: bool) -> tuple[int, bytes]:

@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     tags: ['0.*']
-    paths: ['.release/version']
+    paths: ['.release/version', '.github/workflows/release-win64.yml']
 
 permissions:
   contents: read
