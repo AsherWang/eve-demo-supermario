@@ -10,6 +10,7 @@
 - **全程新游戏至碧琪公主最终通关连续回放（经典 NES 跳关路线）**：`1-1 → 1-2 (Warp 4) → 4-1 → 4-2 (Warp 8) → 8-1 → 8-2 → 8-3 → 8-4 → 碧琪公主最终结局`（`OperMode=2/task=4`、`WorldEndTimer=0`），共 22,862 帧、0 死亡、保留 3 条命（`tests/parity/movies/full-game-campaign-gameplay.json`、`tests/fixtures/full_game_campaign_evidence.json`）。
 - **World 1 连续四关回放**：`1-1 → 1-2 → 1-3 → 1-4 → 2-1` 恢复操作，共 8,920 帧、0 死亡、保留 3 条命（`tests/parity/movies/world-1-campaign-gameplay.json`、`tests/fixtures/world1_campaign_gameplay_evidence.json`），补齐 1～8 大关全部逐大关连续游玩覆盖。
 - **Windows 交付包**：`dist/super-mario-32of32-20261222-win64/SuperMario.exe` 与 `.zip`（默认 `1-1` 启动、内置原生音频插件、不含 ROM/Mesen/存档/校验产物，通过无抢焦点启动与原生音频验证）。
+- **正式版本发布（`0.1.0`）**：版本号由 `0.0.7` 升级至 `0.1.0`（`.release/version`、`docs/releases/0.1.0.md`），通过 `.github/workflows/release-win64.yml` 自动构建并发布 `super-mario-0.1.0-win64.zip` 与 SHA-256 校验文件。
 
 ## 历史状态（2026-12-21 — World 8）
 

@@ -38,17 +38,15 @@ or endorsed by Nintendo.
 - Offline ROM/Mesen-captured 48 kHz stereo music and sound effects
 - Independent Windows PCM playback through a native EVEngine plugin
 - Development/parity startup regression suite covering layout, objects, movement and state changes
-- World 1-2 underground map and coin room from the original ROM parser's metatiles
-- World 1-2 entrance, pipe return, surface exit, lifts, piranha plants and roof route
-- Playable World 1-3 and World 1-4, including stage transitions and the castle ending
-- World 2-1 with underground coins, climbable vines and a moving-cloud sky branch
-- World 2-2 underwater gameplay, World 2-3 flying fish and World 2-4 castle
-- World 3-1 night/snow course and bonus routes, World 3-2, World 3-3 platforms,
-  and World 3-4 castle, including Hammer Bros. and continuous stage transitions
+- All 32 stages across Worlds 1–8 (`1-1` through `8-4`) decoded from original ROM terrain, scenery, and enemy streams
+- Underground, underwater (`2-2`, `7-2`, `8-4`), treetop/mushroom/scale-lift bridges, and night/snow courses
+- Working Warp Zones (`1-2` -> Worlds 2/3/4 and `4-2` -> Worlds 5/6/7/8), underground bonus coin rooms, and climbable vine/cloud sky branches
+- Full NES enemy and hazard roster: Piranha Plants, Paratroopas, Cheep-Cheeps, Bloopers, Buzzy Beetles, Lakitu & Spinies, Bullet Bill cannons, Hammer Bros., Podoboos, firebars, and Hammer-Throwing Bowser (`6-4` through `8-4`)
+- Castle mazes (`4-4`, `7-4`, `8-4`), continuous stage transitions, and the `8-4` Princess Peach final ending with `HardWorldFlag` B-button world-select unlock
 
-World 1-2 implementation and its current comparison coverage are documented in
-[`docs/WORLD_1_2_PLAN.md`](docs/WORLD_1_2_PLAN.md). Warp Zone destinations beyond
-World 1 are not implemented; selecting one ends at a destination screen.
+World 1-2 implementation and its comparison coverage are documented in
+[`docs/WORLD_1_2_PLAN.md`](docs/WORLD_1_2_PLAN.md); full 32/32 stage acceptance
+evidence is summarized in [`docs/FULL_32_ACCEPTANCE.md`](docs/FULL_32_ACCEPTANCE.md).
 
 The overall milestones, current gaps, and acceptance criteria are tracked in
 [`docs/ROADMAP.md`](docs/ROADMAP.md).
