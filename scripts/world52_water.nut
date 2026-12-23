@@ -291,7 +291,7 @@ function updateWorld52WaterEnemies(g, advanceRandom=false) {
                 state.heightMask=state.heightMask|(1<<height);
                 spawn={x=camera+287,y=[64,48,144,80,32,96,160,112][height]+8};
                 state.frenzyTimer=32;
-            } else if(spawn.x<camera+255 || spawn.hard) {state.spawnCursor+=1;continue;}
+            } else if(spawn.x<camera+255 || (spawn.hard && !isPrimaryHardMode(g))) {state.spawnCursor+=1;continue;}
             if(!fish && spawn.id==0x27) {
                 state.enemies[slot]={kind="platform",slot=slot,x=spawn.x+12.0,y=spawn.y-8.0,
                     previousY=spawn.y-8.0,previousX=spawn.x+12.0,direction=1,verticalDummy=0,
@@ -335,8 +335,8 @@ function updateWorld52WaterEnemies(g, advanceRandom=false) {
             }
             if(e.dead) e.y+=world52WaterVerticalDelta(e,0x0f,2);
             else if(e.kind=="blooper") stepWorld52WaterBlooper(e,frame,state.random[slot+1],p.x,
-                (p.y-(p.big?0:16)).tointeger()&255,p.movingDir,isWorld62(g));
-            else stepWorld52WaterCheep(e);
+                (p.y-(p.big?0:16)).tointeger()&255,p.movingDir,isWorld62(g) || isPrimaryHardMode(g));
+            else stepWorld52WaterCheep(e,isPrimaryHardMode(g));
         }
         if(e.x<camera-73 || e.x>=camera+328) state.enemies[slot]=null;
     }
@@ -355,6 +355,8 @@ function drawWorld52WaterEnemies(g) {
                         local sx=baseX+i*8;
                         if(sx>0 && sx<256) screenOamTexture(assets.world62.platform8,sx,e.previousY+1,8,8,sx);
                     }
+                } else if(isPrimaryHardMode(g)) {
+                    screenOamTexture(narrowPlatformTexture(),baseX,e.previousY+1,32,8,baseX);
                 } else {
                     screenOamTexture(assets.world13.platform,baseX,e.previousY+1,48,8,baseX);
                 }
@@ -396,8 +398,9 @@ function updateWorld52WaterFireballHits(g) {
     }
 }
 
-function stepWorld52WaterCheep(e) {
-    local sum=e.xForce-(e.id==10?64:128);
+function stepWorld52WaterCheep(e, hardMode=false) {
+    local step=e.id==10?(hardMode?96:64):(hardMode?192:128);
+    local sum=e.xForce-step;
     e.xForce=sum&255;if(sum<0) e.x-=1;
     if(e.slot<2) return;
     local downward=e.fishDirection>=16;
@@ -414,11 +417,12 @@ function stepWorld52WaterPlatform(g,q) {
     local left=floor(p.x)+(small?3:2),right=floor(p.x)+(small?13:14);
     local top=floor(p.y)+(small?4:8),bottom=floor(p.y)+p.height,py=floor(q.y),px=floor(q.x);
     local riding=false;
-    if(g.state=="playing" && !p.dead && canonical>-32 && canonical<208 && right>=px && left<=px+48 && bottom>=py && top<=py+13) {
+    local pw=isPrimaryHardMode(g)?32:48;
+    if(g.state=="playing" && !p.dead && canonical>-32 && canonical<208 && right>=px && left<=px+pw && bottom>=py && top<=py+13) {
         if(py+13-top<4 && p.nesYSpeed<0) {p.nesYSpeed=1;p.vy=60;}
         if(bottom-py<6 && p.nesYSpeed>=0) riding=true;
         else if(right-px<8) impedePlayerMove(g,p,1);
-        else if(px+48-left-1>=0 && px+48-left-1<9) impedePlayerMove(g,p,2);
+        else if(px+pw-left-1>=0 && px+pw-left-1<9) impedePlayerMove(g,p,2);
     }
     local force=q.verticalDummy+240;q.verticalDummy=force&255;
     q.y=((py.tointeger()+(force>>8))&255).tofloat();

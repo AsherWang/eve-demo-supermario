@@ -131,27 +131,29 @@ function world84ConsumeEnemyStream(g, slot, camera) {
         if (x < camera + 255) return true;
         local id = b & 63;
         local y = row * 16 + 8;
+        local walkMag = isPrimaryHardMode(g) ? 12 : 8;
         if (id == 0x38) {
             // SpawnEnemyGroup: snapshots right screen edge (camera + 255) and allocates
             // up to 3 Goombas spaced 24px apart across free slots >= slot in one pass.
             local baseX = floor(camera).tointeger() + 255;
             local target = slot;
+            local groupId = isPrimaryHardMode(g) ? 0x02 : 0x06;
             for (local i = 0; i < 3; i += 1) {
                 while (target < 5 && w.firebarSlots[target] != null) target += 1;
                 if (target >= 5) break;
-                local goomba = world84MakeSlotActor(w, target, 0x06, baseX + i * 24, y, -8, 2, 0, 0, 0);
+                local goomba = world84MakeSlotActor(w, target, groupId, baseX + i * 24, y, -walkMag, 2, 0, 0, 0);
                 w.firebarSlots[target] = goomba;
                 w.slotYSpeeds[target] = 0; w.slotYForces[target] = 0;
                 target += 1;
             }
             return true;
         } else if (id == 0x02) {
-            local beetle = world84MakeSlotActor(w, slot, 0x02, x, y, -8, 2, 0, 0, 0);
+            local beetle = world84MakeSlotActor(w, slot, 0x02, x, y, -walkMag, 2, 0, 0, 0);
             w.firebarSlots[slot] = beetle;
             w.slotYSpeeds[slot] = 0; w.slotYForces[slot] = 0;
             return true;
         } else if (id == 0x0e) {
-            local para = world84MakeSlotActor(w, slot, 0x0e, x, y, -8, 2, w.slotYSpeeds[slot], w.slotYForces[slot], 0);
+            local para = world84MakeSlotActor(w, slot, 0x0e, x, y, -walkMag, 2, w.slotYSpeeds[slot], w.slotYForces[slot], 0);
             w.firebarSlots[slot] = para;
             return true;
         } else if (id == 0x05) {
@@ -270,8 +272,9 @@ function world84StompSlotEnemy(g, e, camera = null) {
     if (e.id == 0x0e) {
         e.id = 0x00; e.kind = "koopa"; e.stateRaw = 0;
         e.nesYSpeed = 0; e.nesYMoveForce = 0;
+        local walkMag = isPrimaryHardMode(g) ? 12 : 8;
         e.direction = (e.x >= p.x) ? 1 : 2;
-        e.speed = (e.direction == 1) ? 8 : -8;
+        e.speed = (e.direction == 1) ? walkMag : -walkMag;
         awardStomp(g, e, 3);
         local score = g.floatingScores[g.floatingScores.len() - 1];
         score.x = floor(e.x - cam).tofloat();
@@ -322,8 +325,9 @@ function world84BGCollisionSlotEnemy(g, e) {
                 e.y = ((e.y.tointeger() & ~15) | 8).tofloat();
                 e.nesYSpeed = 0; e.nesYMoveForce = 0;
                 if (lowState == 1) {
+                    local walkMag = isPrimaryHardMode(g) ? 12 : 8;
                     e.direction = (e.x >= g.player.x) ? 2 : 1;
-                    e.speed = (e.direction == 1) ? 8 : -8;
+                    e.speed = (e.direction == 1) ? walkMag : -walkMag;
                 }
             }
             if (lowState == 1) e.stateRaw = 0;
@@ -597,9 +601,10 @@ function world84StepSlotEnemy(g, e, slot, camera, intervalTick) {
                     return;
                 }
             } else if (e.intervalTimer == 0) {
+                local walkMag = isPrimaryHardMode(g) ? 12 : 8;
                 e.stateRaw = 0;
                 e.direction = (fc & 1) + 1;
-                e.speed = (e.direction == 1) ? 8 : -8;
+                e.speed = (e.direction == 1) ? walkMag : -walkMag;
             }
         }
     }

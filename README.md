@@ -43,6 +43,7 @@ or endorsed by Nintendo.
 - Working Warp Zones (`1-2` -> Worlds 2/3/4 and `4-2` -> Worlds 5/6/7/8), underground bonus coin rooms, and climbable vine/cloud sky branches
 - Full NES enemy and hazard roster: Piranha Plants, Paratroopas, Cheep-Cheeps, Bloopers, Buzzy Beetles, Lakitu & Spinies, Bullet Bill cannons, Hammer Bros., Podoboos, firebars, and Hammer-Throwing Bowser (`6-4` through `8-4`)
 - Castle mazes (`4-4`, `7-4`, `8-4`), continuous stage transitions, and the `8-4` Princess Peach final ending with `HardWorldFlag` B-button world-select unlock
+- Cartridge Loop & Second Quest: Boot-to-Title startup, gameplay Pause (`Enter` with original pause jingle), `A + Start` Continue from the reached world after Game Over, idle Attract Demo on the title screen, and authentic NES Second Quest (`PrimaryHardMode` after clearing `8-4`: Goombas replaced by fireproof Buzzy Beetles, 1.5x enemy speeds, 32 px narrow moving platforms, and `SecondaryHardMode` enabled across Worlds 1–5)
 
 World 1-2 implementation and its comparison coverage are documented in
 [`docs/WORLD_1_2_PLAN.md`](docs/WORLD_1_2_PLAN.md); full 32/32 stage acceptance
@@ -60,13 +61,13 @@ Whole-level acceptance evidence for all 32 stages is tracked using
 
 - Move: arrow keys or A/D
 - Run / fireball: X or Left Shift
-- Jump: Z or Space
-- Enter pipe: Down while standing on the World 1-1 warp pipe
-- Reset (or restart after Game Over): R
-- Start a new single-player game from the returned title screen: Enter (or R)
-- Start World 1-2 at its entrance: F2 (or finish World 1-1)
-- Start World 1-3 / World 1-4: F3 / F4
-- Start World 2-1: F5
+- Jump (A button): Z or Space
+- Enter pipe: Down while standing on an enterable pipe
+- Start / Pause: Enter (starts a game from the title screen; pauses/resumes during gameplay)
+- Continue after Game Over (NES `A + Start`): hold Jump (`Z`/`Space`) and press `Enter` on the title screen to continue from the first stage of the world where Game Over occurred
+- World Select after clearing `8-4` (`HardWorldFlag`): press Run (`X`/`Left Shift`, NES B button) on the title screen to cycle starting worlds `1`–`8`
+- Quick Reset: R
+- Development stage shortcuts: F2 (`1-2`), F3 (`1-3`), F4 (`1-4`), F5 (`2-1`)
 
 For development, add `startWorld = 8` and set `startLevel = 1` in `config.nut`
 to start World 8-1 directly (or `startWorld = 7` / `6` / `5` / `4` / `3` for World 7-1 / 6-1 / 5-1 / 4-1 / 3-1). For World 1-2, set `startLevel = 2` in `config.nut`; `startArea` accepts
@@ -175,33 +176,13 @@ per-frame APU address/value templates occur on multiple absolute CPU schedules,
 and 73 even use different spacing between writes. Values and order alone are
 therefore insufficient to infer cycle-exact audio timing.
 
+## Cartridge Loop & Second Quest
 
-World 2-1 development entry: F5 starts its main-route prototype. The source build
-also transitions from the World 1-4 credits into World 2-1 while preserving
-score, coins, lives and powers. Its column-103 pipe now enters the nineteen-coin
-underground room and returns at page seven. A checkpoint-origin 900-frame
-enter/collect/return replay passes every captured image, state, semantic event,
-modeled APU write and modeled PCM comparison. This is branch evidence, not a
-normal-entrance whole-level acceptance. The vine/sky round trip is also connected:
-a checkpoint-origin 2400-frame replay passes every captured image, selected
-state field, event and modeled audio comparison. After World 2-1 Game Over,
-the source build returns
-to its original-art single-player title; Enter starts a fresh World 1-1 game.
-The idle demo, two-player selection and A+Start continue are pending.
-World 2-2 is not implemented. These features are not
-in the published 0.0.7 package.
-
-
-Source validation through 2026-11-26 closes the known image differences in the
-1601-frame held-jump/stomp diagnostic and the 3116-frame death/title diagnostic:
-both pass every frame and all six gates. Underground/sky branch regressions and
-the sampled title-to-new-game replay also pass. These are diagnostic and branch
-routes. A new 2398-frame fixed-input normal-entry movie independently clears
-2-1 in the ROM with three lives and reaches 2-2. The remake now also reaches
-settlement with three lives: selected state fields match through frame 2396.
-The final frame still lacks the 2-2 transition/silence event. Block-bump,
-map-tail, HUD, sprite-priority, star-palette and flag fixes reduce failed images from 1208 to zero;
-all 2398 images now pass at zero tolerance. Model APU/audio and artifact gates pass. Whole-level
-acceptance and playable World 2-2 remain pending.
-The older 3210-frame death diagnostic now passes all six gates, with its former
-242 failed images reduced to zero. See the latest [World 2-1 evidence](docs/WORLD_2_1_PLAN.md).
+- **Boot-to-Title & Attract Demo**: Interactive startup opens on the original-art title screen (`1 PLAYER GAME`, `TOP` high score). Leaving the title screen idle launches the classic World 1-1 Attract Demo; pressing `Enter` starts immediately.
+- **Pause (`Enter`)**: Pressing `Enter` during active gameplay freezes simulation, silences background music, and plays the offline-captured original pause jingle; pressing `Enter` again resumes.
+- **`A + Start` Continue**: After Game Over returns to the title screen, holding Jump (`Z`/`Space`) while pressing `Enter` starts a new 3-life attempt at `X-1` of the world reached (score reset, progress preserved per original NES rules).
+- **Second Quest (`PrimaryHardMode`)**: Clearing `8-4` and rescuing Princess Peach unlocks both the B-button (`X`/`Left Shift`) world selector (`HardWorldFlag`) and the authentic NES Second Quest (`PrimaryHardMode = 1`) across all 32 stages (`1-1`–`8-4`):
+  - Single Goombas and Goomba groups are replaced by fireproof Buzzy Beetles;
+  - Ground, water, and air enemies run at hard-mode speeds (1.5x ground walk speed `12/16` px/frame, aggressive Bloopers, faster Cheep-Cheeps and Spinies);
+  - Moving platforms/lifts narrow from 48 px to 32 px in both collision and rendering;
+  - `SecondaryHardMode` (`$06cc`) is enabled from World 1-1 onward (bit-6 Bullet Bill frenzies in `1-3`, extra castle firebars/Podoboos in `1-4`–`4-4`, hard-mode cannons/Lakitu/Hammer Bros.).

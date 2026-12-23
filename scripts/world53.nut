@@ -32,6 +32,7 @@ function decodeWorld53Enemies(g) {
             local e=makeEnemyAt(x,row+1,id==0x06?"goomba":"koopa");
             e.red <- id==0x03;
             if(e.red) e.world13Facing <- -1;
+            applySecondQuestEnemy(g,e);
             g.goombas.append(e);
         } else if(id==0x25) {
             local platformY=row*16;

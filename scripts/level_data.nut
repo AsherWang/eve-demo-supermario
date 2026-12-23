@@ -18,6 +18,7 @@ LEVEL_DATA <- [
     {world=8,stage=4,checkpointPage=0,load=function(g) {startWorld84(g);}},
 
     {world=1, stage=1, load=function(g) {
+        if(isPrimaryHardMode(g)) buildLevel(g);
         resetPlayerForArea(g,40,176);
         g.soundEvents.append("resume_music");
     }},

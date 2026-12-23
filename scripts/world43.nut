@@ -61,7 +61,7 @@ function decodeWorld43Enemies(g) {
         if(row==14) {cursor+=3;continue;}
         // Secondary-hard-mode objects remain in the stream but are not
         // instantiated during a normal game.
-        if((b&64)!=0) {cursor+=2;continue;}
+        if((b&64)!=0 && !isPrimaryHardMode(g)) {cursor+=2;continue;}
         local id=b&63;
         local x=(page*16+(a>>4))*16.0;
         if(row==15) {page=b&63;cursor+=2;continue;}
@@ -79,31 +79,32 @@ function decodeWorld43Enemies(g) {
             local e=makeEnemyAt(x,row+1,id==0x06?"goomba":"koopa");
             e.red <- id==0x03;
             if(e.red) e.world13Facing <- -1;
+            applySecondQuestEnemy(g,e);
             g.goombas.append(e);
         } else if(id==0x24 || id==0x29) {
             local py=row*16-(id==0x24?2:0);
             g.platforms.append({x=x,y=py.tofloat(),initialY=py.tofloat(),
                 previousX=x,previousY=py.tofloat(),id=id,motion=id==0x24?"balance":"drop",
-                width=48.0,awake=false,retired=false,slot=-1,lastSlot=-1,
+                width=movingPlatformWidth(g,48.0),awake=false,retired=false,slot=-1,lastSlot=-1,
                 verticalY=py,verticalSpeed=0,verticalForce=0,verticalDummy=0,
                 partner=null,falling=false,rider=false});
         } else if(id==0x25) {
             local platformY=row*16;
             g.platforms.append({x=x,y=platformY.tofloat(),initialY=platformY.tofloat(),
                 previousX=x,previousY=platformY.tofloat(),id=id,motion="vertical",
-                width=48.0,awake=false,retired=false,slot=-1,lastSlot=-1,
+                width=movingPlatformWidth(g,48.0),awake=false,retired=false,slot=-1,lastSlot=-1,
                 verticalY=platformY,
                 verticalSpeed=0,verticalForce=0,verticalDummy=0});
         } else if(id==0x26 || id==0x27) {
             local up=id==0x26;
             g.platforms.append({x=x+12.0,y=row*16.0,initialY=row*16.0,
                 previousX=x+12.0,previousY=row*16.0,id=id,motion="lift",
-                width=48.0,awake=false,retired=false,slot=-1,lastSlot=-1,
+                width=movingPlatformWidth(g,48.0),awake=false,retired=false,slot=-1,lastSlot=-1,
                 speed=up?-240.0/256.0:240.0/256.0});
         } else if(id==0x28) {
             g.platforms.append({x=x,y=row*16.0,initialY=row*16.0,
                 previousX=x,previousY=row*16.0,id=id,motion="horizontal",
-                width=48.0,awake=false,retired=false,slot=-1,lastSlot=-1,
+                width=movingPlatformWidth(g,48.0),awake=false,retired=false,slot=-1,lastSlot=-1,
                 fraction=0.0,
                 secondaryCounter=0,primaryCounter=0});
         } else if(id==0x17) {

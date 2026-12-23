@@ -19,6 +19,17 @@ function loadTexture(path) {
     return texture;
 }
 
+function narrowPlatformTexture() {
+    if (!("narrowPlatform" in assets)) {
+        if ("world53" in assets && "platform" in assets.world53) {
+            assets.narrowPlatform <- assets.world53.platform;
+        } else {
+            assets.narrowPlatform <- loadTexture("assets/world53/platform.png");
+        }
+    }
+    return assets.narrowPlatform;
+}
+
 function screenOamTexture(texture,x,y,width,height,clipX=null,lowerRowCarry=0,hiddenRows=0) {
     if (!(texture in oamTextureCells)) {
         screenTexture(texture,x,y,width,height);

@@ -122,13 +122,14 @@ function initializeWorld52EnemySchedule(g) {
         if(row==15 && !(b&128)) {page=b&63;i+=2;continue;}
         if(row==14) {i+=3;continue;}
         local id=b&63,entries=[];
-        if(!(b&64)) {
+        if(!(b&64) || isPrimaryHardMode(g)) {
             if(id==5) entries.append(s.enemies[hi++]);
             else if(id==0 || id==6 || id==14) entries.append(normal[ni++]);
             else if(id==2 || id==3) {
                 local e=makeEnemy(page*16+(a>>4),row+1,"koopa");
                 if(id==2) e.buzzyBeetle <- true;
                 if(id==3) e.red <- true;
+                applySecondQuestEnemy(g,e);
                 entries.append(e);
             }
             else if(id>=0x37 && id<0x3f) {

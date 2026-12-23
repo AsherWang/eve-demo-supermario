@@ -235,6 +235,7 @@ function decodeWorld12Enemies(g) {
         if(id==0 || id==3 || id==6) {
             local e=makeEnemyAt(x,row+1,id==6?"goomba":"koopa");
             e.red <- id==3;
+            applySecondQuestEnemy(g,e);
             g.goombas.append(e);
         } else if(id>=0x37 && id<0x3f) {
             appendEnemyGroup(g,x/16.0,id);
@@ -246,7 +247,7 @@ function decodeWorld12Enemies(g) {
             g.platforms.append({x=x+12.0,y=platformY,initialY=platformY,
                 previousY=platformY,id=id,direction=id==0x26?-1:1,
                 speed=id==0x26?-240.0/256.0:240.0/256.0,
-                width=48.0,awake=false});
+                width=movingPlatformWidth(g,48.0),awake=false});
         }
         cursor+=2;pageSelected=false;
     }
@@ -962,8 +963,10 @@ function drawWorld12Actors(g, behind) {
         }
     } else {
         foreach(platform in g.platforms) {
-            if(platform.awake)
-                worldTexture(g,assets.world12.platform,floor(platform.x),floor(platform.y)+1,48,8);
+            if(platform.awake) {
+                local pTex=platform.width<=32.0?narrowPlatformTexture():assets.world12.platform;
+                worldTexture(g,pTex,floor(platform.x),floor(platform.y)+1,platform.width,8);
+            }
         }
         if(g.stage=="underground" && g.cameraX>=176*16) {
             drawHudGlyphs([0x20,0x0E,0x15,0x0C,0x18,0x16,0x0E,0x24,0x1D,0x18,0x24,

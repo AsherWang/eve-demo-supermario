@@ -96,7 +96,7 @@ function demoteWorld13Paratroopa(g,e) {
     // DemotedKoopaXSpdData maps that index to +8, and index 1 to -8.
     local direction=g.player.x<e.x ? 1 : -1;
     e.world13Facing=direction;
-    e.vx=direction*KOOPA_WALK_SPEED;
+    e.vx=direction*enemyWalkSpeed(g);
     e.shellDirection=direction;
     // RedPTroopaOrigXPos aliases Enemy_X_MoveForce ($0401). The flight
     // initializer stores the original Y there; demotion reuses that byte
@@ -171,7 +171,7 @@ function decodeWorld13Enemies(g) {
         // Secondary-hard-mode objects remain in the stream but are not
         // instantiated during a normal game. Both World 1-3 Bullet Bill
         // frenzy sources carry this bit.
-        if((b&64)!=0) {cursor+=2;continue;}
+        if((b&64)!=0 && !isPrimaryHardMode(g)) {cursor+=2;continue;}
         local id=b&63;
         local x=(page*16+(a>>4))*16.0;
         if(id==0x0f) {
@@ -188,19 +188,20 @@ function decodeWorld13Enemies(g) {
             local e=makeEnemyAt(x,row+1,id==0x06?"goomba":"koopa");
             e.red <- id==0x03;
             if(e.red) e.world13Facing <- -1;
+            applySecondQuestEnemy(g,e);
             g.goombas.append(e);
         } else if(id==0x25) {
             local platformY=row*16;
             g.platforms.append({x=x,y=platformY.tofloat(),initialY=platformY.tofloat(),
                 previousX=x,previousY=platformY.tofloat(),id=id,motion="vertical",
-                width=48.0,awake=false,retired=false,slot=-1,lastSlot=-1,
+                width=movingPlatformWidth(g,48.0),awake=false,retired=false,slot=-1,lastSlot=-1,
                 verticalY=platformY,
                 verticalSpeed=0,verticalForce=0,verticalDummy=0});
         } else if(id==0x26 || id==0x27) {
             local up=id==0x26;
             g.platforms.append({x=x+12.0,y=row*16.0,initialY=row*16.0,
                 previousX=x+12.0,previousY=row*16.0,id=id,motion="lift",
-                width=48.0,awake=false,retired=false,slot=-1,lastSlot=-1,
+                width=movingPlatformWidth(g,48.0),awake=false,retired=false,slot=-1,lastSlot=-1,
                 speed=up?-240.0/256.0:240.0/256.0});
         } else if(id==0x28) {
             // InitHoriPlatform clears the secondary counter but intentionally
@@ -208,7 +209,7 @@ function decodeWorld13Enemies(g) {
             // g.world13SlotXFractions[slot] when this platform allocates a slot.
             g.platforms.append({x=x,y=row*16.0,initialY=row*16.0,
                 previousX=x,previousY=row*16.0,id=id,motion="horizontal",
-                width=48.0,awake=false,retired=false,slot=-1,lastSlot=-1,
+                width=movingPlatformWidth(g,48.0),awake=false,retired=false,slot=-1,lastSlot=-1,
                 fraction=0.0,
                 secondaryCounter=0,primaryCounter=0});
         } else if(id==0x17) {
@@ -531,7 +532,8 @@ function drawWorld13Actors(g,behind) {
            platform.x>g.cameraX+LOGICAL_WIDTH) continue;
         // The sprite buffer contains the coordinates prepared before this
         // pass's movement; use those rather than a fixed sprite offset.
-        screenOamTexture(assets.world13.platform,
+        local pTex=platform.width<=32.0?narrowPlatformTexture():assets.world13.platform;
+        screenOamTexture(pTex,
             platform.previousX-visualCameraX(g),platform.previousY+1.0,platform.width,8.0,
             platform.previousX-visualCameraX(g));
     }

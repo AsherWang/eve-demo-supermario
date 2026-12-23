@@ -110,14 +110,14 @@ function updateWorld22Enemies(g, advanceRandom=true) {
                 state.heightMask=state.heightMask|(1<<height);
                 spawn={x=camera+287,y=[64,48,144,80,32,96,160,112][height]+8};
                 state.frenzyTimer=32;
-            } else if(spawn.x<camera+255 || (spawn.hard && !isWorld72(g))) {state.spawnCursor+=1;continue;}
+            } else if(spawn.x<camera+255 || (spawn.hard && !isWorld72(g) && !isPrimaryHardMode(g))) {state.spawnCursor+=1;continue;}
             e={kind=fish?"cheep":"blooper",slot=slot,x=spawn.x.tofloat(),y=spawn.y,
                 speed=0,force=0,phase=0,timer=0,direction=2,
                 previousX=spawn.x.tofloat(),previousY=spawn.y,
                 displayX=spawn.x.tofloat(),displayY=spawn.y,displayFrame=1,
                 preparedX=spawn.x.tofloat(),preparedY=spawn.y,preparedFrame=1,
                 dead=false,nesYSpeed=0,nesYMoveForce=0,nesYDummy=0};
-            e.id <- fish?(((state.random[slot]>=170)!=isWorld72(g))?11:10):7;
+            e.id <- fish?(((state.random[slot]>=170)!=(isWorld72(g) || isPrimaryHardMode(g)))?11:10):7;
             e.xForce <- 0;e.fishDummy <- 0;
             e.fishDirection <- state.random[slot]&16;e.originY <- spawn.y;
             state.enemies[slot]=e;if(!fish) state.spawnCursor+=1;
@@ -142,8 +142,8 @@ function updateWorld22Enemies(g, advanceRandom=true) {
             }
             if(e.dead) e.y+=world22VerticalDelta(e,0x0f,2);
             else if(e.kind=="blooper") stepWorld22Blooper(e,frame,state.random[slot+1],p.x,
-                (p.y-(p.big?0:16)).tointeger()&255,p.movingDir,isWorld72(g));
-            else stepWorld22Cheep(e);
+                (p.y-(p.big?0:16)).tointeger()&255,p.movingDir,isWorld72(g) || isPrimaryHardMode(g));
+            else stepWorld22Cheep(e,isPrimaryHardMode(g));
         }
         if(e.x<camera-73 || e.x>=camera+328) state.enemies[slot]=null;
     }
@@ -189,8 +189,9 @@ function updateWorld22FireballHits(g) {
     }
 }
 
-function stepWorld22Cheep(e) {
-    local sum=e.xForce-(e.id==10?64:128);
+function stepWorld22Cheep(e, hardMode=false) {
+    local step=e.id==10?(hardMode?96:64):(hardMode?192:128);
+    local sum=e.xForce-step;
     e.xForce=sum&255;if(sum<0) e.x-=1;
     if(e.slot<2) return;
     local downward=e.fishDirection>=16;

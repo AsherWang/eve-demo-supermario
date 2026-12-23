@@ -105,7 +105,7 @@ function initializeWorld51EnemySchedule(g) {
         if(row==15 && !(b&128)) {page=b&63;i+=2;continue;}
         if(row==14) {i+=3;continue;}
         local id=b&63,entries=[];
-        if(!(b&64)) {
+        if(!(b&64) || isPrimaryHardMode(g)) {
             if(id==0 || id==6 || id==14) entries.append(normal[ni++]);
             else if(id>=0x37 && id<0x3f) {
                 local count=((id-0x37)&1)?3:2;

@@ -194,19 +194,20 @@ function buildWorld42Area(g,stage) {
     }
     state.baseTiles=clone g.tiles;g.world12BaseTiles=clone g.tiles;
     foreach(record in world42EnemyStream(stage,sw)) {
-        if(record.kind!="enemy" || record.hardOnly) continue;
+        if(record.kind!="enemy" || (record.hardOnly && !isPrimaryHardMode(g))) continue;
         local first=g.goombas.len(),firstPlatform=g.platforms.len();
         local id=record.id,x=record.column*16.0;
         if(id>=0x37 && id<0x3f) appendEnemyGroup(g,record.column,id);
         else if(id==0 || id==2 || id==3 || id==6) {
             local e=makeEnemyAt(x,record.row+1,id==6?"goomba":"koopa");
             e.romEnemyId <- id;e.beetle <- id==2;if(id==3) e.red <- true;
+            applySecondQuestEnemy(g,e);
             g.goombas.append(e);
         } else if(id==0x26 || id==0x27) {
             local y=record.row*16.0;
             g.platforms.append({x=x+12,y=y,initialY=y,previousY=y,id=id,
                 direction=id==0x26?-1:1,speed=id==0x26?-240.0/256:240.0/256,
-                width=48.0,awake=false,retired=false,slot=-1});
+                width=movingPlatformWidth(g,48.0),awake=false,retired=false,slot=-1});
         }
         local command={x=x,walkers=[],platform=null,id=id};
         for(local i=first;i<g.goombas.len();i+=1) command.walkers.append(g.goombas[i]);
@@ -292,7 +293,8 @@ function drawWorld42Actors(g) {
     foreach(platform in g.platforms) if(platform.awake && !platform.retired) {
         if("previousVisible" in platform && !platform.previousVisible) continue;
         oamBase=world21OamOffset(g,platform.slot);
-        screenOamTexture(assets.world42.platform,floor(platform.x)-visualCameraX(g),floor(platform.previousY)+1,48,8);
+        local pTex=platform.width<=32.0?narrowPlatformTexture():assets.world42.platform;
+        screenOamTexture(pTex,floor(platform.x)-visualCameraX(g),floor(platform.previousY)+1,platform.width,8);
     }
     if(!g.world42.warpDisplay) return;
     local sw=world42SourceWorld(g);

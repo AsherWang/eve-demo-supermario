@@ -10,7 +10,7 @@ function initializeHammerBros(g, enemyStream) {
     g.hammerBros <- {enabled=(isWorld31(g) || isWorld52(g) || isWorld71(g) || isWorld83(g)), enemies=[],
         hammers=array(9,null), random=[0xa5,0,0,0,0,0,0],
         slotJumpTimers=array(5,0), miscMoveForce=array(9,0), miscDummy=array(9,0),
-        externalRandom=false, hard=false, miscAvailable=null, oamOffset=null,
+        externalRandom=false, hard=isPrimaryHardMode(g), miscAvailable=null, oamOffset=null,
         integrated=false, preparedHammers=[], displayHammers=[]};
     if(!g.hammerBros.enabled) return;
     local page=0;
@@ -19,7 +19,7 @@ function initializeHammerBros(g, enemyStream) {
         if(b&128) page+=1;
         if(row==15 && !(b&128)) {page=b&63;i+=2;continue;}
         if(row==14) {i+=3;continue;}
-        if(row<14 && (b&63)==5 && (!(b&64) || isWorld71(g) || isWorld83(g))) {
+        if(row<14 && (b&63)==5 && (!(b&64) || isWorld71(g) || isWorld83(g) || isPrimaryHardMode(g))) {
             local e=makeEnemy(page*16+(a>>4),row,"hammerBro");
             // x/y are the original sprite-object origin, not the hitbox.
             e.y=(row*16+8).tofloat();e.height=24.0;e.width=16.0;

@@ -165,6 +165,7 @@ function appendEnemyGroup(g, x, groupId) {
     local command={started=false};
     for (local i = 0; i < count; i += 1) {
         local enemy = makeEnemyAt(x * TILE_SIZE, supportRow, kind);
+        applySecondQuestEnemy(g, enemy);
         enemy.groupCommandX = x * TILE_SIZE.tofloat();
         enemy.groupIndex = i;
         enemy.groupCommand <- command;
@@ -193,12 +194,13 @@ function decodeWorld11Enemies(g, data=null) {
             continue;
         }
         local enemyId = second & 0x3F;
-        if ((second & 0x40) == 0) {
+        if ((second & 0x40) == 0 || isPrimaryHardMode(g)) {
             if (enemyId >= 0x37 && enemyId < 0x3F) {
                 appendEnemyGroup(g, x, enemyId);
             } else if (enemyId == 0x00 || enemyId == 0x06 || enemyId==0x0e) {
                 local kind = enemyId == 0x06 ? "goomba" : "koopa";
                 local enemy=makeEnemy(x,row+1,kind);
+                applySecondQuestEnemy(g, enemy);
                 if(enemyId==0x0e) enemy.greenJump <- true;
                 g.goombas.append(enemy);
             }
@@ -340,6 +342,7 @@ function validateLevel(g) {
 function createGame() {
     local g = {
         world = 1, level = 1, stage = "world11",
+        primaryHardMode = false, hardWorldFlag = false, continueWorld = 1, selectedWorld = 1,
         plants = [], platforms = [], enterablePipes = [],
         world12BaseTiles = [], world12Metatiles = [], savedWorld12 = null,
         world12Target = "underground", world12PipeMode = "side", world12TransitionFrames = 0,

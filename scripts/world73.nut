@@ -214,15 +214,16 @@ function consumeWorld73EnemyCommand(g,slot,camera) {
         if(x<camera+255) return true;
         local id=b&63;
         local y=(a&15)*16+8;
+        local walkMag=isPrimaryHardMode(g)?12:8;
         if(id==0x00) {
-            s.enemies[slot]=world73MakeEnemy(s,slot,0x00,x,y,-8,2,0,0,0);
+            s.enemies[slot]=world73MakeEnemy(s,slot,0x00,x,y,-walkMag,2,0,0,0);
             s.ySpeeds[slot]=0;s.yForces[slot]=0;
         } else if(id==0x03) {
-            s.enemies[slot]=world73MakeEnemy(s,slot,0x03,x,y,-8,2,0,0,1);
+            s.enemies[slot]=world73MakeEnemy(s,slot,0x03,x,y,-walkMag,2,0,0,1);
             s.ySpeeds[slot]=0;s.yForces[slot]=0;
         } else if(id==0x0e) {
             // InitJumpingKoopa does NOT call InitVStf: Y_Speed, Y_MoveForce, YMF_Dummy are preserved.
-            s.enemies[slot]=world73MakeEnemy(s,slot,0x0e,x,y,-8,2,s.ySpeeds[slot],s.yForces[slot],0);
+            s.enemies[slot]=world73MakeEnemy(s,slot,0x0e,x,y,-walkMag,2,s.ySpeeds[slot],s.yForces[slot],0);
         } else if(id==0x10) {
             s.enemies[slot]=world73MakeEnemy(s,slot,0x10,x,y,0,2,0,0,0);
             s.ySpeeds[slot]=0;s.yForces[slot]=0;
@@ -292,8 +293,9 @@ function world73HandleStomp(g,e) {
         // ChkForDemoteKoopa ($d9b3): demote to Green Koopa ($00), state=0, face away from Mario ($da05), 400 pts, bounce -4.
         e.id=0x00;e.kind="green_koopa";e.stateRaw=0;
         e.nesYSpeed=0;e.nesYMoveForce=0;
+        local walkMag=isPrimaryHardMode(g)?12:8;
         e.direction=(e.x>=p.x)?1:2;
-        e.speed=(e.direction==1)?8:-8;
+        e.speed=(e.direction==1)?walkMag:-walkMag;
         awardStomp(g,e,3);
         local score=g.floatingScores[g.floatingScores.len()-1];
         score.y=e.y-1.0;score.displayY=score.y;
@@ -344,8 +346,9 @@ function world73BGCollision(g,e) {
                 e.y=(e.y&~15)|8;
                 e.nesYSpeed=0;e.nesYMoveForce=0;
                 if(lowState==1) {
+                    local walkMag=isPrimaryHardMode(g)?12:8;
                     e.direction=(e.x>=g.player.x)?2:1;
-                    e.speed=(e.direction==1)?8:-8;
+                    e.speed=(e.direction==1)?walkMag:-walkMag;
                 }
             }
             if(lowState==1) e.stateRaw=0;
@@ -554,9 +557,10 @@ function updateWorld73Actors(g) {
                 world73MoveHoriz(s,slot,e,e.speed);
             } else if(lowState>=3) {
                 if(e.intervalTimer==0) {
+                    local walkMag=isPrimaryHardMode(g)?12:8;
                     e.stateRaw=0;
                     e.direction=(fc&1)+1;
-                    e.speed=(e.direction==1)?8:-8;
+                    e.speed=(e.direction==1)?walkMag:-walkMag;
                 }
             }
         }

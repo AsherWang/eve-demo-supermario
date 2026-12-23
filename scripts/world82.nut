@@ -270,6 +270,7 @@ function world82ParseEnemySlot(g, slot, camera) {
             local e = makeEnemy(col, row + 1, id == 6 ? "goomba" : "koopa");
             if (id == 14) e.greenJump <- true;
             if (id == 2) e.buzzyBeetle <- true;
+            applySecondQuestEnemy(g, e);
             e.streamOffset <- s.enemyOffset;
             if (allocateEnemySlot(g, e, slot)) {
                 e.awake = true;

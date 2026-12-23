@@ -18,7 +18,7 @@ function initializeLakitu(g,sharedRandom) {
     for(local i=g.goombas.len()-1;i>=0;i-=1)
         if(isLakituEnemy(g.goombas[i])) g.goombas.remove(i);
     g.lakitu <- {enabled=true,random=sharedRandom,frenzy=0,timer=0,reappear=0,
-        enemyPass=null,hard=false};
+        enemyPass=null,hard=isPrimaryHardMode(g)};
 }
 
 function lakituSlotActor(g,slot) {
@@ -150,7 +150,7 @@ function spinyBackground(g,e) {
     if(solid && phase>=8 && phase<13) {
         if(e.rawState==2) {e.intervalTimer=0;e.rawState=3;spinyLand(e);return;}
         if(e.rawState==1 || e.rawState==5) {
-            e.facing=1;e.xSpeed=8;
+            e.facing=1;e.xSpeed=isPrimaryHardMode(g)?12:8;
             if((g.nesFrameCounter&7)!=0 && e.x>=g.player.x) turnSpiny(e);
             spinyLand(e);e.rawState=0;
             return;

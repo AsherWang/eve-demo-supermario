@@ -120,12 +120,13 @@ function world23AdvanceRandom(bytes) {
 function spawnWorld23Fish(g,slot) {
     local s=g.world23,p=g.player,r=s.random;
     s.timer=[16,96,32,72][r[slot+1]&3];
-    if(slot>=3) return;
+    if(slot>=(isPrimaryHardMode(g)?4:3)) return;
     local seed=r[slot]&3;
     local group=p.nesXSpeed==0?0:((p.nesXSpeed&255)<0x19?4:8);
     local index=group+seed;
     local randomIndex=(r[slot+1]&3)!=0?(r[slot+2]&15):index;
     local speed=[14,5,6,14,28,32,16,12,30,34,24,20][index],direction=1;
+    if(isPrimaryHardMode(g)) speed=(speed*5)/4;
     // InitFlyingCheepCheep retains Y from the speed lookup when the player moves.
     local offsetIndex=p.nesXSpeed==0?randomIndex:index;
     if(p.nesXSpeed==0 && (offsetIndex&2)) {speed=-speed;direction=2;}

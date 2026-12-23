@@ -2040,7 +2040,7 @@ function kickKoopaShell(g, e) {
     emitSound(g, "kick");
 }
 
-function reviveKoopa(e, frameCounter = 0) {
+function reviveKoopa(e, frameCounter = 0, g = null) {
     local bottom = e.y + e.height;
     e.state = "walking";
     e.stateTimer = 0.0;
@@ -2049,7 +2049,7 @@ function reviveKoopa(e, frameCounter = 0) {
     e.height = 24.0;
     e.y = bottom - e.height;
     e.shellDirection = (frameCounter & 1) == 0 ? 1 : -1;
-    e.vx = e.shellDirection * KOOPA_WALK_SPEED;
+    e.vx = e.shellDirection * (g != null ? enemyWalkSpeed(g) : KOOPA_WALK_SPEED);
     e.collisionCooldown = 0.2;
 }
 
@@ -2569,7 +2569,7 @@ function updateGoombasFrame(g, dt) {
                         e.greenJump=false;demotedParatroopa=true;e.nesYSpeed=0;
                         e.nesYMoveForce=0;e.vy=0.0;e.grounded=true;
                         local direction=floor(e.x)>=floor(g.player.x)?1:-1;
-                        e.vx=direction*KOOPA_WALK_SPEED;e.shellDirection=direction;
+                        e.vx=direction*enemyWalkSpeed(g);e.shellDirection=direction;
                     } else demotedParatroopa=g.level==3 && !isWorld83(g) && demoteWorld13Paratroopa(g,e);
                     if(!demotedParatroopa) enterKoopaShell(e);
                 } else if (e.state == "shellMoving") {
@@ -2625,7 +2625,7 @@ function updateGoombasFrame(g, dt) {
         }
         if (stompedThisFrame) continue;
         if(e.kind=="koopa" && e.state=="shell" && e.intervalTimer==0)
-            reviveKoopa(e,g.nesFrameCounter);
+            reviveKoopa(e,g.nesFrameCounter,g);
         moveEnemyBody(g, e, dt);
         if(isWorld13(g) && e.slot>=0 && "world13SlotXFractions" in g && !("paratroopa" in e && e.paratroopa))
             g.world13SlotXFractions[e.slot]=((e.x-floor(e.x))*256.0+0.5).tointeger()&0xff;

@@ -100,3 +100,36 @@ function isSolidTile(value) {
 function isSolidAt(g, tx, ty) {
     return isSolidTile(getTile(g, tx, ty));
 }
+
+function isPrimaryHardMode(g) {
+    return "primaryHardMode" in g && g.primaryHardMode;
+}
+
+function enemyWalkSpeed(g) {
+    return isPrimaryHardMode(g) ? NES_FRAME_RATE * 0.75 : KOOPA_WALK_SPEED;
+}
+
+function movingPlatformWidth(g, normalWidth = 48.0) {
+    return isPrimaryHardMode(g) && normalWidth > 32.0 ? 32.0 : normalWidth;
+}
+
+function applySecondQuestEnemy(g, e) {
+    if (!isPrimaryHardMode(g)) return e;
+    if (e.kind == "goomba") {
+        local bottom = e.y + e.height;
+        e.kind = "koopa";
+        e.height = 24.0;
+        e.y = bottom - e.height;
+        e.previousY = e.y;
+        e.preparedY = e.y;
+        e.displayY = e.y;
+        e.previousHeight = 24.0;
+        e.preparedHeight = 24.0;
+        e.displayHeight = 24.0;
+        e.beetle <- true;
+        e.buzzyBeetle <- true;
+    }
+    if (e.vx < 0.0) e.vx = -enemyWalkSpeed(g);
+    else if (e.vx > 0.0) e.vx = enemyWalkSpeed(g);
+    return e;
+}

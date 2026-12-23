@@ -16,7 +16,7 @@ function initializeCannons(g,random,metatiles,firstColumn=0) {
     for(local i=g.goombas.len()-1;i>=0;i-=1) if(isCannonBullet(g.goombas[i])) g.goombas.remove(i);
     g.cannons <- {enabled=true,random=random,map=metatiles,offset=0,
         pages=array(6,0),xs=array(6,0),ys=array(6,0),timers=array(6,0),
-        hard=false,parserColumn=firstColumn+22,slotMotion=array(5,null)};
+        hard=isPrimaryHardMode(g),parserColumn=firstColumn+22,slotMotion=array(5,null)};
     for(local c=firstColumn;c<firstColumn+24;c+=1) registerCannonColumn(g,c);
 }
 function rememberCannonSlotMotion(g,e) {

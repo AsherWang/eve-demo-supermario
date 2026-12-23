@@ -39,11 +39,18 @@ function buzzyBeetleDisplayPose(e) {
 }
 
 function drawBuzzyBeetle(g,e) {
-    if(!e.displayGraphicsVisible || (!e.alive && e.erasedDisplayFrames<=0)) return;
+    local visible=usesGroundObjectRuntime(g)?e.displayGraphicsVisible:(e.awake || e.displayGraphicsVisible);
+    if(!visible || (!e.alive && e.erasedDisplayFrames<=0)) return;
     loadBuzzyBeetleAssets();
-    local pose=buzzyBeetleDisplayPose(e),data=ROM_BEETLE_POSES[pose];
+    local pose=buzzyBeetleDisplayPose(e);
+    if(!usesGroundObjectRuntime(g) && !(g.world==1 && g.level==1) &&
+       e.displayState!="shell" && e.displayState!="shellMoving" && e.displayState!="flipped") {
+        local frame=((g.nesFrameCounter&8)==0)?1:0;
+        pose="walk-"+(e.displayFacing>0?1:2)+"-"+frame;
+    }
+    local data=ROM_BEETLE_POSES[pose];
     local area=g.area=="underground"?"underground":"ground";
-    local slot=e.slot>=0?e.slot:e.erasedSlot;
+    local slot=e.slot>=0?e.slot:(e.erasedSlot>=0?e.erasedSlot:0);
     oamBase=world21OamOffset(g,slot);
     // Host shell bounds shorten by ten pixels; recover the invariant ROM
     // origin from the same buffered height, then apply the ROM GFX increment.

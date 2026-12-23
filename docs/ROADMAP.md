@@ -12,6 +12,14 @@
 - **Windows 交付包**：`dist/super-mario-32of32-20261222-win64/SuperMario.exe` 与 `.zip`（默认 `1-1` 启动、内置原生音频插件、不含 ROM/Mesen/存档/校验产物，通过无抢焦点启动与原生音频验证）。
 - **正式版本发布（`0.1.0`）**：版本号由 `0.0.7` 升级至 `0.1.0`（`.release/version`、`docs/releases/0.1.0.md`），通过 `.github/workflows/release-win64.yml` 自动构建并发布 `super-mario-0.1.0-win64.zip` 与 SHA-256 校验文件。
 
+## 后续规划（v1.1+ 可选演进清单）
+
+在完成 32/32 关正式验收、无跳关全 32 关连续通关、卡带主循环（启动标题、暂停、`A+Start` 续关、待机演示）与原版二周目（`PrimaryHardMode`）后，以下高价值体验与硬件保真特性列为 v1.1+ 可选演进方向：
+
+1. **游戏手柄（Gamepad / XInput）输入与全屏/整数倍率切换**：支持标准 XInput / SDL 游戏手柄映射（十字键/摇杆、A/B、Start/Select），并提供无边框全屏与 1×/2×/3×/4× 像素完美整数倍率快捷键切换。
+2. **实时 2A03 APU 芯片级音频合成与硬件声道抢占**：将离线采集 WAV 混音演进为独立的实时 2A03 声道合成器，在交互运行时原生复现 Square1/Square2/Triangle/Noise 声道抢占与非线性混音曲线。
+3. **`2 PLAYER GAME` 双人（Mario & Luigi）轮流游玩模式**：在标题画面支持选择 `2 PLAYER GAME`，完整维护双人独立进度（大关/小关、生命、分数、强化、检查点、Luigi 独立调色板）并在死亡/过关时按原版流程轮流切换。
+
 ## 历史状态（2026-12-21 — World 8）
 
 **第八大关 8-1～8-4 主线、地下奖励支线、变大路线、水下子区域、错管/回环恢复路线及碧琪公主最终通关结局已完成严格整关验收。** 共 9 条固定输入路线、28,701 帧，文件完整性、逐像素零容差画面、状态、事件、有序 APU 写入、音频六项门禁全部通过；统一 `main` 合并后全部 9 条路线与旧关基线 `world-7-4-correct-clear`、`world-4-2-warp-8`、`world-7-1-main-complete` 交叉验证零回归（12/12）。完整证据见 [World 8 集成记录](WORLD_8_INTEGRATION.md) 和 `tests/fixtures/world8*_evidence.json`。

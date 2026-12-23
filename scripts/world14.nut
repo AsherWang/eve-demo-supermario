@@ -163,7 +163,7 @@ function world14ParseCastleObjects(g) {
         local unit = page * 16 + (a >> 4);
         local id = b & 0x3F;
         // World 1-4 runs in normal mode (SecondaryHardMode == 0): skip difficulty-tagged objects.
-        if((b & 0x40) != 0) { cursor += 2; pageSelected = false; continue; }
+        if((b & 0x40) != 0 && !isPrimaryHardMode(g)) { cursor += 2; pageSelected = false; continue; }
         if(id >= 0x1B && id <= 0x1F) {
             local longBar = id == 0x1F;
             firebars.append({
@@ -377,7 +377,7 @@ function world14SpawnBowserFlame(g, ambient = false) {
     local lane = w.random[slot] & 3, target = WORLD14_FLAME_Y[lane].tofloat();
     w.slotVerticalDummy[slot] = lane; w.slotXForce[slot] = 0;
     local shot = {x = ambient ? g.cameraX + 287.0 : b.x - 14.0, y = ambient ? target : b.y + 8.0,
-        width = 24.0, height = 8.0, vx = -1.25, vy = 0.0, targetY = target, active = true, slot = slot, fresh = true};
+        width = 24.0, height = 8.0, vx = isPrimaryHardMode(g) ? -1.375 : -1.25, vy = 0.0, targetY = target, active = true, slot = slot, fresh = true};
     shot.drawX <- shot.x; shot.drawY <- shot.y;
     w.projectiles.append(shot); w.firebarSlots[slot] = shot;
     emitSound(g, "bowser_fire"); return true;

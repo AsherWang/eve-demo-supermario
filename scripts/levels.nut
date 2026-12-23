@@ -9,11 +9,11 @@ function startLevel(g, world, stage, newLife=false) {
     if("cannons" in g) g.cannons.enabled=false;
     local definition=getLevelData(world,stage);
     local score=g.score, coins=g.coins, lives=g.lives, input=g.input;
-    local highScore="highScore" in g?g.highScore:0;
-    local continueWorld="continueWorld" in g?g.continueWorld:1;
-    local hardWorldFlag="hardWorldFlag" in g?g.hardWorldFlag:false;
-    local primaryHardMode="primaryHardMode" in g?g.primaryHardMode:false;
-    local selectedWorld="selectedWorld" in g?g.selectedWorld:1;
+    local highScore=("highScore" in g)?g.highScore:0;
+    local primaryHardMode=isPrimaryHardMode(g);
+    local hardWorldFlag=("hardWorldFlag" in g) && g.hardWorldFlag;
+    local continueWorld=("continueWorld" in g)?g.continueWorld:1;
+    local selectedWorld=("selectedWorld" in g)?g.selectedWorld:1;
     local frameCounter=g.nesFrameCounter;
     local big=!newLife && g.player.big, fire=!newLife && g.player.fire;
     local transitionLoad=g.state=="nextStageLoad";
