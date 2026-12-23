@@ -14,7 +14,7 @@
   - **World 1 连续四关回放**：`1-1 → 1-2 → 1-3 → 1-4 → 2-1` 恢复操作，共 **8,804 帧**、0 死亡、保留 3 条命（`tests/parity/movies/world-1-campaign-gameplay.json`、`tests/fixtures/world1_campaign_gameplay_evidence.json`）。
 - **全量测试与音频验证**：`tests/parity` 共 **169 项** Python 单元测试（167 通过、2 跳过、0 失败）、CI 标准库 `-S` 检查 20/20 通过、World 1 十组模拟回归 10/10 通过、原生音频 CTest `audio_mixer` 1/1 通过、`check_native_audio.py` `sample_exact=true`。完整汇总见 [32/32 全关验收与连续通关记录](FULL_32_ACCEPTANCE.md)。
 - **Windows 交付包**：`dist/super-mario-complete-20261223-win64/SuperMario.exe` 与 `.zip`（默认标题启动 `bootToTitle = true`、`hotReload = false`、`startupSelfTests = false`，内置原生音频插件与 `assets/audio/pause.wav`，零禁止文件，通过无抢焦点启动验证）。
-- **正式版本发布（`0.1.0`）**：版本号位于 `.release/version`（`0.1.0`），通过 `.github/workflows/release-win64.yml` 自动构建发布。
+- **正式版本发布（`0.2.0`）**：版本号位于 `.release/version`（`0.2.0`），发布说明见 [0.2.0 发布说明](releases/0.2.0.md)，通过 `.github/workflows/release-win64.yml` 自动构建并发布 `super-mario-0.2.0-win64.zip`。
 
 ## 后续规划（v1.1+ 可选演进清单）
 
