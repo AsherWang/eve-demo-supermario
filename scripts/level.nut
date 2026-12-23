@@ -342,7 +342,6 @@ function validateLevel(g) {
 function createGame() {
     local g = {
         world = 1, level = 1, stage = "world11",
-        primaryHardMode = false, hardWorldFlag = false, continueWorld = 1, selectedWorld = 1,
         plants = [], platforms = [], enterablePipes = [],
         world12BaseTiles = [], world12Metatiles = [], savedWorld12 = null,
         world12Target = "underground", world12PipeMode = "side", world12TransitionFrames = 0,
