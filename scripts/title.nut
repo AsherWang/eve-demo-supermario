@@ -4,21 +4,73 @@ function loadTitleAssets() {
     if(!("titleOverlay" in assets)) assets.titleOverlay <- loadTexture("assets/title/overlay.png");
 }
 
+function beginTitleBoot(g) {
+    if(!("highScore" in g)) g.highScore <- 0;
+    if(!("continueWorld" in g)) g.continueWorld <- 1;
+    if(!("hardWorldFlag" in g)) g.hardWorldFlag <- false;
+    if(!("primaryHardMode" in g)) g.primaryHardMode <- false;
+    if(!("selectedWorld" in g)) g.selectedWorld <- 1;
+    g.world=1;g.level=1;g.lives=3;
+    g.score=0;g.coins=0;
+    g.queuedScore=0;g.displayScore=0;
+    g.queuedCoins=0;g.displayCoins=0;
+    g.cameraX=0.0;g.displayCameraX=0.0;
+    g.goombas=[];
+    resetPlayerForArea(g,40,176);
+    g.player.movingDir=0;g.player.grounded=true;
+    g.time=401;g.displayTime=401;g.gameTimerControl=0;
+    g.intervalTimerControl=20;
+    g.demoMode=false;g.paused=false;g.pauseDebounceFrames=0;
+    g.title <- {frames=30,previousWorld=1,previousLevel=1,demoTimer=24,bDebounce=0};
+    g.state="titleScreen";
+    g.soundEvents.clear();
+    stopMusic();
+}
+
 function beginTitleReturn(g) {
     local best=g.score;
     if("highScore" in g && g.highScore>best) best=g.highScore;
     g.highScore <- best;
-    g.title <- {frames=0,previousWorld=g.world,previousLevel=g.level};
+    g.demoMode=false;g.paused=false;g.pauseDebounceFrames=0;
+    g.title <- {frames=0,previousWorld=g.world,previousLevel=g.level,demoTimer=24,bDebounce=0};
     g.state="titleLoad";
     g.soundEvents.append("silence_music");parityRecordEvent(g,"music","silence");
 }
 
-function startTitleNewGame(g) {
+function startTitleDemo(g) {
+    local highScore="highScore" in g?g.highScore:0;
+    local continueWorld="continueWorld" in g?g.continueWorld:1;
+    local hardWorldFlag="hardWorldFlag" in g?g.hardWorldFlag:false;
+    local primaryHardMode="primaryHardMode" in g?g.primaryHardMode:false;
+    local selectedWorld="selectedWorld" in g?g.selectedWorld:1;
+    startLevel(g,1,1,true);
+    g.highScore=highScore;g.continueWorld=continueWorld;
+    g.hardWorldFlag=hardWorldFlag;g.primaryHardMode=primaryHardMode;
+    g.selectedWorld=selectedWorld;
+    g.score=0;g.queuedScore=0;g.displayScore=0;
+    g.coins=0;g.queuedCoins=0;g.displayCoins=0;
+    g.lives=3;
+    g.demoMode=true;
+    g.demoActionIndex=0;
+    g.demoActionTimer=ROM_DEMO_TIMINGS[0];
+    g.demoPrevMask=0;
+    g.paused=false;g.pauseDebounceFrames=0;
+    g.state="playing";
+    g.soundEvents.clear();
+    g.soundEvents.append("silence_music");
+}
+
+function startTitleNewGame(g, startWorld=1) {
     // Start clears game counters before the next VRAM HUD update. Preserve
     // the displayed score for the final title frame already queued to PPU.
+    if(!("title" in g) || g.title==null)
+        g.title <- {frames=30,previousWorld=1,previousLevel=1,demoTimer=24,bDebounce=0};
     g.score=0;g.coins=0;g.lives=3;
     g.queuedScore=0;g.queuedCoins=0;g.displayCoins=0;
-    g.state="newGameLoad";g.title.loadFrames <- 0;g.checkpointPage=0;
+    g.demoMode=false;g.paused=false;g.pauseDebounceFrames=0;
+    if("hardWorldFlag" in g && g.hardWorldFlag) g.primaryHardMode=true;
+    g.state="newGameLoad";g.title.loadFrames <- 0;g.title.targetWorld <- startWorld;
+    g.checkpointPage=0;
     g.soundEvents.clear();g.player.dead=false;
     g.input.jumpDown=false;g.input.runDown=false;
     g.input.startQueued=false;g.input.resetQueued=false;
@@ -28,7 +80,8 @@ function startTitleNewGame(g) {
 
 function tickTitleDivider(g) {
     g.intervalTimerControl-=1;
-    if(g.intervalTimerControl<0) g.intervalTimerControl=20;
+    if(g.intervalTimerControl<0) {g.intervalTimerControl=20;return true;}
+    return false;
 }
 
 function updateTitlePalette(g) {
@@ -53,7 +106,10 @@ function updateTitleNewGameLoad(g) {
         g.colorRotateOffset=0;g.displayColorPhase=0;g.colorPhasePending=false;
     } else if(frame==2) {
         local time=g.time,interval=g.intervalTimerControl;
-        startLevel(g,1,1,true);g.state="newGameLoad";g.soundEvents.clear();
+        local targetWorld="targetWorld" in g.title?g.title.targetWorld:1;
+        startLevel(g,targetWorld,1,true);
+        g.title.targetTime <- g.time;
+        g.state="newGameLoad";g.soundEvents.clear();
         g.soundEvents.append("silence_music");parityRecordEvent(g,"music","silence");
         resetPlayerForArea(g,0,0);g.player.movingDir=0;
         g.time=time;g.displayTime=time;g.intervalTimerControl=interval;g.nesFrameCounter=0;
@@ -64,14 +120,15 @@ function updateTitleNewGameLoad(g) {
     if(frame==8) g.title.waitEnd <- frame+g.intervalTimerControl+1+6*21;
     if("waitEnd" in g.title) {
         local end=g.title.waitEnd;
+        local targetTime="targetTime" in g.title?g.title.targetTime:400;
         if(frame>end && frame<=end+12) g.vramBufferAddrCtrl=6; // initial area columns
         if(frame==end+13) g.vramBufferAddrCtrl=2; // area palette
         if(frame==end+17) {g.soundEvents.append("resume_music");parityRecordEvent(g,"music","overworld");}
         if(frame==end+18) {
             resetPlayerForArea(g,40,176);g.player.grounded=true;g.player.movingDir=0;
-            g.time=401;g.displayTime=401;g.gameTimerControl=0;
+            g.time=targetTime+1;g.displayTime=targetTime+1;g.gameTimerControl=0;
         } else if(frame==end+19) {
-            g.state="playing";g.time=400;g.displayTime=401;g.gameTimerControl=24;
+            g.state="playing";g.time=targetTime;g.displayTime=targetTime+1;g.gameTimerControl=24;
             g.player.parityOriginFriction=true;
             g.input.jumpDown=false;g.input.runDown=false;
         }
@@ -84,9 +141,32 @@ function updateTitleFlow(g) {
     if(g.state=="newGameLoad") {updateTitleNewGameLoad(g);return;}
     g.vramBufferAddrCtrl=0;
     local next=g.title.frames+1;
-    if(!(g.state=="titleLoad" && (next==2 || next==3))) tickTitleDivider(g);
-    if(g.state=="titleScreen" && (g.input.startQueued || g.input.resetQueued)) {
-        startTitleNewGame(g);return;
+    local dividerWrapped=false;
+    if(!(g.state=="titleLoad" && (next==2 || next==3))) dividerWrapped=tickTitleDivider(g);
+    if(g.state=="titleScreen") {
+        if("bDebounce" in g.title && g.title.bDebounce>0) g.title.bDebounce-=1;
+        if(("hardWorldFlag" in g && g.hardWorldFlag) && g.input.runDown &&
+           (!("bDebounce" in g.title) || g.title.bDebounce==0)) {
+            g.selectedWorld=(("selectedWorld" in g?g.selectedWorld:1)%8)+1;
+            g.title.bDebounce <- 16;
+            g.title.demoTimer <- 24;
+        }
+        if(g.input.startQueued || g.input.resetQueued) {
+            local targetWorld=1;
+            if(g.input.startQueued && g.input.jumpDown && "continueWorld" in g &&
+               g.continueWorld>=1 && g.continueWorld<=8) {
+                targetWorld=g.continueWorld;
+            } else if("hardWorldFlag" in g && g.hardWorldFlag && "selectedWorld" in g &&
+                      g.selectedWorld>=1 && g.selectedWorld<=8) {
+                targetWorld=g.selectedWorld;
+            }
+            startTitleNewGame(g,targetWorld);return;
+        }
+        if(!parityIsEnabled() && dividerWrapped) {
+            if(!("demoTimer" in g.title)) g.title.demoTimer <- 24;
+            g.title.demoTimer-=1;
+            if(g.title.demoTimer<=0) {startTitleDemo(g);return;}
+        }
     }
     g.title.frames+=1;
     local frame=g.title.frames;
@@ -137,7 +217,11 @@ function updateTitleFlow(g) {
         else if(frame==29) {
             resetPlayerForArea(g,40,176);g.player.movingDir=0;
             g.player.grounded=true;g.time=401;g.displayTime=401;g.gameTimerControl=0;
-        } else if(frame==30) g.state="titleScreen";
+        } else if(frame==30) {
+            g.state="titleScreen";
+            g.title.demoTimer <- 24;
+            g.title.bDebounce <- 0;
+        }
     }
     g.input.startQueued=false;
     // InitializeArea occupies two passes around the zeroed frame counter.
@@ -177,7 +261,13 @@ function drawTitleFlow(g) {
         screenRect(0.0,0.0,LOGICAL_WIDTH,LOGICAL_HEIGHT,146.0/255.0,144.0/255.0,1.0);return;
     }
     drawBackground(g);drawTiles(g);
-    local state=g.state;g.state="titleScreen";drawHud(g);g.state=state;
+    local state=g.state, savedWorld=g.world, savedLevel=g.level;
+    g.state="titleScreen";
+    if("hardWorldFlag" in g && g.hardWorldFlag && "selectedWorld" in g) {
+        g.world=g.selectedWorld;g.level=1;
+    }
+    drawHud(g);
+    g.state=state;g.world=savedWorld;g.level=savedLevel;
     if(frame>=27) {
         screenTexture(assets.titleOverlay,0,0,256,240);
         drawHudNumber(g.highScore,6,136,184);

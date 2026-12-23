@@ -796,12 +796,14 @@ function updateWorld84Transition(g) {
         w.stateFrames += 1;
         p.nesXSpeed = 0; p.vx = 0.0; p.grounded = true;
         // ROM $8461..$849e PlayerEndWorld for World 8:
-        // Waits for WorldEndTimer == 0, then unlocks HardWorldFlag ($07fc) on B button press.
-        if(w.worldEndTimer == 0 && g.input.runDown) {
+        // Waits for WorldEndTimer == 0, then unlocks HardWorldFlag ($07fc) on B/Start press.
+        if(w.worldEndTimer == 0 && (g.input.runDown || g.input.startQueued)) {
             w.hardQuestUnlocked = true;
-            g.hardWorldFlag <- true;
-            g.primaryHardMode <- true;
+            g.hardWorldFlag = true;
+            g.primaryHardMode = true;
+            g.selectedWorld = 1;
             w.completeFrames += 1;
+            if(!parityIsEnabled()) beginTitleReturn(g);
         }
         return true;
     }

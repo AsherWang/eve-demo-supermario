@@ -48,9 +48,14 @@ def main():
     out = ROOT/'assets/title'
     out.mkdir(exist_ok=True)
     overlay.save(out/'overlay.png')
+    demo_actions = list(prg[0x0340:0x0355])
+    demo_timings = list(prg[0x0355:0x036b])
     (ROOT/'scripts/generated/title_data.nut').write_text(
         '// Original CHR title packet copied to RAM $0300 by CopyTitleScreen.\n'
-        'ROM_TITLE_PACKET <- ['+','.join(map(str,packet))+'];\n', encoding='utf-8')
+        'ROM_TITLE_PACKET <- ['+','.join(map(str,packet))+'];\n'
+        '// Original PRG $8340..$836a attract-mode demo action & timing tables.\n'
+        'ROM_DEMO_ACTIONS <- ['+','.join(f'0x{b:02x}' for b in demo_actions)+'];\n'
+        'ROM_DEMO_TIMINGS <- ['+','.join(f'0x{b:02x}' for b in demo_timings)+'];\n', encoding='utf-8')
     (out/'manifest.json').write_text(json.dumps(dict(
         schema='smb-title-overlay-v1', rom_sha256=EXPECTED,
         source='CHR $1ec0 VRAM packet, background pattern table 1',

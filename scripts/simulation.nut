@@ -12,6 +12,8 @@ function resetRound(g) {
     }
     g.state = "playing";
     g.stateTimer = 0.0;
+    g.paused = false;
+    g.pauseDebounceFrames = 0;
     g.time = 400;
     g.hurryActive = false;
     g.displayTime = 400;
@@ -3565,6 +3567,57 @@ function preparePlayerPresentation(g) {
 }
 
 function simulateFixed(g, dt) {
+    if("pauseDebounceFrames" in g && g.pauseDebounceFrames > 0)
+        g.pauseDebounceFrames -= 1;
+    if(g.state == "playing" && !("demoMode" in g && g.demoMode) && !g.player.dead &&
+       g.input.startQueued && (!("pauseDebounceFrames" in g) || g.pauseDebounceFrames == 0)) {
+        g.pauseDebounceFrames = 43;
+        g.paused = !("paused" in g && g.paused);
+        g.input.startQueued = false;
+        g.soundEvents.append(g.paused ? "pause_music" : "unpause_music");
+        g.soundEvents.append("pause");
+    }
+    if("paused" in g && g.paused) return;
+    if("demoMode" in g && g.demoMode) {
+        if(g.input.startQueued) {
+            g.demoMode = false;
+            g.score = 0;
+            startTitleNewGame(g, ("hardWorldFlag" in g && g.hardWorldFlag && "selectedWorld" in g) ? g.selectedWorld : 1);
+            return;
+        }
+        if(g.player.dead || g.state == "deathReload" || g.state == "gameOver") {
+            g.demoMode = false;
+            g.score = 0;
+            beginTitleReturn(g);
+            return;
+        }
+        if(g.demoActionTimer <= 0) {
+            g.demoActionIndex += 1;
+            if(g.demoActionIndex >= ROM_DEMO_TIMINGS.len() || ROM_DEMO_TIMINGS[g.demoActionIndex] == 0) {
+                g.demoMode = false;
+                g.score = 0;
+                beginTitleReturn(g);
+                return;
+            }
+            g.demoActionTimer = ROM_DEMO_TIMINGS[g.demoActionIndex];
+        }
+        local mask = g.demoActionIndex < ROM_DEMO_ACTIONS.len() ? ROM_DEMO_ACTIONS[g.demoActionIndex] : 0;
+        local jump = (mask & 0x80) != 0;
+        local run = (mask & 0x40) != 0;
+        g.input.left = (mask & 0x02) != 0;
+        g.input.right = (mask & 0x01) != 0;
+        g.input.up = false;
+        g.input.down = false;
+        g.input.jumpQueued = jump && ((g.demoPrevMask & 0x80) == 0);
+        g.input.jumpDown = jump;
+        g.input.fireQueued = run && ((g.demoPrevMask & 0x40) == 0);
+        g.input.run = run;
+        g.input.runDown = run;
+        g.demoPrevMask = mask;
+        g.demoActionTimer -= 1;
+    } else if(g.state == "playing") {
+        g.continueWorld = g.world;
+    }
     if(isWorld51(g) && "cannons" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.cannons.random);
     if(isWorld42(g) && "world42Transition" in g && g.world42Transition.phase=="done") world22AdvanceRandom(g.world42Transition.random);
     if(isWorld21(g) && "world21Random" in g && !(g.state=="areaReload" && g.areaReloadFrames==1)) hammerBrosAdvanceRandom(g.world21Random);
@@ -3980,4 +4033,5 @@ function simulateFixed(g, dt) {
         if (g.colorRotateOffset >= 6) g.colorRotateOffset = 0;
     }
     g.nesFrameCounter = (g.nesFrameCounter + 1) & 0xFF;
+    if("demoMode" in g && g.demoMode) g.soundEvents.clear();
 }

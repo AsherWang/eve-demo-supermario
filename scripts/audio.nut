@@ -14,7 +14,7 @@ function loadAudio() {
         "course_clear", "game_over", "blast", "overworld", "star", "underground",
         "hurry", "overworld_fast", "underground_fast", "star_fast", "timer_tick",
         "castle_theme", "castle_fast", "castle_clear", "bowser_fire", "bowser_fall",
-        "water", "water_fast", "victory"
+        "water", "water_fast", "victory", "pause"
     ];
     foreach (name in names)
         nativeAudio.loadClip(name, root + "/assets/audio/" + name + ".wav");
@@ -82,7 +82,8 @@ function startStarMusic() {
 function updateMusic(dt = 0.0) {
     if (nativeAudio == null) return;
     nativeAudio.verify();
-    if (hurryMusicTime > 0.0) {
+    local musicPaused = game != null && ("paused" in game) && game.paused;
+    if (hurryMusicTime > 0.0 && !musicPaused) {
         hurryMusicTime -= dt;
         if (hurryMusicTime <= 0.0) resumeMusic(game.player.starMusicActive);
     }
@@ -106,6 +107,8 @@ function flushSoundEvents(g) {
             continue;
         }
         if (name == "silence_music") { stopMusic(); continue; }
+        if (name == "pause_music") { if (nativeAudio != null) nativeAudio.setMusicPaused(true); continue; }
+        if (name == "unpause_music") { if (nativeAudio != null) nativeAudio.setMusicPaused(false); continue; }
         if (name == "resume_music") { resumeMusic(g.player.starMusicActive); continue; }
         if (name == "star_music") { startStarMusic(); continue; }
         if (name == "death" || name == "flag" || name == "course_clear" || name == "castle_clear" ||

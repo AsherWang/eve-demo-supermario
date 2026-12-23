@@ -1,0 +1,26 @@
+{
+  "schema": "smb-oracle-audio-assets-v1",
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "mesen_sha256": "4143766f2b900e63663ea000655f24fd824f2ce5324c2575025f8bb68030a910",
+  "origin_sha256": "9cbd852e21bb7ff2b6fa6ce808b75ec62e0e9335b3fb0cefeb15dc55ae051283",
+  "sample_rate": 48000,
+  "channels": 2,
+  "sample_width": 2,
+  "method": "Offline original SoundEngine and Mesen 2A03; PauseSoundQueue =1 trimmed to active chime plus 10ms tail",
+  "limitation": "Isolated clip; runtime shared APU channel stealing is not reproduced",
+  "clips": {
+    "pause": {
+      "sha256": "75c694ca8c70b643c17db126f94f5c32fc41d37574636972224583074601ed5c",
+      "sample_frames": 31478,
+      "raw_sample_frames": 71814,
+      "first_active_frame": 958,
+      "last_active_frame": 30998,
+      "queue_address": 250,
+      "queue_value": 1,
+      "emulated_frames": 90,
+      "timer_freeze_after_frame": 700,
+      "note_length_table_adder": 0,
+      "duration_frames": null
+    }
+  }
+}

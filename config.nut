@@ -6,6 +6,7 @@ config <- {
     title = "Super Mario Bros. - EVEngine"
     startLevel = 1
     startArea = "intro"
+    bootToTitle = true
     debug = false
     hotReload = true
     startupSelfTests = true

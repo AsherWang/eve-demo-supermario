@@ -51,6 +51,29 @@ int main(int argc, char** argv) {
         mixer.stopAll();
         mixer.render(out);
         require(out[0] == 0);
+        // Music pause freezes cursor at exact sample while SFX still mix, then resumes cleanly.
+        mixer.play("music", true);
+        require(!mixer.isMusicPaused());
+        mixer.render(out);
+        require(out == std::array<std::int16_t, 4>{1, -1, 2, -2});
+        mixer.setMusicPaused(true);
+        require(mixer.isMusicPaused());
+        mixer.play("effect", false);
+        mixer.render(out);
+        require(out == std::array<std::int16_t, 4>{100, -100, 0, 0});
+        mixer.render(out);
+        require(out == std::array<std::int16_t, 4>{0, 0, 0, 0});
+        mixer.setMusicPaused(false);
+        require(!mixer.isMusicPaused());
+        mixer.render(out);
+        require(out == std::array<std::int16_t, 4>{3, -3, 4, -4});
+        mixer.setMusicPaused(true);
+        mixer.stopMusic();
+        require(!mixer.isMusicPaused());
+        mixer.setMusicPaused(true);
+        mixer.play("music", true);
+        require(!mixer.isMusicPaused());
+        mixer.stopAll();
         bool rejected = false;
         try { mixer.play("missing", false); } catch (const std::runtime_error&) { rejected = true; }
         require(rejected);

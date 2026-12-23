@@ -54,6 +54,14 @@ public:
         std::lock_guard lock(mutex_);
         mixer_.play(clipName, false);
     }
+    void setMusicPaused(bool paused) {
+        std::lock_guard lock(mutex_);
+        mixer_.setMusicPaused(paused);
+    }
+    bool isMusicPaused() {
+        std::lock_guard lock(mutex_);
+        return mixer_.isMusicPaused();
+    }
     void stopMusic() {
         std::lock_guard lock(mutex_);
         mixer_.stopMusic();
@@ -186,6 +194,8 @@ void NativeAudio::expose(ssq::Class& cls) {
     cls.addFunc("close", &NativeAudio::close);
     cls.addFunc("playMusic", &NativeAudio::playMusic);
     cls.addFunc("playEffect", &NativeAudio::playEffect);
+    cls.addFunc("setMusicPaused", &NativeAudio::setMusicPaused);
+    cls.addFunc("isMusicPaused", &NativeAudio::isMusicPaused);
     cls.addFunc("stopMusic", &NativeAudio::stopMusic);
     cls.addFunc("stopAll", &NativeAudio::stopAll);
     cls.addFunc("verify", &NativeAudio::verify);

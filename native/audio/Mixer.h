@@ -27,6 +27,8 @@ class Mixer {
 public:
     void load(const std::string& name, Clip clip);
     void play(const std::string& name, bool music);
+    void setMusicPaused(bool paused);
+    bool isMusicPaused() const { return musicPaused_; }
     void stopMusic();
     void stopAll();
     void render(std::span<std::int16_t> output);
@@ -39,6 +41,7 @@ private:
     };
     std::map<std::string, std::shared_ptr<const Clip>> clips_;
     Voice music_;
+    bool musicPaused_ = false;
     // Original runtime restarts the same effect; fixed voices bound mixing cost.
     std::map<std::string, Voice> effects_;
     std::uint64_t clipped_ = 0;

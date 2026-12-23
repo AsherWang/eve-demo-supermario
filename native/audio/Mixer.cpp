@@ -95,10 +95,15 @@ void Mixer::load(const std::string& name, Clip clip) {
 void Mixer::play(const std::string& name, bool music) {
     auto found = clips_.find(name);
     if (found == clips_.end()) throw std::runtime_error("Unknown audio clip: " + name);
+    if (music) musicPaused_ = false;
     auto& voice = music ? music_ : effects_.at(name);
     voice = {found->second, 0};
 }
-void Mixer::stopMusic() { music_ = {}; }
+void Mixer::setMusicPaused(bool paused) { musicPaused_ = paused; }
+void Mixer::stopMusic() {
+    music_ = {};
+    musicPaused_ = false;
+}
 void Mixer::stopAll() {
     stopMusic();
     for (auto& [name, voice] : effects_) { (void)name; voice = {}; }
@@ -111,7 +116,7 @@ void Mixer::render(std::span<std::int16_t> output) {
             if (voice.clip && voice.cursor < voice.clip->samples.size())
                 mixed += voice.clip->samples[voice.cursor++];
         };
-        add(music_);
+        if (!musicPaused_) add(music_);
         for (auto& [name, voice] : effects_) { (void)name; add(voice); }
         if (mixed > 32767 || mixed < -32768) ++clipped_;
         sample = static_cast<std::int16_t>(std::clamp<std::int64_t>(mixed, -32768, 32767));

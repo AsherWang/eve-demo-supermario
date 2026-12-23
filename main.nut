@@ -268,7 +268,16 @@ eve_init = function() {
         game.player.x = config.previewCameraX + 32.0;
     }
     if (game.world==1 && game.level == 1 && game.area == "main") validateLevel(game);
-    print("World 1-1 remake ready: arrows/A-D move, X/Shift run or throw, Z/Space jump, R reset.\n");
+    local bypassTitle = parityIsEnabled()
+        || ("audioCaptureSeconds" in config && config.audioCaptureSeconds > 0)
+        || (("previewScenario" in config) && config.previewScenario != "main")
+        || ("startWorld" in config)
+        || (("startLevel" in config) && config.startLevel != 1)
+        || ("bootToTitle" in config && !config.bootToTitle);
+    if (!bypassTitle && ("bootToTitle" in config && config.bootToTitle)) {
+        beginTitleBoot(game);
+    }
+    print("World 1-1 remake ready: arrows/A-D move, X/Shift run or throw, Z/Space jump, Enter start/pause, R reset.\n");
 };
 
 eve_update = function(dt) {
@@ -305,6 +314,7 @@ eve_update = function(dt) {
         game.input.jumpQueued = false;
         game.input.fireQueued = false;
         game.input.resetQueued = false;
+        game.input.startQueued = false;
         steps += 1;
     }
 
