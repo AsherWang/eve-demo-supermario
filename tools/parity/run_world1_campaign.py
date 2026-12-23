@@ -81,7 +81,7 @@ def encode_masks(masks: list[int]) -> list[dict]:
 def build(output: Path, movie_path: Path, skip13: int = -1, skip14: int = -1) -> int:
     output.mkdir(parents=True, exist_ok=True)
     m11 = expand_input_masks(load_movie(ROOT / "tests/parity/movies/world-1-1-main-complete.json"))
-    m12 = expand_input_masks(load_movie(ROOT / "tests/parity/movies/world-1-2-warp-4.json"))
+    m12 = expand_input_masks(load_movie(ROOT / "tests/parity/movies/world-1-2-main-complete.json"))
     m13 = expand_input_masks(load_movie(ROOT / "tests/parity/movies/world-1-3-main-complete.json"))
     m14 = expand_input_masks(load_movie(ROOT / "tests/parity/movies/world-1-4-main-complete.json"))
 
@@ -100,10 +100,10 @@ local phase=0, idx=0, jumpLeft=0, tail=0;
 for(local f=0;f<14000;f+=1) {{
     local mask=0;
     if(phase==0 && g.world==1 && g.level==2 && g.state=="playing") {{
-        phase=1; idx=376;
+        phase=1; idx=377;
         print("ENTRY "+f+" 1-2\\n");
     }} else if(phase==1 && g.world==1 && g.level==3 && g.state=="playing") {{
-        phase=2; idx=0;
+        phase=2; idx={skip13};
         print("ENTRY "+f+" 1-3\\n");
     }} else if(phase==2 && g.world==1 && g.level==4 && g.state=="playing") {{
         phase=3; idx={skip14};
@@ -117,24 +117,10 @@ for(local f=0;f<14000;f+=1) {{
         if(idx<m11.len()) mask=m11[idx];
         idx+=1;
     }} else if(phase==1 && g.state!="nextStageLoad") {{
-        if(f<3672) {{
-            if(idx<m12.len()) mask=m12[idx];
-            idx+=1;
-        }} else if(g.stage=="underground") {{
-            local x=g.player.x;
-            mask=RIGHT|B;
-            if(f==3672) mask=RIGHT|B;
-            else if(g.player.grounded && ((x>=1904 && x<=1924) || (x>=2085 && x<=2115) || (x>=2195 && x<=2220) || (x>=2255 && x<=2285) || (x>=2410 && x<=2445))) jumpLeft=26;
-            if(jumpLeft>0) {{ mask=mask|A; jumpLeft-=1; }}
-        }} else if(g.stage=="exit") {{
-            mask=RIGHT|B;
-            if(g.player.grounded && (g.player.x>=2895 && g.player.x<=3140) && (f%28!=0)) {{ if(jumpLeft==0) jumpLeft=20; }}
-            if(jumpLeft>0) {{ mask=mask|A; jumpLeft-=1; }}
-            // If grounded at exit pipe x<2895, ensure we walk right smoothly
-        }}
+        if(idx<m12.len()) mask=m12[idx];
+        idx+=1;
     }} else if(phase==2 && g.state!="nextStageLoad") {{
-        if(idx>=2 && idx<5) mask=0;
-        else if(idx>=0 && idx<m13.len()) mask=m13[idx];
+        if(idx>=0 && idx<m13.len()) mask=m13[idx];
         idx+=1;
     }} else if(phase==3 && g.state!="nextStageLoad") {{
         if(idx>=0 && idx<m14.len()) mask=m14[idx];
@@ -255,7 +241,7 @@ def main() -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--build", action="store_true")
     parser.add_argument("--skip13", type=int, default=-1)
-    parser.add_argument("--skip14", type=int, default=-1)
+    parser.add_argument("--skip14", type=int, default=-60)
     args = parser.parse_args()
     if args.build:
         return build(args.output.resolve(), args.movie.resolve(), args.skip13, args.skip14)

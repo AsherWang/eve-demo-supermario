@@ -294,7 +294,7 @@ eve_update = function(dt) {
 
     sampleInput(game);
     local levelTwoKey=keyboard.isDown("F2");
-    if(levelTwoKey && !levelTwoKeyDown) startWorld12(game);
+    if(levelTwoKey && !levelTwoKeyDown) startWorld12Strict(game);
     levelTwoKeyDown=levelTwoKey;
     local levelThreeKey=keyboard.isDown("F3");
     if(levelThreeKey && !levelThreeKeyDown) startWorld1Stage(game,3);

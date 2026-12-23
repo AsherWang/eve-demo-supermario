@@ -2,7 +2,7 @@ function resetRound(g) {
     if(isWorld22Water(g)) {g.player=createPlayer();startWorld22Water(g,g.checkpointPage);return;}
     if(g.world>=2) {startLevel(g,g.world,g.level,true);return;}
     if(g.level>=3) {startWorld1Stage(g,g.level,true);return;}
-    if (g.level == 2) { g.player=createPlayer(); startWorld12(g); return; }
+    if (g.level == 2) { if (isWorld12Strict(g)) { startLevel(g, 1, 2, true); return; } g.player=createPlayer(); startWorld12(g); return; }
     local checkpointPage = g.checkpointPage;
     g.player = createPlayer();
     g.cameraX = checkpointPage * 256.0;

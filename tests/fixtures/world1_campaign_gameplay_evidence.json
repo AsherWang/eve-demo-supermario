@@ -1,7 +1,7 @@
 {
   "passed": true,
   "reasons": [],
-  "frames": 8920,
+  "frames": 8804,
   "start": {
     "frame": 0,
     "world": 1,
@@ -14,7 +14,7 @@
     "dead": false
   },
   "end": {
-    "frame": 8920,
+    "frame": 8804,
     "world": 2,
     "level": 1,
     "area": "main",
@@ -70,7 +70,7 @@
       "dead": false
     },
     {
-      "frame": 5115,
+      "frame": 4957,
       "world": 1,
       "level": 3,
       "area": "main",
@@ -81,7 +81,7 @@
       "dead": false
     },
     {
-      "frame": 7090,
+      "frame": 6932,
       "world": 1,
       "level": 4,
       "area": "castle",
@@ -92,7 +92,7 @@
       "dead": false
     },
     {
-      "frame": 8875,
+      "frame": 8759,
       "world": 2,
       "level": 1,
       "area": "main",
@@ -106,7 +106,7 @@
   "destination_control_frames": 46,
   "death_frames": [],
   "scope": "continuous fixed-controller normal-entry host gameplay only; not original-ROM strict gates",
-  "campaign_validator_sha256": "b9c18bc88185fcc9667731ca88fcd1e778a0456eaf441a9207fa6136f461454d",
+  "campaign_validator_sha256": "185e04a7748b44ff6b929a8eb0d45c00cfdb75596f53b0589be59ae400d9ef38",
   "movie": "tests/parity/movies/world-1-campaign-gameplay.json",
-  "movie_sha256": "ee0b49c2b26f409ce1af5c71ee6aafa5026b52081ce6b8b26a14f2ac66dafacf"
+  "movie_sha256": "3e6651cf27d3d4ab61ac1f01c4ba78f4f5b2ccf91dab45e8c927c5d8f2ba02bc"
 }

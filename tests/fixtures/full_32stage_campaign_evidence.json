@@ -1,0 +1,635 @@
+{
+  "passed": true,
+  "reasons": [],
+  "frames": 75099,
+  "start": {
+    "frame": 0,
+    "world": 1,
+    "level": 1,
+    "area": "main",
+    "state": "playing",
+    "x": 40,
+    "y": 192,
+    "lives": 3,
+    "dead": false,
+    "oper_mode": 1,
+    "oper_mode_task": 3,
+    "world_end_timer": -1
+  },
+  "end": {
+    "frame": 75099,
+    "world": 8,
+    "level": 4,
+    "area": "castle",
+    "state": "world84EndWorld",
+    "x": 4991,
+    "y": 192,
+    "lives": 4,
+    "dead": false,
+    "oper_mode": 2,
+    "oper_mode_task": 4,
+    "world_end_timer": 0
+  },
+  "stages": [
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      1,
+      4
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      1
+    ],
+    [
+      4,
+      2
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      4,
+      4
+    ],
+    [
+      5,
+      1
+    ],
+    [
+      5,
+      2
+    ],
+    [
+      5,
+      3
+    ],
+    [
+      5,
+      4
+    ],
+    [
+      6,
+      1
+    ],
+    [
+      6,
+      2
+    ],
+    [
+      6,
+      3
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      7,
+      3
+    ],
+    [
+      7,
+      4
+    ],
+    [
+      8,
+      1
+    ],
+    [
+      8,
+      2
+    ],
+    [
+      8,
+      3
+    ],
+    [
+      8,
+      4
+    ]
+  ],
+  "stage_count": 32,
+  "warps_used": 0,
+  "first_control": [
+    {
+      "frame": 0,
+      "world": 1,
+      "level": 1,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 2518,
+      "world": 1,
+      "level": 2,
+      "area": "underground",
+      "state": "playing",
+      "x": 40,
+      "y": 64,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 4957,
+      "world": 1,
+      "level": 3,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 6932,
+      "world": 1,
+      "level": 4,
+      "area": "castle",
+      "state": "playing",
+      "x": 40,
+      "y": 96,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 8759,
+      "world": 2,
+      "level": 1,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 11714,
+      "world": 2,
+      "level": 2,
+      "area": "water",
+      "state": "playing",
+      "x": 40,
+      "y": 65,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 14892,
+      "world": 2,
+      "level": 3,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 17244,
+      "world": 2,
+      "level": 4,
+      "area": "castle",
+      "state": "playing",
+      "x": 40,
+      "y": 96,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 19050,
+      "world": 3,
+      "level": 1,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 21213,
+      "world": 3,
+      "level": 2,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 23397,
+      "world": 3,
+      "level": 3,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 25310,
+      "world": 3,
+      "level": 4,
+      "area": "castle",
+      "state": "playing",
+      "x": 40,
+      "y": 96,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 27095,
+      "world": 4,
+      "level": 1,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 29739,
+      "world": 4,
+      "level": 2,
+      "area": "underground",
+      "state": "playing",
+      "x": 40,
+      "y": 64,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 32472,
+      "world": 4,
+      "level": 3,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 34154,
+      "world": 4,
+      "level": 4,
+      "area": "castle",
+      "state": "playing",
+      "x": 40,
+      "y": 96,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 36233,
+      "world": 5,
+      "level": 1,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 39845,
+      "world": 5,
+      "level": 2,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 41966,
+      "world": 5,
+      "level": 3,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 43668,
+      "world": 5,
+      "level": 4,
+      "area": "castle",
+      "state": "playing",
+      "x": 40,
+      "y": 96,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 45474,
+      "world": 6,
+      "level": 1,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 47511,
+      "world": 6,
+      "level": 2,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 50031,
+      "world": 6,
+      "level": 3,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 51838,
+      "world": 6,
+      "level": 4,
+      "area": "castle",
+      "state": "playing",
+      "x": 40,
+      "y": 96,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 53644,
+      "world": 7,
+      "level": 1,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 56053,
+      "world": 7,
+      "level": 2,
+      "area": "water",
+      "state": "playing",
+      "x": 40,
+      "y": 65,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 59294,
+      "world": 7,
+      "level": 3,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 3,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 61436,
+      "world": 7,
+      "level": 4,
+      "area": "castle",
+      "state": "playing",
+      "x": 40,
+      "y": 96,
+      "lives": 4,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 63683,
+      "world": 8,
+      "level": 1,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 4,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 66833,
+      "world": 8,
+      "level": 2,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 4,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 69080,
+      "world": 8,
+      "level": 3,
+      "area": "main",
+      "state": "playing",
+      "x": 40,
+      "y": 192,
+      "lives": 4,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": -1
+    },
+    {
+      "frame": 71222,
+      "world": 8,
+      "level": 4,
+      "area": "castle",
+      "state": "playing",
+      "x": 40,
+      "y": 96,
+      "lives": 4,
+      "dead": false,
+      "oper_mode": 1,
+      "oper_mode_task": 3,
+      "world_end_timer": 0
+    }
+  ],
+  "first_ending_zero_timer": {
+    "frame": 75040,
+    "world": 8,
+    "level": 4,
+    "area": "castle",
+    "state": "world84EndWorld",
+    "x": 4991,
+    "y": 192,
+    "lives": 4,
+    "dead": false,
+    "oper_mode": 2,
+    "oper_mode_task": 4,
+    "world_end_timer": 0
+  },
+  "ending_zero_timer_frames": 60,
+  "death_frames": [],
+  "scope": "continuous fixed-controller normal-entry host gameplay only (warpless 32-stage sequential route); not original-ROM strict gates",
+  "campaign_validator_sha256": "2a09e24e781c2de97d2ad6c2c35d16f7d1361f3954004bc68b765adb2e0c1e62",
+  "movie": "tests/parity/movies/full-32stage-campaign-gameplay.json",
+  "movie_sha256": "ddcc74a1fabe47be3ee0b9d1c66290cb033e4bf25bd9205e89b77b4829a33613"
+}

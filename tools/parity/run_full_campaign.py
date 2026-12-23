@@ -130,7 +130,7 @@ local phase=0, idx=0, jumpLeft=0, onRoof=false, endTail=0;
 for(local f=0;f<25000;f+=1) {{
     local mask=0;
     if(phase==0 && g.world==1 && g.level==2 && g.state=="playing") {{
-        phase=1; idx=376;
+        phase=1; idx=377;
         print("ENTRY "+f+" 1-2\\n");
     }} else if(phase==1 && g.world==4 && g.level==1 && g.state=="playing") {{
         phase=2; idx=0;
@@ -156,48 +156,8 @@ for(local f=0;f<25000;f+=1) {{
         if(idx<m11.len()) mask=m11[idx];
         idx+=1;
     }} else if(phase==1 && g.state!="nextStageLoad") {{
-        if(f<3672) {{
-            if(idx<m12.len()) mask=m12[idx];
-            idx+=1;
-        }} else if(g.stage=="underground") {{
-            local x=g.player.x, y=g.player.y;
-            if(y<=24 && x>=2576) onRoof=true;
-            if(onRoof) {{
-                if(y<=24 && x<3004) mask=RIGHT|B;
-                else if(x>2980 && y<120) mask=0;
-                else if(f<4625) mask=0;
-                else if(x>=2878 && x<2908 && f<4890) mask=0;
-                else if(x>2862) {{
-                    mask=LEFT;
-                    if((x>2915 || (x<=2888 && x>2870)) && (f%28<18)) mask=LEFT|A;
-                }} else if(x<2852) mask=RIGHT;
-                else mask=DOWN;
-            }} else if(x<2455) {{
-                local liftReady=false;
-                foreach(pl in g.platforms) if(pl.x>2400 && pl.y>=125 && pl.y<=160) liftReady=true;
-                if(x>=2380 && !liftReady) {{
-                    mask=0;
-                }} else {{
-                    mask=(x>2350)?RIGHT:(RIGHT|B);
-                    if(f==3672) mask=RIGHT|B;
-                    else if(g.player.grounded && ((x>=1904 && x<=1924) || (x>=2085 && x<=2115) || (x>=2195 && x<=2220) || (x>=2255 && x<=2285))) jumpLeft=26;
-                    else if(g.player.grounded && x>=2395 && liftReady) jumpLeft=24;
-                    if(jumpLeft>0) {{ mask=mask|A; jumpLeft-=1; }}
-                }}
-            }} else if(x>=2455 && x<=2575) {{
-                if(y>56 && g.player.grounded) {{
-                    if(x<2484) mask=RIGHT;
-                    else if(x>2490) mask=LEFT;
-                    else mask=0;
-                }} else if(x<2516 && g.player.grounded) {{
-                    mask=RIGHT|B;
-                }} else {{
-                    mask=RIGHT|B|A;
-                }}
-            }} else {{
-                mask=RIGHT;
-            }}
-        }}
+        if(idx<m12.len()) mask=m12[idx];
+        idx+=1;
     }} else if(phase==2 && g.state!="nextStageLoad") {{
         if(idx<m41.len()) mask=m41[idx];
         idx+=1;

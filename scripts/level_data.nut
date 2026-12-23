@@ -22,7 +22,7 @@ LEVEL_DATA <- [
         resetPlayerForArea(g,40,176);
         g.soundEvents.append("resume_music");
     }},
-    {world=1, stage=2, load=function(g) {startWorld12(g);}},
+    {world=1, stage=2, load=function(g) {startWorld12Strict(g);}},
     {world=1, stage=3, load=function(g) {startWorld13(g);}},
     {world=1, stage=4, load=function(g) {startWorld14(g);}},
     {world=2, stage=1, load=function(g) {startWorld21(g);}},
