@@ -20,7 +20,7 @@
 ## 二、卡带主循环（Cartridge Loop）、原版二周目、双人与输入显示
 
 - **行为已实现 — 启动标题与待机演示**：交互模式默认进入原版标题画面（`1 PLAYER GAME` / `2 PLAYER GAME`、`TOP` 最高分）；空闲等待后自动播放 World 1-1 待机演示（Attract Demo），按 `Enter` 或手柄 `Start` 立即开始游戏。
-- **行为已实现 — 暂停（`Enter` / 手柄 `Start`）**：游玩中按 `Enter` 或手柄 `Start` 冻结模拟与计时器、静音背景音乐并播放原版离线采集暂停提示音，再次按下恢复。
+- **行为已实现 — 暂停（`Enter` / 手柄 `Start`）**：游玩中按 `Enter` 或手柄 `Start` 冻结模拟与计时器、暂停背景音乐并触发原版 `$00FA` 实时 2A03 APU 四音节 Square 2 暂停提示音（离线 WAV 模式下自动回退至 `assets/audio/pause.wav`），再次按下恢复。
 - **行为已实现 — `A + Start` 续关**：Game Over 返回标题画面后，按住跳跃键（`Z`/`Space`/手柄 `A`）并按 `Enter`/手柄 `Start` 可从到达大关的第 1 小关（`X-1`）重新以 3 条命续关。
 - **ROM 已核对 — `2 PLAYER GAME` 双人（Mario & Luigi）轮流模式**：标题画面按 `Tab` / `Right Shift` / 手柄 `Back`（Select）切换 `1P`/`2P` 光标（`assets/title/overlay-base.png` + `cursor.png`，1P `overlay.png` 逐字节不变）；采用 ROM PRG `$85dc` Luigi 调色板（`0x30/0x27/0x19`）与 528 张 8×8 OAM 单元复用原版管后/城堡后遮挡，PRG `$87ed` `LUIGI` HUD 与续命过渡页、8 座城堡 `"THANK YOU LUIGI!"` 文本；维护 Mario/Luigi 独立进度、中途检查点、生命、分数、金币与二周目状态，覆盖全 32 关全部运行时（地上/地下/水下/树冠/桥梁/城堡）的死亡切换与单人/双人 Game Over 流程（`tools/regression/two_player.nut` + `tests/parity/test_two_player.py`）。
 - **行为已实现 — 双后端游戏手柄与像素完美整数倍率/无边框全屏**：支持动态 XInput（0..3）与惰性 SDL `Pad` 双后端输入（含 2P 双手柄自动路由与单柄/键盘回退）；支持 `F6`～`F9` / `Alt+1..4` 切换 `1×`～`4×` 整数倍率窗口及 `F11` / `Alt+Enter` 无边框全屏与纯黑黑边；所有窗口操作无抢焦点，`parityIsEnabled()` 时强制锁定 `3×` 与 `(0, 0)` 偏移（CTest `audio_mixer` + `tools/regression/gamepad_display.nut` + `tests/parity/test_gamepad_display.py`）。
