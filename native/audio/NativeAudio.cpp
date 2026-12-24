@@ -1,3 +1,4 @@
+#include "Apu2A03.h"
 #include "Mixer.h"
 #include "Platform.h"
 #pragma warning(push)
@@ -45,31 +46,52 @@ public:
         std::lock_guard lock(mutex_);
         mixer_.load(clipName, std::move(clip));
     }
+    void setBackend(const std::string& backendName) {
+        bool nextApu = false;
+        if (backendName == "apu") nextApu = true;
+        else if (backendName == "wav") nextApu = false;
+        else throw std::runtime_error("Unknown audio backend: " + backendName);
+        std::lock_guard lock(mutex_);
+        if (useApu_ != nextApu) {
+            mixer_.stopAll();
+            apu_.stopAll();
+            useApu_ = nextApu;
+        }
+    }
+    std::string backend() {
+        std::lock_guard lock(mutex_);
+        return useApu_ ? "apu" : "wav";
+    }
     void playMusic(const std::string& clipName) {
         verify();
         std::lock_guard lock(mutex_);
-        mixer_.play(clipName, true);
+        if (useApu_) apu_.playMusic(clipName);
+        else mixer_.play(clipName, true);
     }
     void playEffect(const std::string& clipName) {
         verify();
         std::lock_guard lock(mutex_);
-        mixer_.play(clipName, false);
+        if (useApu_) apu_.playEffect(clipName);
+        else mixer_.play(clipName, false);
     }
     void setMusicPaused(bool paused) {
         std::lock_guard lock(mutex_);
-        mixer_.setMusicPaused(paused);
+        if (useApu_) apu_.setMusicPaused(paused);
+        else mixer_.setMusicPaused(paused);
     }
     bool isMusicPaused() {
         std::lock_guard lock(mutex_);
-        return mixer_.isMusicPaused();
+        return useApu_ ? apu_.isMusicPaused() : mixer_.isMusicPaused();
     }
     void stopMusic() {
         std::lock_guard lock(mutex_);
-        mixer_.stopMusic();
+        if (useApu_) apu_.stopMusic();
+        else mixer_.stopMusic();
     }
     void stopAll() {
         std::lock_guard lock(mutex_);
         mixer_.stopAll();
+        apu_.stopAll();
     }
     void open() {
         if (device_) { verify(); return; }
@@ -119,10 +141,12 @@ public:
     }
     std::string status() {
         std::lock_guard lock(mutex_);
+        const auto clipped = useApu_ ? apu_.clippedSamples() : mixer_.clippedSamples();
         return "backend=winmm-pcm rate=48000 channels=2 buffer_ms=40 submitted_frames=" +
             std::to_string(submitted_.load()) + " underruns=" + std::to_string(underruns_.load()) +
-            " clipped_samples=" + std::to_string(mixer_.clippedSamples()) +
-            " error=" + std::to_string(error_.load());
+            " clipped_samples=" + std::to_string(clipped) +
+            " error=" + std::to_string(error_.load()) +
+            " synth=" + (useApu_ ? "apu-2a03" : "wav-mixer");
     }
     // Captures exactly the PCM handed to waveOut, before Windows device mixing.
     // Allocation occurs only here on the script thread; bounded to 60 seconds.
@@ -193,7 +217,8 @@ private:
                 if (headers_[i].dwFlags & WHDR_INQUEUE) continue;
                 {
                     std::lock_guard lock(mutex_);
-                    mixer_.render(buffers_[i]);
+                    if (useApu_) apu_.render(buffers_[i]);
+                    else mixer_.render(buffers_[i]);
                     const auto count = (std::min)(buffers_[i].size(), capture_.size() - captured_);
                     std::copy_n(buffers_[i].begin(), count, capture_.begin() + captured_);
                     captured_ += count;
@@ -207,6 +232,8 @@ private:
         }
     }
     Mixer mixer_;
+    ApuSynthesizer apu_;
+    bool useApu_ = false;
     std::mutex mutex_;
     HWAVEOUT device_ = nullptr;
     HANDLE event_ = nullptr;
@@ -229,6 +256,8 @@ void NativeAudio::expose(ssq::Table& table) {
 }
 void NativeAudio::expose(ssq::Class& cls) {
     cls.addFunc("loadClip", &NativeAudio::loadClip);
+    cls.addFunc("setBackend", &NativeAudio::setBackend);
+    cls.addFunc("backend", &NativeAudio::backend);
     cls.addFunc("open", &NativeAudio::open);
     cls.addFunc("close", &NativeAudio::close);
     cls.addFunc("playMusic", &NativeAudio::playMusic);

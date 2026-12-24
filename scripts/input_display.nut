@@ -20,6 +20,7 @@ if (!("viewportClientH" in getroottable())) viewportClientH <- LOGICAL_HEIGHT * 
 if (!("viewportFullscreen" in getroottable())) viewportFullscreen <- false;
 if (!("displayHotkeyState" in getroottable())) {
     displayHotkeyState <- {
+        f10Down = false,
         f11Down = false,
         altEnterDown = false,
         enterConsumed = false,
@@ -218,11 +219,13 @@ function updateDisplayHotkeys(kbOverride = null) {
     }
     local altDown = false;
     local enterDown = false;
+    local f10Down = false;
     local f11Down = false;
     local scaleKeys = [false, false, false, false];
     if (kbOverride != null) {
         altDown = ("alt" in kbOverride) && kbOverride.alt;
         enterDown = ("enter" in kbOverride) && kbOverride.enter;
+        f10Down = ("f10" in kbOverride) && kbOverride.f10;
         f11Down = ("f11" in kbOverride) && kbOverride.f11;
         scaleKeys[0] = (("f6" in kbOverride) && kbOverride.f6) || (altDown && ("key1" in kbOverride) && kbOverride.key1);
         scaleKeys[1] = (("f7" in kbOverride) && kbOverride.f7) || (altDown && ("key2" in kbOverride) && kbOverride.key2);
@@ -231,6 +234,7 @@ function updateDisplayHotkeys(kbOverride = null) {
     } else {
         altDown = isAltModifierDown();
         enterDown = isAnyKeyDown(["enter", "Enter", "return", "Return"]);
+        f10Down = isAnyKeyDown(["F10", "f10"]);
         f11Down = isAnyKeyDown(["F11", "f11"]);
         scaleKeys[0] = isAnyKeyDown(["F6", "f6"]) || (altDown && isAnyKeyDown(["1"]));
         scaleKeys[1] = isAnyKeyDown(["F7", "f7"]) || (altDown && isAnyKeyDown(["2"]));
@@ -239,6 +243,13 @@ function updateDisplayHotkeys(kbOverride = null) {
     }
 
     local changed = false;
+    if (!("f10Down" in displayHotkeyState)) displayHotkeyState.f10Down <- false;
+    if (f10Down && !displayHotkeyState.f10Down) {
+        if ("toggleAudioBackend" in getroottable()) toggleAudioBackend();
+        changed = true;
+    }
+    displayHotkeyState.f10Down = f10Down;
+
     if (f11Down && !displayHotkeyState.f11Down) {
         toggleDisplayFullscreen();
         changed = true;

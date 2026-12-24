@@ -21,6 +21,14 @@ function loadAudio() {
     // Optional diagnostic input uses the identical runtime mixer/device path.
     if ("audioReferenceClip" in config)
         nativeAudio.loadClip("overworld", config.audioReferenceClip);
+    local desiredBackend = ("audioBackend" in config) ? config.audioBackend : "apu";
+    if ("audioReferenceClip" in config) {
+        desiredBackend = "wav";
+    } else if ("audioCaptureSeconds" in config && config.audioCaptureSeconds > 0 &&
+               !("audioForceApuCapture" in config && config.audioForceApuCapture)) {
+        desiredBackend = "wav";
+    }
+    nativeAudio.setBackend(desiredBackend);
     nativeAudioCaptureTime = 0.0;
     hurryMusicTime = 0.0;
     if ("audioCaptureSeconds" in config && config.audioCaptureSeconds > 0)
@@ -29,6 +37,22 @@ function loadAudio() {
     nativeAudio.playMusic("overworld");
     musicState = "ground";
     print("NATIVE_AUDIO " + nativeAudio.status() + "\n");
+}
+
+function toggleAudioBackend() {
+    if (nativeAudio == null) return null;
+    local nextBackend = nativeAudio.backend() == "apu" ? "wav" : "apu";
+    nativeAudio.setBackend(nextBackend);
+    if (game != null && musicState != "stopped" && musicState != null) {
+        local useStar = ("player" in game) && game.player != null &&
+                        ("starMusicActive" in game.player) && game.player.starMusicActive;
+        resumeMusic(useStar);
+        if ("paused" in game && game.paused) {
+            nativeAudio.setMusicPaused(true);
+        }
+    }
+    print("NATIVE_AUDIO_SWITCH " + nativeAudio.status() + "\n");
+    return nextBackend;
 }
 
 function emitSound(g, name, variant = null) {
@@ -99,6 +123,7 @@ function updateMusic(dt = 0.0) {
 }
 
 function flushSoundEvents(g) {
+    local isApu = nativeAudio != null && nativeAudio.backend() == "apu";
     foreach (name in g.soundEvents) {
         if (name == "hurry") {
             if (nativeAudio != null) nativeAudio.playMusic("hurry");
@@ -109,10 +134,11 @@ function flushSoundEvents(g) {
         if (name == "silence_music") { stopMusic(); continue; }
         if (name == "pause_music") { if (nativeAudio != null) nativeAudio.setMusicPaused(true); continue; }
         if (name == "unpause_music") { if (nativeAudio != null) nativeAudio.setMusicPaused(false); continue; }
+        if (name == "pause" && isApu) { continue; }
         if (name == "resume_music") { resumeMusic(g.player.starMusicActive); continue; }
         if (name == "star_music") { startStarMusic(); continue; }
-        if (name == "death" || name == "flag" || name == "course_clear" || name == "castle_clear" ||
-            name == "victory" || name == "game_over" || name == "pipe") stopMusic();
+        if (!isApu && (name == "death" || name == "flag" || name == "course_clear" || name == "castle_clear" ||
+            name == "victory" || name == "game_over" || name == "pipe")) stopMusic();
         playSound(name);
     }
     g.soundEvents.clear();

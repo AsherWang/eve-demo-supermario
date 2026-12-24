@@ -7,6 +7,7 @@ config <- {
     startLevel = 1
     startArea = "intro"
     bootToTitle = true
+    audioBackend = "apu"
     debug = false
     hotReload = true
     startupSelfTests = true

@@ -1,0 +1,49 @@
+{
+  "schema": "smb-apu-tables-v1",
+  "generator": "tools/extract_apu_tables.py",
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "header_path": "native/audio/SmbAudioTables.h",
+  "header_sha256": "efc1afac382a3ab11f7dbd6e9e32301faec3a49c5b581e271f05d970c67e76b9",
+  "total_table_bytes": 1773,
+  "pause_chime": {
+    "chime_length": 42,
+    "note_a": 68,
+    "note_b": 100,
+    "step2_threshold": 36,
+    "step3_threshold": 30,
+    "step4_threshold": 24,
+    "control": 132,
+    "sweep": 127
+  },
+  "tables": {
+    "kHeaderData": {
+      "bytes": 172,
+      "sha256": "238b4089de1ab98a84b652e0de8230aa870912e7a0b33fb25311d1c41ac4c590"
+    },
+    "kMusicData": {
+      "bytes": 1349,
+      "cpu_base": "0xF9B8",
+      "sha256": "6c09b364e4692044c1c478fa1d28877bdd06ab323f4ccc78b17cef396e6ee002"
+    },
+    "kFreqTable": {
+      "bytes": 102,
+      "sha256": "47fcdbae16df8dba503841a7624db622388bfa406c0d39e25b23dc6bd0bab3db"
+    },
+    "kLengthTable": {
+      "bytes": 48,
+      "sha256": "149cedecc62321e6a06c0ec5b075366fc018f8e5b4b42278c1d148a31bfffc9d"
+    },
+    "kEnvelopeTable": {
+      "bytes": 53,
+      "sha256": "aaf83ed6420983b0a2d099fe194afbdc80aeada6fa3755b548ee0462ac81b78b"
+    },
+    "kBrickEnvelopes": {
+      "bytes": 16,
+      "sha256": "cd873b4e270a3b5a9c46db8c7358f84ee5e84e575039725dcde8e52eb59ce139"
+    },
+    "kFlameEnvelopes": {
+      "bytes": 33,
+      "sha256": "11e557ca1e3142811f403e2d572e29f2dea8bb3bc6fba66e26971817cb6c7dcf"
+    }
+  }
+}
