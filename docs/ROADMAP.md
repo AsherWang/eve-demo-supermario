@@ -2,9 +2,14 @@
 
 更新日期：2026-12-24。
 
-## 当前状态（2026-12-24 — `0.3.0` 正式发布：双后端游戏手柄、整数倍率/无边框全屏与原版 `2 PLAYER GAME` 双人模式）
+## 当前状态（2026-12-24 — `1.0.0-rc` 收官集成：C++ 实时 2A03 APU 四声道芯片合成器与硬件声道抢占）
 
-**全部 32 关（1-1～8-4）严格整关六项零容差验收持续保持 `32 complete, 0 pending, 32 total`，一周目与单人模式零回归；新增双后端游戏手柄、像素完美整数倍率/无边框全屏切换及原版 `2 PLAYER GAME`（Mario & Luigi 轮流模式）全部合入统一 `main` 并完成验证。**
+**全部 32 关（1-1～8-4）严格整关六项零容差验收持续保持 `32 complete, 0 pending, 32 total`，一周目与单人/双人模式零回归；三项 `1.0.0` 里程碑特性（双后端游戏手柄与整数倍率/无边框全屏、原版 `2 PLAYER GAME` Mario & Luigi 轮流模式、C++ 实时 2A03 APU 四声道芯片合成器与硬件声道抢占）现已全部完成并合入统一 `main`。**
+- **C++ 实时 2A03 APU 四声道芯片合成器与硬件声道抢占（已完成，默认 `audioBackend = "apu"`）**：
+  - 独立原生插件 `native/bin/mario_audio.dll` 新增 `Apu2A03`（Square 1 / Square 2 / Triangle / Noise 四声道寄存器与时钟推进、精确 2A03 非线性 DAC 混音曲线、`$4011` DMC 电平压缩与一阶高通/低通输出滤波）及 `SmbSoundEngine`（忠实复现原版音乐/音效队列、`$00FA` 四步暂停提示音与 Square 1 / Square 2 / Noise 硬件声道抢占）。
+  - 离线提取工具 `tools/extract_apu_tables.py` 生成仅 **1,773 字节**的紧凑音乐/音高/包络数值表头文件 `native/audio/SmbAudioTables.h`（溯源清单见 `assets/audio/apu-tables-manifest.json`），零 ROM / 6502 代码打包。
+  - 运行时默认启用 `config.audioBackend = "apu"`，支持游玩中按 `F10` 实时在 `apu <-> wav` 之间热切换（保留离线采集 WAV 作为对照/回退路径）；`parityIsEnabled()` 严格回放模式下保持完全确定性隔离。
+  - 自动化验证：CTest `audio_mixer`（含 2A03 合成与声道抢占单测）、`tools/check_apu_audio.py --all`（`synth=apu-2a03, underruns=0, clipped_samples=0`）、`tools/check_native_audio.py`（`sample_exact=true`）及 `tests/parity/test_realtime_apu.py` 全部通过。
 - **游戏手柄（XInput + SDL）与整数倍率/无边框全屏显示（已完成）**：
   - 原生插件 `mario_audio.dll` 新增动态 `XInput` 轮询（`xinput1_4`/`xinput9_1_0`/`xinput1_3`，7849 死区，NES 按键掩码）与无抢焦点 Win32 `SDL_app` 窗口控制（`SWP_NOZORDER | SWP_NOACTIVATE`，绝不调用 `SetForegroundWindow`）。
   - EveScript 侧（`scripts/input_display.nut`）融合 XInput 与惰性 `eve.Joystick()` SDL 手柄（0.35 摇杆死区与原始 Hat/Axis/Button 回退），在 `2 PLAYER GAME` 下支持双柄自动路由（2+ 手柄时 Pad 1 归 Luigi，0～1 手柄时回退 Pad 0 + 键盘）。
@@ -19,14 +24,16 @@
   - 跨大关抽样路线（`world-1-1-main-complete`、`world-1-2-main-complete`、`world-2-2-strict-clear`、`world-4-3-powerup-complete-v2`、`world-8-4-main-complete`）与默认 7 条套件 + 运行时音频质量门禁全部 6/6 零容差通过；`python tools/parity/level_acceptance.py --fail-on-pending` 退出码 `0`（**32 complete, 0 pending, 32 total**）。
   - 三条连续游玩回放全部通过（0 死亡）：无跳关全 32 关 **75,099 帧**（0 跳关、保留 4 条命）、经典跳关 **20,680 帧**（保留 3 条命）、World 1 **8,804 帧**（保留 3 条命）。
   - 全量单元测试：`tests/parity` 共 **175 项** Python 单元测试（173 通过、2 跳过、0 失败）、CI 标准库 `-S` 检查 20/20 通过、World 1 十组模拟回归 10/10 通过、原生插件 CTest `audio_mixer` 1/1 通过、`check_native_audio.py` `sample_exact=true`。
-- **本地 Windows 预发布包**：`dist/super-mario-0.3.0-rc-20261224-win64/SuperMario.exe` 与 `.zip`（默认标题启动 `bootToTitle = true`、`hotReload = false`、`startupSelfTests = false`，内置 `assets/luigi*`、`assets/title/cursor.png`、`assets/audio/pause.wav` 与 `native/bin/mario_audio.dll`，零禁止文件，通过无抢焦点启动验证）。
-- **正式版本发布（`0.3.0`）**：版本号位于 `.release/version`（`0.3.0`），发布说明见 [0.3.0 发布说明](releases/0.3.0.md)，通过 `.github/workflows/release-win64.yml` 自动构建并发布 `super-mario-0.3.0-win64.zip`。
+- **本地 Windows `1.0.0-rc` 预发布包**：`dist/super-mario-1.0.0-rc-20261224-win64/SuperMario.exe` 与 `.zip`（默认标题启动 `bootToTitle = true`、`audioBackend = "apu"`、`hotReload = false`、`startupSelfTests = false`，内置最新 `native/bin/mario_audio.dll`、`assets/luigi*`、`assets/title/cursor.png` 与 WAV 回退素材，零禁止文件，通过无抢焦点启动验证）。
+- **版本说明**：`.release/version` 维持已发布的 `0.3.0`（见 [0.3.0 发布说明](releases/0.3.0.md)），待用户确认正式发布 `1.0.0` 时再统一更新版本号与发布说明。
 
-## 后续规划（`1.0.0` 最终里程碑）
+## `1.0.0` 最终里程碑收官清单（全部完成）
 
-在完成 32/32 关正式验收、无跳关全 32 关连续通关、卡带主循环、原版二周目（`PrimaryHardMode`）、双后端游戏手柄 + 像素完美整数倍率/无边框全屏切换及原版 `2 PLAYER GAME`（Mario & Luigi 轮流模式）之后，仅余以下一项 `1.0.0` 收官硬件保真特性：
+在完成 32/32 关正式验收、无跳关全 32 关连续通关、卡带主循环与原版二周目（`PrimaryHardMode`）之后，全部三项 `1.0.0` 收官特性均已完成并合入 `main`：
 
-1. **实时 2A03 APU 芯片级音频合成与硬件声道抢占（`1.0.0` Capstone）**：将离线采集 WAV 混音演进为独立的实时 2A03 声道合成器，在交互运行时原生复现 Square1/Square2/Triangle/Noise 声道抢占与非线性混音曲线。
+- [x] **双后端游戏手柄（XInput + SDL）与像素完美整数倍率/无边框全屏切换**
+- [x] **原版 `2 PLAYER GAME`（Mario & Luigi 轮流模式）**
+- [x] **实时 2A03 APU 芯片级音频合成与硬件声道抢占（`1.0.0` Capstone）**：独立 C++ 四声道 2A03 合成器（`native/audio/Apu2A03.*` + `SmbSoundEngine.*` + 1,773 字节 `SmbAudioTables.h`），默认 `audioBackend = "apu"` 并支持 `F10` 实时切换 `apu <-> wav`，原生复现 Square1/Square2/Triangle/Noise 声道抢占、`$4011` DMC 压缩、`$00FA` 暂停音与非线性 DAC 混音曲线。
 
 ## 历史状态（2026-12-23 — `0.2.0` 卡带主循环、二周目与无跳关 32 关连续通关）
 

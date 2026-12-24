@@ -35,8 +35,7 @@ or endorsed by Nintendo.
 - Enterable pipe, ROM-defined underground coin room and main-area return pipe
 - Flag slide, automatic castle walk, time bonus, fireworks and course completion
 - ROM 8×8 HUD font, 400 timer, lives, halfway checkpoint and Game Over
-- Offline ROM/Mesen-captured 48 kHz stereo music and sound effects
-- Independent Windows PCM playback through a native EVEngine plugin
+- **Real-Time C++ 2A03 APU 4-Channel Chip Synthesizer & Hardware Channel Stealing** (default `audioBackend = "apu"`): independent Windows native plugin (`mario_audio.dll`) running a 4-channel NES 2A03 synthesizer (Square 1, Square 2, Triangle, Noise) with exact 2A03 nonlinear DAC mixing, `$4011` DMC level compression, `$00FA` 4-step pause chime, and authentic Square 1 / Square 2 / Noise hardware channel stealing, driven by a 1,773-byte compact sound-table header (`native/audio/SmbAudioTables.h`, zero ROM bundling; provenance in `assets/audio/apu-tables-manifest.json`), with live `F10` `apu <-> wav` runtime switching to the offline ROM/Mesen-captured 48 kHz stereo WAV fallback
 - Development/parity startup regression suite covering layout, objects, movement and state changes
 - All 32 stages across Worlds 1–8 (`1-1` through `8-4`) decoded from original ROM terrain, scenery, and enemy streams
 - Underground, underwater (`2-2`, `7-2`, `8-4`), treetop/mushroom/scale-lift bridges, and night/snow courses
@@ -68,6 +67,7 @@ Whole-level acceptance evidence for all 32 stages is tracked using
 - Select (`1 PLAYER GAME` / `2 PLAYER GAME` on title screen): `Tab`, `Right Shift`, or Gamepad `Back` / `Select`
 - Start / Pause: `Enter` or Gamepad `Start` (starts a game from the title screen; pauses/resumes during gameplay)
 - Gamepad (`XInput` + SDL): plug-and-play dual-backend support (XInput 0..3 + SDL `Pad`); in `2 PLAYER GAME`, Pad 1 automatically controls Luigi when 2+ controllers are connected (falling back to Pad 0 + keyboard otherwise)
+- Audio Backend Toggle: `F10` switches live between the default real-time C++ 2A03 APU synthesizer (`apu`) and offline ROM-captured WAV playback (`wav`); configurable via `config.audioBackend` (`"apu"` / `"wav"`)
 - Display Scaling & Fullscreen:
   - `F6` / `F7` / `F8` / `F9` or `Alt + 1`..`4`: pixel-perfect windowed integer scale (`1×` 256×240, `2×` 512×480, `3×` 768×720, `4×` 1024×960)
   - `F11` or `Alt + Enter`: toggle borderless fullscreen (largest centered integer scale with pure-black letterboxing)
@@ -168,13 +168,7 @@ also sample-exact: the ROM/Mesen replay supplies the original CPU-cycle
 schedule and 2A03 mixer, while every injected APU register value comes from
 the independent remake-side model.
 
-The interactive runtime now uses an independent Windows PCM worker and
-offline oracle-captured clips. `tools/check_native_audio.py` verifies the actual
-game's submitted PCM against the 10-second idle reference, including underrun
-and clipping checks. The suite's event-based WAV renderer remains an offline
-approximation, not a recording of the running game. Shared APU channel stealing
-and nonlinear music/SFX mixing are still not reproduced in the runtime.
-The emulator core stays a local test oracle and is not embedded in the game.
+The interactive runtime now defaults to the independent C++ **2A03 APU 4-channel chip synthesizer** (`audioBackend = "apu"`, live `F10` toggle to `wav`) inside `native/bin/mario_audio.dll`, reproducing Square 1/2/Triangle/Noise synthesis, exact 2A03 nonlinear DAC mixing, `$4011` DMC compression, `$00FA` pause chime, and hardware Square 1/2/Noise channel stealing from a 1,773-byte compact sound-table header (`native/audio/SmbAudioTables.h`, zero ROM bundling). `tools/check_apu_audio.py --all` verifies live APU synthesis across all scenarios (zero underruns, zero clipping), while `tools/check_native_audio.py` continues to verify the offline WAV fallback against the 10-second idle reference (`sample_exact=true`). The emulator core stays a local test oracle and is not embedded in the game.
 
 The CPU-cycle carrier is deliberately treated as reference-only evidence, not
 as part of the remake. Run `tools/parity/analyze_apu_cycles.py` to reproduce the
@@ -186,7 +180,7 @@ therefore insufficient to infer cycle-exact audio timing.
 ## Cartridge Loop & Second Quest
 
 - **Boot-to-Title, `2 PLAYER GAME` & Attract Demo**: Interactive startup opens on the original-art title screen (`1 PLAYER GAME` / `2 PLAYER GAME`, `TOP` high score). Press `Tab`, `Right Shift`, or Gamepad `Back`/`Select` to toggle between `1 PLAYER GAME` and `2 PLAYER GAME` (alternating Mario & Luigi turns on death/Game Over with independent stages, checkpoints, scores, coins, lives, ROM PRG `$85dc` Luigi sprites/OAM cells, `LUIGI` HUD, and `"THANK YOU LUIGI!"` rescue text). Leaving the title screen idle launches the classic World 1-1 Attract Demo; pressing `Enter` or Gamepad `Start` starts immediately.
-- **Pause (`Enter`)**: Pressing `Enter` during active gameplay freezes simulation, silences background music, and plays the offline-captured original pause jingle; pressing `Enter` again resumes.
+- **Pause (`Enter`)**: Pressing `Enter` during active gameplay freezes simulation, silences background music, and plays the original `$00FA` 4-step pause chime (synthesized natively in `apu` mode or via `assets/audio/pause.wav` in `wav` mode); pressing `Enter` again resumes.
 - **`A + Start` Continue**: After Game Over returns to the title screen, holding Jump (`Z`/`Space`) while pressing `Enter` starts a new 3-life attempt at `X-1` of the world reached (score reset, progress preserved per original NES rules).
 - **Second Quest (`PrimaryHardMode`)**: Clearing `8-4` and rescuing Princess Peach unlocks both the B-button (`X`/`Left Shift`) world selector (`HardWorldFlag`) and the authentic NES Second Quest (`PrimaryHardMode = 1`) across all 32 stages (`1-1`–`8-4`):
   - Single Goombas and Goomba groups are replaced by fireproof Buzzy Beetles;
