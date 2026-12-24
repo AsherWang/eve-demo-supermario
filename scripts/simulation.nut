@@ -383,26 +383,9 @@ function updateAreaEntrance(g) {
 }
 
 function sampleInput(g) {
-    g.input.left = keyboard.isDown("left") || keyboard.isDown("a") || keyboard.isDown("A");
-    g.input.right = keyboard.isDown("right") || keyboard.isDown("d") || keyboard.isDown("D");
-    g.input.up = keyboard.isDown("up") || keyboard.isDown("w") || keyboard.isDown("W");
-    g.input.down = keyboard.isDown("down") || keyboard.isDown("s") || keyboard.isDown("S");
-    local run = keyboard.isDown("x") || keyboard.isDown("X") ||
-                keyboard.isDown("lshift") || keyboard.isDown("LShift");
-    if (run && !g.input.runDown) g.input.fireQueued = true;
-    g.input.run = run;
-    g.input.runDown = run;
-
-    local jump = keyboard.isDown("z") || keyboard.isDown("Z") ||
-                 keyboard.isDown("space") || keyboard.isDown("Space");
-    if (jump && !g.input.jumpDown) g.input.jumpQueued = true;
-    g.input.jumpDown = jump;
-
-    local reset = keyboard.isDown("r") || keyboard.isDown("R");
-    if (reset && !g.input.resetDown) g.input.resetQueued = true;
-    g.input.resetDown = reset;
-    local start=keyboard.isDown("enter") || keyboard.isDown("Enter");
-    g.input.startQueued=start && !g.input.startDown;g.input.startDown=start;
+    local kb = readKeyboardInputState(displayHotkeyState.enterConsumed);
+    local padMask = selectActiveGamepadMask(g, pollConnectedGamepadMasks());
+    applyCombinedInput(g, kb, padMask);
 }
 
 function spawnPowerUp(g, tx, ty, kind) {

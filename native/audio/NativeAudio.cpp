@@ -1,4 +1,5 @@
 #include "Mixer.h"
+#include "Platform.h"
 #pragma warning(push)
 // EVEngine's installed SDK exports STL-bearing classes across its plugin ABI.
 #pragma warning(disable: 4251 4100)
@@ -143,7 +144,44 @@ public:
         writeWave(path, buffer);
     }
 
+    int pollXInput(int index) {
+        return platform_.pollXInput(index);
+    }
+    bool isXInputConnected(int index) {
+        return platform_.isXInputConnected(index);
+    }
+    int connectedXInputCount() {
+        return platform_.connectedXInputCount();
+    }
+    ssq::Array setWindowedScale(int scale) {
+        return toViewportArray(platform_.setWindowedScale(scale));
+    }
+    ssq::Array setBorderlessFullscreen(bool enabled) {
+        return toViewportArray(platform_.setBorderlessFullscreen(enabled));
+    }
+    ssq::Array toggleBorderlessFullscreen() {
+        return toViewportArray(platform_.toggleBorderlessFullscreen());
+    }
+    ssq::Array queryViewport() {
+        return toViewportArray(platform_.queryViewport());
+    }
+    ssq::Array computeIntegerViewport(int clientW, int clientH) {
+        return toViewportArray(::mario::platform::computeIntegerViewport(clientW, clientH, false));
+    }
+
 private:
+    static ssq::Array toViewportArray(const ::mario::platform::ViewportInfo& vp) {
+        auto* vm = eve::ModuleManager::vm();
+        if (!vm) throw std::runtime_error("Squirrel VM is not attached");
+        ssq::Array arr = vm->newArray();
+        arr.push(vp.clientW);
+        arr.push(vp.clientH);
+        arr.push(vp.scale);
+        arr.push(vp.offsetX);
+        arr.push(vp.offsetY);
+        arr.push(vp.isFullscreen);
+        return arr;
+    }
     void run() noexcept {
         bool started = false;
         while (running_) {
@@ -181,6 +219,7 @@ private:
     unsigned prepared_ = 0;
     std::vector<std::int16_t> capture_;
     std::size_t captured_ = 0;
+    ::mario::platform::PlatformController platform_;
 };
 
 Module_IMPL(NativeAudio, new NativeAudio());
@@ -202,6 +241,14 @@ void NativeAudio::expose(ssq::Class& cls) {
     cls.addFunc("status", &NativeAudio::status);
     cls.addFunc("beginCapture", &NativeAudio::beginCapture);
     cls.addFunc("finishCapture", &NativeAudio::finishCapture);
+    cls.addFunc("pollXInput", &NativeAudio::pollXInput);
+    cls.addFunc("isXInputConnected", &NativeAudio::isXInputConnected);
+    cls.addFunc("connectedXInputCount", &NativeAudio::connectedXInputCount);
+    cls.addFunc("setWindowedScale", &NativeAudio::setWindowedScale);
+    cls.addFunc("setBorderlessFullscreen", &NativeAudio::setBorderlessFullscreen);
+    cls.addFunc("toggleBorderlessFullscreen", &NativeAudio::toggleBorderlessFullscreen);
+    cls.addFunc("queryViewport", &NativeAudio::queryViewport);
+    cls.addFunc("computeIntegerViewport", &NativeAudio::computeIntegerViewport);
 }
 }  // namespace eve::mario_audio
 

@@ -49,6 +49,8 @@ function parityApplyMask(g, mask) {
     g.input.down = (mask & PARITY_BUTTON_DOWN) != 0;
     local start=(mask & PARITY_BUTTON_START)!=0;
     g.input.startQueued=start && !g.input.startDown;g.input.startDown=start;
+    local selectBtn=(mask & PARITY_BUTTON_SELECT)!=0;
+    g.input.selectQueued=selectBtn && !g.input.selectDown;g.input.selectDown=selectBtn;
 
     if (run && !g.input.runDown) g.input.fireQueued = true;
     g.input.run = run;

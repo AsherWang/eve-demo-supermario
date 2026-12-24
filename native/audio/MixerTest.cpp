@@ -1,4 +1,5 @@
 #include "Mixer.h"
+#include "Platform.h"
 #include <array>
 #include <filesystem>
 #include <fstream>
@@ -96,7 +97,58 @@ int main(int argc, char** argv) {
         try { (void)readWave(fixture.string()); } catch (const std::runtime_error&) { rejected = true; }
         require(rejected);
         std::filesystem::remove(fixture);
-        std::cout << "PASS: sample identity, continuity, stereo, mix, stop, EOF, clipping, invalid clip\n";
+
+        // XInput deadzone + button-to-NES-mask mapping tests.
+        using namespace mario::platform;
+        require(mapXInputToNesMask({}) == 0);
+        require(mapXInputToNesMask({kXInputA, 0, 0}) == kNesButtonA);
+        require(mapXInputToNesMask({kXInputB, 0, 0}) == kNesButtonB);
+        require(mapXInputToNesMask({kXInputX, 0, 0}) == kNesButtonB);
+        require(mapXInputToNesMask({kXInputBack, 0, 0}) == kNesButtonSelect);
+        require(mapXInputToNesMask({kXInputStart, 0, 0}) == kNesButtonStart);
+        require(mapXInputToNesMask({kXInputDpadUp | kXInputDpadRight, 0, 0}) ==
+                (kNesButtonUp | kNesButtonRight));
+        require(mapXInputToNesMask({kXInputDpadDown | kXInputDpadLeft, 0, 0}) ==
+                (kNesButtonDown | kNesButtonLeft));
+        // Deadzone boundaries (7849 inclusive stays neutral, 7850 triggers).
+        require(mapXInputToNesMask({0, 7849, 7849}) == 0);
+        require(mapXInputToNesMask({0, -7849, -7849}) == 0);
+        require(mapXInputToNesMask({0, 7850, 0}) == kNesButtonRight);
+        require(mapXInputToNesMask({0, -7850, 0}) == kNesButtonLeft);
+        require(mapXInputToNesMask({0, 0, 7850}) == kNesButtonUp);
+        require(mapXInputToNesMask({0, 0, -7850}) == kNesButtonDown);
+        // Int16 extrema must not overflow negation.
+        require(mapXInputToNesMask({0, -32768, -32768}) == (kNesButtonLeft | kNesButtonDown));
+        require(mapXInputToNesMask({0, 32767, 32767}) == (kNesButtonRight | kNesButtonUp));
+        // Combined buttons + thumbstick.
+        require(mapXInputToNesMask({kXInputA | kXInputX | kXInputStart | kXInputBack, 20000, -20000}) ==
+                (kNesButtonA | kNesButtonB | kNesButtonStart | kNesButtonSelect |
+                 kNesButtonRight | kNesButtonDown));
+
+        // Pure integer viewport scaling tests across windowed & widescreen/UHD displays.
+        require(computeIntegerViewport(256, 240, false) == ViewportInfo{256, 240, 1, 0, 0, false});
+        require(computeIntegerViewport(512, 480, false) == ViewportInfo{512, 480, 2, 0, 0, false});
+        require(computeIntegerViewport(768, 720, false) == ViewportInfo{768, 720, 3, 0, 0, false});
+        require(computeIntegerViewport(1024, 960, false) == ViewportInfo{1024, 960, 4, 0, 0, false});
+        require(computeIntegerViewport(1920, 1080, true) == ViewportInfo{1920, 1080, 4, 448, 60, true});
+        require(computeIntegerViewport(2560, 1440, true) == ViewportInfo{2560, 1440, 6, 512, 0, true});
+        require(computeIntegerViewport(3840, 2160, true) == ViewportInfo{3840, 2160, 9, 768, 0, true});
+        require(computeIntegerViewport(1366, 768, true) == ViewportInfo{1366, 768, 3, 299, 24, true});
+        require(computeIntegerViewport(100, 100, false) == ViewportInfo{100, 100, 1, 0, 0, false});
+        require(computeIntegerViewport(0, 0, false) == ViewportInfo{0, 0, 1, 0, 0, false});
+
+        // Headless PlatformController smoke (no SDL_app window in test process).
+        PlatformController platform;
+        require(platform.pollXInput(-1) == 0);
+        require(platform.pollXInput(4) == 0);
+        require(platform.connectedXInputCount() >= 0 && platform.connectedXInputCount() <= 4);
+        require(platform.queryViewport() == ViewportInfo{768, 720, 3, 0, 0, false});
+        require(platform.setWindowedScale(2) == ViewportInfo{512, 480, 2, 0, 0, false});
+        require(platform.setWindowedScale(99) == ViewportInfo{1024, 960, 4, 0, 0, false});
+        require(platform.setWindowedScale(0) == ViewportInfo{256, 240, 1, 0, 0, false});
+        require(platform.setBorderlessFullscreen(true) == ViewportInfo{256, 240, 1, 0, 0, false});
+
+        std::cout << "PASS: sample identity, continuity, stereo, mix, stop, EOF, clipping, invalid clip, xinput, viewport\n";
     } catch (const std::exception& error) {
         std::cerr << error.what() << '\n';
         return 1;

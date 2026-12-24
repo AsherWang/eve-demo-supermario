@@ -2,6 +2,12 @@ dofile("scripts/generated/oam_cells.nut");
 dofile("scripts/oam.nut");
 if (!("oamTextureCells" in getroottable())) oamTextureCells <- {};
 if (!("renderOffsetY" in getroottable())) renderOffsetY <- 0.0;
+if (!("renderScale" in getroottable())) renderScale <- PIXEL_SCALE;
+if (!("viewportOffsetX" in getroottable())) viewportOffsetX <- 0.0;
+if (!("viewportOffsetY" in getroottable())) viewportOffsetY <- 0.0;
+if (!("viewportClientW" in getroottable())) viewportClientW <- LOGICAL_WIDTH * PIXEL_SCALE;
+if (!("viewportClientH" in getroottable())) viewportClientH <- LOGICAL_HEIGHT * PIXEL_SCALE;
+if (!("renderGameDepth" in getroottable())) renderGameDepth <- 0;
 
 function loadTexture(path) {
     local texture = gfx.newTextureFromFile(path);
@@ -416,8 +422,10 @@ function loadAssets() {
 function screenRect(x, y, width, height, r, g, b, a = 1.0) {
     if(oamCollecting) return;
     y+=renderOffsetY;
-    gfx.drawSolidRect(floor(x * PIXEL_SCALE).tofloat(), floor(y * PIXEL_SCALE).tofloat(),
-                      floor(width * PIXEL_SCALE).tofloat(), floor(height * PIXEL_SCALE).tofloat(),
+    local s = renderScale;
+    gfx.drawSolidRect(floor(x * s).tofloat() + viewportOffsetX,
+                      floor(y * s).tofloat() + viewportOffsetY,
+                      floor(width * s).tofloat(), floor(height * s).tofloat(),
                       r.tofloat(), g.tofloat(), b.tofloat(), a.tofloat());
 }
 
@@ -432,18 +440,22 @@ function worldRect(gm, x, y, width, height, r, green, b, a = 1.0) {
 function screenTexture(texture, x, y, width, height) {
     if(oamCollecting) return;
     y+=renderOffsetY;
+    local s = renderScale;
     gfx.drawTexturedRect(texture,
-        floor(x * PIXEL_SCALE).tofloat(), floor(y * PIXEL_SCALE).tofloat(),
-        floor(width * PIXEL_SCALE).tofloat(), floor(height * PIXEL_SCALE).tofloat(),
+        floor(x * s).tofloat() + viewportOffsetX,
+        floor(y * s).tofloat() + viewportOffsetY,
+        floor(width * s).tofloat(), floor(height * s).tofloat(),
         1.0, 1.0, 1.0, 1.0);
 }
 
 function screenTextureTint(texture, x, y, width, height, r, g, b, a = 1.0) {
     if(oamCollecting) return;
     y+=renderOffsetY;
+    local s = renderScale;
     gfx.drawTexturedRect(texture,
-        floor(x * PIXEL_SCALE).tofloat(), floor(y * PIXEL_SCALE).tofloat(),
-        floor(width * PIXEL_SCALE).tofloat(), floor(height * PIXEL_SCALE).tofloat(),
+        floor(x * s).tofloat() + viewportOffsetX,
+        floor(y * s).tofloat() + viewportOffsetY,
+        floor(width * s).tofloat(), floor(height * s).tofloat(),
         r, g, b, a);
 }
 
@@ -457,10 +469,11 @@ function worldTextureRotated(gm, texture, x, y, width, height, degrees) {
     if(oamCollecting) return;
     local cameraX = visualCameraX(gm);
     if (x + width < cameraX - 16.0 || x > cameraX + LOGICAL_WIDTH + 16.0) return;
+    local s = renderScale;
     gfx.drawTexturedRectRotated(texture,
-        floor((x - cameraX + width * 0.5) * PIXEL_SCALE).tofloat(),
-        floor((y + height * 0.5) * PIXEL_SCALE).tofloat(),
-        floor(width * PIXEL_SCALE).tofloat(), floor(height * PIXEL_SCALE).tofloat(),
+        floor((x - cameraX + width * 0.5) * s).tofloat() + viewportOffsetX,
+        floor((y + height * 0.5) * s).tofloat() + viewportOffsetY,
+        floor(width * s).tofloat(), floor(height * s).tofloat(),
         degrees, 1.0, 1.0, 1.0, 1.0);
 }
 
@@ -1432,21 +1445,32 @@ function areaTransitionOverlay(g) {
 }
 
 function renderGame(g) {
-    if(!oamCollecting && ((usesGroundObjectRuntime(g) || (g.world==1 && g.level==1) || isWorld23(g) || isWorld73(g) || isWorld33(g) || isWorld43(g) || isWorld63(g)) && g.area=="main" && (g.state=="playing" || g.state=="areaExitEntrance") || isWaterArea(g) || isWorld42(g) && g.state=="playing" || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld54(g) && (g.state=="playing" || g.state=="world54Axe" || g.state=="world54VictoryWalk") || isWorld64(g) && (g.state=="playing" || g.state=="world64Axe" || g.state=="world64VictoryWalk") || isWorld74(g) && (g.state=="playing" || g.state=="world74Axe" || g.state=="world74VictoryWalk") || isWorld84(g) && (g.state=="playing" || g.state=="pipeDown" || g.state=="areaExitEntrance" || g.state=="world84Axe" || g.state=="world84VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk") || isWorld14(g) && (g.state=="playing" || g.state=="world14Axe" || g.state=="world14VictoryWalk"))) {
-        try {
-            oamEntries={};oamEntries[0] <- {y=25}; // fixed HUD sprite zero
-            oamCollecting=true;
-            renderGameScene(g);
-            oamCollecting=false;
-            oamLineMasks=evaluateOamScanlines(oamEntries);
-            oamMasking=true;
-            renderGameScene(g);
-            oamMasking=false;
-        } catch(error) {
-            oamCollecting=false;oamMasking=false;
-            throw error;
+    renderGameDepth += 1;
+    try {
+        if(!oamCollecting && ((usesGroundObjectRuntime(g) || (g.world==1 && g.level==1) || isWorld23(g) || isWorld73(g) || isWorld33(g) || isWorld43(g) || isWorld63(g)) && g.area=="main" && (g.state=="playing" || g.state=="areaExitEntrance") || isWaterArea(g) || isWorld42(g) && g.state=="playing" || isWorld44(g) && (g.state=="playing" || g.state=="world44Axe" || g.state=="world44VictoryWalk") || isWorld54(g) && (g.state=="playing" || g.state=="world54Axe" || g.state=="world54VictoryWalk") || isWorld64(g) && (g.state=="playing" || g.state=="world64Axe" || g.state=="world64VictoryWalk") || isWorld74(g) && (g.state=="playing" || g.state=="world74Axe" || g.state=="world74VictoryWalk") || isWorld84(g) && (g.state=="playing" || g.state=="pipeDown" || g.state=="areaExitEntrance" || g.state=="world84Axe" || g.state=="world84VictoryWalk") || isWorld34(g) && (g.state=="playing" || g.state=="world34Axe" || g.state=="world34VictoryWalk") || isWorld24(g) && (g.state=="playing" || g.state=="world24Axe" || g.state=="world24VictoryWalk") || isWorld14(g) && (g.state=="playing" || g.state=="world14Axe" || g.state=="world14VictoryWalk"))) {
+            try {
+                oamEntries={};oamEntries[0] <- {y=25}; // fixed HUD sprite zero
+                oamCollecting=true;
+                renderGameScene(g);
+                oamCollecting=false;
+                oamLineMasks=evaluateOamScanlines(oamEntries);
+                oamMasking=true;
+                renderGameScene(g);
+                oamMasking=false;
+            } catch(error) {
+                oamCollecting=false;oamMasking=false;
+                throw error;
+            }
+        } else renderGameScene(g);
+        if (renderGameDepth == 1 && !oamCollecting && !parityIsEnabled() &&
+            ("drawViewportLetterbox" in getroottable())) {
+            drawViewportLetterbox();
         }
-    } else renderGameScene(g);
+    } catch (error) {
+        renderGameDepth -= 1;
+        throw error;
+    }
+    renderGameDepth -= 1;
 }
 
 function renderGameScene(g) {

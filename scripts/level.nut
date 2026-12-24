@@ -487,8 +487,9 @@ function createGame() {
             run = false, runDown = false,
             fireQueued = false,
             jumpDown = false, jumpQueued = false,
-            resetDown = false, resetQueued = false
-            startDown = false, startQueued = false
+            resetDown = false, resetQueued = false,
+            startDown = false, startQueued = false,
+            selectDown = false, selectQueued = false
         }
     };
     buildLevel(g);

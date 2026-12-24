@@ -20,6 +20,7 @@ dofile("scripts/player.nut");
 dofile("scripts/level_state.nut");
 dofile("scripts/level.nut");
 dofile("scripts/audio.nut");
+dofile("scripts/input_display.nut");
 dofile("scripts/simulation.nut");
 dofile("scripts/world12.nut");
 dofile("scripts/generated/world13_data.nut");
@@ -85,6 +86,8 @@ eve_init = function() {
     loadWorld24Assets();
     loadTitleAssets();
     loadAudio();
+    if (parityIsEnabled()) lockParityDisplayViewport();
+    else syncDisplayViewport();
     if (!("startupSelfTests" in config) || config.startupSelfTests || parityIsEnabled()) {
         runAreaStateSelfTest();
         runSimulationSelfTest();
@@ -292,6 +295,8 @@ eve_update = function(dt) {
     if (frameDt < 0.0) frameDt = 0.0;
     if (frameDt > 0.25) frameDt = 0.25;
 
+    updateDisplayHotkeys();
+    syncDisplayViewport();
     sampleInput(game);
     local levelTwoKey=keyboard.isDown("F2");
     if(levelTwoKey && !levelTwoKeyDown) startWorld12Strict(game);
@@ -315,6 +320,7 @@ eve_update = function(dt) {
         game.input.fireQueued = false;
         game.input.resetQueued = false;
         game.input.startQueued = false;
+        game.input.selectQueued = false;
         steps += 1;
     }
 
