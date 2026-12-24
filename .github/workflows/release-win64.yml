@@ -3,7 +3,7 @@ name: Release Win64
 on:
   push:
     branches: [main]
-    tags: ['0.*']
+    tags: ['0.*', '1.*', '2.*']
     paths: ['.release/version', '.github/workflows/release-win64.yml']
 
 permissions:
@@ -44,19 +44,15 @@ jobs:
           } else {
             (Get-Content -LiteralPath '.release/version' -Raw).Trim()
           }
-          if ($version -notmatch '^0\.\d+(\.\d+)?$') { throw 'Unexpected release version' }
+          if ($version -notmatch '^\d+\.\d+(\.\d+)?$') { throw 'Unexpected release version' }
           "VERSION=$version" >> $env:GITHUB_ENV
           $name = "super-mario-$version-win64"
           $package = Join-Path $env:RUNNER_TEMP $name
           ./tools/package_windows.ps1 -Sdk $env:EVE_SDK -Output $package
           $env:EVE_EXE = "$env:EVE_SDK/bin/eve.exe"
-          python -m unittest discover -s tests/parity -p test_reference_state.py
-          if ($LASTEXITCODE) { throw 'Reference state decoding regressions failed' }
-          python -m unittest discover -s tests/parity -p test_apu_title.py
-          if ($LASTEXITCODE) { throw 'Title audio model regressions failed' }
-          python -m unittest discover -s tests/parity -p test_world21_branches.py
-          if ($LASTEXITCODE) { throw 'World 2-1 branch extraction regressions failed' }
-          python tools/run_world1_regressions.py --output "$env:RUNNER_TEMP/world1-regression"
+          python -S -m unittest tests/parity/test_reference_state.py tests/parity/test_apu_title.py tests/parity/test_world21_branches.py tests/parity/test_cartridge_loop.py tests/parity/test_second_quest.py tests/parity/test_gamepad_display.py tests/parity/test_two_player.py tests/parity/test_realtime_apu_headless.py -v
+          if ($LASTEXITCODE) { throw 'Headless stdlib unit tests failed' }
+          python -S tools/run_world1_regressions.py --output "$env:RUNNER_TEMP/world1-regression"
           if ($LASTEXITCODE) { throw 'World 1 simulation regressions failed' }
           Copy-Item -LiteralPath "docs/releases/$version.md" -Destination "$package/README.md"
           # Assert both PE binaries really are x64, even though the SDK is named win32.

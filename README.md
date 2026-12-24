@@ -6,9 +6,11 @@ whole-level acceptance** against the original NES ROM (`python tools/parity/leve
 exits `0` with **32 complete, 0 pending, 32 total**), including full stage transitions,
 bonus/warp/maze-recovery branches, and the Final Princess Peach Ending.
 Continuous controller-only end-to-end campaign replays (supplementary gameplay proofs,
-not replacing per-level strict ROM parity) cover both the classic NES Warp-Zone
-`1-1 -> 1-2 -> 4-1 -> 4-2 -> 8-1 -> 8-2 -> 8-3 -> 8-4 -> Princess Peach` run
-(`22,862` frames, 0 deaths) and per-world continuous campaigns across Worlds 1–8.
+not replacing per-level strict ROM parity) cover all three continuous runs with zero deaths:
+the **Warpless 32-Stage Sequential** `1-1 -> ... -> 8-4 -> Princess Peach` run (`75,099` frames,
+0 warps, 4 lives retained), the classic NES **Warp-Zone** `1-1 -> 1-2 -> 4-1 -> 4-2 -> 8-1 -> 8-2 -> 8-3 -> 8-4 -> Princess Peach`
+run (`20,680` frames, 3 lives retained), and the **World 1** `1-1 -> 1-2 -> 1-3 -> 1-4 -> 2-1`
+run (`8,804` frames, 3 lives retained).
 Full 32/32 acceptance details are documented in
 [`docs/FULL_32_ACCEPTANCE.md`](docs/FULL_32_ACCEPTANCE.md),
 [`docs/LEVEL_ACCEPTANCE.md`](docs/LEVEL_ACCEPTANCE.md), and
@@ -28,23 +30,14 @@ or endorsed by Nintendo.
 
 ## Included
 
-- Full World 1-1 foreground, scenery and enemy streams decoded from the ROM
-- Small, Super and Fire Mario with original integer movement tables
-- Original item-bearing blocks, hidden 1UP, multi-coin brick and star brick
-- Goombas, green Koopa shell lifecycle, fireballs and block-hit enemy flips
-- Enterable pipe, ROM-defined underground coin room and main-area return pipe
-- Flag slide, automatic castle walk, time bonus, fireworks and course completion
-- ROM 8×8 HUD font, 400 timer, lives, halfway checkpoint and Game Over
+- **All 32 Stages (Worlds 1–8, `1-1` through `8-4`)**: decoded from original ROM terrain, scenery, and enemy streams across overworld, underground, underwater (`2-2`, `7-2`, `8-4`), treetop/mushroom/scale-lift bridges, night/snow, and castle courses
+- **Original Physics, Items & Branching Routes**: Small, Super, and Fire Mario with original integer movement tables, item-bearing blocks (hidden 1UP, multi-coin brick, star brick), enterable pipes, underground bonus coin rooms, climbable vine/cloud sky branches, working Warp Zones (`1-2` -> Worlds 2/3/4, `4-2` -> Worlds 5/6/7/8), castle mazes (`4-4`, `7-4`, `8-4`), flagpole/fireworks/time bonus, ROM 8×8 HUD, halfway checkpoints, and the `8-4` Princess Peach final ending
+- **Complete NES Enemy & Hazard Roster**: Goombas, Koopa Troopas & shells, Piranha Plants, Paratroopas, Cheep-Cheeps, Bloopers, Buzzy Beetles, Lakitu & Spinies, Bullet Bill cannons, Hammer Bros., Podoboos, firebars, and Hammer-Throwing Bowser (`6-4` through `8-4`)
+- **Cartridge Loop & Second Quest**: Boot-to-Title startup, gameplay Pause (`Enter` with original `$00FA` pause chime), `A + Start` Continue from the reached world after Game Over, idle World 1-1 Attract Demo, `HardWorldFlag` B-button world-select unlock, and authentic NES Second Quest (`PrimaryHardMode` after clearing `8-4`: Goombas replaced by fireproof Buzzy Beetles, 1.5× enemy speeds, 32 px narrow moving platforms, and `SecondaryHardMode` enabled across Worlds 1–5)
+- **Authentic NES `2 PLAYER GAME` (Mario & Luigi)**: Title screen `Select` toggles `1 PLAYER GAME` / `2 PLAYER GAME` with independent per-player World/Stage, halfway checkpoint, score, coins, lives, and Second Quest state; ROM-extracted PRG `$85dc` Luigi sprites & 8×8 OAM priority cells, `LUIGI` HUD / intermediate lives screen, and `"THANK YOU LUIGI!"` castle rescue text
+- **Gamepad & Pixel-Perfect Display Scaling**: Dual-backend Gamepad (`XInput` + SDL `Pad`) with 2-controller P1/P2 routing (falling back to Pad 0 + Keyboard when 0–1 pads are connected), plus pixel-perfect `1×`/`2×`/`3×`/`4×` windowed integer scale and borderless fullscreen display switching with pure-black letterboxing
 - **Real-Time C++ 2A03 APU 4-Channel Chip Synthesizer & Hardware Channel Stealing** (default `audioBackend = "apu"`): independent Windows native plugin (`mario_audio.dll`) running a 4-channel NES 2A03 synthesizer (Square 1, Square 2, Triangle, Noise) with exact 2A03 nonlinear DAC mixing, `$4011` DMC level compression, `$00FA` 4-step pause chime, and authentic Square 1 / Square 2 / Noise hardware channel stealing, driven by a 1,773-byte compact sound-table header (`native/audio/SmbAudioTables.h`, zero ROM bundling; provenance in `assets/audio/apu-tables-manifest.json`), with live `F10` `apu <-> wav` runtime switching to the offline ROM/Mesen-captured 48 kHz stereo WAV fallback
-- Development/parity startup regression suite covering layout, objects, movement and state changes
-- All 32 stages across Worlds 1–8 (`1-1` through `8-4`) decoded from original ROM terrain, scenery, and enemy streams
-- Underground, underwater (`2-2`, `7-2`, `8-4`), treetop/mushroom/scale-lift bridges, and night/snow courses
-- Working Warp Zones (`1-2` -> Worlds 2/3/4 and `4-2` -> Worlds 5/6/7/8), underground bonus coin rooms, and climbable vine/cloud sky branches
-- Full NES enemy and hazard roster: Piranha Plants, Paratroopas, Cheep-Cheeps, Bloopers, Buzzy Beetles, Lakitu & Spinies, Bullet Bill cannons, Hammer Bros., Podoboos, firebars, and Hammer-Throwing Bowser (`6-4` through `8-4`)
-- Castle mazes (`4-4`, `7-4`, `8-4`), continuous stage transitions, and the `8-4` Princess Peach final ending with `HardWorldFlag` B-button world-select unlock
-- Cartridge Loop & Second Quest: Boot-to-Title startup, gameplay Pause (`Enter` with original pause jingle), `A + Start` Continue from the reached world after Game Over, idle Attract Demo on the title screen, and authentic NES Second Quest (`PrimaryHardMode` after clearing `8-4`: Goombas replaced by fireproof Buzzy Beetles, 1.5x enemy speeds, 32 px narrow moving platforms, and `SecondaryHardMode` enabled across Worlds 1–5)
-- Authentic NES `2 PLAYER GAME` (Mario & Luigi alternating mode): Title screen `Select` toggles between `1 PLAYER GAME` and `2 PLAYER GAME` with independent per-player World/Stage, halfway checkpoint, score, coins, lives, and Second Quest state; ROM-extracted PRG `$85dc` Luigi sprites & 8×8 OAM priority cells, `LUIGI` HUD / intermediate lives screen, and `"THANK YOU LUIGI!"` castle rescue text
-- Dual-backend Gamepad (`XInput` + SDL `Pad`) with 2-controller P1/P2 routing (falling back to Pad 0 + Keyboard when 0–1 pads are connected), plus pixel-perfect `1×`/`2×`/`3×`/`4×` windowed integer scale and borderless fullscreen display switching with pure-black letterboxing
+- **Automated Regression & Parity Tooling**: startup/headless regression suites (`tools/run_world1_regressions.py`, `tests/parity/`) and deterministic ROM-vs-remake parity verification harnesses
 
 World 1-2 implementation and its comparison coverage are documented in
 [`docs/WORLD_1_2_PLAN.md`](docs/WORLD_1_2_PLAN.md); full 32/32 stage acceptance

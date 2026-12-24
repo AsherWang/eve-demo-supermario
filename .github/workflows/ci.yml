@@ -1,0 +1,82 @@
+name: CI Win64
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download pinned EVEngine Windows SDK
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $zip = Join-Path $env:RUNNER_TEMP 'eve-sdk-win32-v0.6.0.zip'
+          Invoke-WebRequest 'https://github.com/EVEngine/EVEngine/releases/download/v0.6.0/eve-sdk-win32-v0.6.0.zip' -OutFile $zip
+          $expected = '8b4dccb5c86e41de4e71627576a4fdc1030b225e61024c4fa71a44c45c08d8c7'
+          if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) {
+            throw 'EVEngine SDK checksum mismatch'
+          }
+          $destination = Join-Path $env:RUNNER_TEMP 'evengine-sdk'
+          Expand-Archive -LiteralPath $zip -DestinationPath $destination
+          "EVE_SDK=$destination/eve-sdk/win32" >> $env:GITHUB_ENV
+
+      - name: Build, package, and validate PE / asset hygiene
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $package = Join-Path $env:RUNNER_TEMP 'super-mario-ci-win64'
+          ./tools/package_windows.ps1 -Sdk $env:EVE_SDK -Output $package
+          foreach ($binary in @("$package/SuperMario.exe", "$package/runtime/eve.exe", "$package/native/bin/mario_audio.dll")) {
+            $bytes = [IO.File]::ReadAllBytes($binary)
+            $pe = [BitConverter]::ToInt32($bytes, 0x3c)
+            if ([BitConverter]::ToUInt16($bytes, $pe + 4) -ne 0x8664) { throw "Not x64: $binary" }
+          }
+          $launcher = [IO.File]::ReadAllBytes("$package/SuperMario.exe")
+          $launcherPe = [BitConverter]::ToInt32($launcher, 0x3c)
+          if ([BitConverter]::ToUInt16($launcher, $launcherPe + 24 + 68) -ne 2) {
+            throw 'SuperMario.exe must use the Windows GUI subsystem'
+          }
+          $forbidden = Get-ChildItem -LiteralPath $package -Recurse -File |
+            Where-Object { $_.Extension -in '.nes','.fds','.mss','.sav','.fm2','.log' }
+          if ($forbidden) { throw 'Unexpected ROM, state, movie, or log in package' }
+
+      - name: Run headless stdlib unit tests and simulation regressions
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:EVE_EXE = "$env:EVE_SDK/bin/eve.exe"
+          python -S -m unittest `
+            tests/parity/test_reference_state.py `
+            tests/parity/test_apu_title.py `
+            tests/parity/test_world21_branches.py `
+            tests/parity/test_cartridge_loop.py `
+            tests/parity/test_second_quest.py `
+            tests/parity/test_gamepad_display.py `
+            tests/parity/test_two_player.py `
+            tests/parity/test_realtime_apu_headless.py -v
+          if ($LASTEXITCODE) { throw 'Headless stdlib unit tests failed' }
+          python -S tools/run_world1_regressions.py --output "$env:RUNNER_TEMP/world1-regression"
+          if ($LASTEXITCODE) { throw 'World 1 simulation regressions failed' }
+
+      - name: Run headless continuous campaign replays
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $env:EVE_EXE = "$env:EVE_SDK/bin/eve.exe"
+          python -S tools/parity/run_full_campaign.py --output "$env:RUNNER_TEMP/full-campaign"
+          if ($LASTEXITCODE) { throw 'Warp-Zone continuous campaign replay failed' }
+          python -S tools/parity/run_full_32stage_campaign.py --output "$env:RUNNER_TEMP/full-32stage-campaign"
+          if ($LASTEXITCODE) { throw 'Warpless 32-stage continuous campaign replay failed' }

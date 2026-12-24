@@ -43,7 +43,13 @@ function toggleAudioBackend() {
     if (nativeAudio == null) return null;
     local nextBackend = nativeAudio.backend() == "apu" ? "wav" : "apu";
     nativeAudio.setBackend(nextBackend);
-    if (game != null && musicState != "stopped" && musicState != null) {
+    local audioOpen = true;
+    try {
+        nativeAudio.verify();
+    } catch (error) {
+        audioOpen = false;
+    }
+    if (audioOpen && game != null && musicState != "stopped" && musicState != null) {
         local useStar = ("player" in game) && game.player != null &&
                         ("starMusicActive" in game.player) && game.player.starMusicActive;
         resumeMusic(useStar);
