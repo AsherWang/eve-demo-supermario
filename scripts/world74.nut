@@ -843,7 +843,7 @@ function drawWorld74Actors(g, behind) {
     if(w.drawGameplay) world74DrawHammers(g);
     if(g.state == "world74Rescue" || g.state == "world74EndWorld" ||
        g.state == "worldComplete") {
-        if(g.state!="world74Rescue" || w.stateFrames>=2) world74DrawText(g,"THANK YOU MARIO!",64.0,80.0);
+        if(g.state!="world74Rescue" || w.stateFrames>=2) world74DrawText(g,isLuigiActive(g)?"THANK YOU LUIGI!":"THANK YOU MARIO!",64.0,80.0);
         if(w.primaryMsgCounter>2 || (w.primaryMsgCounter==2 && w.secondaryMsgCounter>=8)) {
             world74DrawText(g,"BUT OUR PRINCESS IS IN",40.0,112.0);
             world74DrawText(g,"ANOTHER CASTLE!",40.0,128.0);

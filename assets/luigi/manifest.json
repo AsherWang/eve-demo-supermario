@@ -1,0 +1,308 @@
+{
+  "schema": "smb-luigi-assets-v1",
+  "rom_sha256": "f61548fdf1670cffefcc4f0b7bdcdd9eaba0c226e3b74f8666071496988248de",
+  "player_colors_cpu_address": "0x85d8",
+  "luigi_palette_cpu_address": "0x85dc",
+  "luigi_palette_nes": [
+    48,
+    39,
+    25
+  ],
+  "luigi_palette_rgb": [
+    [
+      255,
+      254,
+      255
+    ],
+    [
+      234,
+      158,
+      34
+    ],
+    [
+      56,
+      135,
+      0
+    ]
+  ],
+  "fire_palette_shared": "assets.marioFire (PRG $85e0)",
+  "star_palettes_shared": "assets.marioPalettes[1..3]",
+  "hud_luigi_cpu_address": "0x87ed",
+  "hud_luigi_glyphs": [
+    21,
+    30,
+    18,
+    16,
+    18
+  ],
+  "player_graphics_cpu_address": "0xee17",
+  "oam_registry": "scripts/generated/luigi_oam_cells.nut",
+  "sprite_count": 66,
+  "oam_cell_entries": 66,
+  "files": [
+    {
+      "path": "assets/luigi/stand-right.png",
+      "sha256": "214005a04dbf9c76045ec7ec3f305f715f8249c55dc8dc480fefcbccc0697470"
+    },
+    {
+      "path": "assets/luigi/stand-left.png",
+      "sha256": "b3fb0e8c0928473f5472ba6ac55b23536d267fb178edc153cf857a124514ef38"
+    },
+    {
+      "path": "assets/luigi/walk-1-right.png",
+      "sha256": "f15aa75711224757b69526a7fd8ff970dd25ab86121a8376313210a57710d231"
+    },
+    {
+      "path": "assets/luigi/walk-1-left.png",
+      "sha256": "bc9e31ac832b8bc41b897097f8f483e26022905bfcff373a79ccc739ce415242"
+    },
+    {
+      "path": "assets/luigi/walk-2-right.png",
+      "sha256": "ea55d64a59558b62cd0a6c341c071bed2bb391088a352f6da9c0ee0283876531"
+    },
+    {
+      "path": "assets/luigi/walk-2-left.png",
+      "sha256": "317982f624fd86196270ef522a73b7bf4dc15f30f8c08c97f8a393f28efec562"
+    },
+    {
+      "path": "assets/luigi/walk-3-right.png",
+      "sha256": "11a8c48c6601c2ae429ec3f14d2f06732089457e70ad5e271f7630e898aab5c0"
+    },
+    {
+      "path": "assets/luigi/walk-3-left.png",
+      "sha256": "b9214dac6e58e469b758f0314ef77fbc4384337cbf672d8d490997db072fc27c"
+    },
+    {
+      "path": "assets/luigi/jump-right.png",
+      "sha256": "1080031db0b73f30a943af29d73fa09746874b7f4d34bd43f55f58c46c38d990"
+    },
+    {
+      "path": "assets/luigi/jump-left.png",
+      "sha256": "2dca7115d7e2774ea4ccc6c5315465c8df0663e858d41ef7d96c0866945cd85e"
+    },
+    {
+      "path": "assets/luigi/skid-right.png",
+      "sha256": "32d3a3873c9b1acc468799d4a9014039cd806efbd4f7c1313195a099011718e3"
+    },
+    {
+      "path": "assets/luigi/skid-left.png",
+      "sha256": "b55a038821a05a1240b2d329d88328da0299b401e23c21a400703d8826c32d2b"
+    },
+    {
+      "path": "assets/luigi/climb-1-right.png",
+      "sha256": "7a185e635eaff48e2eec3e19b1aced2ccac33185e24f053caaed49de2874c70c"
+    },
+    {
+      "path": "assets/luigi/climb-1-left.png",
+      "sha256": "1119af7fdbe3e9a8ff699bbec4226c46193870e2412caf62c4326a9c9faa77fa"
+    },
+    {
+      "path": "assets/luigi/climb-2-right.png",
+      "sha256": "a31f081f54cc6e97a2c43a8e13a91615faa5ce9555eb6b6ddc4e0898edd4de9b"
+    },
+    {
+      "path": "assets/luigi/climb-2-left.png",
+      "sha256": "f4cffeeb2a56bcf12fb392c3781e4155de0eec0d524dd78f94a81a50ad0863f3"
+    },
+    {
+      "path": "assets/luigi/dead-right.png",
+      "sha256": "44b2f403b6dd0f0e5b845ecd0f7cb7f6d16fb745f98b3d027dfa57bcbe9d3da2"
+    },
+    {
+      "path": "assets/luigi/dead-left.png",
+      "sha256": "44b2f403b6dd0f0e5b845ecd0f7cb7f6d16fb745f98b3d027dfa57bcbe9d3da2"
+    },
+    {
+      "path": "assets/luigi-big/stand-right.png",
+      "sha256": "41d5c27dc9301edbbbe11e72d265cd83e292ce114b224bf116332a7d8c742b2f"
+    },
+    {
+      "path": "assets/luigi-big/stand-left.png",
+      "sha256": "80a34738c3bc2d6159a4bfa63bf18fa9f14ff10f452057690533e90d6fcb51d8"
+    },
+    {
+      "path": "assets/luigi-big/walk-1-right.png",
+      "sha256": "dfc8d46a3c44dbe9be99c54132d009816dc484e7dfea4f92612c6d273c9c4973"
+    },
+    {
+      "path": "assets/luigi-big/walk-1-left.png",
+      "sha256": "22e3190c2f9516495a8b057c274280b2e03317716efd0206b43b9668436f6f6c"
+    },
+    {
+      "path": "assets/luigi-big/walk-2-right.png",
+      "sha256": "4f86c0d86746b6348c695c63e6bbbb19eddbab2bb582c90865fa002a71d33e9a"
+    },
+    {
+      "path": "assets/luigi-big/walk-2-left.png",
+      "sha256": "400a609cb864f7cd1b3b0c89a2054fe24481ece153c7d298a37baa1ffc71f917"
+    },
+    {
+      "path": "assets/luigi-big/walk-3-right.png",
+      "sha256": "00a4452a6c650225a236c725e7e8db404c1d8671d9732d80f58061076d8bfd4a"
+    },
+    {
+      "path": "assets/luigi-big/walk-3-left.png",
+      "sha256": "2af4a0ad98698598a0ad16da5d013658447c3d3d0e106348493f3bd470f7dafc"
+    },
+    {
+      "path": "assets/luigi-big/jump-right.png",
+      "sha256": "2e62783ea98a702199df011b923f00cda2a7b099cf69069b8c41450b871dd064"
+    },
+    {
+      "path": "assets/luigi-big/jump-left.png",
+      "sha256": "67a597053fe9d4194ae36efa4ab0ba9c51a706b992581bd817663cc108f85c0a"
+    },
+    {
+      "path": "assets/luigi-big/skid-right.png",
+      "sha256": "3c5f9eac6dee1d2f023ccf1d1885a87b5db15bea0fc14d43ce548cb608577799"
+    },
+    {
+      "path": "assets/luigi-big/skid-left.png",
+      "sha256": "92cb00641189a422a43d253995c84137da50613b86a8fc32cd1b3146f150020f"
+    },
+    {
+      "path": "assets/luigi-big/climb-1-right.png",
+      "sha256": "b5dba3c4f1e93747f45b3c8cc4c22221feb78f66b1808342cefb23e592230825"
+    },
+    {
+      "path": "assets/luigi-big/climb-1-left.png",
+      "sha256": "eaeaa6e310cf0a5886b4a4150bf9544c3d61fed93fffe1ba233f18721e84544c"
+    },
+    {
+      "path": "assets/luigi-big/climb-2-right.png",
+      "sha256": "965bc62c51e17c26d960cf2c296d21c02da167ea7427e7f0451edce45ef82077"
+    },
+    {
+      "path": "assets/luigi-big/climb-2-left.png",
+      "sha256": "603b2ff33d63cc98b63dca3982322d022713759421bb8534f6d6c91de172deda"
+    },
+    {
+      "path": "assets/luigi-big/crouch-right.png",
+      "sha256": "76a0d9031c0160f19bfb72d7e4567c25495e512ad1ac64a6ea9e3659fad93ff0"
+    },
+    {
+      "path": "assets/luigi-big/crouch-left.png",
+      "sha256": "3478ac111de92f9219ac37a52a4626d8b8a0816a2b823cf07957776f5f062f4b"
+    },
+    {
+      "path": "assets/luigi-growth/grow-0-right.png",
+      "sha256": "214005a04dbf9c76045ec7ec3f305f715f8249c55dc8dc480fefcbccc0697470"
+    },
+    {
+      "path": "assets/luigi-growth/grow-0-left.png",
+      "sha256": "b3fb0e8c0928473f5472ba6ac55b23536d267fb178edc153cf857a124514ef38"
+    },
+    {
+      "path": "assets/luigi-growth/grow-1-right.png",
+      "sha256": "f91b0c2bbe9892f158ce90a9331ebe23e9b3ece5e687600ae5a50a1bfb348477"
+    },
+    {
+      "path": "assets/luigi-growth/grow-1-left.png",
+      "sha256": "8ec11028e25cca020da1ed032cf4584ce43025495478d4614b123241ef864c62"
+    },
+    {
+      "path": "assets/luigi-growth/grow-2-right.png",
+      "sha256": "e62e29219548426fb997466f3badb16302acc63b7a9729c3f74fa225b4ce9546"
+    },
+    {
+      "path": "assets/luigi-growth/grow-2-left.png",
+      "sha256": "34291855df87dc771985ad9107270f077b841daffc2e2a81c59846190ea7813b"
+    },
+    {
+      "path": "assets/luigi-water/luigi-big-swim-0-right.png",
+      "sha256": "b80bf30061d52f1a06e053bd80e6d135ef34f6b8e0fda7e12b95d7e5d6ec6c02"
+    },
+    {
+      "path": "assets/luigi-water/luigi-big-swim-0-left.png",
+      "sha256": "05eea266d9bae806e8856413f490dfa3880f0cc34d4c6b2c125a2c9a8f87ad45"
+    },
+    {
+      "path": "assets/luigi-water/luigi-big-swim-kick-0-right.png",
+      "sha256": "6b8f6b86c41635bfd44a1351f9d9af822b17c096ff87f42f142514de65fe1414"
+    },
+    {
+      "path": "assets/luigi-water/luigi-big-swim-kick-0-left.png",
+      "sha256": "dda1537f1b80c1a737a25af594f82ed44b290d66d44d9ad0d57c54b66bc15895"
+    },
+    {
+      "path": "assets/luigi-water/luigi-big-swim-1-right.png",
+      "sha256": "b3e70e736af4873765ab9dfb829dded11ab09994e17ea1c91cf1b05b6e3482ab"
+    },
+    {
+      "path": "assets/luigi-water/luigi-big-swim-1-left.png",
+      "sha256": "d8f9bcf5686c8d9b2886c5df0701b8ae84e8e12ba4d4b8a6212c9739d32721ce"
+    },
+    {
+      "path": "assets/luigi-water/luigi-big-swim-kick-1-right.png",
+      "sha256": "34f7c495b9f7fb4e3c7f03714e313ab13a50457ee1464087a90c28499a84cf96"
+    },
+    {
+      "path": "assets/luigi-water/luigi-big-swim-kick-1-left.png",
+      "sha256": "c851b5cbd527a04df6a529e9598e33083ef43690c72241a987f697b6253af433"
+    },
+    {
+      "path": "assets/luigi-water/luigi-big-swim-2-right.png",
+      "sha256": "8e647a07007529ccba2fb8918b254e66485488109333022b47a82fab65b24fb8"
+    },
+    {
+      "path": "assets/luigi-water/luigi-big-swim-2-left.png",
+      "sha256": "6e5bb356c5e556eee40f8af6886fc7d25db9d77ad9484ed88b331de1fa02fde3"
+    },
+    {
+      "path": "assets/luigi-water/luigi-big-swim-kick-2-right.png",
+      "sha256": "116c80b509bb3f97767d2370a3c25b79000054738a2ffd6de4e58f7feae33259"
+    },
+    {
+      "path": "assets/luigi-water/luigi-big-swim-kick-2-left.png",
+      "sha256": "959d6727247a3a62c399d07f7407e91192d6ce065f29ba081050814e0a5d6ff3"
+    },
+    {
+      "path": "assets/luigi-water/luigi-small-swim-0-right.png",
+      "sha256": "334d9b26c7895481377ec6c2fc032937bcb7e4d611c95befaf3d52696432a583"
+    },
+    {
+      "path": "assets/luigi-water/luigi-small-swim-0-left.png",
+      "sha256": "53a2ff5b02b90d76bd44fd1383a333645b880978eb0ab09d6786b69b90048168"
+    },
+    {
+      "path": "assets/luigi-water/luigi-small-swim-kick-0-right.png",
+      "sha256": "c2308b342d3f27f515656da1cd26c01456726cad52f90276bf3ec6408306878e"
+    },
+    {
+      "path": "assets/luigi-water/luigi-small-swim-kick-0-left.png",
+      "sha256": "a2886257ba597b2626e277549aa16b274bd51d54a2face5d627057fce0c1b051"
+    },
+    {
+      "path": "assets/luigi-water/luigi-small-swim-1-right.png",
+      "sha256": "2c6778ce56fbaaf25f81cdf9b1fe529a597b27ed1b3e00d2274a7c5519c5980a"
+    },
+    {
+      "path": "assets/luigi-water/luigi-small-swim-1-left.png",
+      "sha256": "23adec40cf6eb513482f00395406f22bc5f21bc053313eac893b1ce76eaaba17"
+    },
+    {
+      "path": "assets/luigi-water/luigi-small-swim-kick-1-right.png",
+      "sha256": "69ed2a71c5df2813fc0d5ef7b2b6097dc0072078d792b01e23c4ac5056df344f"
+    },
+    {
+      "path": "assets/luigi-water/luigi-small-swim-kick-1-left.png",
+      "sha256": "64ada2340206b637246e7fee8192a0a236b7f78e7dff6817ecf0d0f4ba33eb51"
+    },
+    {
+      "path": "assets/luigi-water/luigi-small-swim-2-right.png",
+      "sha256": "70634575c8f9e0f077708fa809ade1e8003052aa2533b4ef0bd3c9175fe6831d"
+    },
+    {
+      "path": "assets/luigi-water/luigi-small-swim-2-left.png",
+      "sha256": "d7ca61f41c4a9c5255199cf204e43ebf5ca833d9e356be0886152d2f5e21ab9f"
+    },
+    {
+      "path": "assets/luigi-water/luigi-small-swim-kick-2-right.png",
+      "sha256": "70634575c8f9e0f077708fa809ade1e8003052aa2533b4ef0bd3c9175fe6831d"
+    },
+    {
+      "path": "assets/luigi-water/luigi-small-swim-kick-2-left.png",
+      "sha256": "d7ca61f41c4a9c5255199cf204e43ebf5ca833d9e356be0886152d2f5e21ab9f"
+    }
+  ]
+}

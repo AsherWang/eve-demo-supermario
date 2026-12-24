@@ -1,4 +1,6 @@
 dofile("scripts/generated/oam_cells.nut");
+dofile("scripts/generated/luigi_oam_cells.nut");
+foreach(entry in LUIGI_OAM_CELLS) OAM_TEXTURE_CELLS.append(entry);
 dofile("scripts/oam.nut");
 if (!("oamTextureCells" in getroottable())) oamTextureCells <- {};
 if (!("renderOffsetY" in getroottable())) renderOffsetY <- 0.0;
@@ -408,6 +410,35 @@ function loadAssets() {
             }
         ]
     };
+    local luigiSmall = loadSmallMarioSet("assets/luigi");
+    luigiSmall.deadRight <- loadTexture("assets/luigi/dead-right.png");
+    luigiSmall.deadLeft <- loadTexture("assets/luigi/dead-left.png");
+    assets.luigi <- luigiSmall;
+    assets.luigiBig <- loadBigMarioSet("assets/luigi-big");
+    assets.luigiGrowth <- [];
+    for (local i = 0; i < 3; i += 1) {
+        assets.luigiGrowth.append([
+            loadTexture("assets/luigi-growth/grow-" + i + "-right.png"),
+            loadTexture("assets/luigi-growth/grow-" + i + "-left.png")
+        ]);
+    }
+    local luigiSwim = {}, luigiSwimKick = {};
+    foreach (size in ["small", "big"]) {
+        local frames = [], kicks = [];
+        for (local i = 0; i < 3; i += 1) {
+            frames.append([
+                loadTexture("assets/luigi-water/luigi-" + size + "-swim-" + i + "-right.png"),
+                loadTexture("assets/luigi-water/luigi-" + size + "-swim-" + i + "-left.png")
+            ]);
+            kicks.append([
+                loadTexture("assets/luigi-water/luigi-" + size + "-swim-kick-" + i + "-right.png"),
+                loadTexture("assets/luigi-water/luigi-" + size + "-swim-kick-" + i + "-left.png")
+            ]);
+        }
+        luigiSwim[size] <- frames;
+        luigiSwimKick[size] <- kicks;
+    }
+    assets.luigiWater <- { swim = luigiSwim, swimKick = luigiSwimKick };
     assets.world12.metatiles <- {};
     foreach(column in ROM_WORLD_1_2_METATILES) foreach(meta in column) {
         if(!(meta in assets.world12.metatiles))
@@ -774,15 +805,21 @@ function marioTextureFromSet(g, set) {
 
 function marioTexture(g) {
     local p = g.player;
+    local luigi = isLuigiActive(g);
     if((isWorld13(g) || isWorld14(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g) || isWorld83(g) || isWorld84(g)) && !p.dead && !p.fire &&
        p.displayAnimationFrame<=-30 && p.displayAnimationFrame>=-32) {
+        if (luigi) return assets.luigiGrowth[-30-p.displayAnimationFrame][p.displayFacing>0?0:1];
         if(!("world43" in assets)) loadWorld43Assets();
         return assets.world43.growth[-30-p.displayAnimationFrame][p.displayFacing>0?0:1];
     }
-    if(isWaterArea(g) && !p.dead && p.displayAnimationFrame<=-10)
-        return ((((isWorld52Water(g) || isWorld84Water(g))?(g.nesFrameCounter+254):(g.nesFrameCounter+255))&4)==0?assets.world22.swimKick:assets.world22.swim)[p.big?"big":"small"][p.displayAnimationFrame<=-10?(-10-p.displayAnimationFrame)%3:0][p.displayFacing>0?0:1];
-    if (usesGroundObjectRuntime(g)?p.displayAnimationFrame==-7:p.dead)
-        return p.facing > 0 ? assets.mario.deadRight : assets.mario.deadLeft;
+    if(isWaterArea(g) && !p.dead && p.displayAnimationFrame<=-10) {
+        local waterSet = luigi ? assets.luigiWater : assets.world22;
+        return ((((isWorld52Water(g) || isWorld84Water(g))?(g.nesFrameCounter+254):(g.nesFrameCounter+255))&4)==0?waterSet.swimKick:waterSet.swim)[p.big?"big":"small"][p.displayAnimationFrame<=-10?(-10-p.displayAnimationFrame)%3:0][p.displayFacing>0?0:1];
+    }
+    if (usesGroundObjectRuntime(g)?p.displayAnimationFrame==-7:p.dead) {
+        local deadSet = luigi ? assets.luigi : assets.mario;
+        return p.facing > 0 ? deadSet.deadRight : deadSet.deadLeft;
+    }
     local visualBig=(isWorld13(g) || isWorld14(g) || isWorld43(g) || isWorld53(g) || isWorld61(g) || isWorld63(g) || isWorld64(g) || isWorld71(g) || isWorld73(g) || isWorld74(g) || isWorld82(g) || isWorld83(g) || isWorld84(g)) && "world43DisplaySize" in p?p.world43DisplaySize==0:p.big;
     local palettePhase = playerPalettePhase(g);
     if (palettePhase > 0) {
@@ -792,7 +829,7 @@ function marioTexture(g) {
     }
     if (p.fire && p.throwingTimer > 0.0)
         return p.facing > 0 ? assets.marioFire.throwRight : assets.marioFire.throwLeft;
-    local baseSet = p.fire ? assets.marioFire : (visualBig ? assets.marioBig : assets.mario);
+    local baseSet = p.fire ? assets.marioFire : (visualBig ? (luigi ? assets.luigiBig : assets.marioBig) : (luigi ? assets.luigi : assets.mario));
     return marioTextureFromSet(g, baseSet);
 }
 
@@ -814,11 +851,14 @@ function drawPlayer(g) {
     local texture = marioTexture(g);
     if (p.transformFrames > 0 && p.transformKind != "fire" && !isWorld13(g) && !isWorld14(g) && !isWorld43(g) && !isWorld53(g) && !isWorld61(g) && !isWorld63(g) && !isWorld64(g) && !isWorld71(g) && !isWorld73(g) && !isWorld74(g) && !isWorld82(g) && !isWorld83(g) && !isWorld84(g)) {
         local frame = floor(p.transformFrames / 4).tointeger() % 2;
+        local luigi = isLuigiActive(g);
         if (p.transformKind == "grow" && frame == 0) {
-            texture = p.facing > 0 ? assets.mario.standRight : assets.mario.standLeft;
+            local smallSet = luigi ? assets.luigi : assets.mario;
+            texture = p.facing > 0 ? smallSet.standRight : smallSet.standLeft;
             drawY = p.y;
         } else if (p.transformKind == "shrink" && frame == 1) {
-            texture = p.facing > 0 ? assets.marioBig.standRight : assets.marioBig.standLeft;
+            local bigSet = luigi ? assets.luigiBig : assets.marioBig;
+            texture = p.facing > 0 ? bigSet.standRight : bigSet.standLeft;
             drawY = p.y - 16.0;
         }
     }
@@ -1341,7 +1381,7 @@ function drawHud(g) {
         else if(isWorld14(g)) screenTexture(world14Assets.spriteZero,88,25,8,8);
         return;
     }
-    drawHudGlyphs([0x16, 0x0A, 0x1B, 0x12, 0x18], 24.0, 16.0); // MARIO
+    drawHudGlyphs(isLuigiActive(g) ? [0x15, 0x1E, 0x12, 0x10, 0x12] : [0x16, 0x0A, 0x1B, 0x12, 0x18], 24.0, 16.0); // LUIGI / MARIO
     drawHudNumber(g.displayScore, 6, 24.0, 24.0);
     local colorPhase = g.displayColorPhase;
     local hudCoinSet = isWorld63(g)?assets.world63.hudCoins:isWaterArea(g)?assets.world22.hudCoins:g.area == "underground" ?
@@ -1383,7 +1423,7 @@ function drawHud(g) {
 
 function drawIntermediateLives(g) {
     screenRect(0.0, 0.0, LOGICAL_WIDTH, LOGICAL_HEIGHT, 0.0, 0.0, 0.0);
-    drawHudGlyphs([0x16, 0x0A, 0x1B, 0x12, 0x18], 24.0, 16.0);
+    drawHudGlyphs(isLuigiActive(g) ? [0x15, 0x1E, 0x12, 0x10, 0x12] : [0x16, 0x0A, 0x1B, 0x12, 0x18], 24.0, 16.0);
     drawHudNumber(g.score, 6, 24.0, 24.0);
     screenTexture(assets.items.hudCoinLives, 88.0, 24.0, 8.0, 8.0);
     screenTexture(assets.hudFont[0x29], 96.0, 24.0, 8.0, 8.0);
@@ -1398,7 +1438,7 @@ function drawIntermediateLives(g) {
     if(usesGroundObjectRuntime(g) && g.state=="deathReload" && "lifeScreenEnd" in groundObjectState(g))
         spritesCleared=g.deathReloadFrames>=groundObjectState(g).lifeScreenEnd+1;
     if (!spritesCleared)
-        screenTexture(assets.mario.standRight, 96.0, 89.0, 16.0, 32.0);
+        screenTexture(isLuigiActive(g) ? assets.luigi.standRight : assets.mario.standRight, 96.0, 89.0, 16.0, 32.0);
     screenTexture(assets.hudFont[0x29], 120.0, 112.0, 8.0, 8.0);
     screenTexture(assets.hudFont[g.lives], 144.0, 112.0, 8.0, 8.0);
 }
@@ -1477,6 +1517,21 @@ function renderGameScene(g) {
     if(!oamCollecting) gfx.clear();
     renderOffsetY=0.0;
     if(g.state=="titleLoad" || g.state=="titleScreen" || g.state=="newGameLoad") {drawTitleFlow(g);return;}
+    if(isTwoPlayerGame(g) && g.state=="twoPlayerSwitchLoad") {
+        local frame=("twoPlayerSwitch" in g && g.twoPlayerSwitch!=null)?g.twoPlayerSwitch.frames:0;
+        if(frame<=8 || frame>=149) {
+            screenRect(0.0,0.0,LOGICAL_WIDTH,LOGICAL_HEIGHT,0.0,0.0,0.0);
+        } else {
+            drawIntermediateLives(g);
+        }
+        return;
+    }
+    if(isTwoPlayerGame(g) && g.state=="gameOver") {
+        screenRect(0.0,0.0,LOGICAL_WIDTH,LOGICAL_HEIGHT,0.0,0.0,0.0);
+        g.state="gameOverScreen";drawHud(g);g.state="gameOver";
+        drawHudGlyphs([0x10,0x0a,0x16,0x0e,0x24,0x18,0x1f,0x0e,0x1b],88,128);
+        return;
+    }
     if(hasPipeAreaTasks(g)) {
         local t=pipeAreaTaskState(g);
         if(t.phase=="initialize" || t.phase=="screen" || t.phase=="secondary" || t.phase=="setup") {

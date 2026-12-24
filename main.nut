@@ -10,6 +10,7 @@ persist levelFourKeyDown = false
 persist levelFiveKeyDown = false
 
 dofile("scripts/core.nut");
+dofile("scripts/two_player.nut");
 dofile("scripts/generated/rom_data.nut");
 dofile("scripts/generated/hurry_audio.nut");
 dofile("scripts/generated/world12_data.nut");

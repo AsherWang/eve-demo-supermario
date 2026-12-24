@@ -812,7 +812,7 @@ function drawWorld34Actors(g, behind) {
        g.state == "worldComplete") {
         // Nametable addresses $2548, $25c5 and $2605 in the original ROM.
         // The first message remains visible when the second message arrives.
-        if(g.state!="world34Rescue" || w.stateFrames>=2) world34DrawText(g,"THANK YOU MARIO!",64.0,80.0);
+        if(g.state!="world34Rescue" || w.stateFrames>=2) world34DrawText(g,isLuigiActive(g)?"THANK YOU LUIGI!":"THANK YOU MARIO!",64.0,80.0);
         if(w.primaryMsgCounter>2 || (w.primaryMsgCounter==2 && w.secondaryMsgCounter>=8)) {
             world34DrawText(g,"BUT OUR PRINCESS IS IN",40.0,112.0);
             world34DrawText(g,"ANOTHER CASTLE!",40.0,128.0);

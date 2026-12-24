@@ -426,6 +426,9 @@ function createGame() {
         // gameplay pass.  TimerControl freezes this selection on death.
         goombaVisualFrame = 0,
         checkpointPage = 0,
+        playerCount = 1,
+        currentPlayer = 0,
+        twoPlayerSlots = null,
         state = "playing",
         stateTimer = 0.0,
         previewCaptured = false,

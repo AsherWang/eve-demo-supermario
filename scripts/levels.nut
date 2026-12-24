@@ -14,6 +14,9 @@ function startLevel(g, world, stage, newLife=false) {
     local hardWorldFlag=("hardWorldFlag" in g) && g.hardWorldFlag;
     local continueWorld=("continueWorld" in g)?g.continueWorld:1;
     local selectedWorld=("selectedWorld" in g)?g.selectedWorld:1;
+    local playerCount=("playerCount" in g)?g.playerCount:1;
+    local currentPlayer=("currentPlayer" in g)?g.currentPlayer:0;
+    local twoPlayerSlots=("twoPlayerSlots" in g)?g.twoPlayerSlots:null;
     local frameCounter=g.nesFrameCounter;
     local big=!newLife && g.player.big, fire=!newLife && g.player.fire;
     local transitionLoad=g.state=="nextStageLoad";
@@ -25,11 +28,13 @@ function startLevel(g, world, stage, newLife=false) {
     g.highScore=highScore;g.continueWorld=continueWorld;
     g.hardWorldFlag=hardWorldFlag;g.primaryHardMode=primaryHardMode;
     g.selectedWorld=selectedWorld;
+    g.playerCount=playerCount;g.currentPlayer=currentPlayer;g.twoPlayerSlots=twoPlayerSlots;
     g.player.big=big;g.player.fire=fire;g.player.height=big?32.0:16.0;
     if(world>=2) g.nesFrameCounter=frameCounter;
     g.levelLoadFromTransition <- transitionLoad;
     definition.load(g);
     delete g.levelLoadFromTransition;
+    if(!newLife) syncTwoPlayerActiveStage(g,world,stage);
 }
 
 function updateWorld1StageDeath(g) {

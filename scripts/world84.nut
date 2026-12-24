@@ -916,7 +916,7 @@ function drawWorld84Actors(g, behind) {
     if(g.state == "world84Rescue" || g.state == "world84EndWorld" || g.state == "worldComplete") {
         // Each VRAM buffer write becomes visible on the frame AFTER VRAM_Buffer_AddrCtrl is queued.
         if(g.state != "world84Rescue" || w.stateFrames >= 2)
-            world84DrawText(g, "THANK YOU MARIO!", 64.0, 80.0);
+            world84DrawText(g, isLuigiActive(g) ? "THANK YOU LUIGI!" : "THANK YOU MARIO!", 64.0, 80.0);
         if(w.primaryMsgCounter > 3 || (w.primaryMsgCounter == 3 && w.secondaryMsgCounter >= 8))
             world84DrawText(g, "YOUR QUEST IS OVER.", 56.0, 104.0);
         if(w.primaryMsgCounter > 4 || (w.primaryMsgCounter == 4 && w.secondaryMsgCounter >= 8))

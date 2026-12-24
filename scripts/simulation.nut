@@ -3237,6 +3237,9 @@ function updateFireworks(g, dt) {
 }
 
 function updateDeathReload(g) {
+    if (isTwoPlayerGame(g) && g.deathReloadFrames == 0) {
+        if (handleTwoPlayerDeath(g)) return;
+    }
     if(isWorld22(g)) {updateWorld22DeathReload(g);return;}
     if(usesGroundObjectRuntime(g)) {updateWorld21DeathReload(g);return;}
     if(isWorld23(g)) {updateWorld23DeathReload(g);return;}
@@ -3621,6 +3624,8 @@ function simulateFixed(g, dt) {
     }
     g.simTime += dt;
     if(g.state=="titleLoad" || g.state=="titleScreen" || g.state=="newGameLoad") {updateTitleFlow(g);return;}
+    if(isTwoPlayerGame(g) && g.state=="twoPlayerSwitchLoad") {updateTwoPlayerSwitchLoad(g);return;}
+    if(isTwoPlayerGame(g) && g.state=="gameOver") {updateTwoPlayerGameOver(g);return;}
     if (g.state == "nextStageLoad") {
         if(updateWorld42WarpLoading(g)) return;
         updateNextStageLoad(g);

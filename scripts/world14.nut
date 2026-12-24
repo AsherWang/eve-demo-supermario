@@ -826,7 +826,7 @@ function drawWorld14Actors(g, behind) {
     }
     if(g.state == "world14Rescue" || g.state == "world14EndWorld" ||
        g.state == "worldComplete") {
-        if(g.state != "world14Rescue" || w.stateFrames >= 2) world14DrawText(g, "THANK YOU MARIO!", 64.0, 80.0);
+        if(g.state != "world14Rescue" || w.stateFrames >= 2) world14DrawText(g, isLuigiActive(g) ? "THANK YOU LUIGI!" : "THANK YOU MARIO!", 64.0, 80.0);
         if(w.primaryMsgCounter > 2 || (w.primaryMsgCounter == 2 && w.secondaryMsgCounter >= 8)) {
             world14DrawText(g, "BUT OUR PRINCESS IS IN", 40.0, 112.0);
             world14DrawText(g, "ANOTHER CASTLE!", 40.0, 128.0);
