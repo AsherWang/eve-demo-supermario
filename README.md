@@ -44,6 +44,8 @@ or endorsed by Nintendo.
 - Full NES enemy and hazard roster: Piranha Plants, Paratroopas, Cheep-Cheeps, Bloopers, Buzzy Beetles, Lakitu & Spinies, Bullet Bill cannons, Hammer Bros., Podoboos, firebars, and Hammer-Throwing Bowser (`6-4` through `8-4`)
 - Castle mazes (`4-4`, `7-4`, `8-4`), continuous stage transitions, and the `8-4` Princess Peach final ending with `HardWorldFlag` B-button world-select unlock
 - Cartridge Loop & Second Quest: Boot-to-Title startup, gameplay Pause (`Enter` with original pause jingle), `A + Start` Continue from the reached world after Game Over, idle Attract Demo on the title screen, and authentic NES Second Quest (`PrimaryHardMode` after clearing `8-4`: Goombas replaced by fireproof Buzzy Beetles, 1.5x enemy speeds, 32 px narrow moving platforms, and `SecondaryHardMode` enabled across Worlds 1–5)
+- Authentic NES `2 PLAYER GAME` (Mario & Luigi alternating mode): Title screen `Select` toggles between `1 PLAYER GAME` and `2 PLAYER GAME` with independent per-player World/Stage, halfway checkpoint, score, coins, lives, and Second Quest state; ROM-extracted PRG `$85dc` Luigi sprites & 8×8 OAM priority cells, `LUIGI` HUD / intermediate lives screen, and `"THANK YOU LUIGI!"` castle rescue text
+- Dual-backend Gamepad (`XInput` + SDL `Pad`) with 2-controller P1/P2 routing (falling back to Pad 0 + Keyboard when 0–1 pads are connected), plus pixel-perfect `1×`/`2×`/`3×`/`4×` windowed integer scale and borderless fullscreen display switching with pure-black letterboxing
 
 World 1-2 implementation and its comparison coverage are documented in
 [`docs/WORLD_1_2_PLAN.md`](docs/WORLD_1_2_PLAN.md); full 32/32 stage acceptance
@@ -59,15 +61,20 @@ Whole-level acceptance evidence for all 32 stages is tracked using
 
 ## Controls
 
-- Move: arrow keys or A/D
-- Run / fireball: X or Left Shift
-- Jump (A button): Z or Space
-- Enter pipe: Down while standing on an enterable pipe
-- Start / Pause: Enter (starts a game from the title screen; pauses/resumes during gameplay)
-- Continue after Game Over (NES `A + Start`): hold Jump (`Z`/`Space`) and press `Enter` on the title screen to continue from the first stage of the world where Game Over occurred
-- World Select after clearing `8-4` (`HardWorldFlag`): press Run (`X`/`Left Shift`, NES B button) on the title screen to cycle starting worlds `1`–`8`
-- Quick Reset: R
-- Development stage shortcuts: F2 (`1-2`), F3 (`1-3`), F4 (`1-4`), F5 (`2-1`)
+- Move: arrow keys, `A`/`D`, or Gamepad D-pad / Left Stick
+- Run / fireball (B button): `X`, `Left Shift`, or Gamepad `B` / `X`
+- Jump (A button): `Z`, `Space`, or Gamepad `A`
+- Enter pipe: `Down` while standing on an enterable pipe
+- Select (`1 PLAYER GAME` / `2 PLAYER GAME` on title screen): `Tab`, `Right Shift`, or Gamepad `Back` / `Select`
+- Start / Pause: `Enter` or Gamepad `Start` (starts a game from the title screen; pauses/resumes during gameplay)
+- Gamepad (`XInput` + SDL): plug-and-play dual-backend support (XInput 0..3 + SDL `Pad`); in `2 PLAYER GAME`, Pad 1 automatically controls Luigi when 2+ controllers are connected (falling back to Pad 0 + keyboard otherwise)
+- Display Scaling & Fullscreen:
+  - `F6` / `F7` / `F8` / `F9` or `Alt + 1`..`4`: pixel-perfect windowed integer scale (`1×` 256×240, `2×` 512×480, `3×` 768×720, `4×` 1024×960)
+  - `F11` or `Alt + Enter`: toggle borderless fullscreen (largest centered integer scale with pure-black letterboxing)
+- Continue after Game Over (NES `A + Start`): hold Jump (`Z`/`Space`/Gamepad `A`) and press `Enter`/Gamepad `Start` on the title screen to continue from the first stage of the world where Game Over occurred
+- World Select after clearing `8-4` (`HardWorldFlag`): press Run (`X`/`Left Shift`/Gamepad `B`, NES B button) on the title screen to cycle starting worlds `1`–`8`
+- Quick Reset: `R`
+- Development stage shortcuts: `F2` (`1-2`), `F3` (`1-3`), `F4` (`1-4`), `F5` (`2-1`)
 
 For development, add `startWorld = 8` and set `startLevel = 1` in `config.nut`
 to start World 8-1 directly (or `startWorld = 7` / `6` / `5` / `4` / `3` for World 7-1 / 6-1 / 5-1 / 4-1 / 3-1). For World 1-2, set `startLevel = 2` in `config.nut`; `startArea` accepts
@@ -178,7 +185,7 @@ therefore insufficient to infer cycle-exact audio timing.
 
 ## Cartridge Loop & Second Quest
 
-- **Boot-to-Title & Attract Demo**: Interactive startup opens on the original-art title screen (`1 PLAYER GAME`, `TOP` high score). Leaving the title screen idle launches the classic World 1-1 Attract Demo; pressing `Enter` starts immediately.
+- **Boot-to-Title, `2 PLAYER GAME` & Attract Demo**: Interactive startup opens on the original-art title screen (`1 PLAYER GAME` / `2 PLAYER GAME`, `TOP` high score). Press `Tab`, `Right Shift`, or Gamepad `Back`/`Select` to toggle between `1 PLAYER GAME` and `2 PLAYER GAME` (alternating Mario & Luigi turns on death/Game Over with independent stages, checkpoints, scores, coins, lives, ROM PRG `$85dc` Luigi sprites/OAM cells, `LUIGI` HUD, and `"THANK YOU LUIGI!"` rescue text). Leaving the title screen idle launches the classic World 1-1 Attract Demo; pressing `Enter` or Gamepad `Start` starts immediately.
 - **Pause (`Enter`)**: Pressing `Enter` during active gameplay freezes simulation, silences background music, and plays the offline-captured original pause jingle; pressing `Enter` again resumes.
 - **`A + Start` Continue**: After Game Over returns to the title screen, holding Jump (`Z`/`Space`) while pressing `Enter` starts a new 3-life attempt at `X-1` of the world reached (score reset, progress preserved per original NES rules).
 - **Second Quest (`PrimaryHardMode`)**: Clearing `8-4` and rescuing Princess Peach unlocks both the B-button (`X`/`Left Shift`) world selector (`HardWorldFlag`) and the authentic NES Second Quest (`PrimaryHardMode = 1`) across all 32 stages (`1-1`–`8-4`):

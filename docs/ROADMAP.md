@@ -1,8 +1,34 @@
 # 项目整体 Roadmap
 
-更新日期：2026-12-23。
+更新日期：2026-12-24。
 
-## 当前状态（2026-12-23 — 完整单人卡带循环、二周目、统一 1-2 运行时与无跳关 32 关连续通关全部合入 `main`）
+## 当前状态（2026-12-24 — 0.3.0 阶段：双后端游戏手柄、整数倍率/无边框全屏与原版 `2 PLAYER GAME` 双人模式全部合入 `main`）
+
+**全部 32 关（1-1～8-4）严格整关六项零容差验收持续保持 `32 complete, 0 pending, 32 total`，一周目与单人模式零回归；新增双后端游戏手柄、像素完美整数倍率/无边框全屏切换及原版 `2 PLAYER GAME`（Mario & Luigi 轮流模式）全部合入统一 `main` 并完成验证。**
+- **游戏手柄（XInput + SDL）与整数倍率/无边框全屏显示（已完成）**：
+  - 原生插件 `mario_audio.dll` 新增动态 `XInput` 轮询（`xinput1_4`/`xinput9_1_0`/`xinput1_3`，7849 死区，NES 按键掩码）与无抢焦点 Win32 `SDL_app` 窗口控制（`SWP_NOZORDER | SWP_NOACTIVATE`，绝不调用 `SetForegroundWindow`）。
+  - EveScript 侧（`scripts/input_display.nut`）融合 XInput 与惰性 `eve.Joystick()` SDL 手柄（0.35 摇杆死区与原始 Hat/Axis/Button 回退），在 `2 PLAYER GAME` 下支持双柄自动路由（2+ 手柄时 Pad 1 归 Luigi，0～1 手柄时回退 Pad 0 + 键盘）。
+  - 支持 `F6`～`F9` / `Alt+1..4` 切换 `1×`/`2×`/`3×`/`4×` 像素完美整数窗口倍率，以及 `F11` / `Alt+Enter` 切换无边框全屏（自动取最大居中整数倍率并绘制纯黑黑边）；`parityIsEnabled()` 时强制锁定 `3×` 与 `(0, 0)` 偏移以确保 32/32 逐像素零容差不受影响。
+  - 自动化回归：CTest `audio_mixer`（含 XInput 与多分辨率整数视口单测）+ `tools/regression/gamepad_display.nut` + `tests/parity/test_gamepad_display.py`（3/3 PASS）。
+- **原版 `2 PLAYER GAME` 双人（Mario & Luigi）轮流游玩模式（已完成）**：
+  - 离线提取原版 ROM PRG `$85dc` Luigi 调色板（`0x30` 白 / `0x27` 肤色 / `0x19` 绿）的 66 张 Luigi 精灵（小/大/成长/水下）及 528 张原生 8×8 OAM 单元（`scripts/generated/luigi_oam_cells.nut`），完整复用管后/城堡后 OAM 优先级遮挡；Fire Luigi 与 Star Luigi 依原版复用火力/无敌调色板。
+  - 标题画面按 `Tab` / `Right Shift` / 手柄 `Back`（Select）切换 `1 PLAYER GAME` / `2 PLAYER GAME` 光标（`assets/title/overlay-base.png` + `cursor.png`，`overlay.png` 保持逐字节不变）。
+  - 完整实现全 32 关双人独立存档槽（大关/小关、中途检查点、生命、分数、金币、二周目状态）、死亡轮流切换（`twoPlayerSwitchLoad` 续命过渡页显示 `LUIGI`/`MARIO` 与对应精灵）、单人 Game Over 后幸存者继续游玩、双人 Game Over 返回标题并汇总 `TOP = max(Mario, Luigi)`，以及 8 座城堡 `"THANK YOU LUIGI!"` 文本；全部逻辑严格由 `isTwoPlayerGame(g)` 隔离。
+  - 自动化回归：`tools/regression/two_player.nut` + `tests/parity/test_two_player.py`（3/3 PASS，覆盖地上/地下/水下/树冠/桥梁/城堡全部运行时与资产完整性）。
+- **统一 `main` 全量验证（零回归）**：
+  - 跨大关抽样路线（`world-1-1-main-complete`、`world-1-2-main-complete`、`world-2-2-strict-clear`、`world-4-3-powerup-complete-v2`、`world-8-4-main-complete`）与默认 7 条套件 + 运行时音频质量门禁全部 6/6 零容差通过；`python tools/parity/level_acceptance.py --fail-on-pending` 退出码 `0`（**32 complete, 0 pending, 32 total**）。
+  - 三条连续游玩回放全部通过（0 死亡）：无跳关全 32 关 **75,099 帧**（0 跳关、保留 4 条命）、经典跳关 **20,680 帧**（保留 3 条命）、World 1 **8,804 帧**（保留 3 条命）。
+  - 全量单元测试：`tests/parity` 共 **175 项** Python 单元测试（173 通过、2 跳过、0 失败）、CI 标准库 `-S` 检查 20/20 通过、World 1 十组模拟回归 10/10 通过、原生插件 CTest `audio_mixer` 1/1 通过、`check_native_audio.py` `sample_exact=true`。
+- **本地 Windows 预发布包**：`dist/super-mario-0.3.0-rc-20261224-win64/SuperMario.exe` 与 `.zip`（默认标题启动 `bootToTitle = true`、`hotReload = false`、`startupSelfTests = false`，内置 `assets/luigi*`、`assets/title/cursor.png`、`assets/audio/pause.wav` 与 `native/bin/mario_audio.dll`，零禁止文件，通过无抢焦点启动验证）。
+- **上一正式版本（`0.2.0`）**：`.release/version` 当前保持 `0.2.0`，发布说明见 [0.2.0 发布说明](releases/0.2.0.md)。
+
+## 后续规划（`1.0.0` 最终里程碑）
+
+在完成 32/32 关正式验收、无跳关全 32 关连续通关、卡带主循环、原版二周目（`PrimaryHardMode`）、双后端游戏手柄 + 像素完美整数倍率/无边框全屏切换及原版 `2 PLAYER GAME`（Mario & Luigi 轮流模式）之后，仅余以下一项 `1.0.0` 收官硬件保真特性：
+
+1. **实时 2A03 APU 芯片级音频合成与硬件声道抢占（`1.0.0` Capstone）**：将离线采集 WAV 混音演进为独立的实时 2A03 声道合成器，在交互运行时原生复现 Square1/Square2/Triangle/Noise 声道抢占与非线性混音曲线。
+
+## 历史状态（2026-12-23 — `0.2.0` 卡带主循环、二周目与无跳关 32 关连续通关）
 
 **全部 32 关（1-1～8-4）严格整关六项零容差验收持续保持 `32 complete, 0 pending, 32 total`，并完成卡带完整主循环、原版二周目（`PrimaryHardMode`）、统一 `1-2` 严格运行时与无跳关 32 关连续通关集成。**
 - **统一 `1-2` 运行时**：`startLevel(g, 1, 2)` 与 `F2` 统一走 `startWorld12Strict(g)`，在统一 `main` 上全部 7 条 `1-1`/`1-2` 路线、4 条跨大关抽样路线（`2-2`/`4-2`/`6-2`/`8-4`）及默认 7 条套件 + 运行时音频质量门禁全部 6/6 零容差通过，`python tools/parity/level_acceptance.py --fail-on-pending` 退出码 `0`（**32 complete, 0 pending, 32 total**）。
@@ -15,14 +41,6 @@
 - **全量测试与音频验证**：`tests/parity` 共 **169 项** Python 单元测试（167 通过、2 跳过、0 失败）、CI 标准库 `-S` 检查 20/20 通过、World 1 十组模拟回归 10/10 通过、原生音频 CTest `audio_mixer` 1/1 通过、`check_native_audio.py` `sample_exact=true`。完整汇总见 [32/32 全关验收与连续通关记录](FULL_32_ACCEPTANCE.md)。
 - **Windows 交付包**：`dist/super-mario-complete-20261223-win64/SuperMario.exe` 与 `.zip`（默认标题启动 `bootToTitle = true`、`hotReload = false`、`startupSelfTests = false`，内置原生音频插件与 `assets/audio/pause.wav`，零禁止文件，通过无抢焦点启动验证）。
 - **正式版本发布（`0.2.0`）**：版本号位于 `.release/version`（`0.2.0`），发布说明见 [0.2.0 发布说明](releases/0.2.0.md)，通过 `.github/workflows/release-win64.yml` 自动构建并发布 `super-mario-0.2.0-win64.zip`。
-
-## 后续规划（v1.1+ 可选演进清单）
-
-在完成 32/32 关正式验收、无跳关全 32 关连续通关、卡带主循环（启动标题、暂停、`A+Start` 续关、待机演示）与原版二周目（`PrimaryHardMode`）后，以下高价值体验与硬件保真特性列为 v1.1+ 可选演进方向：
-
-1. **游戏手柄（Gamepad / XInput）输入与全屏/整数倍率切换**：支持标准 XInput / SDL 游戏手柄映射（十字键/摇杆、A/B、Start/Select），并提供无边框全屏与 1×/2×/3×/4× 像素完美整数倍率快捷键切换。
-2. **实时 2A03 APU 芯片级音频合成与硬件声道抢占**：将离线采集 WAV 混音演进为独立的实时 2A03 声道合成器，在交互运行时原生复现 Square1/Square2/Triangle/Noise 声道抢占与非线性混音曲线。
-3. **`2 PLAYER GAME` 双人（Mario & Luigi）轮流游玩模式**：在标题画面支持选择 `2 PLAYER GAME`，完整维护双人独立进度（大关/小关、生命、分数、强化、检查点、Luigi 独立调色板）并在死亡/过关时按原版流程轮流切换。
 
 ## 历史状态（2026-12-21 — World 8）
 
