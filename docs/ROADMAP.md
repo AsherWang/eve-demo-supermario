@@ -2,7 +2,7 @@
 
 更新日期：2026-12-24。
 
-## 当前状态（2026-12-24 — 0.3.0 阶段：双后端游戏手柄、整数倍率/无边框全屏与原版 `2 PLAYER GAME` 双人模式全部合入 `main`）
+## 当前状态（2026-12-24 — `0.3.0` 正式发布：双后端游戏手柄、整数倍率/无边框全屏与原版 `2 PLAYER GAME` 双人模式）
 
 **全部 32 关（1-1～8-4）严格整关六项零容差验收持续保持 `32 complete, 0 pending, 32 total`，一周目与单人模式零回归；新增双后端游戏手柄、像素完美整数倍率/无边框全屏切换及原版 `2 PLAYER GAME`（Mario & Luigi 轮流模式）全部合入统一 `main` 并完成验证。**
 - **游戏手柄（XInput + SDL）与整数倍率/无边框全屏显示（已完成）**：
@@ -20,7 +20,7 @@
   - 三条连续游玩回放全部通过（0 死亡）：无跳关全 32 关 **75,099 帧**（0 跳关、保留 4 条命）、经典跳关 **20,680 帧**（保留 3 条命）、World 1 **8,804 帧**（保留 3 条命）。
   - 全量单元测试：`tests/parity` 共 **175 项** Python 单元测试（173 通过、2 跳过、0 失败）、CI 标准库 `-S` 检查 20/20 通过、World 1 十组模拟回归 10/10 通过、原生插件 CTest `audio_mixer` 1/1 通过、`check_native_audio.py` `sample_exact=true`。
 - **本地 Windows 预发布包**：`dist/super-mario-0.3.0-rc-20261224-win64/SuperMario.exe` 与 `.zip`（默认标题启动 `bootToTitle = true`、`hotReload = false`、`startupSelfTests = false`，内置 `assets/luigi*`、`assets/title/cursor.png`、`assets/audio/pause.wav` 与 `native/bin/mario_audio.dll`，零禁止文件，通过无抢焦点启动验证）。
-- **上一正式版本（`0.2.0`）**：`.release/version` 当前保持 `0.2.0`，发布说明见 [0.2.0 发布说明](releases/0.2.0.md)。
+- **正式版本发布（`0.3.0`）**：版本号位于 `.release/version`（`0.3.0`），发布说明见 [0.3.0 发布说明](releases/0.3.0.md)，通过 `.github/workflows/release-win64.yml` 自动构建并发布 `super-mario-0.3.0-win64.zip`。
 
 ## 后续规划（`1.0.0` 最终里程碑）
 
